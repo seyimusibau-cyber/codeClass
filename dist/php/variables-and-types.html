@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variables and Data Types | PHP Tutorial | CodeClass</title>
+<meta name="description" content="Create variables with $, meet strings, integers, floats, booleans and null, and convert between types.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/php/variables-and-types.html">
+<meta property="og:title" content="Variables and Data Types | PHP Tutorial | CodeClass">
+<meta property="og:description" content="Create variables with $, meet strings, integers, floats, booleans and null, and convert between types.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="PHP lessons"><p class="side-h">PHP Tutorial</p><ol><li><a href="introduction.html" data-slug="php/introduction">PHP Introduction</a></li><li><a href="variables-and-types.html" data-slug="php/variables-and-types">Variables and Data Types</a></li><li><a href="operators-and-strings.html" data-slug="php/operators-and-strings">Operators and Strings</a></li><li><a href="conditions.html" data-slug="php/conditions">If, Else and Match</a></li><li><a href="loops.html" data-slug="php/loops">Loops</a></li><li><a href="arrays.html" data-slug="php/arrays">Arrays</a></li><li><a href="functions.html" data-slug="php/functions">Functions</a></li><li><a href="classes-and-objects.html" data-slug="php/classes-and-objects">Classes and Objects</a></li><li><a href="forms-and-security.html" data-slug="php/forms-and-security">Forms, Input and Security</a></li><li><a href="errors-and-json.html" data-slug="php/errors-and-json">Errors, Exceptions and JSON</a></li><li><a href="project-exam-quiz.html" data-slug="php/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="php/variables-and-types"><p class="crumb"><a href="index.html">PHP</a> &rsaquo; Lesson 2 of 11</p><h1>Variables and Data Types</h1><p class="lede">Create variables with $, meet strings, integers, floats, booleans and null, and convert between types.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="introduction.html">&lsaquo; PHP Introduction</a><a class="btn" href="operators-and-strings.html">Operators and Strings &rsaquo;</a></nav><h2>Variables</h2>
+<p>A variable starts with <code>$</code>. You create it by giving it a value.</p>
+<figure class="example" id="ex1" data-lang="php" data-code="&quot;&lt;?php\n$name = \&quot;Chinedu\&quot;;\n$age = 16;\n$height = 1.72;\n$isStudent = true;\n\necho \&quot;$name is $age years old and $height m tall\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$name</span> <span class="o">=</span> <span class="s2">&quot;Chinedu&quot;</span><span class="p">;</span>
+<span class="nv">$age</span> <span class="o">=</span> <span class="mi">16</span><span class="p">;</span>
+<span class="nv">$height</span> <span class="o">=</span> <span class="mf">1.72</span><span class="p">;</span>
+<span class="nv">$isStudent</span> <span class="o">=</span> <span class="k">true</span><span class="p">;</span>
+
+<span class="k">echo</span> <span class="s2">&quot;</span><span class="si">$name</span><span class="s2"> is </span><span class="si">$age</span><span class="s2"> years old and </span><span class="si">$height</span><span class="s2"> m tall</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Chinedu is 16 years old and 1.72 m tall</pre></div></figure>
+<p>Variable names are case-sensitive: <code>$age</code> and <code>$Age</code> are different.</p>
+<h2>Double quotes and single quotes</h2>
+<figure class="example" id="ex2" data-lang="php" data-code="&quot;&lt;?php\n$name = \&quot;Kemi\&quot;;\necho \&quot;Hello $name\\n\&quot;;       // double quotes: variables are replaced\necho &#x27;Hello $name&#x27; . \&quot;\\n\&quot;;  // single quotes: printed exactly as written\necho \&quot;Hello {$name}!\\n\&quot;;    // braces make it clear where the name ends&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$name</span> <span class="o">=</span> <span class="s2">&quot;Kemi&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="s2">&quot;Hello </span><span class="si">$name</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>       <span class="c1">// double quotes: variables are replaced</span>
+<span class="k">echo</span> <span class="s1">&#39;Hello $name&#39;</span> <span class="o">.</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>  <span class="c1">// single quotes: printed exactly as written</span>
+<span class="k">echo</span> <span class="s2">&quot;Hello </span><span class="si">{</span><span class="nv">$name</span><span class="si">}</span><span class="s2">!</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>    <span class="c1">// braces make it clear where the name ends</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Hello Kemi
+Hello $name
+Hello Kemi!</pre></div></figure>
+<p>The dot <code>.</code> joins strings together.</p>
+<h2>The basic types</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>string</td>
+<td><code>"Hello"</code></td>
+</tr>
+<tr>
+<td>int</td>
+<td><code>42</code></td>
+</tr>
+<tr>
+<td>float</td>
+<td><code>3.75</code></td>
+</tr>
+<tr>
+<td>bool</td>
+<td><code>true</code>, <code>false</code></td>
+</tr>
+<tr>
+<td>null</td>
+<td><code>null</code> (no value)</td>
+</tr>
+<tr>
+<td>array</td>
+<td><code>[1, 2, 3]</code> (its own lesson)</td>
+</tr>
+</tbody>
+</table>
+<p><code>var_dump()</code> shows a value's type, which is very useful when debugging:</p>
+<figure class="example" id="ex3" data-lang="php" data-code="&quot;&lt;?php\nvar_dump(\&quot;Ngozi\&quot;);\nvar_dump(17);\nvar_dump(98.5);\nvar_dump(true);\nvar_dump(null);&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="s2">&quot;Ngozi&quot;</span><span class="p">);</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="mi">17</span><span class="p">);</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="mf">98.5</span><span class="p">);</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="k">true</span><span class="p">);</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="k">null</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>string(5) &quot;Ngozi&quot;
+int(17)
+float(98.5)
+bool(true)
+NULL</pre></div></figure>
+<h2>Converting types</h2>
+<p>PHP converts some values for you automatically, which can surprise you:</p>
+<figure class="example" id="ex4" data-lang="php" data-code="&quot;&lt;?php\n$typed = \&quot;42\&quot;;               // form input always arrives as text\nvar_dump($typed + 8);        // PHP turns \&quot;42\&quot; into a number\nvar_dump($typed . 8);        // . joins as text\nvar_dump((int) \&quot;15 apples\&quot;); // a cast takes the number from the start\nvar_dump((string) 2500);\nvar_dump(intval(\&quot;abc\&quot;));&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$typed</span> <span class="o">=</span> <span class="s2">&quot;42&quot;</span><span class="p">;</span>               <span class="c1">// form input always arrives as text</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$typed</span> <span class="o">+</span> <span class="mi">8</span><span class="p">);</span>        <span class="c1">// PHP turns &quot;42&quot; into a number</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$typed</span> <span class="o">.</span> <span class="mi">8</span><span class="p">);</span>        <span class="c1">// . joins as text</span>
+<span class="nb">var_dump</span><span class="p">((</span><span class="nx">int</span><span class="p">)</span> <span class="s2">&quot;15 apples&quot;</span><span class="p">);</span> <span class="c1">// a cast takes the number from the start</span>
+<span class="nb">var_dump</span><span class="p">((</span><span class="nx">string</span><span class="p">)</span> <span class="mi">2500</span><span class="p">);</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nb">intval</span><span class="p">(</span><span class="s2">&quot;abc&quot;</span><span class="p">));</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>int(50)
+string(3) &quot;428&quot;
+int(15)
+string(4) &quot;2500&quot;
+int(0)</pre></div></figure>
+<h2>Strict types</h2>
+<p>Add <code>declare(strict_types=1);</code> at the top of a file and PHP stops converting types silently when you call functions. Most modern PHP code does this. You will see it in the Functions lesson.</p>
+<h2>Constants</h2>
+<figure class="example" id="ex5" data-lang="php" data-code="&quot;&lt;?php\nconst VAT_RATE = 0.075;\n$price = 10000;\necho \&quot;VAT: \&quot; . $price * VAT_RATE . \&quot;\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="k">const</span> <span class="no">VAT_RATE</span> <span class="o">=</span> <span class="mf">0.075</span><span class="p">;</span>
+<span class="nv">$price</span> <span class="o">=</span> <span class="mi">10000</span><span class="p">;</span>
+<span class="k">echo</span> <span class="s2">&quot;VAT: &quot;</span> <span class="o">.</span> <span class="nv">$price</span> <span class="o">*</span> <span class="nx">VAT_RATE</span> <span class="o">.</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>VAT: 750</pre></div></figure>
+<h2>Practice</h2>
+<p>Create variables for a product name, price and quantity, then echo a sentence with the total cost using a double-quoted string.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Every PHP variable starts with a dollar sign."><p class="q-text"><b>1.</b> How do PHP variable names start?</p><label class="opt"><input type="radio" name="q0" value="0"><span>With @</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>With $</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>With #</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="Only double-quoted strings replace variables with their values."><p class="q-text"><b>2.</b> What is the difference between "Hi $name" and 'Hi $name'?</p><label class="opt"><input type="radio" name="q1" value="0"><span>No difference</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Double quotes insert the variable's value; single quotes do not</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Single quotes are faster and insert the value</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="var_dump shows the type and the value."><p class="q-text"><b>3.</b> What does <code>var_dump(3.5)</code> show?</p><label class="opt"><input type="radio" name="q2" value="0"><span>float(3.5)</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>int(3)</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>string(3.5)</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="introduction.html">&lsaquo; PHP Introduction</a><a class="btn" href="operators-and-strings.html">Operators and Strings &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://codeclass.vercel.app/sitemap.xml

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Introduction | Python Tutorial | CodeClass</title>
+<meta name="description" content="What Python is, what people build with it, and how to run your first line of code.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/py/introduction.html">
+<meta property="og:title" content="Python Introduction | Python Tutorial | CodeClass">
+<meta property="og:description" content="What Python is, what people build with it, and how to run your first line of code.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Python lessons"><p class="side-h">Python Tutorial</p><ol><li><a href="introduction.html" data-slug="py/introduction">Python Introduction</a></li><li><a href="variables-and-types.html" data-slug="py/variables-and-types">Variables and Data Types</a></li><li><a href="numbers-and-operators.html" data-slug="py/numbers-and-operators">Numbers and Operators</a></li><li><a href="strings.html" data-slug="py/strings">Strings</a></li><li><a href="conditions.html" data-slug="py/conditions">If, Elif and Else</a></li><li><a href="loops.html" data-slug="py/loops">Loops</a></li><li><a href="lists-and-tuples.html" data-slug="py/lists-and-tuples">Lists and Tuples</a></li><li><a href="dictionaries.html" data-slug="py/dictionaries">Dictionaries and Sets</a></li><li><a href="functions.html" data-slug="py/functions">Functions</a></li><li><a href="errors-and-exceptions.html" data-slug="py/errors-and-exceptions">Errors and Exceptions</a></li><li><a href="modules-and-files.html" data-slug="py/modules-and-files">Modules and Files</a></li><li><a href="project-exam-quiz.html" data-slug="py/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="py/introduction"><p class="crumb"><a href="index.html">Python</a> &rsaquo; Lesson 1 of 12</p><h1>Python Introduction</h1><p class="lede">What Python is, what people build with it, and how to run your first line of code.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; Python home</a><a class="btn" href="variables-and-types.html">Variables and Data Types &rsaquo;</a></nav><p><strong>Python</strong> is a programming language famous for being easy to read. Its code often looks close to plain English, which makes it one of the best first languages to learn.</p>
+<p>It is also one of the most powerful. Python runs the data analysis at banks, the AI models behind chatbots, the back end of Instagram, and millions of small scripts that save people hours of boring work.</p>
+<h2>What can you build with Python?</h2>
+<ul>
+<li><strong>Data and AI:</strong> analyse spreadsheets, draw charts, train machine-learning models</li>
+<li><strong>Automation:</strong> rename 500 files, send reports, fill in forms automatically</li>
+<li><strong>Web back ends:</strong> with frameworks like Django and FastAPI</li>
+<li><strong>Tools and games:</strong> command-line tools, simple games, bots</li>
+</ul>
+<h2>Your first line of Python</h2>
+<p>Press <strong>Try it yourself</strong>, then <strong>Run</strong>. The first run downloads Python into your browser, which takes a few seconds.</p>
+<figure class="example" id="ex1" data-lang="py" data-code="&quot;print(\&quot;Hello, world!\&quot;)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello, world!&quot;</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Hello, world!</pre></div></figure>
+<p><code>print()</code> shows whatever you put inside the brackets. Try changing the message and running it again.</p>
+<figure class="example" id="ex2" data-lang="py" data-code="&quot;print(\&quot;My name is Ada\&quot;)\nprint(10 + 5)\nprint(\&quot;Lagos\&quot;, \&quot;Abuja\&quot;, \&quot;Kano\&quot;)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;My name is Ada&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">10</span> <span class="o">+</span> <span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Lagos&quot;</span><span class="p">,</span> <span class="s2">&quot;Abuja&quot;</span><span class="p">,</span> <span class="s2">&quot;Kano&quot;</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>My name is Ada
+15
+Lagos Abuja Kano</pre></div></figure>
+<p>Python worked out <code>10 + 5</code> for you. When you give <code>print()</code> several values separated by commas, it prints them with spaces in between.</p>
+<h2>Python cares about indentation</h2>
+<p>Many languages use curly braces <code>{ }</code> to group lines of code. Python uses <strong>indentation</strong>: the spaces at the start of a line.</p>
+<figure class="example" id="ex3" data-lang="py" data-code="&quot;score = 72\n\nif score &gt;= 50:\n    print(\&quot;You passed!\&quot;)\n    print(\&quot;Well done.\&quot;)\n\nprint(\&quot;This line always runs\&quot;)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">score</span> <span class="o">=</span> <span class="mi">72</span>
+
+<span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">50</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;You passed!&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Well done.&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;This line always runs&quot;</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>You passed!
+Well done.
+This line always runs</pre></div></figure>
+<p>The two indented lines belong to the <code>if</code>. The last line is not indented, so it runs no matter what. Use <strong>4 spaces</strong> for each level of indentation.</p>
+<p class="callout watch"><strong>Watch out:</strong> Mixing up indentation is the most common beginner error in Python. If Python complains about an <code>IndentationError</code>, check that lines in the same block line up exactly.</p>
+<h2>Comments</h2>
+<p>A comment starts with <code>#</code>. Python ignores everything after it on that line.</p>
+<figure class="example" id="ex4" data-lang="py" data-code="&quot;# This is a comment: a note for humans\nprint(\&quot;Comments are ignored\&quot;)  # comments can go at the end of a line too&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="c1"># This is a comment: a note for humans</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Comments are ignored&quot;</span><span class="p">)</span>  <span class="c1"># comments can go at the end of a line too</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Comments are ignored</pre></div></figure>
+<h2>Running Python on your computer</h2>
+<ol>
+<li>Download Python from <strong>python.org</strong> (on Windows, tick "Add Python to PATH" during installation).</li>
+<li>Save your code in a file such as <code>hello.py</code>.</li>
+<li>Run it in a terminal:</li>
+</ol>
+<figure class="example" id="ex5"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>python3<span class="w"> </span>hello.py
+</code></pre></figure>
+<p class="callout tip"><strong>Tip:</strong> You do not need to install anything to follow this course. Every "Try it yourself" box runs real Python in your browser.</p>
+<h2>What's next?</h2>
+<p>In the next lesson you will store information in <strong>variables</strong> and meet Python's basic data types.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="print() displays whatever you give it."><p class="q-text"><b>1.</b> What does <code>print()</code> do?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Sends a file to a printer</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Shows a value as output</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Creates a variable</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="Python uses indentation instead of braces. It makes code tidy by design."><p class="q-text"><b>2.</b> How does Python mark which lines belong inside a block?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Curly braces { }</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Indentation (spaces at the start of the line)</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Semicolons</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="3" data-why="Python is a general-purpose language used in all of these areas."><p class="q-text"><b>3.</b> Which of these is Python widely used for?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Data analysis and AI</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Automation scripts</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Web back ends</span></label><label class="opt"><input type="radio" name="q2" value="3"><span>All of these</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; Python home</a><a class="btn" href="variables-and-types.html">Variables and Data Types &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

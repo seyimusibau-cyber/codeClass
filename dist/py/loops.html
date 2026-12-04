@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loops | Python Tutorial | CodeClass</title>
+<meta name="description" content="Repeat code with for and while loops, use range(), and control loops with break and continue.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/py/loops.html">
+<meta property="og:title" content="Loops | Python Tutorial | CodeClass">
+<meta property="og:description" content="Repeat code with for and while loops, use range(), and control loops with break and continue.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Python lessons"><p class="side-h">Python Tutorial</p><ol><li><a href="introduction.html" data-slug="py/introduction">Python Introduction</a></li><li><a href="variables-and-types.html" data-slug="py/variables-and-types">Variables and Data Types</a></li><li><a href="numbers-and-operators.html" data-slug="py/numbers-and-operators">Numbers and Operators</a></li><li><a href="strings.html" data-slug="py/strings">Strings</a></li><li><a href="conditions.html" data-slug="py/conditions">If, Elif and Else</a></li><li><a href="loops.html" data-slug="py/loops">Loops</a></li><li><a href="lists-and-tuples.html" data-slug="py/lists-and-tuples">Lists and Tuples</a></li><li><a href="dictionaries.html" data-slug="py/dictionaries">Dictionaries and Sets</a></li><li><a href="functions.html" data-slug="py/functions">Functions</a></li><li><a href="errors-and-exceptions.html" data-slug="py/errors-and-exceptions">Errors and Exceptions</a></li><li><a href="modules-and-files.html" data-slug="py/modules-and-files">Modules and Files</a></li><li><a href="project-exam-quiz.html" data-slug="py/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="py/loops"><p class="crumb"><a href="index.html">Python</a> &rsaquo; Lesson 6 of 12</p><h1>Loops</h1><p class="lede">Repeat code with for and while loops, use range(), and control loops with break and continue.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="conditions.html">&lsaquo; If, Elif and Else</a><a class="btn" href="lists-and-tuples.html">Lists and Tuples &rsaquo;</a></nav><h2>The <code>for</code> loop</h2>
+<p>A <code>for</code> loop goes through a sequence one item at a time:</p>
+<figure class="example" id="ex1" data-lang="py" data-code="&quot;subjects = [\&quot;Maths\&quot;, \&quot;English\&quot;, \&quot;Physics\&quot;]\n\nfor subject in subjects:\n    print(f\&quot;Revising {subject}...\&quot;)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">subjects</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Maths&quot;</span><span class="p">,</span> <span class="s2">&quot;English&quot;</span><span class="p">,</span> <span class="s2">&quot;Physics&quot;</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">subject</span> <span class="ow">in</span> <span class="n">subjects</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Revising </span><span class="si">{</span><span class="n">subject</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Revising Maths...
+Revising English...
+Revising Physics...</pre></div></figure>
+<p>It also works on strings, one character at a time:</p>
+<figure class="example" id="ex2" data-lang="py" data-code="&quot;for letter in \&quot;Kano\&quot;:\n    print(letter)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">for</span> <span class="n">letter</span> <span class="ow">in</span> <span class="s2">&quot;Kano&quot;</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">letter</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>K
+a
+n
+o</pre></div></figure>
+<h2><code>range()</code>: counting</h2>
+<figure class="example" id="ex3" data-lang="py" data-code="&quot;for i in range(5):        # 0, 1, 2, 3, 4\n    print(\&quot;Question\&quot;, i + 1)\n\nprint(\&quot;---\&quot;)\nfor n in range(2, 11, 2): # start 2, stop before 11, step 2\n    print(n)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>        <span class="c1"># 0, 1, 2, 3, 4</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Question&quot;</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;---&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span> <span class="c1"># start 2, stop before 11, step 2</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Question 1
+Question 2
+Question 3
+Question 4
+Question 5
+---
+2
+4
+6
+8
+10</pre></div></figure>
+<h2>Adding things up</h2>
+<figure class="example" id="ex4" data-lang="py" data-code="&quot;total = 0\nfor i in range(1, 11):\n    total += i\nprint(\&quot;1 + 2 + ... + 10 =\&quot;, total)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
+    <span class="n">total</span> <span class="o">+=</span> <span class="n">i</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;1 + 2 + ... + 10 =&quot;</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>1 + 2 + ... + 10 = 55</pre></div></figure>
+<h2>Times tables</h2>
+<figure class="example" id="ex5" data-lang="py" data-code="&quot;n = 7\nfor i in range(1, 13):\n    print(f\&quot;{n} x {i} = {n * i}\&quot;)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">n</span> <span class="o">=</span> <span class="mi">7</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">13</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35
+7 x 6 = 42
+7 x 7 = 49
+7 x 8 = 56
+7 x 9 = 63
+7 x 10 = 70
+7 x 11 = 77
+7 x 12 = 84</pre></div></figure>
+<h2><code>enumerate()</code>: position and item together</h2>
+<figure class="example" id="ex6" data-lang="py" data-code="&quot;names = [\&quot;Ada\&quot;, \&quot;Bayo\&quot;, \&quot;Chika\&quot;]\nfor position, name in enumerate(names, start=1):\n    print(position, name)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Ada&quot;</span><span class="p">,</span> <span class="s2">&quot;Bayo&quot;</span><span class="p">,</span> <span class="s2">&quot;Chika&quot;</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">position</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>1 Ada
+2 Bayo
+3 Chika</pre></div></figure>
+<h2>The <code>while</code> loop</h2>
+<p>A <code>while</code> loop repeats as long as its condition is true:</p>
+<figure class="example" id="ex7" data-lang="py" data-code="&quot;savings = 0\nweeks = 0\n\nwhile savings &lt; 10000:\n    savings += 1500\n    weeks += 1\n\nprint(f\&quot;It takes {weeks} weeks to save {savings} naira.\&quot;)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex7" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">savings</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">weeks</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">while</span> <span class="n">savings</span> <span class="o">&lt;</span> <span class="mi">10000</span><span class="p">:</span>
+    <span class="n">savings</span> <span class="o">+=</span> <span class="mi">1500</span>
+    <span class="n">weeks</span> <span class="o">+=</span> <span class="mi">1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;It takes </span><span class="si">{</span><span class="n">weeks</span><span class="si">}</span><span class="s2"> weeks to save </span><span class="si">{</span><span class="n">savings</span><span class="si">}</span><span class="s2"> naira.&quot;</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>It takes 7 weeks to save 10500 naira.</pre></div></figure>
+<p class="callout watch"><strong>Watch out:</strong> If the condition never becomes false, the loop runs forever. Always make sure something inside the loop moves it towards the end. (The editor on this site stops code that runs for more than 20 seconds.)</p>
+<h2><code>break</code> and <code>continue</code></h2>
+<figure class="example" id="ex8" data-lang="py" data-code="&quot;scores = [45, 62, 38, 91, 70]\n\nfor score in scores:\n    if score &gt; 90:\n        print(\&quot;Found a score above 90:\&quot;, score)\n        break\n\nfor n in range(1, 11):\n    if n % 2 != 0:\n        continue          # skip odd numbers\n    print(n, end=\&quot; \&quot;)\nprint()&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex8" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="mi">45</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">38</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="mi">70</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">score</span> <span class="ow">in</span> <span class="n">scores</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;</span> <span class="mi">90</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Found a score above 90:&quot;</span><span class="p">,</span> <span class="n">score</span><span class="p">)</span>
+        <span class="k">break</span>
+
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">continue</span>          <span class="c1"># skip odd numbers</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot; &quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Found a score above 90: 91
+2 4 6 8 10</pre></div></figure>
+<p><code>end=" "</code> tells <code>print()</code> to finish with a space instead of a new line.</p>
+<h2>Practice</h2>
+<p>Print the numbers 1 to 20, but print "Fizz" for multiples of 3, "Buzz" for multiples of 5, and "FizzBuzz" for multiples of both.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="range stops before the second number."><p class="q-text"><b>1.</b> What numbers does <code>range(1, 4)</code> produce?</p><label class="opt"><input type="radio" name="q0" value="0"><span>1, 2, 3, 4</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>1, 2, 3</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>0, 1, 2, 3</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="A for loop hands you each item in turn."><p class="q-text"><b>2.</b> Which loop is best for going through every item in a list?</p><label class="opt"><input type="radio" name="q1" value="0"><span>for</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>while</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>match</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="break exits the loop immediately."><p class="q-text"><b>3.</b> What does <code>break</code> do?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Skips one round</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Stops the loop completely</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Restarts the loop</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="conditions.html">&lsaquo; If, Elif and Else</a><a class="btn" href="lists-and-tuples.html">Lists and Tuples &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

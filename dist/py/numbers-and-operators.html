@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers and Operators | Python Tutorial | CodeClass</title>
+<meta name="description" content="Do maths with arithmetic operators, compare values, and combine conditions with and, or and not.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/py/numbers-and-operators.html">
+<meta property="og:title" content="Numbers and Operators | Python Tutorial | CodeClass">
+<meta property="og:description" content="Do maths with arithmetic operators, compare values, and combine conditions with and, or and not.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Python lessons"><p class="side-h">Python Tutorial</p><ol><li><a href="introduction.html" data-slug="py/introduction">Python Introduction</a></li><li><a href="variables-and-types.html" data-slug="py/variables-and-types">Variables and Data Types</a></li><li><a href="numbers-and-operators.html" data-slug="py/numbers-and-operators">Numbers and Operators</a></li><li><a href="strings.html" data-slug="py/strings">Strings</a></li><li><a href="conditions.html" data-slug="py/conditions">If, Elif and Else</a></li><li><a href="loops.html" data-slug="py/loops">Loops</a></li><li><a href="lists-and-tuples.html" data-slug="py/lists-and-tuples">Lists and Tuples</a></li><li><a href="dictionaries.html" data-slug="py/dictionaries">Dictionaries and Sets</a></li><li><a href="functions.html" data-slug="py/functions">Functions</a></li><li><a href="errors-and-exceptions.html" data-slug="py/errors-and-exceptions">Errors and Exceptions</a></li><li><a href="modules-and-files.html" data-slug="py/modules-and-files">Modules and Files</a></li><li><a href="project-exam-quiz.html" data-slug="py/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="py/numbers-and-operators"><p class="crumb"><a href="index.html">Python</a> &rsaquo; Lesson 3 of 12</p><h1>Numbers and Operators</h1><p class="lede">Do maths with arithmetic operators, compare values, and combine conditions with and, or and not.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="variables-and-types.html">&lsaquo; Variables and Data Types</a><a class="btn" href="strings.html">Strings &rsaquo;</a></nav><h2>Arithmetic operators</h2>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code></td>
+<td>add</td>
+<td><code>7 + 3</code></td>
+<td><code>10</code></td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>subtract</td>
+<td><code>7 - 3</code></td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>multiply</td>
+<td><code>7 * 3</code></td>
+<td><code>21</code></td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>divide</td>
+<td><code>7 / 2</code></td>
+<td><code>3.5</code></td>
+</tr>
+<tr>
+<td><code>//</code></td>
+<td>floor divide</td>
+<td><code>7 // 2</code></td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>remainder</td>
+<td><code>7 % 2</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>**</code></td>
+<td>power</td>
+<td><code>2 ** 3</code></td>
+<td><code>8</code></td>
+</tr>
+</tbody>
+</table>
+<figure class="example" id="ex1" data-lang="py" data-code="&quot;price = 1200\nquantity = 3\nprint(\&quot;Total:\&quot;, price * quantity)\nprint(\&quot;Each of 4 friends pays:\&quot;, price * quantity / 4)\nprint(\&quot;Whole boxes of 12:\&quot;, 50 // 12, \&quot;with\&quot;, 50 % 12, \&quot;left over\&quot;)\nprint(\&quot;2 to the power 10:\&quot;, 2 ** 10)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">price</span> <span class="o">=</span> <span class="mi">1200</span>
+<span class="n">quantity</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Total:&quot;</span><span class="p">,</span> <span class="n">price</span> <span class="o">*</span> <span class="n">quantity</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Each of 4 friends pays:&quot;</span><span class="p">,</span> <span class="n">price</span> <span class="o">*</span> <span class="n">quantity</span> <span class="o">/</span> <span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Whole boxes of 12:&quot;</span><span class="p">,</span> <span class="mi">50</span> <span class="o">//</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">&quot;with&quot;</span><span class="p">,</span> <span class="mi">50</span> <span class="o">%</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">&quot;left over&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;2 to the power 10:&quot;</span><span class="p">,</span> <span class="mi">2</span> <span class="o">**</span> <span class="mi">10</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Total: 3600
+Each of 4 friends pays: 900.0
+Whole boxes of 12: 4 with 2 left over
+2 to the power 10: 1024</pre></div></figure>
+<p>Notice that <code>/</code> always gives a <strong>float</strong> (<code>900.0</code>), even when the answer is a whole number.</p>
+<h2>Rounding</h2>
+<figure class="example" id="ex2" data-lang="py" data-code="&quot;average = 67.456\nprint(round(average))      # nearest whole number\nprint(round(average, 1))   # one decimal place\nprint(f\&quot;{average:.2f}\&quot;)    # format with exactly 2 decimals (more on this in Strings)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">average</span> <span class="o">=</span> <span class="mf">67.456</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">average</span><span class="p">))</span>      <span class="c1"># nearest whole number</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">average</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>   <span class="c1"># one decimal place</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">average</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>    <span class="c1"># format with exactly 2 decimals (more on this in Strings)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>67
+67.5
+67.46</pre></div></figure>
+<h2>Comparison operators</h2>
+<p>Comparisons give back <code>True</code> or <code>False</code>.</p>
+<figure class="example" id="ex3" data-lang="py" data-code="&quot;score = 68\nprint(score &gt; 50)\nprint(score &gt;= 70)\nprint(score == 68)   # equal to (two equals signs)\nprint(score != 68)   # not equal to&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">score</span> <span class="o">=</span> <span class="mi">68</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">score</span> <span class="o">&gt;</span> <span class="mi">50</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">70</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">score</span> <span class="o">==</span> <span class="mi">68</span><span class="p">)</span>   <span class="c1"># equal to (two equals signs)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">score</span> <span class="o">!=</span> <span class="mi">68</span><span class="p">)</span>   <span class="c1"># not equal to</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>True
+False
+True
+False</pre></div></figure>
+<p class="callout remember"><strong>Remember:</strong> One <code>=</code> stores a value. Two <code>==</code> compares values.</p>
+<p>Python lets you chain comparisons, just like in maths:</p>
+<figure class="example" id="ex4" data-lang="py" data-code="&quot;score = 68\nprint(60 &lt;= score &lt; 70)   # is the score in the 60s?&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">score</span> <span class="o">=</span> <span class="mi">68</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">60</span> <span class="o">&lt;=</span> <span class="n">score</span> <span class="o">&lt;</span> <span class="mi">70</span><span class="p">)</span>   <span class="c1"># is the score in the 60s?</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>True</pre></div></figure>
+<h2>Logical operators: <code>and</code>, <code>or</code>, <code>not</code></h2>
+<p>Python uses plain English words:</p>
+<figure class="example" id="ex5" data-lang="py" data-code="&quot;age = 17\nhas_consent = True\n\nprint(\&quot;Can join:\&quot;, age &gt;= 18 or has_consent)\nprint(\&quot;Adult with consent:\&quot;, age &gt;= 18 and has_consent)\nprint(\&quot;No consent:\&quot;, not has_consent)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">age</span> <span class="o">=</span> <span class="mi">17</span>
+<span class="n">has_consent</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Can join:&quot;</span><span class="p">,</span> <span class="n">age</span> <span class="o">&gt;=</span> <span class="mi">18</span> <span class="ow">or</span> <span class="n">has_consent</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Adult with consent:&quot;</span><span class="p">,</span> <span class="n">age</span> <span class="o">&gt;=</span> <span class="mi">18</span> <span class="ow">and</span> <span class="n">has_consent</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;No consent:&quot;</span><span class="p">,</span> <span class="ow">not</span> <span class="n">has_consent</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Can join: True
+Adult with consent: False
+No consent: False</pre></div></figure>
+<h2>Useful built-in maths functions</h2>
+<figure class="example" id="ex6" data-lang="py" data-code="&quot;scores = [45, 72, 88, 61]\nprint(max(scores))\nprint(min(scores))\nprint(sum(scores))\nprint(sum(scores) / len(scores))\nprint(abs(-15))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="mi">45</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">88</span><span class="p">,</span> <span class="mi">61</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="o">-</span><span class="mi">15</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>88
+45
+266
+66.5
+15</pre></div></figure>
+<h2>Practice</h2>
+<p>A student scored 45, 72 and 88 in three tests. Print the total, the average rounded to one decimal place, and whether the average is at least 60.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="// is floor division. It gives the whole-number part of the result."><p class="q-text"><b>1.</b> What is <code>17 // 5</code>?</p><label class="opt"><input type="radio" name="q0" value="0"><span>3.4</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>3</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>2</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="% gives the remainder: 17 = 5 x 3 + 2."><p class="q-text"><b>2.</b> What is <code>17 % 5</code>?</p><label class="opt"><input type="radio" name="q1" value="0"><span>2</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>3</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>3.4</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="and needs both sides to be True. 2 &gt; 4 is False."><p class="q-text"><b>3.</b> What does <code>5 &gt; 3 and 2 &gt; 4</code> give?</p><label class="opt"><input type="radio" name="q2" value="0"><span>True</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>False</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="variables-and-types.html">&lsaquo; Variables and Data Types</a><a class="btn" href="strings.html">Strings &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

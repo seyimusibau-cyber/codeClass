@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loops | JavaScript Tutorial | CodeClass</title>
+<meta name="description" content="Repeat code with for, while and for...of loops, and control them with break and continue.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/js/loops.html">
+<meta property="og:title" content="Loops | JavaScript Tutorial | CodeClass">
+<meta property="og:description" content="Repeat code with for, while and for...of loops, and control them with break and continue.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="JavaScript lessons"><p class="side-h">JavaScript Tutorial</p><ol><li><a href="introduction.html" data-slug="js/introduction">JavaScript Introduction</a></li><li><a href="output-and-comments.html" data-slug="js/output-and-comments">Output and Comments</a></li><li><a href="variables.html" data-slug="js/variables">Variables</a></li><li><a href="data-types.html" data-slug="js/data-types">Data Types</a></li><li><a href="operators.html" data-slug="js/operators">Operators</a></li><li><a href="strings.html" data-slug="js/strings">Strings</a></li><li><a href="conditions.html" data-slug="js/conditions">If and Else</a></li><li><a href="loops.html" data-slug="js/loops">Loops</a></li><li><a href="functions.html" data-slug="js/functions">Functions</a></li><li><a href="arrays.html" data-slug="js/arrays">Arrays</a></li><li><a href="objects.html" data-slug="js/objects">Objects</a></li><li><a href="array-methods.html" data-slug="js/array-methods">Array Methods</a></li><li><a href="dom-and-events.html" data-slug="js/dom-and-events">The DOM and Events</a></li><li><a href="async-javascript.html" data-slug="js/async-javascript">Asynchronous JavaScript</a></li><li><a href="project-exam-quiz.html" data-slug="js/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="js/loops"><p class="crumb"><a href="index.html">JavaScript</a> &rsaquo; Lesson 8 of 15</p><h1>Loops</h1><p class="lede">Repeat code with for, while and for...of loops, and control them with break and continue.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="conditions.html">&lsaquo; If and Else</a><a class="btn" href="functions.html">Functions &rsaquo;</a></nav><p>A <strong>loop</strong> repeats a block of code. Instead of writing the same line 100 times, you write it once and tell JavaScript how many times to run it.</p>
+<h2>The <code>for</code> loop</h2>
+<figure class="example" id="ex1" data-lang="js" data-code="&quot;for (let i = 1; i &lt;= 5; i++) {\n  console.log(`Question ${i}`);\n}&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">5</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Question </span><span class="si">${</span><span class="nx">i</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Question 1
+Question 2
+Question 3
+Question 4
+Question 5</pre></div></figure>
+<p>A <code>for</code> loop has three parts inside the brackets, separated by semicolons:</p>
+<ol>
+<li><code>let i = 1</code>: <strong>start</strong>. Create a counter.</li>
+<li><code>i &lt;= 5</code>: <strong>condition</strong>. Keep looping while this is true.</li>
+<li><code>i++</code>: <strong>step</strong>. Add 1 to the counter after each round.</li>
+</ol>
+<h2>Counting with a loop</h2>
+<p>Loops are perfect for adding things up.</p>
+<figure class="example" id="ex2" data-lang="js" data-code="&quot;let total = 0;\nfor (let i = 1; i &lt;= 10; i++) {\n  total += i;\n}\nconsole.log(\&quot;1 + 2 + ... + 10 =\&quot;, total);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">let</span><span class="w"> </span><span class="nx">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">10</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nx">i</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;1 + 2 + ... + 10 =&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">total</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>1 + 2 + ... + 10 = 55</pre></div></figure>
+<h2>Times tables</h2>
+<figure class="example" id="ex3" data-lang="js" data-code="&quot;const n = 7;\nfor (let i = 1; i &lt;= 12; i++) {\n  console.log(`${n} x ${i} = ${n * i}`);\n}&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">7</span><span class="p">;</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">12</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">n</span><span class="si">}</span><span class="sb"> x </span><span class="si">${</span><span class="nx">i</span><span class="si">}</span><span class="sb"> = </span><span class="si">${</span><span class="nx">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">i</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35
+7 x 6 = 42
+7 x 7 = 49
+7 x 8 = 56
+7 x 9 = 63
+7 x 10 = 70
+7 x 11 = 77
+7 x 12 = 84</pre></div></figure>
+<h2>The <code>for...of</code> loop: one item at a time</h2>
+<p>When you have a list of things, <code>for...of</code> hands you each item in turn. You will use this all the time with arrays.</p>
+<figure class="example" id="ex4" data-lang="js" data-code="&quot;const subjects = [\&quot;Maths\&quot;, \&quot;English\&quot;, \&quot;Physics\&quot;, \&quot;Biology\&quot;];\n\nfor (const subject of subjects) {\n  console.log(`Revising ${subject}...`);\n}&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">subjects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;Maths&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;English&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Physics&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Biology&quot;</span><span class="p">];</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">subject</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">subjects</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Revising </span><span class="si">${</span><span class="nx">subject</span><span class="si">}</span><span class="sb">...`</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Revising Maths...
+Revising English...
+Revising Physics...
+Revising Biology...</pre></div></figure>
+<h2>The <code>while</code> loop</h2>
+<p>A <code>while</code> loop keeps going as long as its condition is true. Use it when you do not know in advance how many rounds you need.</p>
+<figure class="example" id="ex5" data-lang="js" data-code="&quot;let savings = 0;\nlet weeks = 0;\n\nwhile (savings &lt; 10000) {\n  savings += 1500; // save 1500 naira a week\n  weeks++;\n}\nconsole.log(`It takes ${weeks} weeks to save ${savings} naira.`);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">let</span><span class="w"> </span><span class="nx">savings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="nx">weeks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nx">savings</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">10000</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">savings</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mf">1500</span><span class="p">;</span><span class="w"> </span><span class="c1">// save 1500 naira a week</span>
+<span class="w">  </span><span class="nx">weeks</span><span class="o">++</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`It takes </span><span class="si">${</span><span class="nx">weeks</span><span class="si">}</span><span class="sb"> weeks to save </span><span class="si">${</span><span class="nx">savings</span><span class="si">}</span><span class="sb"> naira.`</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>It takes 7 weeks to save 10500 naira.</pre></div></figure>
+<p class="callout watch"><strong>Watch out:</strong> If the condition never becomes false, the loop runs forever and your program freezes. Always make sure something inside the loop moves it towards the end.</p>
+<h2><code>break</code>: stop early</h2>
+<figure class="example" id="ex6" data-lang="js" data-code="&quot;const scores = [45, 62, 38, 91, 70];\n\nfor (const score of scores) {\n  if (score &gt; 90) {\n    console.log(\&quot;Found a score above 90:\&quot;, score);\n    break; // no need to keep looking\n  }\n}&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">scores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">45</span><span class="p">,</span><span class="w"> </span><span class="mf">62</span><span class="p">,</span><span class="w"> </span><span class="mf">38</span><span class="p">,</span><span class="w"> </span><span class="mf">91</span><span class="p">,</span><span class="w"> </span><span class="mf">70</span><span class="p">];</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">score</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">scores</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">score</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">90</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Found a score above 90:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">score</span><span class="p">);</span>
+<span class="w">    </span><span class="k">break</span><span class="p">;</span><span class="w"> </span><span class="c1">// no need to keep looking</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Found a score above 90: 91</pre></div></figure>
+<h2><code>continue</code>: skip this round</h2>
+<figure class="example" id="ex7" data-lang="js" data-code="&quot;for (let i = 1; i &lt;= 10; i++) {\n  if (i % 2 !== 0) {\n    continue; // skip odd numbers\n  }\n  console.log(i);\n}&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex7" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">10</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">i</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mf">2</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">continue</span><span class="p">;</span><span class="w"> </span><span class="c1">// skip odd numbers</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">i</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>2
+4
+6
+8
+10</pre></div></figure>
+<h2>Practice</h2>
+<p>Use a loop to print every number from 1 to 20. For multiples of 3 print "Fizz" instead of the number, for multiples of 5 print "Buzz", and for multiples of both print "FizzBuzz". This is a classic interview question!</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="i takes the values 0, 1 and 2, then stops when i &lt; 3 becomes false."><p class="q-text"><b>1.</b> How many times does <code>for (let i = 0; i &lt; 3; i++)</code> run?</p><label class="opt"><input type="radio" name="q0" value="0"><span>2</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>3</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>4</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="for...of gives you each item of the array in turn."><p class="q-text"><b>2.</b> Which loop is best for going through every item in an array?</p><label class="opt"><input type="radio" name="q1" value="0"><span>for...of</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>switch</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>if</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="continue skips the rest of this round and moves on to the next one."><p class="q-text"><b>3.</b> What does <code>continue</code> do inside a loop?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Ends the loop completely</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Skips to the next round of the loop</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Repeats the current round</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="conditions.html">&lsaquo; If and Else</a><a class="btn" href="functions.html">Functions &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

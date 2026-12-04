@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lists and Tuples | Python Tutorial | CodeClass</title>
+<meta name="description" content="Store collections in lists, change them with methods, slice them, and use list comprehensions.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/py/lists-and-tuples.html">
+<meta property="og:title" content="Lists and Tuples | Python Tutorial | CodeClass">
+<meta property="og:description" content="Store collections in lists, change them with methods, slice them, and use list comprehensions.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Python lessons"><p class="side-h">Python Tutorial</p><ol><li><a href="introduction.html" data-slug="py/introduction">Python Introduction</a></li><li><a href="variables-and-types.html" data-slug="py/variables-and-types">Variables and Data Types</a></li><li><a href="numbers-and-operators.html" data-slug="py/numbers-and-operators">Numbers and Operators</a></li><li><a href="strings.html" data-slug="py/strings">Strings</a></li><li><a href="conditions.html" data-slug="py/conditions">If, Elif and Else</a></li><li><a href="loops.html" data-slug="py/loops">Loops</a></li><li><a href="lists-and-tuples.html" data-slug="py/lists-and-tuples">Lists and Tuples</a></li><li><a href="dictionaries.html" data-slug="py/dictionaries">Dictionaries and Sets</a></li><li><a href="functions.html" data-slug="py/functions">Functions</a></li><li><a href="errors-and-exceptions.html" data-slug="py/errors-and-exceptions">Errors and Exceptions</a></li><li><a href="modules-and-files.html" data-slug="py/modules-and-files">Modules and Files</a></li><li><a href="project-exam-quiz.html" data-slug="py/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="py/lists-and-tuples"><p class="crumb"><a href="index.html">Python</a> &rsaquo; Lesson 7 of 12</p><h1>Lists and Tuples</h1><p class="lede">Store collections in lists, change them with methods, slice them, and use list comprehensions.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="loops.html">&lsaquo; Loops</a><a class="btn" href="dictionaries.html">Dictionaries and Sets &rsaquo;</a></nav><h2>Lists</h2>
+<p>A <strong>list</strong> is an ordered collection of values in square brackets.</p>
+<figure class="example" id="ex1" data-lang="py" data-code="&quot;subjects = [\&quot;Maths\&quot;, \&quot;English\&quot;, \&quot;Physics\&quot;]\nscores = [72, 58, 91]\nmixed = [\&quot;Ada\&quot;, 17, True]\n\nprint(subjects)\nprint(len(scores))\nprint(subjects[0], subjects[-1])&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">subjects</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Maths&quot;</span><span class="p">,</span> <span class="s2">&quot;English&quot;</span><span class="p">,</span> <span class="s2">&quot;Physics&quot;</span><span class="p">]</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="mi">72</span><span class="p">,</span> <span class="mi">58</span><span class="p">,</span> <span class="mi">91</span><span class="p">]</span>
+<span class="n">mixed</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Ada&quot;</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="kc">True</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">subjects</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">subjects</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">subjects</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>[&#x27;Maths&#x27;, &#x27;English&#x27;, &#x27;Physics&#x27;]
+3
+Maths Physics</pre></div></figure>
+<h2>Changing a list</h2>
+<figure class="example" id="ex2" data-lang="py" data-code="&quot;queue = [\&quot;Tobi\&quot;, \&quot;Musa\&quot;]\n\nqueue.append(\&quot;Grace\&quot;)       # add to the end\nqueue.insert(0, \&quot;Ibrahim\&quot;)  # add at a position\nprint(queue)\n\nserved = queue.pop(0)       # remove and return the item at position 0\nprint(\&quot;Served:\&quot;, served, queue)\n\nqueue.remove(\&quot;Musa\&quot;)        # remove by value\nprint(queue)\n\nqueue[0] = \&quot;Tobiloba\&quot;       # replace an item\nprint(queue)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">queue</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Tobi&quot;</span><span class="p">,</span> <span class="s2">&quot;Musa&quot;</span><span class="p">]</span>
+
+<span class="n">queue</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Grace&quot;</span><span class="p">)</span>       <span class="c1"># add to the end</span>
+<span class="n">queue</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;Ibrahim&quot;</span><span class="p">)</span>  <span class="c1"># add at a position</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">queue</span><span class="p">)</span>
+
+<span class="n">served</span> <span class="o">=</span> <span class="n">queue</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>       <span class="c1"># remove and return the item at position 0</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Served:&quot;</span><span class="p">,</span> <span class="n">served</span><span class="p">,</span> <span class="n">queue</span><span class="p">)</span>
+
+<span class="n">queue</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s2">&quot;Musa&quot;</span><span class="p">)</span>        <span class="c1"># remove by value</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">queue</span><span class="p">)</span>
+
+<span class="n">queue</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;Tobiloba&quot;</span>       <span class="c1"># replace an item</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">queue</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>[&#x27;Ibrahim&#x27;, &#x27;Tobi&#x27;, &#x27;Musa&#x27;, &#x27;Grace&#x27;]
+Served: Ibrahim [&#x27;Tobi&#x27;, &#x27;Musa&#x27;, &#x27;Grace&#x27;]
+[&#x27;Tobi&#x27;, &#x27;Grace&#x27;]
+[&#x27;Tobiloba&#x27;, &#x27;Grace&#x27;]</pre></div></figure>
+<h2>Slicing</h2>
+<figure class="example" id="ex3" data-lang="py" data-code="&quot;scores = [45, 62, 38, 91, 70, 55]\nprint(scores[1:4])   # items 1, 2, 3\nprint(scores[:3])    # first three\nprint(scores[-2:])   # last two&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="mi">45</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">38</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">55</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scores</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">])</span>   <span class="c1"># items 1, 2, 3</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scores</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span>    <span class="c1"># first three</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scores</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:])</span>   <span class="c1"># last two</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>[62, 38, 91]
+[45, 62, 38]
+[70, 55]</pre></div></figure>
+<h2>Searching and sorting</h2>
+<figure class="example" id="ex4" data-lang="py" data-code="&quot;fruits = [\&quot;mango\&quot;, \&quot;orange\&quot;, \&quot;pawpaw\&quot;]\nprint(\&quot;orange\&quot; in fruits)\nprint(fruits.index(\&quot;pawpaw\&quot;))\n\nscores = [40, 100, 7, 63]\nprint(sorted(scores))                 # new sorted list\nprint(sorted(scores, reverse=True))\nscores.sort()                         # sorts the list itself\nprint(scores)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">fruits</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;mango&quot;</span><span class="p">,</span> <span class="s2">&quot;orange&quot;</span><span class="p">,</span> <span class="s2">&quot;pawpaw&quot;</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;orange&quot;</span> <span class="ow">in</span> <span class="n">fruits</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fruits</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">&quot;pawpaw&quot;</span><span class="p">))</span>
+
+<span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">63</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span>                 <span class="c1"># new sorted list</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="n">scores</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>                         <span class="c1"># sorts the list itself</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>True
+2
+[7, 40, 63, 100]
+[100, 63, 40, 7]
+[7, 40, 63, 100]</pre></div></figure>
+<h2>Looping through a list</h2>
+<figure class="example" id="ex5" data-lang="py" data-code="&quot;scores = [72, 58, 91, 45]\ntotal = 0\nfor s in scores:\n    total += s\nprint(\&quot;Average:\&quot;, total / len(scores))\nprint(\&quot;Average (built-ins):\&quot;, sum(scores) / len(scores))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="mi">72</span><span class="p">,</span> <span class="mi">58</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="mi">45</span><span class="p">]</span>
+<span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">scores</span><span class="p">:</span>
+    <span class="n">total</span> <span class="o">+=</span> <span class="n">s</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Average:&quot;</span><span class="p">,</span> <span class="n">total</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Average (built-ins):&quot;</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Average: 66.5
+Average (built-ins): 66.5</pre></div></figure>
+<h2>List comprehensions</h2>
+<p>A <strong>list comprehension</strong> builds a new list from an old one in a single line. It is one of Python's most loved features.</p>
+<figure class="example" id="ex6" data-lang="py" data-code="&quot;scores = [72, 58, 91, 45, 66]\n\ncurved = [s + 5 for s in scores]            # transform every item\npassed = [s for s in scores if s &gt;= 60]     # keep only some items\nlabels = [f\&quot;{s}%\&quot; for s in scores]\n\nprint(curved)\nprint(passed)\nprint(labels)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="mi">72</span><span class="p">,</span> <span class="mi">58</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">66</span><span class="p">]</span>
+
+<span class="n">curved</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span> <span class="o">+</span> <span class="mi">5</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">scores</span><span class="p">]</span>            <span class="c1"># transform every item</span>
+<span class="n">passed</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">scores</span> <span class="k">if</span> <span class="n">s</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">]</span>     <span class="c1"># keep only some items</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">%&quot;</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">scores</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">curved</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">passed</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>[77, 63, 96, 50, 71]
+[72, 91, 66]
+[&#x27;72%&#x27;, &#x27;58%&#x27;, &#x27;91%&#x27;, &#x27;45%&#x27;, &#x27;66%&#x27;]</pre></div></figure>
+<p>Read it as: <em>give me <code>s + 5</code> for each <code>s</code> in <code>scores</code></em>.</p>
+<h2>Tuples</h2>
+<p>A <strong>tuple</strong> is like a list that cannot be changed. Use round brackets.</p>
+<figure class="example" id="ex7" data-lang="py" data-code="&quot;point = (6.45, 3.39)          # latitude, longitude of Lagos\nresult = (\&quot;Physics\&quot;, 74)\n\nsubject, score = result       # unpacking\nprint(subject, score)\nprint(point[0])&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex7" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">point</span> <span class="o">=</span> <span class="p">(</span><span class="mf">6.45</span><span class="p">,</span> <span class="mf">3.39</span><span class="p">)</span>          <span class="c1"># latitude, longitude of Lagos</span>
+<span class="n">result</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;Physics&quot;</span><span class="p">,</span> <span class="mi">74</span><span class="p">)</span>
+
+<span class="n">subject</span><span class="p">,</span> <span class="n">score</span> <span class="o">=</span> <span class="n">result</span>       <span class="c1"># unpacking</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">subject</span><span class="p">,</span> <span class="n">score</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">point</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Physics 74
+6.45</pre></div></figure>
+<p>Trying to change a tuple is an error:</p>
+<figure class="example" id="ex8"><div class="code-head"><span>Python</span></div><pre class="code"><code><span class="n">result</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;Physics&quot;</span><span class="p">,</span> <span class="mi">74</span><span class="p">)</span>
+<span class="n">result</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">80</span>
+</code></pre><div class="output error"><div class="out-label">Python says</div><pre>Line 2: TypeError: &#x27;tuple&#x27; object does not support item assignment</pre></div></figure>
+<p class="callout tip"><strong>Tip:</strong> Use a list for a collection that grows and changes (a class register). Use a tuple for a small fixed group of values (a date, a coordinate, a subject and its score).</p>
+<h2>Practice</h2>
+<p>Make a list of five exam scores. Print the highest, the lowest and the average, then use a list comprehension to make a list of only the scores above the average.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Negative indexes count from the end, so -1 is the last item."><p class="q-text"><b>1.</b> In <code>c = ["red", "green", "blue"]</code>, what is <code>c[-1]</code>?</p><label class="opt"><input type="radio" name="q0" value="0"><span>"red"</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>"blue"</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>An error</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="append() adds one item to the end."><p class="q-text"><b>2.</b> Which method adds an item to the end of a list?</p><label class="opt"><input type="radio" name="q1" value="0"><span>append()</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>add()</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>push()</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="Tuples are immutable. Use them for values that belong together and should not change."><p class="q-text"><b>3.</b> What is the main difference between a list and a tuple?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Tuples can only hold numbers</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>A tuple cannot be changed after it is created</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Lists cannot be looped over</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="loops.html">&lsaquo; Loops</a><a class="btn" href="dictionaries.html">Dictionaries and Sets &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

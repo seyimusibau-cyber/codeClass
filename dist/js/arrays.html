@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrays | JavaScript Tutorial | CodeClass</title>
+<meta name="description" content="Store lists of values, read and change items by position, and add or remove items.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/js/arrays.html">
+<meta property="og:title" content="Arrays | JavaScript Tutorial | CodeClass">
+<meta property="og:description" content="Store lists of values, read and change items by position, and add or remove items.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="JavaScript lessons"><p class="side-h">JavaScript Tutorial</p><ol><li><a href="introduction.html" data-slug="js/introduction">JavaScript Introduction</a></li><li><a href="output-and-comments.html" data-slug="js/output-and-comments">Output and Comments</a></li><li><a href="variables.html" data-slug="js/variables">Variables</a></li><li><a href="data-types.html" data-slug="js/data-types">Data Types</a></li><li><a href="operators.html" data-slug="js/operators">Operators</a></li><li><a href="strings.html" data-slug="js/strings">Strings</a></li><li><a href="conditions.html" data-slug="js/conditions">If and Else</a></li><li><a href="loops.html" data-slug="js/loops">Loops</a></li><li><a href="functions.html" data-slug="js/functions">Functions</a></li><li><a href="arrays.html" data-slug="js/arrays">Arrays</a></li><li><a href="objects.html" data-slug="js/objects">Objects</a></li><li><a href="array-methods.html" data-slug="js/array-methods">Array Methods</a></li><li><a href="dom-and-events.html" data-slug="js/dom-and-events">The DOM and Events</a></li><li><a href="async-javascript.html" data-slug="js/async-javascript">Asynchronous JavaScript</a></li><li><a href="project-exam-quiz.html" data-slug="js/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="js/arrays"><p class="crumb"><a href="index.html">JavaScript</a> &rsaquo; Lesson 10 of 15</p><h1>Arrays</h1><p class="lede">Store lists of values, read and change items by position, and add or remove items.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="functions.html">&lsaquo; Functions</a><a class="btn" href="objects.html">Objects &rsaquo;</a></nav><p>An <strong>array</strong> is an ordered list of values. A class register, a shopping list and a set of exam scores are all natural arrays.</p>
+<h2>Creating an array</h2>
+<figure class="example" id="ex1" data-lang="js" data-code="&quot;const subjects = [\&quot;Maths\&quot;, \&quot;English\&quot;, \&quot;Physics\&quot;];\nconst scores = [72, 58, 91];\nconst mixed = [\&quot;Ada\&quot;, 17, true];\n\nconsole.log(subjects);\nconsole.log(scores);\nconsole.log(mixed);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">subjects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;Maths&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;English&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Physics&quot;</span><span class="p">];</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">scores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">72</span><span class="p">,</span><span class="w"> </span><span class="mf">58</span><span class="p">,</span><span class="w"> </span><span class="mf">91</span><span class="p">];</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">mixed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;Ada&quot;</span><span class="p">,</span><span class="w"> </span><span class="mf">17</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">];</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">subjects</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">scores</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">mixed</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>[ &#x27;Maths&#x27;, &#x27;English&#x27;, &#x27;Physics&#x27; ]
+[ 72, 58, 91 ]
+[ &#x27;Ada&#x27;, 17, true ]</pre></div></figure>
+<h2>Reading items by position</h2>
+<p>Each item has a position number called an <strong>index</strong>. Indexes start at <strong>0</strong>.</p>
+<figure class="example" id="ex2" data-lang="js" data-code="&quot;const subjects = [\&quot;Maths\&quot;, \&quot;English\&quot;, \&quot;Physics\&quot;];\n\nconsole.log(subjects[0]);\nconsole.log(subjects[2]);\nconsole.log(subjects.length);\nconsole.log(subjects[subjects.length - 1]); // the last item\nconsole.log(subjects[5]); // no item here&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">subjects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;Maths&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;English&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Physics&quot;</span><span class="p">];</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">subjects</span><span class="p">[</span><span class="mf">0</span><span class="p">]);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">subjects</span><span class="p">[</span><span class="mf">2</span><span class="p">]);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">subjects</span><span class="p">.</span><span class="nx">length</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">subjects</span><span class="p">[</span><span class="nx">subjects</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">]);</span><span class="w"> </span><span class="c1">// the last item</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">subjects</span><span class="p">[</span><span class="mf">5</span><span class="p">]);</span><span class="w"> </span><span class="c1">// no item here</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Maths
+Physics
+3
+Physics
+undefined</pre></div></figure>
+<h2>Changing an item</h2>
+<figure class="example" id="ex3" data-lang="js" data-code="&quot;const scores = [72, 58, 91];\nscores[1] = 64; // the English script was remarked\nconsole.log(scores);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">scores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">72</span><span class="p">,</span><span class="w"> </span><span class="mf">58</span><span class="p">,</span><span class="w"> </span><span class="mf">91</span><span class="p">];</span>
+<span class="nx">scores</span><span class="p">[</span><span class="mf">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">64</span><span class="p">;</span><span class="w"> </span><span class="c1">// the English script was remarked</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">scores</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>[ 72, 64, 91 ]</pre></div></figure>
+<p class="callout note"><strong>Note:</strong> You can change the items of an array stored in a <code>const</code> variable. <code>const</code> stops you replacing the whole array with a different one, but the list itself can still be edited.</p>
+<h2>Adding and removing items</h2>
+<figure class="example" id="ex4" data-lang="js" data-code="&quot;const queue = [\&quot;Tobi\&quot;, \&quot;Musa\&quot;];\n\nqueue.push(\&quot;Grace\&quot;);    // add to the end\nconsole.log(queue);\n\nqueue.unshift(\&quot;Ibrahim\&quot;); // add to the start\nconsole.log(queue);\n\nconst last = queue.pop();   // remove from the end\nconsole.log(\&quot;Removed:\&quot;, last, queue);\n\nconst first = queue.shift(); // remove from the start\nconsole.log(\&quot;Served:\&quot;, first, queue);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">queue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;Tobi&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Musa&quot;</span><span class="p">];</span>
+
+<span class="nx">queue</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="s2">&quot;Grace&quot;</span><span class="p">);</span><span class="w">    </span><span class="c1">// add to the end</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">queue</span><span class="p">);</span>
+
+<span class="nx">queue</span><span class="p">.</span><span class="nx">unshift</span><span class="p">(</span><span class="s2">&quot;Ibrahim&quot;</span><span class="p">);</span><span class="w"> </span><span class="c1">// add to the start</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">queue</span><span class="p">);</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">queue</span><span class="p">.</span><span class="nx">pop</span><span class="p">();</span><span class="w">   </span><span class="c1">// remove from the end</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Removed:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">last</span><span class="p">,</span><span class="w"> </span><span class="nx">queue</span><span class="p">);</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">queue</span><span class="p">.</span><span class="nx">shift</span><span class="p">();</span><span class="w"> </span><span class="c1">// remove from the start</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Served:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">first</span><span class="p">,</span><span class="w"> </span><span class="nx">queue</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>[ &#x27;Tobi&#x27;, &#x27;Musa&#x27;, &#x27;Grace&#x27; ]
+[ &#x27;Ibrahim&#x27;, &#x27;Tobi&#x27;, &#x27;Musa&#x27;, &#x27;Grace&#x27; ]
+Removed: Grace [ &#x27;Ibrahim&#x27;, &#x27;Tobi&#x27;, &#x27;Musa&#x27; ]
+Served: Ibrahim [ &#x27;Tobi&#x27;, &#x27;Musa&#x27; ]</pre></div></figure>
+<h2>Looping through an array</h2>
+<figure class="example" id="ex5" data-lang="js" data-code="&quot;const scores = [72, 58, 91, 45];\nlet total = 0;\n\nfor (const score of scores) {\n  total += score;\n}\n\nconsole.log(\&quot;Total:\&quot;, total);\nconsole.log(\&quot;Average:\&quot;, total / scores.length);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">scores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">72</span><span class="p">,</span><span class="w"> </span><span class="mf">58</span><span class="p">,</span><span class="w"> </span><span class="mf">91</span><span class="p">,</span><span class="w"> </span><span class="mf">45</span><span class="p">];</span>
+<span class="kd">let</span><span class="w"> </span><span class="nx">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">score</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">scores</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nx">score</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Total:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">total</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Average:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">total</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nx">scores</span><span class="p">.</span><span class="nx">length</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Total: 266
+Average: 66.5</pre></div></figure>
+<h2>Finding things in an array</h2>
+<figure class="example" id="ex6" data-lang="js" data-code="&quot;const fruits = [\&quot;mango\&quot;, \&quot;orange\&quot;, \&quot;pawpaw\&quot;];\n\nconsole.log(fruits.includes(\&quot;orange\&quot;)); // is it in the list?\nconsole.log(fruits.indexOf(\&quot;pawpaw\&quot;));  // where is it?\nconsole.log(fruits.indexOf(\&quot;apple\&quot;));   // -1 means not found&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">fruits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;mango&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;orange&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;pawpaw&quot;</span><span class="p">];</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">fruits</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="s2">&quot;orange&quot;</span><span class="p">));</span><span class="w"> </span><span class="c1">// is it in the list?</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">fruits</span><span class="p">.</span><span class="nx">indexOf</span><span class="p">(</span><span class="s2">&quot;pawpaw&quot;</span><span class="p">));</span><span class="w">  </span><span class="c1">// where is it?</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">fruits</span><span class="p">.</span><span class="nx">indexOf</span><span class="p">(</span><span class="s2">&quot;apple&quot;</span><span class="p">));</span><span class="w">   </span><span class="c1">// -1 means not found</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>true
+2
+-1</pre></div></figure>
+<h2>Joining and sorting</h2>
+<figure class="example" id="ex7" data-lang="js" data-code="&quot;const names = [\&quot;Zara\&quot;, \&quot;Bayo\&quot;, \&quot;Chika\&quot;];\nconsole.log(names.join(\&quot;, \&quot;));\n\nnames.sort();\nconsole.log(names);\n\nconst numbers = [40, 100, 7];\nnumbers.sort((a, b) =&gt; a - b); // numbers need a compare function\nconsole.log(numbers);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex7" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;Zara&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Bayo&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Chika&quot;</span><span class="p">];</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">names</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s2">&quot;, &quot;</span><span class="p">));</span>
+
+<span class="nx">names</span><span class="p">.</span><span class="nx">sort</span><span class="p">();</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">names</span><span class="p">);</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">numbers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">40</span><span class="p">,</span><span class="w"> </span><span class="mf">100</span><span class="p">,</span><span class="w"> </span><span class="mf">7</span><span class="p">];</span>
+<span class="nx">numbers</span><span class="p">.</span><span class="nx">sort</span><span class="p">((</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">b</span><span class="p">);</span><span class="w"> </span><span class="c1">// numbers need a compare function</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">numbers</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Zara, Bayo, Chika
+[ &#x27;Bayo&#x27;, &#x27;Chika&#x27;, &#x27;Zara&#x27; ]
+[ 7, 40, 100 ]</pre></div></figure>
+<p class="callout watch"><strong>Watch out:</strong> <code>sort()</code> without a compare function sorts everything as text, so <code>[40, 100, 7]</code> would become <code>[100, 40, 7]</code>. For numbers, always use <code>sort((a, b) =&gt; a - b)</code>.</p>
+<h2>Practice</h2>
+<p>Create an array of five exam scores. Print the highest score, the lowest score and the average. (Hint: loop through and keep track of the highest and lowest so far.)</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Arrays start at position 0, so position 1 is the second item."><p class="q-text"><b>1.</b> In <code>const c = ["red", "green", "blue"]</code>, what is <code>c[1]</code>?</p><label class="opt"><input type="radio" name="q0" value="0"><span>"red"</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>"green"</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>"blue"</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="push adds to the end. pop removes from the end."><p class="q-text"><b>2.</b> Which method adds an item to the end of an array?</p><label class="opt"><input type="radio" name="q1" value="0"><span>push</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>pop</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>shift</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="length is the number of items in the array."><p class="q-text"><b>3.</b> What is <code>[10, 20, 30].length</code>?</p><label class="opt"><input type="radio" name="q2" value="0"><span>2</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>3</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>30</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="functions.html">&lsaquo; Functions</a><a class="btn" href="objects.html">Objects &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

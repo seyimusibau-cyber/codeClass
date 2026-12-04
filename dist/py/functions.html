@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions | Python Tutorial | CodeClass</title>
+<meta name="description" content="Write reusable functions with parameters, default values and return values, and add type hints.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/py/functions.html">
+<meta property="og:title" content="Functions | Python Tutorial | CodeClass">
+<meta property="og:description" content="Write reusable functions with parameters, default values and return values, and add type hints.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Python lessons"><p class="side-h">Python Tutorial</p><ol><li><a href="introduction.html" data-slug="py/introduction">Python Introduction</a></li><li><a href="variables-and-types.html" data-slug="py/variables-and-types">Variables and Data Types</a></li><li><a href="numbers-and-operators.html" data-slug="py/numbers-and-operators">Numbers and Operators</a></li><li><a href="strings.html" data-slug="py/strings">Strings</a></li><li><a href="conditions.html" data-slug="py/conditions">If, Elif and Else</a></li><li><a href="loops.html" data-slug="py/loops">Loops</a></li><li><a href="lists-and-tuples.html" data-slug="py/lists-and-tuples">Lists and Tuples</a></li><li><a href="dictionaries.html" data-slug="py/dictionaries">Dictionaries and Sets</a></li><li><a href="functions.html" data-slug="py/functions">Functions</a></li><li><a href="errors-and-exceptions.html" data-slug="py/errors-and-exceptions">Errors and Exceptions</a></li><li><a href="modules-and-files.html" data-slug="py/modules-and-files">Modules and Files</a></li><li><a href="project-exam-quiz.html" data-slug="py/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="py/functions"><p class="crumb"><a href="index.html">Python</a> &rsaquo; Lesson 9 of 12</p><h1>Functions</h1><p class="lede">Write reusable functions with parameters, default values and return values, and add type hints.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="dictionaries.html">&lsaquo; Dictionaries and Sets</a><a class="btn" href="errors-and-exceptions.html">Errors and Exceptions &rsaquo;</a></nav><p>A <strong>function</strong> is a named block of code that does one job. Write it once, then call it whenever you need it.</p>
+<h2>Defining and calling a function</h2>
+<figure class="example" id="ex1" data-lang="py" data-code="&quot;def greet(name):\n    print(f\&quot;Welcome to CodeClass, {name}!\&quot;)\n\ngreet(\&quot;Femi\&quot;)\ngreet(\&quot;Zainab\&quot;)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Welcome to CodeClass, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!&quot;</span><span class="p">)</span>
+
+<span class="n">greet</span><span class="p">(</span><span class="s2">&quot;Femi&quot;</span><span class="p">)</span>
+<span class="n">greet</span><span class="p">(</span><span class="s2">&quot;Zainab&quot;</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Welcome to CodeClass, Femi!
+Welcome to CodeClass, Zainab!</pre></div></figure>
+<h2>Returning a value</h2>
+<p><code>return</code> sends a result back to the code that called the function:</p>
+<figure class="example" id="ex2" data-lang="py" data-code="&quot;def average(scores):\n    return sum(scores) / len(scores)\n\nresult = average([70, 85, 64])\nprint(round(result, 1))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">average</span><span class="p">(</span><span class="n">scores</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">average</span><span class="p">([</span><span class="mi">70</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">64</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>73.0</pre></div></figure>
+<p class="callout remember"><strong>Remember:</strong> <code>print()</code> only shows a value. <code>return</code> hands it back so the rest of your program can use it.</p>
+<h2>Functions make code reusable</h2>
+<figure class="example" id="ex3" data-lang="py" data-code="&quot;def get_grade(score):\n    if score &gt;= 75:\n        return \&quot;A\&quot;\n    if score &gt;= 60:\n        return \&quot;B\&quot;\n    if score &gt;= 50:\n        return \&quot;C\&quot;\n    return \&quot;F\&quot;\n\nfor s in [82, 55, 31]:\n    print(s, get_grade(s))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">get_grade</span><span class="p">(</span><span class="n">score</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">75</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;A&quot;</span>
+    <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;B&quot;</span>
+    <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">50</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;C&quot;</span>
+    <span class="k">return</span> <span class="s2">&quot;F&quot;</span>
+
+<span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">82</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">31</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">get_grade</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>82 A
+55 C
+31 F</pre></div></figure>
+<h2>Default values and keyword arguments</h2>
+<figure class="example" id="ex4" data-lang="py" data-code="&quot;def order_data(gigabytes=1, days=30):\n    return f\&quot;{gigabytes}GB valid for {days} days\&quot;\n\nprint(order_data())\nprint(order_data(5))\nprint(order_data(days=7, gigabytes=2))   # keyword arguments, in any order&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">order_data</span><span class="p">(</span><span class="n">gigabytes</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">days</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">gigabytes</span><span class="si">}</span><span class="s2">GB valid for </span><span class="si">{</span><span class="n">days</span><span class="si">}</span><span class="s2"> days&quot;</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">order_data</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">order_data</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">order_data</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">gigabytes</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>   <span class="c1"># keyword arguments, in any order</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>1GB valid for 30 days
+5GB valid for 30 days
+2GB valid for 7 days</pre></div></figure>
+<h2>Returning several values</h2>
+<figure class="example" id="ex5" data-lang="py" data-code="&quot;def min_max(scores):\n    return min(scores), max(scores)   # returns a tuple\n\nlow, high = min_max([45, 72, 88, 61])\nprint(low, high)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">min_max</span><span class="p">(</span><span class="n">scores</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">scores</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span>   <span class="c1"># returns a tuple</span>
+
+<span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">min_max</span><span class="p">([</span><span class="mi">45</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">88</span><span class="p">,</span> <span class="mi">61</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>45 88</pre></div></figure>
+<h2>Type hints</h2>
+<p>You can label what types a function expects and returns. Python does not enforce them when the code runs, but editors like VS Code use them to warn you about mistakes.</p>
+<figure class="example" id="ex6" data-lang="py" data-code="&quot;def to_naira(dollars: float, rate: float = 1500) -&gt; float:\n    return dollars * rate\n\nprint(to_naira(20))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">to_naira</span><span class="p">(</span><span class="n">dollars</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1500</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">dollars</span> <span class="o">*</span> <span class="n">rate</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">to_naira</span><span class="p">(</span><span class="mi">20</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>30000</pre></div></figure>
+<h2>Lambda: tiny one-line functions</h2>
+<figure class="example" id="ex7" data-lang="py" data-code="&quot;students = [(\&quot;Ada\&quot;, 82), (\&quot;Bayo\&quot;, 47), (\&quot;Chika\&quot;, 91)]\nstudents.sort(key=lambda s: s[1], reverse=True)   # sort by score\nprint(students)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex7" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">students</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">&quot;Ada&quot;</span><span class="p">,</span> <span class="mi">82</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;Bayo&quot;</span><span class="p">,</span> <span class="mi">47</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;Chika&quot;</span><span class="p">,</span> <span class="mi">91</span><span class="p">)]</span>
+<span class="n">students</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># sort by score</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>[(&#x27;Chika&#x27;, 91), (&#x27;Ada&#x27;, 82), (&#x27;Bayo&#x27;, 47)]</pre></div></figure>
+<h2>Scope</h2>
+<p>Variables created inside a function only exist inside it:</p>
+<figure class="example" id="ex8"><div class="code-head"><span>Python</span></div><pre class="code"><code><span class="k">def</span><span class="w"> </span><span class="nf">make_message</span><span class="p">():</span>
+    <span class="n">message</span> <span class="o">=</span> <span class="s2">&quot;only inside the function&quot;</span>
+    <span class="k">return</span> <span class="n">message</span>
+
+<span class="n">make_message</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</code></pre><div class="output error"><div class="out-label">Python says</div><pre>Line 6: NameError: name &#x27;message&#x27; is not defined</pre></div></figure>
+<h2>Practice</h2>
+<p>Write <code>is_even(n)</code> that returns True for even numbers, and <code>describe(name, score)</code> that returns a sentence with the student's grade, using <code>get_grade</code> from above.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Functions start with def, then the name and brackets."><p class="q-text"><b>1.</b> Which keyword defines a function in Python?</p><label class="opt"><input type="radio" name="q0" value="0"><span>function</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>def</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>func</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="Without return, a function gives back None."><p class="q-text"><b>2.</b> What does a function return if it has no return statement?</p><label class="opt"><input type="radio" name="q1" value="0"><span>0</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>None</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>An empty string</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Parameters with = have a default value and become optional."><p class="q-text"><b>3.</b> In <code>def greet(name, title="Mr")</code>, what is <code>title="Mr"</code>?</p><label class="opt"><input type="radio" name="q2" value="0"><span>A default value used when no title is passed</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>A required argument</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>A type hint</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="dictionaries.html">&lsaquo; Dictionaries and Sets</a><a class="btn" href="errors-and-exceptions.html">Errors and Exceptions &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript Introduction | JavaScript Tutorial | CodeClass</title>
+<meta name="description" content="What JavaScript is, where it runs, and how to write your very first line of code.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/js/introduction.html">
+<meta property="og:title" content="JavaScript Introduction | JavaScript Tutorial | CodeClass">
+<meta property="og:description" content="What JavaScript is, where it runs, and how to write your very first line of code.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="JavaScript lessons"><p class="side-h">JavaScript Tutorial</p><ol><li><a href="introduction.html" data-slug="js/introduction">JavaScript Introduction</a></li><li><a href="output-and-comments.html" data-slug="js/output-and-comments">Output and Comments</a></li><li><a href="variables.html" data-slug="js/variables">Variables</a></li><li><a href="data-types.html" data-slug="js/data-types">Data Types</a></li><li><a href="operators.html" data-slug="js/operators">Operators</a></li><li><a href="strings.html" data-slug="js/strings">Strings</a></li><li><a href="conditions.html" data-slug="js/conditions">If and Else</a></li><li><a href="loops.html" data-slug="js/loops">Loops</a></li><li><a href="functions.html" data-slug="js/functions">Functions</a></li><li><a href="arrays.html" data-slug="js/arrays">Arrays</a></li><li><a href="objects.html" data-slug="js/objects">Objects</a></li><li><a href="array-methods.html" data-slug="js/array-methods">Array Methods</a></li><li><a href="dom-and-events.html" data-slug="js/dom-and-events">The DOM and Events</a></li><li><a href="async-javascript.html" data-slug="js/async-javascript">Asynchronous JavaScript</a></li><li><a href="project-exam-quiz.html" data-slug="js/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="js/introduction"><p class="crumb"><a href="index.html">JavaScript</a> &rsaquo; Lesson 1 of 15</p><h1>JavaScript Introduction</h1><p class="lede">What JavaScript is, where it runs, and how to write your very first line of code.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; JavaScript home</a><a class="btn" href="output-and-comments.html">Output and Comments &rsaquo;</a></nav><p><strong>JavaScript</strong> is the programming language of the web. Every time a website reacts when you click a button, shows a pop-up, updates without reloading, or plays a game in your browser, JavaScript is usually doing the work.</p>
+<p>It is one of the most popular programming languages in the world, and it is a great first language because you can start with nothing more than a web browser.</p>
+<h2>What can JavaScript do?</h2>
+<ul>
+<li>Make web pages interactive: buttons, menus, forms, games</li>
+<li>Build complete apps that run in the browser, like WhatsApp Web or Google Docs</li>
+<li>Run on servers with <strong>Node.js</strong>, powering the "back end" of websites and apps</li>
+<li>Build mobile and desktop apps</li>
+</ul>
+<h2>Your first line of JavaScript</h2>
+<p>Every lesson on this site has examples you can run. Press <strong>Try it yourself</strong> under the example below, then press <strong>Run</strong>.</p>
+<figure class="example" id="ex1" data-lang="js" data-code="&quot;console.log(\&quot;Hello, world!\&quot;);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Hello, world!&quot;</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Hello, world!</pre></div></figure>
+<p><code>console.log()</code> prints whatever you put inside the brackets. Programmers use it all the time to see what their code is doing. The text inside the quote marks is called a <strong>string</strong>.</p>
+<p>Now try changing the message to your own name and running it again.</p>
+<figure class="example" id="ex2" data-lang="js" data-code="&quot;console.log(\&quot;My name is Ada and I am learning JavaScript\&quot;);\nconsole.log(2 + 3);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;My name is Ada and I am learning JavaScript&quot;</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="mf">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">3</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>My name is Ada and I am learning JavaScript
+5</pre></div></figure>
+<p>Notice that <code>2 + 3</code> was worked out for you: JavaScript printed <code>5</code>, not <code>2 + 3</code>. Numbers do not need quote marks.</p>
+<h2>Where do you write JavaScript?</h2>
+<p>You have three easy options:</p>
+<ol>
+<li><strong>On this website.</strong> Every "Try it yourself" box is a real JavaScript editor.</li>
+<li><strong>In your browser's console.</strong> On a computer, press <code>F12</code> (or right-click a page and choose <em>Inspect</em>), then open the <strong>Console</strong> tab. Type <code>console.log("hi")</code> and press Enter.</li>
+<li><strong>On your computer with Node.js.</strong> Install Node.js from nodejs.org, save your code in a file such as <code>hello.js</code>, and run it in a terminal:</li>
+</ol>
+<figure class="example" id="ex3"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>node<span class="w"> </span>hello.js
+</code></pre></figure>
+<p class="callout tip"><strong>Tip:</strong> You do not need to install anything to follow this course. Everything works in the Try it yourself boxes.</p>
+<h2>JavaScript is not Java</h2>
+<p>The names are confusing, but <strong>JavaScript and Java are different languages</strong>. JavaScript was given its name in 1995 because Java was popular at the time. Think of it like "car" and "carpet": similar letters, very different things.</p>
+<h2>What's next?</h2>
+<p>In the next lesson you will learn how to print different kinds of output and how to leave notes in your code with comments.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="2" data-why="JavaScript started in the browser, but Node.js lets it run on computers and servers too."><p class="q-text"><b>1.</b> Where can JavaScript run?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Only inside web browsers</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Only on servers</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>In browsers, on servers (with Node.js) and on many other devices</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="console.log prints whatever you give it to the console (the output area)."><p class="q-text"><b>2.</b> What does <code>console.log()</code> do?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Saves a file</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Prints a value so you can see it</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Creates a variable</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="The names are similar for historical marketing reasons, but they are completely different languages."><p class="q-text"><b>3.</b> Is JavaScript the same language as Java?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Yes, JavaScript is a short name for Java</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>No, they are different languages with a similar name</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; JavaScript home</a><a class="btn" href="output-and-comments.html">Output and Comments &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

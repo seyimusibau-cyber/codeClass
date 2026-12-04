@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dictionaries and LINQ | C# and .NET Tutorial | CodeClass</title>
+<meta name="description" content="Look things up with Dictionary&lt;TKey, TValue&gt;, and filter, sort and summarise data with LINQ.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/cs/dictionaries-and-linq.html">
+<meta property="og:title" content="Dictionaries and LINQ | C# and .NET Tutorial | CodeClass">
+<meta property="og:description" content="Look things up with Dictionary&lt;TKey, TValue&gt;, and filter, sort and summarise data with LINQ.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="C# and .NET lessons"><p class="side-h">C# and .NET Tutorial</p><ol><li><a href="introduction.html" data-slug="cs/introduction">C# and .NET Introduction</a></li><li><a href="variables-and-types.html" data-slug="cs/variables-and-types">Variables and Types</a></li><li><a href="operators-and-strings.html" data-slug="cs/operators-and-strings">Operators and Strings</a></li><li><a href="conditions.html" data-slug="cs/conditions">If, Else and Switch</a></li><li><a href="loops.html" data-slug="cs/loops">Loops</a></li><li><a href="arrays-and-lists.html" data-slug="cs/arrays-and-lists">Arrays and Lists</a></li><li><a href="methods.html" data-slug="cs/methods">Methods</a></li><li><a href="classes-and-objects.html" data-slug="cs/classes-and-objects">Classes and Objects</a></li><li><a href="dictionaries-and-linq.html" data-slug="cs/dictionaries-and-linq">Dictionaries and LINQ</a></li><li><a href="exceptions-and-null.html" data-slug="cs/exceptions-and-null">Exceptions and Null Safety</a></li><li><a href="web-api-with-aspnet.html" data-slug="cs/web-api-with-aspnet">Your First Web API with ASP.NET Core</a></li><li><a href="project-exam-quiz.html" data-slug="cs/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="cs/dictionaries-and-linq"><p class="crumb"><a href="index.html">C# and .NET</a> &rsaquo; Lesson 9 of 12</p><h1>Dictionaries and LINQ</h1><p class="lede">Look things up with Dictionary&lt;TKey, TValue&gt;, and filter, sort and summarise data with LINQ.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="classes-and-objects.html">&lsaquo; Classes and Objects</a><a class="btn" href="exceptions-and-null.html">Exceptions and Null Safety &rsaquo;</a></nav><h2>Dictionaries</h2>
+<p>A <code>Dictionary&lt;TKey, TValue&gt;</code> stores key-value pairs:</p>
+<figure class="example" id="ex1"><div class="code-head"><span>C#</span><span class="run-note">Run it with <code>dotnet run</code></span></div><pre class="code"><code><span class="kt">var</span><span class="w"> </span><span class="n">scores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="na">[&quot;Maths&quot;]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">78</span><span class="p">,</span>
+<span class="w">    </span><span class="na">[&quot;English&quot;]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="n">scores</span><span class="p">[</span><span class="s">&quot;Physics&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">85</span><span class="p">;</span><span class="w">      </span><span class="c1">// add</span>
+<span class="n">scores</span><span class="p">[</span><span class="s">&quot;English&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">70</span><span class="p">;</span><span class="w">      </span><span class="c1">// change</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">scores</span><span class="p">[</span><span class="s">&quot;Maths&quot;</span><span class="p">]);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">scores</span><span class="p">.</span><span class="n">Count</span><span class="p">);</span>
+
+<span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="p">(</span><span class="n">subject</span><span class="p">,</span><span class="w"> </span><span class="n">score</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">scores</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;{subject}: {score}&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>78
+3
+Maths: 78
+English: 70
+Physics: 85</pre></div></figure>
+<h2>Safe lookups</h2>
+<figure class="example" id="ex2"><div class="code-head"><span>C#</span><span class="run-note">Run it with <code>dotnet run</code></span></div><pre class="code"><code><span class="kt">var</span><span class="w"> </span><span class="n">phoneBook</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;Ada&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;0803 000 0000&quot;</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">phoneBook</span><span class="p">.</span><span class="n">TryGetValue</span><span class="p">(</span><span class="s">&quot;Bayo&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">string?</span><span class="w"> </span><span class="n">number</span><span class="p">))</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">number</span><span class="p">);</span>
+<span class="k">else</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;No number for Bayo&quot;</span><span class="p">);</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">phoneBook</span><span class="p">.</span><span class="n">ContainsKey</span><span class="p">(</span><span class="s">&quot;Ada&quot;</span><span class="p">));</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>No number for Bayo
+True</pre></div></figure>
+<h2>Counting</h2>
+<figure class="example" id="ex3"><div class="code-head"><span>C#</span><span class="run-note">Run it with <code>dotnet run</code></span></div><pre class="code"><code><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">answers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;B&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;A&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;B&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;C&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;B&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;A&quot;</span><span class="w"> </span><span class="p">};</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">counts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">answers</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">counts</span><span class="p">[</span><span class="n">a</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">counts</span><span class="p">.</span><span class="n">GetValueOrDefault</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="kt">string</span><span class="p">.</span><span class="n">Join</span><span class="p">(</span><span class="s">&quot;, &quot;</span><span class="p">,</span><span class="w"> </span><span class="n">counts</span><span class="p">.</span><span class="n">Select</span><span class="p">(</span><span class="n">kv</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">$&quot;{kv.Key}={kv.Value}&quot;</span><span class="p">)));</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>B=3, A=2, C=1</pre></div></figure>
+<h2>LINQ: asking questions of your data</h2>
+<p><strong>LINQ</strong> (Language Integrated Query) lets you filter, sort and summarise any collection in a few readable lines.</p>
+<figure class="example" id="ex4"><div class="code-head"><span>C#</span><span class="run-note">Run it with <code>dotnet run</code></span></div><pre class="code"><code><span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">scores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">72</span><span class="p">,</span><span class="w"> </span><span class="mi">58</span><span class="p">,</span><span class="w"> </span><span class="mi">91</span><span class="p">,</span><span class="w"> </span><span class="mi">45</span><span class="p">,</span><span class="w"> </span><span class="mi">66</span><span class="w"> </span><span class="p">};</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">passed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scores</span><span class="p">.</span><span class="n">Where</span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">60</span><span class="p">);</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">curved</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scores</span><span class="p">.</span><span class="n">Select</span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">ordered</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scores</span><span class="p">.</span><span class="n">OrderByDescending</span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">);</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="kt">string</span><span class="p">.</span><span class="n">Join</span><span class="p">(</span><span class="s">&quot;, &quot;</span><span class="p">,</span><span class="w"> </span><span class="n">passed</span><span class="p">));</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="kt">string</span><span class="p">.</span><span class="n">Join</span><span class="p">(</span><span class="s">&quot;, &quot;</span><span class="p">,</span><span class="w"> </span><span class="n">curved</span><span class="p">));</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="kt">string</span><span class="p">.</span><span class="n">Join</span><span class="p">(</span><span class="s">&quot;, &quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ordered</span><span class="p">));</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;{scores.Count(s =&gt; s &lt; 50)} below 50, average {scores.Average():F1}&quot;</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>72, 91, 66
+77, 63, 96, 50, 71
+91, 72, 66, 58, 45
+1 below 50, average 66.4</pre></div></figure>
+<p><code>s =&gt; s &gt;= 60</code> is a <strong>lambda</strong>: a tiny method written inline. Read it as "given <code>s</code>, check <code>s &gt;= 60</code>".</p>
+<h2>LINQ on objects</h2>
+<figure class="example" id="ex5"><div class="code-head"><span>C#</span><span class="run-note">Run it with <code>dotnet run</code></span></div><pre class="code"><code><span class="kt">var</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Student</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">new</span><span class="p">(</span><span class="s">&quot;Ada&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;SS2&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">82</span><span class="p">),</span>
+<span class="w">    </span><span class="k">new</span><span class="p">(</span><span class="s">&quot;Bayo&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;SS1&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">47</span><span class="p">),</span>
+<span class="w">    </span><span class="k">new</span><span class="p">(</span><span class="s">&quot;Chika&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;SS2&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">91</span><span class="p">),</span>
+<span class="w">    </span><span class="k">new</span><span class="p">(</span><span class="s">&quot;Dapo&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;SS1&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">66</span><span class="p">),</span>
+<span class="p">};</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">top</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">students</span><span class="p">.</span><span class="n">OrderByDescending</span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">Score</span><span class="p">).</span><span class="n">First</span><span class="p">();</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;Top: {top.Name}&quot;</span><span class="p">);</span>
+
+<span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="k">group</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">students</span><span class="p">.</span><span class="n">GroupBy</span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">ClassName</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;{group.Key}: average {group.Average(s =&gt; s.Score):F1}, &quot;</span><span class="w"> </span><span class="o">+</span>
+<span class="w">                      </span><span class="s">$&quot;best {group.MaxBy(s =&gt; s.Score)!.Name}&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">record</span><span class="w"> </span><span class="nf">Student</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">Name</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">ClassName</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Score</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Top: Chika
+SS2: average 86.5, best Chika
+SS1: average 56.5, best Dapo</pre></div></figure>
+<h2>Practice</h2>
+<p>Given a list of students with scores, use LINQ to print the names of everyone who passed (50 or more), sorted alphabetically, and the class average.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="TryGetValue is the safe way to look up a key that might not exist."><p class="q-text"><b>1.</b> What does <code>TryGetValue</code> do?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Crashes if the key is missing</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Returns false instead of crashing when the key is missing</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Adds a key</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Where keeps the items that match the condition."><p class="q-text"><b>2.</b> What does <code>scores.Where(s =&gt; s &gt;= 50)</code> produce?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Only the scores that are 50 or more</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>true or false</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>The number of scores</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="Select maps each item to a new value."><p class="q-text"><b>3.</b> Which LINQ method transforms every item?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Where</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Select</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Count</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="classes-and-objects.html">&lsaquo; Classes and Objects</a><a class="btn" href="exceptions-and-null.html">Exceptions and Null Safety &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

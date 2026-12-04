@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operators and Strings | PHP Tutorial | CodeClass</title>
+<meta name="description" content="Do maths, compare values safely with ===, and work with text using PHP&#x27;s string functions.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/php/operators-and-strings.html">
+<meta property="og:title" content="Operators and Strings | PHP Tutorial | CodeClass">
+<meta property="og:description" content="Do maths, compare values safely with ===, and work with text using PHP&#x27;s string functions.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="PHP lessons"><p class="side-h">PHP Tutorial</p><ol><li><a href="introduction.html" data-slug="php/introduction">PHP Introduction</a></li><li><a href="variables-and-types.html" data-slug="php/variables-and-types">Variables and Data Types</a></li><li><a href="operators-and-strings.html" data-slug="php/operators-and-strings">Operators and Strings</a></li><li><a href="conditions.html" data-slug="php/conditions">If, Else and Match</a></li><li><a href="loops.html" data-slug="php/loops">Loops</a></li><li><a href="arrays.html" data-slug="php/arrays">Arrays</a></li><li><a href="functions.html" data-slug="php/functions">Functions</a></li><li><a href="classes-and-objects.html" data-slug="php/classes-and-objects">Classes and Objects</a></li><li><a href="forms-and-security.html" data-slug="php/forms-and-security">Forms, Input and Security</a></li><li><a href="errors-and-json.html" data-slug="php/errors-and-json">Errors, Exceptions and JSON</a></li><li><a href="project-exam-quiz.html" data-slug="php/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="php/operators-and-strings"><p class="crumb"><a href="index.html">PHP</a> &rsaquo; Lesson 3 of 11</p><h1>Operators and Strings</h1><p class="lede">Do maths, compare values safely with ===, and work with text using PHP&#x27;s string functions.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="variables-and-types.html">&lsaquo; Variables and Data Types</a><a class="btn" href="conditions.html">If, Else and Match &rsaquo;</a></nav><h2>Arithmetic</h2>
+<figure class="example" id="ex1" data-lang="php" data-code="&quot;&lt;?php\n$price = 1200;\n$quantity = 3;\necho $price * $quantity, \&quot;\\n\&quot;;\necho 7 / 2, \&quot;\\n\&quot;;          // division gives a float when needed\necho intdiv(50, 12), \&quot;\\n\&quot;; // whole-number division\necho 50 % 12, \&quot;\\n\&quot;;        // remainder\necho 2 ** 10, \&quot;\\n\&quot;;        // power\necho round(67.456, 1), \&quot;\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$price</span> <span class="o">=</span> <span class="mi">1200</span><span class="p">;</span>
+<span class="nv">$quantity</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nv">$price</span> <span class="o">*</span> <span class="nv">$quantity</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="mi">7</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>          <span class="c1">// division gives a float when needed</span>
+<span class="k">echo</span> <span class="nb">intdiv</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span> <span class="c1">// whole-number division</span>
+<span class="k">echo</span> <span class="mi">50</span> <span class="o">%</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>        <span class="c1">// remainder</span>
+<span class="k">echo</span> <span class="mi">2</span> <span class="o">**</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>        <span class="c1">// power</span>
+<span class="k">echo</span> <span class="nb">round</span><span class="p">(</span><span class="mf">67.456</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>3600
+3.5
+4
+2
+1024
+67.5</pre></div></figure>
+<h2>Shortcuts</h2>
+<figure class="example" id="ex2" data-lang="php" data-code="&quot;&lt;?php\n$balance = 5000;\n$balance += 1500;\n$balance -= 2000;\n$balance++;\necho $balance, \&quot;\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$balance</span> <span class="o">=</span> <span class="mi">5000</span><span class="p">;</span>
+<span class="nv">$balance</span> <span class="o">+=</span> <span class="mi">1500</span><span class="p">;</span>
+<span class="nv">$balance</span> <span class="o">-=</span> <span class="mi">2000</span><span class="p">;</span>
+<span class="nv">$balance</span><span class="o">++</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nv">$balance</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>4501</pre></div></figure>
+<h2>Comparison: always prefer <code>===</code></h2>
+<p><code>==</code> compares values after converting types, which can give strange results. <code>===</code> also checks that the types match.</p>
+<figure class="example" id="ex3" data-lang="php" data-code="&quot;&lt;?php\nvar_dump(\&quot;1\&quot; == 1);    // true: \&quot;1\&quot; is converted to a number\nvar_dump(\&quot;1\&quot; === 1);   // false: a string is not an int\nvar_dump(68 &gt;= 50);\nvar_dump(68 !== 68);\nvar_dump(0 == \&quot;a\&quot;);    // false in PHP 8 (true in old PHP versions!)&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="s2">&quot;1&quot;</span> <span class="o">==</span> <span class="mi">1</span><span class="p">);</span>    <span class="c1">// true: &quot;1&quot; is converted to a number</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="s2">&quot;1&quot;</span> <span class="o">===</span> <span class="mi">1</span><span class="p">);</span>   <span class="c1">// false: a string is not an int</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="mi">68</span> <span class="o">&gt;=</span> <span class="mi">50</span><span class="p">);</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="mi">68</span> <span class="o">!==</span> <span class="mi">68</span><span class="p">);</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="mi">0</span> <span class="o">==</span> <span class="s2">&quot;a&quot;</span><span class="p">);</span>    <span class="c1">// false in PHP 8 (true in old PHP versions!)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(false)</pre></div></figure>
+<p class="callout remember"><strong>Remember:</strong> Use <code>===</code> and <code>!==</code> by default. Fewer surprises means fewer bugs.</p>
+<h2>Logic</h2>
+<figure class="example" id="ex4" data-lang="php" data-code="&quot;&lt;?php\n$age = 17;\n$hasConsent = true;\nvar_dump($age &gt;= 18 || $hasConsent);\nvar_dump($age &gt;= 18 &amp;&amp; $hasConsent);\nvar_dump(!$hasConsent);&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$age</span> <span class="o">=</span> <span class="mi">17</span><span class="p">;</span>
+<span class="nv">$hasConsent</span> <span class="o">=</span> <span class="k">true</span><span class="p">;</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$age</span> <span class="o">&gt;=</span> <span class="mi">18</span> <span class="o">||</span> <span class="nv">$hasConsent</span><span class="p">);</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$age</span> <span class="o">&gt;=</span> <span class="mi">18</span> <span class="o">&amp;&amp;</span> <span class="nv">$hasConsent</span><span class="p">);</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="o">!</span><span class="nv">$hasConsent</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>bool(true)
+bool(false)
+bool(false)</pre></div></figure>
+<h2>Working with strings</h2>
+<p>PHP has a big library of string functions:</p>
+<figure class="example" id="ex5" data-lang="php" data-code="&quot;&lt;?php\n$text = \&quot;  PHP is Fun  \&quot;;\necho trim($text), \&quot;\\n\&quot;;\necho strtoupper($text), \&quot;\\n\&quot;;\necho strlen(trim($text)), \&quot;\\n\&quot;;\necho str_replace(\&quot;Fun\&quot;, \&quot;Powerful\&quot;, trim($text)), \&quot;\\n\&quot;;\nvar_dump(str_contains($text, \&quot;Fun\&quot;));\necho substr(trim($text), 0, 3), \&quot;\\n\&quot;;\necho ucwords(\&quot;amina bello\&quot;), \&quot;\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$text</span> <span class="o">=</span> <span class="s2">&quot;  PHP is Fun  &quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nb">trim</span><span class="p">(</span><span class="nv">$text</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nb">strtoupper</span><span class="p">(</span><span class="nv">$text</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nb">strlen</span><span class="p">(</span><span class="nb">trim</span><span class="p">(</span><span class="nv">$text</span><span class="p">)),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nb">str_replace</span><span class="p">(</span><span class="s2">&quot;Fun&quot;</span><span class="p">,</span> <span class="s2">&quot;Powerful&quot;</span><span class="p">,</span> <span class="nb">trim</span><span class="p">(</span><span class="nv">$text</span><span class="p">)),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nb">str_contains</span><span class="p">(</span><span class="nv">$text</span><span class="p">,</span> <span class="s2">&quot;Fun&quot;</span><span class="p">));</span>
+<span class="k">echo</span> <span class="nb">substr</span><span class="p">(</span><span class="nb">trim</span><span class="p">(</span><span class="nv">$text</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nb">ucwords</span><span class="p">(</span><span class="s2">&quot;amina bello&quot;</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>PHP is Fun
+  PHP IS FUN  
+10
+PHP is Powerful
+bool(true)
+PHP
+Amina Bello</pre></div></figure>
+<h2>Formatting numbers</h2>
+<figure class="example" id="ex6" data-lang="php" data-code="&quot;&lt;?php\n$total = 1250000.5;\necho number_format($total), \&quot;\\n\&quot;;\necho number_format($total, 2), \&quot;\\n\&quot;;\nprintf(\&quot;Average: %.1f%%\\n\&quot;, 67.456);\nprintf(\&quot;|%-8s|%4d|\\n\&quot;, \&quot;Ada\&quot;, 82);&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$total</span> <span class="o">=</span> <span class="mf">1250000.5</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nb">number_format</span><span class="p">(</span><span class="nv">$total</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nb">number_format</span><span class="p">(</span><span class="nv">$total</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="nb">printf</span><span class="p">(</span><span class="s2">&quot;Average: %.1f%%</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mf">67.456</span><span class="p">);</span>
+<span class="nb">printf</span><span class="p">(</span><span class="s2">&quot;|%-8s|%4d|</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;Ada&quot;</span><span class="p">,</span> <span class="mi">82</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>1,250,001
+1,250,000.50
+Average: 67.5%
+|Ada     |  82|</pre></div></figure>
+<h2>Splitting and joining</h2>
+<figure class="example" id="ex7" data-lang="php" data-code="&quot;&lt;?php\n$parts = explode(\&quot;,\&quot;, \&quot;Maths,English,Biology\&quot;);\necho count($parts), \&quot;\\n\&quot;;\necho implode(\&quot; | \&quot;, $parts), \&quot;\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex7" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$parts</span> <span class="o">=</span> <span class="nb">explode</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">,</span> <span class="s2">&quot;Maths,English,Biology&quot;</span><span class="p">);</span>
+<span class="k">echo</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$parts</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nb">implode</span><span class="p">(</span><span class="s2">&quot; | &quot;</span><span class="p">,</span> <span class="nv">$parts</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>3
+Maths | English | Biology</pre></div></figure>
+<h2>Practice</h2>
+<p>Store a full name in lower case. Print it with each word capitalised, print its length, and print just the first name using <code>explode()</code>.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="=== is strict. &quot;1&quot; === 1 is false, which avoids surprises."><p class="q-text"><b>1.</b> Why use <code>===</code> instead of <code>==</code>?</p><label class="opt"><input type="radio" name="q0" value="0"><span>It is shorter</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>It checks the type as well as the value</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>It assigns a value</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="In PHP the dot joins strings. + is only for numbers."><p class="q-text"><b>2.</b> Which operator joins two strings?</p><label class="opt"><input type="radio" name="q1" value="0"><span>+</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>.</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>&amp;</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="strtoupper returns the string in capitals."><p class="q-text"><b>3.</b> What does <code>strtoupper("lagos")</code> return?</p><label class="opt"><input type="radio" name="q2" value="0"><span>"Lagos"</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>"LAGOS"</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>"lagos"</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="variables-and-types.html">&lsaquo; Variables and Data Types</a><a class="btn" href="conditions.html">If, Else and Match &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

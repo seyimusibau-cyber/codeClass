@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basic Types | TypeScript Tutorial | CodeClass</title>
+<meta name="description" content="Annotate variables with string, number and boolean, let TypeScript infer types, and know when to use any and unknown.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/ts/basic-types.html">
+<meta property="og:title" content="Basic Types | TypeScript Tutorial | CodeClass">
+<meta property="og:description" content="Annotate variables with string, number and boolean, let TypeScript infer types, and know when to use any and unknown.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="TypeScript lessons"><p class="side-h">TypeScript Tutorial</p><ol><li><a href="introduction.html" data-slug="ts/introduction">TypeScript Introduction</a></li><li><a href="basic-types.html" data-slug="ts/basic-types">Basic Types</a></li><li><a href="arrays-and-tuples.html" data-slug="ts/arrays-and-tuples">Arrays and Tuples</a></li><li><a href="functions.html" data-slug="ts/functions">Functions</a></li><li><a href="objects-and-interfaces.html" data-slug="ts/objects-and-interfaces">Objects and Interfaces</a></li><li><a href="union-and-literal-types.html" data-slug="ts/union-and-literal-types">Union and Literal Types</a></li><li><a href="generics.html" data-slug="ts/generics">Generics</a></li><li><a href="utility-types-and-enums.html" data-slug="ts/utility-types-and-enums">Utility Types and Enums</a></li><li><a href="project-typed-quiz.html" data-slug="ts/project-typed-quiz">Project: A Type-Safe Exam Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="ts/basic-types"><p class="crumb"><a href="index.html">TypeScript</a> &rsaquo; Lesson 2 of 9</p><h1>Basic Types</h1><p class="lede">Annotate variables with string, number and boolean, let TypeScript infer types, and know when to use any and unknown.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="introduction.html">&lsaquo; TypeScript Introduction</a><a class="btn" href="arrays-and-tuples.html">Arrays and Tuples &rsaquo;</a></nav><h2>Type annotations</h2>
+<p>You add a type with a colon after the name. This is called a <strong>type annotation</strong>.</p>
+<figure class="example" id="ex1" data-lang="ts" data-code="&quot;let studentName: string = \&quot;Halima\&quot;;\nlet age: number = 16;\nlet isRegistered: boolean = true;\n\nconsole.log(studentName, age, isRegistered);&quot;"><div class="code-head"><span>TypeScript</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">let</span><span class="w"> </span><span class="nx">studentName</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Halima&quot;</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="nx">age</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">16</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="nx">isRegistered</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">studentName</span><span class="p">,</span><span class="w"> </span><span class="nx">age</span><span class="p">,</span><span class="w"> </span><span class="nx">isRegistered</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Halima 16 true</pre></div></figure>
+<p>The three basic types are the same ones you met in JavaScript: <code>string</code>, <code>number</code> and <code>boolean</code>.</p>
+<h2>TypeScript protects your variables</h2>
+<p>Once a variable has a type, TypeScript will not let you put the wrong kind of value in it.</p>
+<figure class="example" id="ex2"><div class="code-head"><span>TypeScript</span></div><pre class="code"><code><span class="kd">let</span><span class="w"> </span><span class="nx">score</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">70</span><span class="p">;</span>
+<span class="nx">score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;seventy&quot;</span><span class="p">;</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="nx">passed</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;yes&quot;</span><span class="p">;</span>
+</code></pre><div class="output error"><div class="out-label">TypeScript says</div><pre>Line 2: error TS2322: Type &#x27;string&#x27; is not assignable to type &#x27;number&#x27;.
+Line 4: error TS2322: Type &#x27;string&#x27; is not assignable to type &#x27;boolean&#x27;.</pre></div></figure>
+<h2>Type inference: you often do not need annotations</h2>
+<p>When you give a variable a value straight away, TypeScript works out the type for you. This is called <strong>inference</strong>.</p>
+<figure class="example" id="ex3"><div class="code-head"><span>TypeScript</span></div><pre class="code"><code><span class="kd">let</span><span class="w"> </span><span class="nx">city</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Abuja&quot;</span><span class="p">;</span><span class="w">   </span><span class="c1">// TypeScript infers: string</span>
+<span class="kd">let</span><span class="w"> </span><span class="nx">population</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3.8</span><span class="p">;</span><span class="w"> </span><span class="c1">// TypeScript infers: number</span>
+
+<span class="nx">city</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">42</span><span class="p">;</span>
+</code></pre><div class="output error"><div class="out-label">TypeScript says</div><pre>Line 4: error TS2322: Type &#x27;number&#x27; is not assignable to type &#x27;string&#x27;.</pre></div></figure>
+<p>We never wrote <code>: string</code>, but TypeScript still knew <code>city</code> holds text.</p>
+<p class="callout tip"><strong>Tip:</strong> Let TypeScript infer the type of variables when you assign them immediately. Add annotations where they help: function parameters, return values, and variables created without a value.</p>
+<h2><code>const</code> and literal types</h2>
+<p>A <code>const</code> can never change, so TypeScript gives it an even more exact type: the value itself.</p>
+<figure class="example" id="ex4" data-lang="ts" data-code="&quot;const subject = \&quot;Physics\&quot;; // type is \&quot;Physics\&quot;, not just string\nlet other = \&quot;Physics\&quot;;     // type is string\n\nconsole.log(typeof subject, typeof other);&quot;"><div class="code-head"><span>TypeScript</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">subject</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Physics&quot;</span><span class="p">;</span><span class="w"> </span><span class="c1">// type is &quot;Physics&quot;, not just string</span>
+<span class="kd">let</span><span class="w"> </span><span class="nx">other</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Physics&quot;</span><span class="p">;</span><span class="w">     </span><span class="c1">// type is string</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">subject</span><span class="p">,</span><span class="w"> </span><span class="ow">typeof</span><span class="w"> </span><span class="nx">other</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>string string</pre></div></figure>
+<p>Both print <code>string</code> when the code runs, because types like <code>"Physics"</code> exist only while TypeScript checks your code; they are removed from the JavaScript that actually runs. You will see why literal types matter in the lesson on union types.</p>
+<h2>Arrays and objects get types too</h2>
+<p>Inference works for arrays and objects as well. Hover over variables in VS Code or the Playground to see the types TypeScript has worked out.</p>
+<figure class="example" id="ex5"><div class="code-head"><span>TypeScript</span></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">scores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">72</span><span class="p">,</span><span class="w"> </span><span class="mf">58</span><span class="p">,</span><span class="w"> </span><span class="mf">91</span><span class="p">];</span><span class="w"> </span><span class="c1">// number[]</span>
+<span class="nx">scores</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="s2">&quot;100&quot;</span><span class="p">);</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">student</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Halima&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">age</span><span class="o">:</span><span class="w"> </span><span class="kt">16</span><span class="w"> </span><span class="p">};</span><span class="w"> </span><span class="c1">// { name: string; age: number }</span>
+<span class="nx">student</span><span class="p">.</span><span class="nx">age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;sixteen&quot;</span><span class="p">;</span>
+</code></pre><div class="output error"><div class="out-label">TypeScript says</div><pre>Line 2: error TS2345: Argument of type &#x27;string&#x27; is not assignable to parameter of type &#x27;number&#x27;.
+Line 5: error TS2322: Type &#x27;string&#x27; is not assignable to type &#x27;number&#x27;.</pre></div></figure>
+<h2><code>any</code>: the escape hatch</h2>
+<p><code>any</code> means "this could be anything, do not check it". TypeScript stops protecting you, so bugs slip through again.</p>
+<figure class="example" id="ex6" data-lang="ts" data-code="&quot;let data: any = \&quot;hello\&quot;;\ndata = 42;\ndata = true;\nconsole.log(data.toUpperCase); // no error, even though booleans have no toUpperCase&quot;"><div class="code-head"><span>TypeScript</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">let</span><span class="w"> </span><span class="nx">data</span><span class="o">:</span><span class="w"> </span><span class="kt">any</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;hello&quot;</span><span class="p">;</span>
+<span class="nx">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">42</span><span class="p">;</span>
+<span class="nx">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">data</span><span class="p">.</span><span class="nx">toUpperCase</span><span class="p">);</span><span class="w"> </span><span class="c1">// no error, even though booleans have no toUpperCase</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>undefined</pre></div></figure>
+<p class="callout watch"><strong>Watch out:</strong> Avoid <code>any</code>. Every <code>any</code> is a hole in your safety net. If you truly do not know a type yet, use <code>unknown</code> instead.</p>
+<h2><code>unknown</code>: the safe alternative</h2>
+<p><code>unknown</code> also accepts any value, but TypeScript makes you <strong>check</strong> what it is before you use it.</p>
+<figure class="example" id="ex7"><div class="code-head"><span>TypeScript</span></div><pre class="code"><code><span class="kd">let</span><span class="w"> </span><span class="nx">input</span><span class="o">:</span><span class="w"> </span><span class="kt">unknown</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;42&quot;</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">input</span><span class="p">.</span><span class="nx">toUpperCase</span><span class="p">());</span>
+</code></pre><div class="output error"><div class="out-label">TypeScript says</div><pre>Line 2: error TS18046: &#x27;input&#x27; is of type &#x27;unknown&#x27;.</pre></div></figure>
+<figure class="example" id="ex8" data-lang="ts" data-code="&quot;let input: unknown = \&quot;42\&quot;;\n\nif (typeof input === \&quot;string\&quot;) {\n  console.log(input.toUpperCase()); // safe: we checked it is a string\n}&quot;"><div class="code-head"><span>TypeScript</span><button class="try" data-target="ex8" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">let</span><span class="w"> </span><span class="nx">input</span><span class="o">:</span><span class="w"> </span><span class="kt">unknown</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;42&quot;</span><span class="p">;</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">input</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">input</span><span class="p">.</span><span class="nx">toUpperCase</span><span class="p">());</span><span class="w"> </span><span class="c1">// safe: we checked it is a string</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>42</pre></div></figure>
+<h2>Practice</h2>
+<p>Declare typed variables for a phone: brand (string), price in naira (number) and whether it is in stock (boolean). Then try assigning a wrong type to each and read the error messages.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="A let variable assigned a string is inferred as string."><p class="q-text"><b>1.</b> What type does TypeScript infer for <code>let city = "Abuja"</code>?</p><label class="opt"><input type="radio" name="q0" value="0"><span>any</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>string</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>"Abuja"</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="any lets you do anything with a value, so TypeScript stops protecting you."><p class="q-text"><b>2.</b> Which type switches type checking OFF for a value?</p><label class="opt"><input type="radio" name="q1" value="0"><span>unknown</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>any</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>never</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="The annotation says number, so a string is rejected."><p class="q-text"><b>3.</b> Is <code>let count: number = "ten";</code> allowed?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Yes</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>No, a string is not assignable to number</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="introduction.html">&lsaquo; TypeScript Introduction</a><a class="btn" href="arrays-and-tuples.html">Arrays and Tuples &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

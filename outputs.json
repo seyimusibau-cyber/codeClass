@@ -1,0 +1,436 @@
+{
+ "cs/01-introduction.md": [
+  "Hello, world!",
+  "My name is Ada\n15\nNo new line after this, so this continues it.",
+  "Line 1: error CS1002: ; expected",
+  "Comments are ignored"
+ ],
+ "cs/02-variables-and-types.md": [
+  "Chinedu is 16, 1.72m tall, student: True, grade A",
+  "Line 2: error CS0029: Cannot implicitly convert type 'string' to 'int'",
+  "String\nInt32",
+  "Line 2: error CS0131: The left-hand side of an assignment must be a variable, property or indexer",
+  "False\nTrue\n0.30000000000000004",
+  "50\n67\n68\n42!\nFalse 0"
+ ],
+ "cs/03-operators-and-strings.md": [
+  "3600\n4\n2\n4.166666666666667\n1024",
+  "4501",
+  "True\nTrue\nFalse\nTrue\nTrue\nFalse",
+  "C# is Fun\n  C# IS FUN  \n9\nTrue\nC# is Powerful\nC\nC#",
+  "Total: 10,500.00 naira\nAverage: 67.5\nPass rate: 82%\n|Ada     |  82|",
+  "3\nMaths | English | Biology"
+ ],
+ "cs/04-conditions.md": [
+  "A score of 64 is grade B",
+  "Line 2: error CS0029: Cannot implicitly convert type 'int' to 'bool'",
+  "Top up first",
+  "Weekend: time for a coding project!\nA",
+  "Harmattan season"
+ ],
+ "cs/05-loops.md": [
+  "Question 1\nQuestion 2\nQuestion 3\nQuestion 4\nQuestion 5",
+  "7 x  1 =   7\n7 x  2 =  14\n7 x  3 =  21\n7 x  4 =  28\n7 x  5 =  35\n7 x  6 =  42\n7 x  7 =  49\n7 x  8 =  56\n7 x  9 =  63\n7 x 10 =  70\n7 x 11 =  77\n7 x 12 =  84",
+  "Revising Maths...\nRevising English...\nRevising Physics...",
+  "It takes 7 weeks to save 10500 naira.",
+  "Attempt 1\nAttempt 2\nAttempt 3",
+  "Found a score above 90: 91\n2 4 6 8 10"
+ ],
+ "cs/06-arrays-and-lists.md": [
+  "72\nPhysics\n3",
+  "Index was outside the bounds of the array.",
+  "Ibrahim, Tobi, Musa, Grace\nTobi, Grace\n2 people waiting\nTrue",
+  "Line 2: error CS1503: Argument 1: cannot convert from 'int' to 'string'",
+  "7, 40, 63, 100\n100, 63, 40, 7\n1\nMax 100, min 7, average 52.5",
+  "Total 266\nTest 1: 72\nTest 2: 58\nTest 3: 91\nTest 4: 45"
+ ],
+ "cs/07-methods.md": [
+  "Welcome to CodeClass, Femi!\nWelcome to CodeClass, Zainab!",
+  "73.0 = grade B",
+  "Line 3: error CS1503: Argument 1: cannot convert from 'string' to 'int'",
+  "1GB valid for 30 days\n5GB valid for 30 days\n2GB valid for 7 days",
+  "Score: 82\nAda scored 82",
+  "45 to 88"
+ ],
+ "cs/08-classes-and-objects.md": [
+  "Ada (SS2): average 78.0\nBayo (SS1): average 47.0",
+  "Line 2: error CS0122: 'Student.scores' is inaccessible due to its protection level",
+  "Insufficient funds\nWithdrew 2000\nBalance: 3000",
+  "Question { Subject = Physics, Text = SI unit of force?, Answer = Newton }\nScience\nTrue"
+ ],
+ "cs/09-dictionaries-and-linq.md": [
+  "78\n3\nMaths: 78\nEnglish: 70\nPhysics: 85",
+  "No number for Bayo\nTrue",
+  "B=3, A=2, C=1",
+  "72, 91, 66\n77, 63, 96, 50, 71\n91, 72, 66, 58, 45\n1 below 50, average 66.4",
+  "Top: Chika\nSS2: average 86.5, best Chika\nSS1: average 56.5, best Dapo"
+ ],
+ "cs/10-exceptions-and-null.md": [
+  "42 -> 84\n\"forty\" is not a whole number\n7 -> 14",
+  "5\nDone\nProblem: Attempted to divide by zero.\nDone",
+  "must be 0 to 100, got 150 (Parameter 'score')",
+  "Guest\n\n0\nADE",
+  "Line 3: error CS8602: Dereference of a possibly null reference."
+ ],
+ "cs/11-web-api-with-aspnet.md": [],
+ "cs/12-project-exam-quiz.md": [
+  "Wrong: What is the SI unit of force?\n  You chose \"Pascal\", the answer is \"Newton\"\nWrong: Choose the correctly spelt word.\n  You chose \"Accomodate\", the answer is \"Accommodate\"\n\nScore: 3/5 (60%), Grade B\n\nBy subject:\n  Mathematics  2/2\n  Biology      1/1\n  Physics      0/1\n  English      0/1"
+ ],
+ "js/01-introduction.md": [
+  "Hello, world!",
+  "My name is Ada and I am learning JavaScript\n5"
+ ],
+ "js/02-output-and-comments.md": [
+  "Name: Chinedu\nAge: 16\nScore: 72 out of 100",
+  "Total cost: 4000\nHalf of 90 is 45",
+  "First\nSecond\nThird",
+  "Comments are ignored\nOnly the code runs",
+  "This line runs"
+ ],
+ "js/03-variables.md": [
+  "Amina\nLagos Model College",
+  "Start: 50\nAfter the test: 65\nAfter bonus marks: 75",
+  "Tunde 9 true",
+  "10000\n10000"
+ ],
+ "js/04-data-types.md": [
+  "string\nnumber\nnumber\nboolean\nundefined",
+  "double quotes single quotes backticks",
+  "35 67.4 -2",
+  "Paid fees? true\nLate? false\ntrue",
+  "undefined\nnull",
+  "50\n428\nstring",
+  "50"
+ ],
+ "js/05-operators.md": [
+  "Total: 3600\nSplit between 2: 1800\n17 % 5 = 2\n2 to the power 10 = 1024",
+  "0\n1",
+  "7000\n5500\n2",
+  "true\nfalse\nfalse\ntrue\nfalse",
+  "true\nfalse\ntrue\ntrue",
+  "Can register: true\nDiscount: true\nNot registered: false",
+  "14\n20"
+ ],
+ "js/06-strings.md": [
+  "Kemi Adeyemi",
+  "Kemi scored 81 in Chemistry.\nNext year she wants 91.",
+  "RECEIPT\nItem: Textbook\nPrice: 3500 naira",
+  "9\nLong enough",
+  "I\nb\nn",
+  "  JAVASCRIPT IS FUN  \n  javascript is fun  \nJavaScript is Fun\ntrue\ntrue\n  JavaScript is Powerful",
+  "Computer\nScience",
+  "[ 'Maths', 'English', 'Biology' ]"
+ ],
+ "js/07-conditions.md": [
+  "You passed!",
+  "Keep practising. You can do it next time.",
+  "Grade B",
+  "You can join the coding club.",
+  "Top up first",
+  "Weekend: time for a coding project!",
+  "Please enter a username."
+ ],
+ "js/08-loops.md": [
+  "Question 1\nQuestion 2\nQuestion 3\nQuestion 4\nQuestion 5",
+  "1 + 2 + ... + 10 = 55",
+  "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70\n7 x 11 = 77\n7 x 12 = 84",
+  "Revising Maths...\nRevising English...\nRevising Physics...\nRevising Biology...",
+  "It takes 7 weeks to save 10500 naira.",
+  "Found a score above 90: 91",
+  "2\n4\n6\n8\n10"
+ ],
+ "js/09-functions.md": [
+  "Welcome to CodeClass!\nWelcome to CodeClass!",
+  "Welcome to CodeClass, Femi!\nWelcome to CodeClass, Zainab!",
+  "Average: 73\nRounded: 73",
+  "A\nC\nF",
+  "You ordered 5GB of data.\nYou ordered 1GB of data.",
+  "81\n10\nHi!",
+  "I only exist inside makeMessage\nundefined"
+ ],
+ "js/10-arrays.md": [
+  "[ 'Maths', 'English', 'Physics' ]\n[ 72, 58, 91 ]\n[ 'Ada', 17, true ]",
+  "Maths\nPhysics\n3\nPhysics\nundefined",
+  "[ 72, 64, 91 ]",
+  "[ 'Tobi', 'Musa', 'Grace' ]\n[ 'Ibrahim', 'Tobi', 'Musa', 'Grace' ]\nRemoved: Grace [ 'Ibrahim', 'Tobi', 'Musa' ]\nServed: Ibrahim [ 'Tobi', 'Musa' ]",
+  "Total: 266\nAverage: 66.5",
+  "true\n2\n-1",
+  "Zara, Bayo, Chika\n[ 'Bayo', 'Chika', 'Zara' ]\n[ 7, 40, 100 ]"
+ ],
+ "js/11-objects.md": [
+  "{ name: 'Ifeoma', age: 15, className: 'SS2', isPrefect: true }",
+  "Ifeoma\nSS2\nundefined",
+  "15",
+  "{ age: 16, school: \"Queen's College\" }",
+  "78\nKano\nMusa lives in Kano.",
+  "Chioma now has 7500 naira.",
+  "Maths: 78\nEnglish: 64\nPhysics: 85\n[ 'Maths', 'English', 'Physics' ]\n[ 78, 64, 85 ]",
+  "Ada: 82\nBayo: 57\nChika: 91"
+ ],
+ "js/12-array-methods.md": [
+  "1. Ada\n2. Bayo\n3. Chika",
+  "[ 'Ada', 'Bayo', 'Chika' ]\n[ 87, 52, 96 ]",
+  "[ 'Ada', 'Chika', 'Dapo' ]\n2 students in SS2",
+  "{ name: 'Chika', score: 91 }\nundefined",
+  "true\ntrue",
+  "Total: 285\nAverage: 71.25",
+  "Honour roll: ADA and CHIKA"
+ ],
+ "js/13-dom-and-events.md": [],
+ "js/14-async-javascript.md": [
+  "Order placed\nWaiting for delivery...\nFood delivered!",
+  "The kitchen is cooking...\nReady: A plate of jollof rice",
+  "Wake up\nShower\nBreakfast\nReady for school",
+  "Result: B2\nSomething went wrong: Exam number not recognised",
+  "Maths: 78 | English: 66\nBoth finished together"
+ ],
+ "js/15-project-exam-quiz.md": [
+  "Wrong: What is the SI unit of force?\n  You chose \"Pascal\", the answer is \"Newton\"\nWrong: Choose the correctly spelt word.\n  You chose \"Accomodate\", the answer is \"Accommodate\"\n\nScore: 3/5 (60%), Grade B\n\nBy subject:\n  Mathematics: 2/2\n  Biology: 1/1\n  Physics: 0/1\n  English: 0/1"
+ ],
+ "php/01-introduction.md": [
+  "Hello, world!\nWelcome to CodeClass",
+  "My name is Ada\n15\nprint works too",
+  "<h1>Welcome back, Kemi!</h1>\n<p>Today is Friday.</p>",
+  "Comments are ignored"
+ ],
+ "php/02-variables-and-types.md": [
+  "Chinedu is 16 years old and 1.72 m tall",
+  "Hello Kemi\nHello $name\nHello Kemi!",
+  "string(5) \"Ngozi\"\nint(17)\nfloat(98.5)\nbool(true)\nNULL",
+  "int(50)\nstring(3) \"428\"\nint(15)\nstring(4) \"2500\"\nint(0)",
+  "VAT: 750"
+ ],
+ "php/03-operators-and-strings.md": [
+  "3600\n3.5\n4\n2\n1024\n67.5",
+  "4501",
+  "bool(true)\nbool(false)\nbool(true)\nbool(false)\nbool(false)",
+  "bool(true)\nbool(false)\nbool(false)",
+  "PHP is Fun\n  PHP IS FUN  \n10\nPHP is Powerful\nbool(true)\nPHP\nAmina Bello",
+  "1,250,001\n1,250,000.50\nAverage: 67.5%\n|Ada     |  82|",
+  "3\nMaths | English | Biology"
+ ],
+ "php/04-conditions.md": [
+  "A score of 64 is grade B",
+  "Top up first",
+  "Name: Tolu, city: not given",
+  "Weekend: time for a coding project!\nGrade A",
+  "Please enter a username."
+ ],
+ "php/05-loops.md": [
+  "Question 1\nQuestion 2\nQuestion 3\nQuestion 4\nQuestion 5",
+  "7 x  1 =   7\n7 x  2 =  14\n7 x  3 =  21\n7 x  4 =  28\n7 x  5 =  35\n7 x  6 =  42\n7 x  7 =  49\n7 x  8 =  56\n7 x  9 =  63\n7 x 10 =  70\n7 x 11 =  77\n7 x 12 =  84",
+  "Revising Maths...\nRevising English...\nRevising Physics...\nMaths: 78\nEnglish: 64",
+  "It takes 7 weeks to save 10500 naira.\nTried 3 times",
+  "Found a score above 90: 91\n2 4 6 8 10",
+  "<table>\n  <tr><td>Ada</td><td>82</td><td>Pass</td></tr>\n  <tr><td>Bayo</td><td>47</td><td>Fail</td></tr>\n  <tr><td>Chika</td><td>91</td><td>Pass</td></tr>\n</table>"
+ ],
+ "php/06-arrays.md": [
+  "Maths\nPhysics\n3\nArray\n(\n    [0] => Maths\n    [1] => English\n    [2] => Physics\n    [3] => Chemistry\n)",
+  "Ifeoma\nArray\n(\n    [name] => Ifeoma\n    [age] => 16\n    [school] => Kings\n)\nbool(false)\nno phone",
+  "Served: Ibrahim\nTobi, Musa, Grace\nbool(true)",
+  "7, 40, 63, 100\n100, 63, 40, 7\nArray\n(\n    [Chika] => 91\n    [Ada] => 82\n    [Bayo] => 47\n)",
+  "91 45 332\n66.4\n77, 63, 96, 50, 71\n72, 91, 66",
+  "Ada     82  pass\nBayo    47  fail\nChika   91  pass\nTop: Chika\nChika, Ada, Bayo"
+ ],
+ "php/07-functions.md": [
+  "Welcome to CodeClass, Femi!\nWelcome to CodeClass, Zainab!",
+  "73 = grade B",
+  "25\nTypeError: square(): Argument #1 ($n) must be of type int, string given, called in /private/var/folders/rw/5v34xf612px037976m7tp36r0000gn/T/tmpns9h41fa/ex.php on line 12",
+  "1GB valid for 30 days\n5GB valid for 30 days\n2GB valid for 7 days",
+  "0803 000 0000\nunknown",
+  "30000"
+ ],
+ "php/08-classes-and-objects.md": [
+  "Ada (SS2): average 78.0\nAda",
+  "Insufficient funds\nWithdrew 2000\nBalance: 3000\nError: Deposit must be positive",
+  "I am Tobi\nI am Mrs Okafor and I teach Chemistry",
+  "Physics\nBio\nNULL"
+ ],
+ "php/09-forms-and-security.md": [
+  "Array\n(\n)\nArray\n(\n    [0] => Name is required\n    [1] => Email is not valid\n    [2] => Age must be a whole number from 10 to 100\n)",
+  "Unsafe: <script>steal(document.cookie)</script>Nice post!\nSafe:   &lt;script&gt;steal(document.cookie)&lt;/script&gt;Nice post!",
+  "SELECT * FROM users WHERE email = '' OR '1'='1'",
+  "Stored a hash, not the password\nbool(true)\nbool(false)"
+ ],
+ "php/10-errors-and-json.md": [
+  "5\nDone with 10 / 2\nProblem: Division by zero\nDone with 10 / 0",
+  "Score must be 0 to 100, got 150",
+  "Declined: Need 5000, have 1000",
+  "{\"subject\":\"Physics\",\"text\":\"What is the SI unit of force?\",\"options\":[\"Joule\",\"Newton\",\"Watt\",\"Pascal\"]}\n\n{\n    \"subject\": \"Physics\",\n    \"text\": \"What is the SI unit of force?\",\n    \"options\": [\n        \"Joule\",\n        \"Newton\",\n        \"Watt\",\n        \"Pascal\"\n    ]\n}",
+  "Ada averaged 82.3\nBad JSON: Syntax error"
+ ],
+ "php/11-project-exam-quiz.md": [
+  "Wrong: What is the SI unit of force?\n  You chose \"Pascal\", the answer is \"Newton\"\nWrong: Choose the correctly spelt word.\n  You chose \"Accomodate\", the answer is \"Accommodate\"\n\nScore: 3/5 (60%), Grade B\n\nBy subject:\n  Mathematics  2/2\n  Biology      1/1\n  Physics      0/1\n  English      0/1"
+ ],
+ "py/01-introduction.md": [
+  "Hello, world!",
+  "My name is Ada\n15\nLagos Abuja Kano",
+  "You passed!\nWell done.\nThis line always runs",
+  "Comments are ignored"
+ ],
+ "py/02-variables-and-types.md": [
+  "Chinedu 16 1.72 True",
+  "Start: 5000\nAfter deposit: 6500\nAfter airtime: 4500",
+  "<class 'str'>\n<class 'int'>\n<class 'float'>\n<class 'bool'>\n<class 'NoneType'>",
+  "428\n50\nPrice: 2500 naira",
+  "Line 2: TypeError: can only concatenate str (not \"int\") to str"
+ ],
+ "py/03-numbers-and-operators.md": [
+  "Total: 3600\nEach of 4 friends pays: 900.0\nWhole boxes of 12: 4 with 2 left over\n2 to the power 10: 1024",
+  "67\n67.5\n67.46",
+  "True\nFalse\nTrue\nFalse",
+  "True",
+  "Can join: True\nAdult with consent: False\nNo consent: False",
+  "88\n45\n266\n66.5\n15"
+ ],
+ "py/04-strings.md": [
+  "Good morning Ibadan",
+  "Kemi scored 81 in Chemistry.\nNext year she wants 91.\nHer average is 81.7",
+  "5\nA\na\nAbu\nuja",
+  "  PYTHON IS FUN  \n  python is fun  \nPython is Fun\nPython is Powerful\nTrue\nTrue\n2",
+  "['Maths', 'English', 'Biology']\nMaths | English | Biology",
+  "RECEIPT\nItem:  Textbook\nPrice: 3500 naira"
+ ],
+ "py/05-conditions.md": [
+  "You passed!",
+  "A score of 64 is grade B",
+  "You can join the coding club.",
+  "Top up first",
+  "Please enter a username.",
+  "Weekend: time for a coding project!"
+ ],
+ "py/06-loops.md": [
+  "Revising Maths...\nRevising English...\nRevising Physics...",
+  "K\na\nn\no",
+  "Question 1\nQuestion 2\nQuestion 3\nQuestion 4\nQuestion 5\n---\n2\n4\n6\n8\n10",
+  "1 + 2 + ... + 10 = 55",
+  "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70\n7 x 11 = 77\n7 x 12 = 84",
+  "1 Ada\n2 Bayo\n3 Chika",
+  "It takes 7 weeks to save 10500 naira.",
+  "Found a score above 90: 91\n2 4 6 8 10"
+ ],
+ "py/07-lists-and-tuples.md": [
+  "['Maths', 'English', 'Physics']\n3\nMaths Physics",
+  "['Ibrahim', 'Tobi', 'Musa', 'Grace']\nServed: Ibrahim ['Tobi', 'Musa', 'Grace']\n['Tobi', 'Grace']\n['Tobiloba', 'Grace']",
+  "[62, 38, 91]\n[45, 62, 38]\n[70, 55]",
+  "True\n2\n[7, 40, 63, 100]\n[100, 63, 40, 7]\n[7, 40, 63, 100]",
+  "Average: 66.5\nAverage (built-ins): 66.5",
+  "[77, 63, 96, 50, 71]\n[72, 91, 66]\n['72%', '58%', '91%', '45%', '66%']",
+  "Physics 74\n6.45",
+  "Line 2: TypeError: 'tuple' object does not support item assignment"
+ ],
+ "py/08-dictionaries.md": [
+  "Ifeoma\nSS2",
+  "{'age': 16, 'school': \"Queen's College\"}",
+  "Line 2: KeyError: 'phone'",
+  "no phone number\nFalse",
+  "Maths: 78\nEnglish: 64\nPhysics: 85\n['Maths', 'English', 'Physics']\n227",
+  "{'B': 3, 'A': 2, 'C': 1}",
+  "Ada     82  pass\nBayo    47  fail\nChika   91  pass\nTop student: Chika",
+  "{'Lagos', 'Abuja', 'Kano'}\n3 different cities\n{'Chika'}\n{'Ada', 'Chika', 'Dapo', 'Bayo'}"
+ ],
+ "py/09-functions.md": [
+  "Welcome to CodeClass, Femi!\nWelcome to CodeClass, Zainab!",
+  "73.0",
+  "82 A\n55 C\n31 F",
+  "1GB valid for 30 days\n5GB valid for 30 days\n2GB valid for 7 days",
+  "45 88",
+  "30000",
+  "[('Chika', 91), ('Ada', 82), ('Bayo', 47)]",
+  "Line 6: NameError: name 'message' is not defined"
+ ],
+ "py/10-errors-and-exceptions.md": [
+  "Line 2: IndexError: list index out of range",
+  "Line 2: NameError: name 'studen_name' is not defined. Did you mean: 'student_name'?",
+  "'42' -> 84\n'forty' is not a whole number, please try again\n'7' -> 14",
+  "75.0\n0\nNone",
+  "Worked: 25.0\nDone",
+  "Problem: score must be between 0 and 100, got 150"
+ ],
+ "py/11-modules-and-files.md": [
+  "12.0\n3.141592653589793\n5 4",
+  "157 days until the exam",
+  "2\nChika\n67.6\n72\n72",
+  "Saved!",
+  "Ada scored 82\nBayo scored 47\nChika scored 91",
+  "{'name': 'Ada', 'score': '82'}\nAverage: 73.33333333333333"
+ ],
+ "py/12-project-exam-quiz.md": [
+  "Wrong: What is the SI unit of force?\n  You chose 'Pascal', the answer is 'Newton'\nWrong: Choose the correctly spelt word.\n  You chose 'Accomodate', the answer is 'Accommodate'\n\nScore: 3/5 (60%), Grade B\n\nBy subject:\n  Mathematics  2/2\n  Biology      1/1\n  Physics      0/1\n  English      0/1"
+ ],
+ "ts/01-introduction.md": [
+  "65\n605",
+  "Line 5: error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.",
+  "65"
+ ],
+ "ts/02-basic-types.md": [
+  "Halima 16 true",
+  "Line 2: error TS2322: Type 'string' is not assignable to type 'number'.\nLine 4: error TS2322: Type 'string' is not assignable to type 'boolean'.",
+  "Line 4: error TS2322: Type 'number' is not assignable to type 'string'.",
+  "string string",
+  "Line 2: error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.\nLine 5: error TS2322: Type 'string' is not assignable to type 'number'.",
+  "undefined",
+  "Line 2: error TS18046: 'input' is of type 'unknown'.",
+  "42"
+ ],
+ "ts/03-arrays-and-tuples.md": [
+  "[ 'Maths', 'English', 'Biology', 'Chemistry' ] [ 72, 58, 91 ]",
+  "Line 2: error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.\nLine 4: error TS2322: Type 'number' is not assignable to type 'string'.",
+  "[ 72, 58, 91 ] [ '72%', '58%', '91%', '45%' ] 266",
+  "ADA: 82\nBAYO: 47",
+  "Line 2: error TS2339: Property 'push' does not exist on type 'readonly string[]'.",
+  "Physics: 74",
+  "Line 1: error TS2322: Type 'number' is not assignable to type 'string'.\nLine 1: error TS2322: Type 'string' is not assignable to type 'number'.\nLine 2: error TS2322: Type '[string, number, boolean]' is not assignable to type '[string, number]'."
+ ],
+ "ts/04-functions.md": [
+  "73",
+  "Line 3: error TS2322: Type 'string' is not assignable to type 'number'.\nLine 6: error TS2554: Expected 1 arguments, but got 3.",
+  "Exercise book: 600 naira",
+  "Good morning, Mr Okafor\nGood morning, Ngozi",
+  "1GB valid for 30 days\n10GB valid for 7 days",
+  "30000\nfalse",
+  "[ 55, 70, 82 ]"
+ ],
+ "ts/05-objects-and-interfaces.md": [
+  "Ada is in SS2",
+  "Line 7: error TS2322: Type 'string' is not assignable to type 'number'.\nLine 8: error TS2741: Property 'className' is missing in type '{ name: string; age: number; }' but required in type 'Student'.\nLine 9: error TS2551: Property 'clasName' does not exist on type 'Student'. Did you mean 'className'?",
+  "Tolu: no phone number\nEmeka: 0803 000 0000",
+  "Line 8: error TS2540: Cannot assign to 'id' because it is a read-only property.",
+  "5000",
+  "Total: 2550 naira",
+  "{ x: 0, y: 0 }",
+  "Mrs Bello teaches Chemistry"
+ ],
+ "ts/06-union-and-literal-types.md": [
+  "LAG-2026-114\n114",
+  "B SS2",
+  "Line 4: error TS2322: Type '\"E\"' is not assignable to type 'Grade'.\nLine 5: error TS2322: Type '\"SS4\"' is not assignable to type 'ClassLevel'.",
+  "Line 2: error TS2339: Property 'toUpperCase' does not exist on type 'string | number'.",
+  "LAG-114\nID-00042",
+  "Line 2: error TS18048: 'message' is possibly 'undefined'.",
+  "WE WON THE HACKATHON\n(nothing to say)",
+  "Card ending 4821\nBank transfer from GTBank\nCash payment"
+ ],
+ "ts/07-generics.md": [
+  "undefined",
+  "MATHS\n72.0",
+  "Line 6: error TS2339: Property 'toUpperCase' does not exist on type 'number'.",
+  "Ada 87",
+  "Ada 2",
+  "Lagos\n[ 1, 2, 3 ]",
+  "Line 5: error TS2345: Argument of type 'number' is not assignable to parameter of type '{ length: number; }'."
+ ],
+ "ts/08-utility-types-and-enums.md": [
+  "{ id: 1, name: 'Ada', email: 'ada@school.ng', score: 85 }",
+  "{ name: 'Ada', score: 85 } { name: 'Bayo', email: 'bayo@school.ng', score: 0 }",
+  "Line 7: error TS2540: Cannot assign to 'name' because it is a read-only property.",
+  "45",
+  "Line 3: error TS2741: Property 'Physics' is missing in type '{ Maths: number; English: number; }' but required in type 'Record<Subject, number>'.",
+  "false\ntrue"
+ ],
+ "ts/09-project-typed-quiz.md": [
+  "Score: 3/5 (60%), Grade B\n  Mathematics: 2/2\n  Biology: 1/1\n  Physics: 0/1\n  English: 0/1",
+  "Line 11: error TS2322: Type 'string' is not assignable to type 'number'.\nLine 12: error TS2820: Type '\"Physic\"' is not assignable to type 'Subject'. Did you mean '\"Physics\"'?\nLine 15: error TS2551: Property 'opton' does not exist on type 'Question'. Did you mean 'options'?",
+  "Score: 21\nScore: 3"
+ ]
+}

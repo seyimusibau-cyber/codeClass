@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions | PHP Tutorial | CodeClass</title>
+<meta name="description" content="Write reusable functions with type declarations, default values, named arguments and strict types.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/php/functions.html">
+<meta property="og:title" content="Functions | PHP Tutorial | CodeClass">
+<meta property="og:description" content="Write reusable functions with type declarations, default values, named arguments and strict types.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="PHP lessons"><p class="side-h">PHP Tutorial</p><ol><li><a href="introduction.html" data-slug="php/introduction">PHP Introduction</a></li><li><a href="variables-and-types.html" data-slug="php/variables-and-types">Variables and Data Types</a></li><li><a href="operators-and-strings.html" data-slug="php/operators-and-strings">Operators and Strings</a></li><li><a href="conditions.html" data-slug="php/conditions">If, Else and Match</a></li><li><a href="loops.html" data-slug="php/loops">Loops</a></li><li><a href="arrays.html" data-slug="php/arrays">Arrays</a></li><li><a href="functions.html" data-slug="php/functions">Functions</a></li><li><a href="classes-and-objects.html" data-slug="php/classes-and-objects">Classes and Objects</a></li><li><a href="forms-and-security.html" data-slug="php/forms-and-security">Forms, Input and Security</a></li><li><a href="errors-and-json.html" data-slug="php/errors-and-json">Errors, Exceptions and JSON</a></li><li><a href="project-exam-quiz.html" data-slug="php/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="php/functions"><p class="crumb"><a href="index.html">PHP</a> &rsaquo; Lesson 7 of 11</p><h1>Functions</h1><p class="lede">Write reusable functions with type declarations, default values, named arguments and strict types.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="arrays.html">&lsaquo; Arrays</a><a class="btn" href="classes-and-objects.html">Classes and Objects &rsaquo;</a></nav><h2>Writing a function</h2>
+<figure class="example" id="ex1" data-lang="php" data-code="&quot;&lt;?php\nfunction greet(string $name): void\n{\n    echo \&quot;Welcome to CodeClass, $name!\\n\&quot;;\n}\n\ngreet(\&quot;Femi\&quot;);\ngreet(\&quot;Zainab\&quot;);&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="k">function</span> <span class="nf">greet</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$name</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span>
+<span class="p">{</span>
+    <span class="k">echo</span> <span class="s2">&quot;Welcome to CodeClass, </span><span class="si">$name</span><span class="s2">!</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nx">greet</span><span class="p">(</span><span class="s2">&quot;Femi&quot;</span><span class="p">);</span>
+<span class="nx">greet</span><span class="p">(</span><span class="s2">&quot;Zainab&quot;</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Welcome to CodeClass, Femi!
+Welcome to CodeClass, Zainab!</pre></div></figure>
+<p><code>string $name</code> says the parameter must be a string. <code>: void</code> says the function returns nothing.</p>
+<h2>Returning values</h2>
+<figure class="example" id="ex2" data-lang="php" data-code="&quot;&lt;?php\nfunction average(array $scores): float\n{\n    return array_sum($scores) / count($scores);\n}\n\nfunction getGrade(float $score): string\n{\n    return match (true) {\n        $score &gt;= 75 =&gt; \&quot;A\&quot;,\n        $score &gt;= 60 =&gt; \&quot;B\&quot;,\n        $score &gt;= 50 =&gt; \&quot;C\&quot;,\n        default =&gt; \&quot;F\&quot;,\n    };\n}\n\n$avg = average([70, 85, 64]);\necho round($avg, 1), \&quot; = grade \&quot;, getGrade($avg), \&quot;\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="k">function</span> <span class="nf">average</span><span class="p">(</span><span class="k">array</span> <span class="nv">$scores</span><span class="p">)</span><span class="o">:</span> <span class="nx">float</span>
+<span class="p">{</span>
+    <span class="k">return</span> <span class="nb">array_sum</span><span class="p">(</span><span class="nv">$scores</span><span class="p">)</span> <span class="o">/</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$scores</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">function</span> <span class="nf">getGrade</span><span class="p">(</span><span class="nx">float</span> <span class="nv">$score</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span>
+<span class="p">{</span>
+    <span class="k">return</span> <span class="k">match</span> <span class="p">(</span><span class="k">true</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$score</span> <span class="o">&gt;=</span> <span class="mi">75</span> <span class="o">=&gt;</span> <span class="s2">&quot;A&quot;</span><span class="p">,</span>
+        <span class="nv">$score</span> <span class="o">&gt;=</span> <span class="mi">60</span> <span class="o">=&gt;</span> <span class="s2">&quot;B&quot;</span><span class="p">,</span>
+        <span class="nv">$score</span> <span class="o">&gt;=</span> <span class="mi">50</span> <span class="o">=&gt;</span> <span class="s2">&quot;C&quot;</span><span class="p">,</span>
+        <span class="k">default</span> <span class="o">=&gt;</span> <span class="s2">&quot;F&quot;</span><span class="p">,</span>
+    <span class="p">};</span>
+<span class="p">}</span>
+
+<span class="nv">$avg</span> <span class="o">=</span> <span class="nx">average</span><span class="p">([</span><span class="mi">70</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">64</span><span class="p">]);</span>
+<span class="k">echo</span> <span class="nb">round</span><span class="p">(</span><span class="nv">$avg</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">&quot; = grade &quot;</span><span class="p">,</span> <span class="nx">getGrade</span><span class="p">(</span><span class="nv">$avg</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>73 = grade B</pre></div></figure>
+<h2>Strict types catch mistakes</h2>
+<p>Without strict types, PHP would quietly turn <code>"five"</code> into something. With them, it refuses:</p>
+<figure class="example" id="ex3" data-lang="php" data-code="&quot;&lt;?php\ndeclare(strict_types=1);\n\nfunction square(int $n): int\n{\n    return $n * $n;\n}\n\necho square(5), \&quot;\\n\&quot;;\n\ntry {\n    echo square(\&quot;5\&quot;), \&quot;\\n\&quot;;\n} catch (TypeError $e) {\n    echo \&quot;TypeError: \&quot;, $e-&gt;getMessage(), \&quot;\\n\&quot;;\n}&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
+
+<span class="k">function</span> <span class="nf">square</span><span class="p">(</span><span class="nx">int</span> <span class="nv">$n</span><span class="p">)</span><span class="o">:</span> <span class="nx">int</span>
+<span class="p">{</span>
+    <span class="k">return</span> <span class="nv">$n</span> <span class="o">*</span> <span class="nv">$n</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">echo</span> <span class="nx">square</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+
+<span class="k">try</span> <span class="p">{</span>
+    <span class="k">echo</span> <span class="nx">square</span><span class="p">(</span><span class="s2">&quot;5&quot;</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="nx">TypeError</span> <span class="nv">$e</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">echo</span> <span class="s2">&quot;TypeError: &quot;</span><span class="p">,</span> <span class="nv">$e</span><span class="o">-&gt;</span><span class="na">getMessage</span><span class="p">(),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>25
+TypeError: square(): Argument #1 ($n) must be of type int, string given, called in /private/var/folders/rw/5v34xf612px037976m7tp36r0000gn/T/tmpns9h41fa/ex.php on line 12</pre></div></figure>
+<p class="callout tip"><strong>Tip:</strong> Start every PHP file with <code>declare(strict_types=1);</code>. It makes PHP behave more like a strict language and catches a whole class of bugs.</p>
+<h2>Default values and named arguments</h2>
+<figure class="example" id="ex4" data-lang="php" data-code="&quot;&lt;?php\nfunction orderData(int $gigabytes = 1, int $days = 30): string\n{\n    return \&quot;{$gigabytes}GB valid for $days days\&quot;;\n}\n\necho orderData(), \&quot;\\n\&quot;;\necho orderData(5), \&quot;\\n\&quot;;\necho orderData(days: 7, gigabytes: 2), \&quot;\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="k">function</span> <span class="nf">orderData</span><span class="p">(</span><span class="nx">int</span> <span class="nv">$gigabytes</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="nx">int</span> <span class="nv">$days</span> <span class="o">=</span> <span class="mi">30</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span>
+<span class="p">{</span>
+    <span class="k">return</span> <span class="s2">&quot;</span><span class="si">{</span><span class="nv">$gigabytes</span><span class="si">}</span><span class="s2">GB valid for </span><span class="si">$days</span><span class="s2"> days&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">echo</span> <span class="nx">orderData</span><span class="p">(),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nx">orderData</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nx">orderData</span><span class="p">(</span><span class="nx">days</span><span class="o">:</span> <span class="mi">7</span><span class="p">,</span> <span class="nx">gigabytes</span><span class="o">:</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>1GB valid for 30 days
+5GB valid for 30 days
+2GB valid for 7 days</pre></div></figure>
+<h2>Nullable types</h2>
+<figure class="example" id="ex5" data-lang="php" data-code="&quot;&lt;?php\nfunction findPhone(string $name): ?string   // ?string = a string or null\n{\n    $book = [\&quot;Ada\&quot; =&gt; \&quot;0803 000 0000\&quot;];\n    return $book[$name] ?? null;\n}\n\necho findPhone(\&quot;Ada\&quot;) ?? \&quot;unknown\&quot;, \&quot;\\n\&quot;;\necho findPhone(\&quot;Bayo\&quot;) ?? \&quot;unknown\&quot;, \&quot;\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="k">function</span> <span class="nf">findPhone</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$name</span><span class="p">)</span><span class="o">:</span> <span class="o">?</span><span class="nx">string</span>   <span class="c1">// ?string = a string or null</span>
+<span class="p">{</span>
+    <span class="nv">$book</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Ada&quot;</span> <span class="o">=&gt;</span> <span class="s2">&quot;0803 000 0000&quot;</span><span class="p">];</span>
+    <span class="k">return</span> <span class="nv">$book</span><span class="p">[</span><span class="nv">$name</span><span class="p">]</span> <span class="o">??</span> <span class="k">null</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">echo</span> <span class="nx">findPhone</span><span class="p">(</span><span class="s2">&quot;Ada&quot;</span><span class="p">)</span> <span class="o">??</span> <span class="s2">&quot;unknown&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nx">findPhone</span><span class="p">(</span><span class="s2">&quot;Bayo&quot;</span><span class="p">)</span> <span class="o">??</span> <span class="s2">&quot;unknown&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>0803 000 0000
+unknown</pre></div></figure>
+<h2>Scope</h2>
+<p>Variables outside a function are not visible inside it. Pass what the function needs as arguments:</p>
+<figure class="example" id="ex6" data-lang="php" data-code="&quot;&lt;?php\n$rate = 1500;\n\nfunction toNaira(float $dollars, float $rate): float\n{\n    return $dollars * $rate;\n}\n\necho toNaira(20, $rate), \&quot;\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$rate</span> <span class="o">=</span> <span class="mi">1500</span><span class="p">;</span>
+
+<span class="k">function</span> <span class="nf">toNaira</span><span class="p">(</span><span class="nx">float</span> <span class="nv">$dollars</span><span class="p">,</span> <span class="nx">float</span> <span class="nv">$rate</span><span class="p">)</span><span class="o">:</span> <span class="nx">float</span>
+<span class="p">{</span>
+    <span class="k">return</span> <span class="nv">$dollars</span> <span class="o">*</span> <span class="nv">$rate</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">echo</span> <span class="nx">toNaira</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="nv">$rate</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>30000</pre></div></figure>
+<h2>Practice</h2>
+<p>Write <code>isEven(int $n): bool</code> and <code>describe(string $name, int $score): string</code> that returns a sentence with the grade from <code>getGrade</code>.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="With strict types, passing &quot;5&quot; to an int parameter is an error instead of a silent conversion."><p class="q-text"><b>1.</b> What does <code>declare(strict_types=1);</code> do?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Makes PHP faster</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Stops PHP silently converting argument types</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Turns off errors</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="The return type comes after the parameter list."><p class="q-text"><b>2.</b> What does <code>: string</code> after the brackets mean?</p><label class="opt"><input type="radio" name="q1" value="0"><span>The function returns a string</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>The function takes a string</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>The function is named string</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Parameters with a default are optional."><p class="q-text"><b>3.</b> In <code>function order(int $gb = 1)</code>, what is <code>= 1</code>?</p><label class="opt"><input type="radio" name="q2" value="0"><span>A default value</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>The return value</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>A constant</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="arrays.html">&lsaquo; Arrays</a><a class="btn" href="classes-and-objects.html">Classes and Objects &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

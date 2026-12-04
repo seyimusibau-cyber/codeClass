@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP Introduction | PHP Tutorial | CodeClass</title>
+<meta name="description" content="What PHP is, how it builds web pages on the server, and how to run your first script.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/php/introduction.html">
+<meta property="og:title" content="PHP Introduction | PHP Tutorial | CodeClass">
+<meta property="og:description" content="What PHP is, how it builds web pages on the server, and how to run your first script.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="PHP lessons"><p class="side-h">PHP Tutorial</p><ol><li><a href="introduction.html" data-slug="php/introduction">PHP Introduction</a></li><li><a href="variables-and-types.html" data-slug="php/variables-and-types">Variables and Data Types</a></li><li><a href="operators-and-strings.html" data-slug="php/operators-and-strings">Operators and Strings</a></li><li><a href="conditions.html" data-slug="php/conditions">If, Else and Match</a></li><li><a href="loops.html" data-slug="php/loops">Loops</a></li><li><a href="arrays.html" data-slug="php/arrays">Arrays</a></li><li><a href="functions.html" data-slug="php/functions">Functions</a></li><li><a href="classes-and-objects.html" data-slug="php/classes-and-objects">Classes and Objects</a></li><li><a href="forms-and-security.html" data-slug="php/forms-and-security">Forms, Input and Security</a></li><li><a href="errors-and-json.html" data-slug="php/errors-and-json">Errors, Exceptions and JSON</a></li><li><a href="project-exam-quiz.html" data-slug="php/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="php/introduction"><p class="crumb"><a href="index.html">PHP</a> &rsaquo; Lesson 1 of 11</p><h1>PHP Introduction</h1><p class="lede">What PHP is, how it builds web pages on the server, and how to run your first script.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; PHP home</a><a class="btn" href="variables-and-types.html">Variables and Data Types &rsaquo;</a></nav><p><strong>PHP</strong> is a programming language made for building websites. It runs on the <strong>web server</strong>: when someone visits a page, PHP builds the HTML for that visitor (their name, their orders, today's prices) and sends the finished page to their browser.</p>
+<p>PHP powers <strong>WordPress</strong> (a huge share of all websites), <strong>WooCommerce</strong> online shops, and modern applications built with the <strong>Laravel</strong> framework. It is one of the most practical languages to learn if you want to build or maintain real websites for clients.</p>
+<h2>Your first PHP script</h2>
+<p>PHP code lives between <code>&lt;?php</code> tags. <code>echo</code> sends text to the output. Press <strong>Try it yourself</strong> to run real PHP in your browser.</p>
+<figure class="example" id="ex1" data-lang="php" data-code="&quot;&lt;?php\necho \&quot;Hello, world!\\n\&quot;;\necho \&quot;Welcome to CodeClass\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="k">echo</span> <span class="s2">&quot;Hello, world!</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="s2">&quot;Welcome to CodeClass</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Hello, world!
+Welcome to CodeClass</pre></div></figure>
+<p><code>\n</code> starts a new line. Every statement ends with a semicolon <code>;</code>.</p>
+<figure class="example" id="ex2" data-lang="php" data-code="&quot;&lt;?php\necho \&quot;My name is Ada\\n\&quot;;\necho 10 + 5, \&quot;\\n\&quot;;\nprint \&quot;print works too\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="k">echo</span> <span class="s2">&quot;My name is Ada</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="mi">10</span> <span class="o">+</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">print</span> <span class="s2">&quot;print works too</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>My name is Ada
+15
+print works too</pre></div></figure>
+<h2>PHP builds HTML</h2>
+<p>This is what PHP was invented for. The same script can mix HTML and PHP:</p>
+<figure class="example" id="ex3" data-lang="php" data-code="&quot;&lt;?php $visitor = \&quot;Kemi\&quot;; ?&gt;\n&lt;h1&gt;Welcome back, &lt;?= $visitor ?&gt;!&lt;/h1&gt;\n&lt;p&gt;Today is &lt;?= date(\&quot;l\&quot;, strtotime(\&quot;2026-12-04\&quot;)) ?&gt;.&lt;/p&gt;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span> <span class="nv">$visitor</span> <span class="o">=</span> <span class="s2">&quot;Kemi&quot;</span><span class="p">;</span> <span class="cp">?&gt;</span>
+<span class="x">&lt;h1&gt;Welcome back, </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$visitor</span> <span class="cp">?&gt;</span><span class="x">!&lt;/h1&gt;</span>
+<span class="x">&lt;p&gt;Today is </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nb">date</span><span class="p">(</span><span class="s2">&quot;l&quot;</span><span class="p">,</span> <span class="nb">strtotime</span><span class="p">(</span><span class="s2">&quot;2026-12-04&quot;</span><span class="p">))</span> <span class="cp">?&gt;</span><span class="x">.&lt;/p&gt;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>&lt;h1&gt;Welcome back, Kemi!&lt;/h1&gt;
+&lt;p&gt;Today is Friday.&lt;/p&gt;</pre></div></figure>
+<p><code>&lt;?= ... ?&gt;</code> is a short way to echo a value inside HTML. The browser never sees the PHP, only the finished HTML.</p>
+<h2>Comments</h2>
+<figure class="example" id="ex4" data-lang="php" data-code="&quot;&lt;?php\n// a single-line comment\n# also a single-line comment\n/* a comment over\n   several lines */\necho \&quot;Comments are ignored\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="c1">// a single-line comment</span>
+<span class="c1"># also a single-line comment</span>
+<span class="cm">/* a comment over</span>
+<span class="cm">   several lines */</span>
+<span class="k">echo</span> <span class="s2">&quot;Comments are ignored</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Comments are ignored</pre></div></figure>
+<h2>Running PHP on your computer</h2>
+<ol>
+<li>Install PHP: on Windows or Mac, <strong>Laravel Herd</strong> or <strong>XAMPP</strong> is the easiest way; on Linux, <code>sudo apt install php</code>.</li>
+<li>Save code in a file such as <code>hello.php</code> and run it:</li>
+</ol>
+<figure class="example" id="ex5"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>php<span class="w"> </span>hello.php
+</code></pre></figure>
+<ol start="3">
+<li>Or serve a folder as a website and open <code>http://localhost:8000</code>:</li>
+</ol>
+<figure class="example" id="ex6"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>php<span class="w"> </span>-S<span class="w"> </span>localhost:8000
+</code></pre></figure>
+<p class="callout tip"><strong>Tip:</strong> You do not need to install anything to follow this course. The "Try it yourself" boxes run real PHP in your browser.</p>
+<h2>What's next?</h2>
+<p>Next you will store values in <strong>variables</strong>, which in PHP always start with a dollar sign.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="PHP runs on the server and sends the finished HTML to the browser."><p class="q-text"><b>1.</b> Where does PHP code run?</p><label class="opt"><input type="radio" name="q0" value="0"><span>In the visitor's browser</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>On the web server, before the page is sent</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Only on phones</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="PHP code starts with the opening tag &lt;?php."><p class="q-text"><b>2.</b> How does a PHP block start?</p><label class="opt"><input type="radio" name="q1" value="0"><span><php></span></label><label class="opt"><input type="radio" name="q1" value="1"><span>hp</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>>!php<</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="WordPress, which runs a huge share of all websites, is written in PHP."><p class="q-text"><b>3.</b> Which famous platform is written in PHP?</p><label class="opt"><input type="radio" name="q2" value="0"><span>WordPress</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Excel</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Android</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; PHP home</a><a class="btn" href="variables-and-types.html">Variables and Data Types &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

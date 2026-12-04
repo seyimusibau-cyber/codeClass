@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project: Exam Practice Quiz | C# and .NET Tutorial | CodeClass</title>
+<meta name="description" content="Combine records, lists, methods, LINQ and switch expressions into a quiz that marks answers and scores each subject.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/cs/project-exam-quiz.html">
+<meta property="og:title" content="Project: Exam Practice Quiz | C# and .NET Tutorial | CodeClass">
+<meta property="og:description" content="Combine records, lists, methods, LINQ and switch expressions into a quiz that marks answers and scores each subject.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="C# and .NET lessons"><p class="side-h">C# and .NET Tutorial</p><ol><li><a href="introduction.html" data-slug="cs/introduction">C# and .NET Introduction</a></li><li><a href="variables-and-types.html" data-slug="cs/variables-and-types">Variables and Types</a></li><li><a href="operators-and-strings.html" data-slug="cs/operators-and-strings">Operators and Strings</a></li><li><a href="conditions.html" data-slug="cs/conditions">If, Else and Switch</a></li><li><a href="loops.html" data-slug="cs/loops">Loops</a></li><li><a href="arrays-and-lists.html" data-slug="cs/arrays-and-lists">Arrays and Lists</a></li><li><a href="methods.html" data-slug="cs/methods">Methods</a></li><li><a href="classes-and-objects.html" data-slug="cs/classes-and-objects">Classes and Objects</a></li><li><a href="dictionaries-and-linq.html" data-slug="cs/dictionaries-and-linq">Dictionaries and LINQ</a></li><li><a href="exceptions-and-null.html" data-slug="cs/exceptions-and-null">Exceptions and Null Safety</a></li><li><a href="web-api-with-aspnet.html" data-slug="cs/web-api-with-aspnet">Your First Web API with ASP.NET Core</a></li><li><a href="project-exam-quiz.html" data-slug="cs/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="cs/project-exam-quiz"><p class="crumb"><a href="index.html">C# and .NET</a> &rsaquo; Lesson 12 of 12</p><h1>Project: Exam Practice Quiz</h1><p class="lede">Combine records, lists, methods, LINQ and switch expressions into a quiz that marks answers and scores each subject.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="web-api-with-aspnet.html">&lsaquo; Your First Web API with ASP.NET Core</a><a class="btn" href="../index.html">All courses &rsaquo;</a></nav><p>Time to put the course together: a quiz program that marks a student's answers for exam practice (WAEC, JAMB or university exams), shows corrections, gives a grade and breaks the score down by subject.</p>
+<h2>The complete program</h2>
+<figure class="example" id="ex1"><div class="code-head"><span>C#</span><span class="run-note">Run it with <code>dotnet run</code></span></div><pre class="code"><code><span class="kt">var</span><span class="w"> </span><span class="n">questions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Question</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">new</span><span class="p">(</span><span class="n">Subject</span><span class="p">.</span><span class="n">Mathematics</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Simplify 2^3 x 2^2&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;2^5&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;2^6&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;4^5&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;2^1&quot;</span><span class="p">],</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span>
+<span class="w">    </span><span class="k">new</span><span class="p">(</span><span class="n">Subject</span><span class="p">.</span><span class="n">Biology</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Which organelle is the powerhouse of the cell?&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;Nucleus&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Ribosome&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Mitochondrion&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Vacuole&quot;</span><span class="p">],</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span>
+<span class="w">    </span><span class="k">new</span><span class="p">(</span><span class="n">Subject</span><span class="p">.</span><span class="n">Physics</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;What is the SI unit of force?&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;Joule&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Newton&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Watt&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Pascal&quot;</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span>
+<span class="w">    </span><span class="k">new</span><span class="p">(</span><span class="n">Subject</span><span class="p">.</span><span class="n">Mathematics</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;What is 15% of 200?&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;15&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;20&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;30&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;45&quot;</span><span class="p">],</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span>
+<span class="w">    </span><span class="k">new</span><span class="p">(</span><span class="n">Subject</span><span class="p">.</span><span class="n">English</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Choose the correctly spelt word.&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;Accomodate&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Accommodate&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Acommodate&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Acomodate&quot;</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">studentChoices</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">questions</span><span class="p">.</span><span class="n">Zip</span><span class="p">(</span><span class="n">studentChoices</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Result</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">)).</span><span class="n">ToList</span><span class="p">();</span>
+
+<span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">results</span><span class="p">.</span><span class="n">Where</span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">!</span><span class="n">r</span><span class="p">.</span><span class="n">Correct</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;Wrong: {r.Question.Text}&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;  You chose \&quot;{r.Question.Options[r.Choice]}\&quot;, the answer is \&quot;{r.Question.Options[r.Question.Answer]}\&quot;&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">results</span><span class="p">.</span><span class="n">Count</span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">Correct</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">Math</span><span class="p">.</span><span class="n">Round</span><span class="p">(</span><span class="n">score</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">100.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">results</span><span class="p">.</span><span class="n">Count</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;\nScore: {score}/{results.Count} ({percent}%), Grade {GetGrade(percent)}&quot;</span><span class="p">);</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;\nBy subject:&quot;</span><span class="p">);</span>
+<span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">results</span><span class="p">.</span><span class="n">GroupBy</span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">Question</span><span class="p">.</span><span class="n">Subject</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;  {g.Key,-12} {g.Count(r =&gt; r.Correct)}/{g.Count()}&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">GetGrade</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">percent</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="k">switch</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">75</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">&quot;A&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">60</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">&quot;B&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">50</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">&quot;C&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">&quot;F&quot;</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="k">enum</span><span class="w"> </span><span class="n">Subject</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Mathematics</span><span class="p">,</span><span class="w"> </span><span class="n">English</span><span class="p">,</span><span class="w"> </span><span class="n">Biology</span><span class="p">,</span><span class="w"> </span><span class="n">Physics</span><span class="p">,</span><span class="w"> </span><span class="n">Chemistry</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">record</span><span class="w"> </span><span class="nf">Question</span><span class="p">(</span><span class="n">Subject</span><span class="w"> </span><span class="n">Subject</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Text</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">Options</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Answer</span><span class="p">);</span>
+
+<span class="k">record</span><span class="w"> </span><span class="nf">Result</span><span class="p">(</span><span class="n">Question</span><span class="w"> </span><span class="n">Question</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Choice</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">Correct</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Question</span><span class="p">.</span><span class="n">Answer</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Choice</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Wrong: What is the SI unit of force?
+  You chose &quot;Pascal&quot;, the answer is &quot;Newton&quot;
+Wrong: Choose the correctly spelt word.
+  You chose &quot;Accomodate&quot;, the answer is &quot;Accommodate&quot;
+
+Score: 3/5 (60%), Grade B
+
+By subject:
+  Mathematics  2/2
+  Biology      1/1
+  Physics      0/1
+  English      0/1</pre></div></figure>
+<h2>How it works</h2>
+<ol>
+<li><strong><code>enum Subject</code></strong> lists the allowed subjects. A typo like <code>Subject.Physic</code> will not compile, so a question can never end up in a misspelt subject.</li>
+<li><strong><code>record Question</code></strong> holds each question's data. <code>["2^5", ...]</code> is a collection expression that creates the array.</li>
+<li><strong><code>record Result</code></strong> pairs a question with the student's choice, and its <code>Correct</code> property works out whether they were right.</li>
+<li><strong><code>Zip</code></strong> walks the questions and choices together, one pair at a time.</li>
+<li><strong>LINQ</strong> does the reporting: <code>Where</code> finds wrong answers, <code>Count</code> totals the right ones, <code>GroupBy</code> splits them by subject.</li>
+<li>The <strong>switch expression</strong> turns a percentage into a grade.</li>
+</ol>
+<h2>Make it your own</h2>
+<ol>
+<li>Add ten real questions from a past paper.</li>
+<li>Add a <code>Year</code> property to <code>Question</code> and print it with each correction.</li>
+<li>Make it interactive: use <code>Console.ReadLine()</code> to ask each question and <code>int.TryParse</code> to read the answer safely.</li>
+<li>Combine it with the previous lesson: serve the questions from your ASP.NET Core API.</li>
+</ol>
+<h2>You finished the C# course!</h2>
+<p>You can now write typed, compiled C# programs with classes, records, collections, LINQ and error handling, and you have seen how real .NET projects and web APIs are built. That is the foundation for back-end development, game development with Unity, and enterprise software.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="A record is the right fit for simple, unchanging data."><p class="q-text"><b>1.</b> Why is Question a record rather than a class?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Records are faster</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>It only holds data, and records give us printing and equality for free</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Classes cannot have properties</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="GroupBy collects items that share a key."><p class="q-text"><b>2.</b> Which LINQ method groups results by subject?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Where</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>GroupBy</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>OrderBy</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="web-api-with-aspnet.html">&lsaquo; Your First Web API with ASP.NET Core</a><a class="btn" href="../index.html">All courses &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

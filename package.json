@@ -1,0 +1,12 @@
+{
+  "name": "codeclass",
+  "private": true,
+  "description": "CodeClass: free JavaScript and TypeScript tutorials for students, by Seyi Musibau",
+  "scripts": {
+    "build": "python3 build.py",
+    "check": "python3 build.py --check"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

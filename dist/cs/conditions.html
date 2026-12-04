@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If, Else and Switch | C# and .NET Tutorial | CodeClass</title>
+<meta name="description" content="Make decisions with if and else, the conditional operator, and switch expressions.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/cs/conditions.html">
+<meta property="og:title" content="If, Else and Switch | C# and .NET Tutorial | CodeClass">
+<meta property="og:description" content="Make decisions with if and else, the conditional operator, and switch expressions.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="C# and .NET lessons"><p class="side-h">C# and .NET Tutorial</p><ol><li><a href="introduction.html" data-slug="cs/introduction">C# and .NET Introduction</a></li><li><a href="variables-and-types.html" data-slug="cs/variables-and-types">Variables and Types</a></li><li><a href="operators-and-strings.html" data-slug="cs/operators-and-strings">Operators and Strings</a></li><li><a href="conditions.html" data-slug="cs/conditions">If, Else and Switch</a></li><li><a href="loops.html" data-slug="cs/loops">Loops</a></li><li><a href="arrays-and-lists.html" data-slug="cs/arrays-and-lists">Arrays and Lists</a></li><li><a href="methods.html" data-slug="cs/methods">Methods</a></li><li><a href="classes-and-objects.html" data-slug="cs/classes-and-objects">Classes and Objects</a></li><li><a href="dictionaries-and-linq.html" data-slug="cs/dictionaries-and-linq">Dictionaries and LINQ</a></li><li><a href="exceptions-and-null.html" data-slug="cs/exceptions-and-null">Exceptions and Null Safety</a></li><li><a href="web-api-with-aspnet.html" data-slug="cs/web-api-with-aspnet">Your First Web API with ASP.NET Core</a></li><li><a href="project-exam-quiz.html" data-slug="cs/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="cs/conditions"><p class="crumb"><a href="index.html">C# and .NET</a> &rsaquo; Lesson 4 of 12</p><h1>If, Else and Switch</h1><p class="lede">Make decisions with if and else, the conditional operator, and switch expressions.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="operators-and-strings.html">&lsaquo; Operators and Strings</a><a class="btn" href="loops.html">Loops &rsaquo;</a></nav><h2><code>if</code>, <code>else if</code>, <code>else</code></h2>
+<p>The condition goes in brackets, and the code to run goes in braces.</p>
+<figure class="example" id="ex1"><div class="code-head"><span>C#</span><span class="run-note">Run it with <code>dotnet run</code></span></div><pre class="code"><code><span class="kt">int</span><span class="w"> </span><span class="n">score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span><span class="p">;</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">grade</span><span class="p">;</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">score</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">75</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">grade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;A&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">else</span><span class="w"> </span><span class="nf">if</span><span class="w"> </span><span class="p">(</span><span class="n">score</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">60</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">grade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;B&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">else</span><span class="w"> </span><span class="nf">if</span><span class="w"> </span><span class="p">(</span><span class="n">score</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">50</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">grade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;C&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">else</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">grade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;F&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;A score of {score} is grade {grade}&quot;</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>A score of 64 is grade B</pre></div></figure>
+<h2>Conditions must be <code>bool</code></h2>
+<p>In some languages any value can be a condition. C# only accepts <code>true</code> or <code>false</code>, which prevents a classic bug:</p>
+<figure class="example" id="ex2"><div class="code-head"><span>C#</span></div><pre class="code"><code><span class="kt">int</span><span class="w"> </span><span class="n">score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">50</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Exactly fifty&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><div class="output error"><div class="out-label">The C# compiler says</div><pre>Line 2: error CS0029: Cannot implicitly convert type &#x27;int&#x27; to &#x27;bool&#x27;</pre></div></figure>
+<p>The programmer meant <code>==</code>. C# refuses to compile it instead of quietly doing the wrong thing.</p>
+<h2>The conditional operator <code>? :</code></h2>
+<figure class="example" id="ex3"><div class="code-head"><span>C#</span><span class="run-note">Run it with <code>dotnet run</code></span></div><pre class="code"><code><span class="kt">decimal</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1500m</span><span class="p">;</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">2000m</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;Enough for data&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Top up first&quot;</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">message</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Top up first</pre></div></figure>
+<h2>Switch expressions</h2>
+<p>A <strong>switch expression</strong> picks a value based on patterns. It is one of modern C#'s neatest features.</p>
+<figure class="example" id="ex4"><div class="code-head"><span>C#</span><span class="run-note">Run it with <code>dotnet run</code></span></div><pre class="code"><code><span class="kt">string</span><span class="w"> </span><span class="n">day</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Saturday&quot;</span><span class="p">;</span>
+
+<span class="kt">string</span><span class="w"> </span><span class="n">plan</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">day</span><span class="w"> </span><span class="k">switch</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="s">&quot;Saturday&quot;</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="s">&quot;Sunday&quot;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">&quot;Weekend: time for a coding project!&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s">&quot;Friday&quot;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">&quot;Almost the weekend.&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">&quot;School day.&quot;</span><span class="p">,</span>
+<span class="p">};</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">plan</span><span class="p">);</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">82</span><span class="p">;</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">grade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">score</span><span class="w"> </span><span class="k">switch</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">75</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">&quot;A&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">60</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">&quot;B&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">50</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">&quot;C&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">&quot;F&quot;</span><span class="p">,</span>
+<span class="p">};</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">grade</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Weekend: time for a coding project!
+A</pre></div></figure>
+<h2>The classic <code>switch</code> statement</h2>
+<figure class="example" id="ex5"><div class="code-head"><span>C#</span><span class="run-note">Run it with <code>dotnet run</code></span></div><pre class="code"><code><span class="kt">int</span><span class="w"> </span><span class="n">month</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span><span class="p">;</span>
+<span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">month</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">12</span><span class="p">:</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Harmattan season&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">6</span><span class="p">:</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Rainy season&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">default</span><span class="p">:</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Some other month&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Harmattan season</pre></div></figure>
+<h2>Practice</h2>
+<p>Use a switch expression to turn a temperature into "Hot" (above 30), "Warm" (20 to 30) or "Cool" (below 20).</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="2" data-why="55 fails the first two checks and passes score &gt;= 50."><p class="q-text"><b>1.</b> In the grade example on this page, which grade does 55 get?</p><label class="opt"><input type="radio" name="q0" value="0"><span>A</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>B</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>C</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="The condition is false, so the value after the colon is used."><p class="q-text"><b>2.</b> What does <code>x &gt; 5 ? "big" : "small"</code> give when x is 3?</p><label class="opt"><input type="radio" name="q1" value="0"><span>"big"</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>"small"</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>An error</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="_ is the discard pattern, the catch-all case."><p class="q-text"><b>3.</b> In a switch expression, what does <code>_</code> match?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Nothing</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Anything not matched above</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Only null</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="operators-and-strings.html">&lsaquo; Operators and Strings</a><a class="btn" href="loops.html">Loops &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

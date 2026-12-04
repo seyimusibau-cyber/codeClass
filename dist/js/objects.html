@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objects | JavaScript Tutorial | CodeClass</title>
+<meta name="description" content="Group related values into objects, read and update properties, add methods, and loop over keys.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/js/objects.html">
+<meta property="og:title" content="Objects | JavaScript Tutorial | CodeClass">
+<meta property="og:description" content="Group related values into objects, read and update properties, add methods, and loop over keys.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="JavaScript lessons"><p class="side-h">JavaScript Tutorial</p><ol><li><a href="introduction.html" data-slug="js/introduction">JavaScript Introduction</a></li><li><a href="output-and-comments.html" data-slug="js/output-and-comments">Output and Comments</a></li><li><a href="variables.html" data-slug="js/variables">Variables</a></li><li><a href="data-types.html" data-slug="js/data-types">Data Types</a></li><li><a href="operators.html" data-slug="js/operators">Operators</a></li><li><a href="strings.html" data-slug="js/strings">Strings</a></li><li><a href="conditions.html" data-slug="js/conditions">If and Else</a></li><li><a href="loops.html" data-slug="js/loops">Loops</a></li><li><a href="functions.html" data-slug="js/functions">Functions</a></li><li><a href="arrays.html" data-slug="js/arrays">Arrays</a></li><li><a href="objects.html" data-slug="js/objects">Objects</a></li><li><a href="array-methods.html" data-slug="js/array-methods">Array Methods</a></li><li><a href="dom-and-events.html" data-slug="js/dom-and-events">The DOM and Events</a></li><li><a href="async-javascript.html" data-slug="js/async-javascript">Asynchronous JavaScript</a></li><li><a href="project-exam-quiz.html" data-slug="js/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="js/objects"><p class="crumb"><a href="index.html">JavaScript</a> &rsaquo; Lesson 11 of 15</p><h1>Objects</h1><p class="lede">Group related values into objects, read and update properties, add methods, and loop over keys.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="arrays.html">&lsaquo; Arrays</a><a class="btn" href="array-methods.html">Array Methods &rsaquo;</a></nav><p>Arrays are great for lists. But what about one student who has a name, an age, a class and some scores? For values that <strong>belong together</strong>, JavaScript uses <strong>objects</strong>.</p>
+<h2>Creating an object</h2>
+<p>An object is a set of <strong>key: value</strong> pairs inside curly braces.</p>
+<figure class="example" id="ex1" data-lang="js" data-code="&quot;const student = {\n  name: \&quot;Ifeoma\&quot;,\n  age: 15,\n  className: \&quot;SS2\&quot;,\n  isPrefect: true,\n};\n\nconsole.log(student);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">student</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Ifeoma&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">age</span><span class="o">:</span><span class="w"> </span><span class="mf">15</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">className</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;SS2&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">isPrefect</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">student</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>{ name: &#x27;Ifeoma&#x27;, age: 15, className: &#x27;SS2&#x27;, isPrefect: true }</pre></div></figure>
+<p>Each <code>key: value</code> pair is called a <strong>property</strong>. The keys are like labels on the boxes.</p>
+<h2>Reading properties</h2>
+<figure class="example" id="ex2" data-lang="js" data-code="&quot;const student = { name: \&quot;Ifeoma\&quot;, age: 15, className: \&quot;SS2\&quot; };\n\nconsole.log(student.name);       // dot notation\nconsole.log(student[\&quot;className\&quot;]); // bracket notation\nconsole.log(student.phone);       // a property that does not exist&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">student</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Ifeoma&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">age</span><span class="o">:</span><span class="w"> </span><span class="mf">15</span><span class="p">,</span><span class="w"> </span><span class="nx">className</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;SS2&quot;</span><span class="w"> </span><span class="p">};</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">student</span><span class="p">.</span><span class="nx">name</span><span class="p">);</span><span class="w">       </span><span class="c1">// dot notation</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">student</span><span class="p">[</span><span class="s2">&quot;className&quot;</span><span class="p">]);</span><span class="w"> </span><span class="c1">// bracket notation</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">student</span><span class="p">.</span><span class="nx">phone</span><span class="p">);</span><span class="w">       </span><span class="c1">// a property that does not exist</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Ifeoma
+SS2
+undefined</pre></div></figure>
+<p>Use <strong>dot notation</strong> most of the time. Bracket notation is useful when the key is stored in a variable:</p>
+<figure class="example" id="ex3" data-lang="js" data-code="&quot;const student = { name: \&quot;Ifeoma\&quot;, age: 15 };\nconst field = \&quot;age\&quot;;\nconsole.log(student[field]);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">student</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Ifeoma&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">age</span><span class="o">:</span><span class="w"> </span><span class="mf">15</span><span class="w"> </span><span class="p">};</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">field</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;age&quot;</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">student</span><span class="p">[</span><span class="nx">field</span><span class="p">]);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>15</pre></div></figure>
+<h2>Changing and adding properties</h2>
+<figure class="example" id="ex4" data-lang="js" data-code="&quot;const student = { name: \&quot;Ifeoma\&quot;, age: 15 };\n\nstudent.age = 16;            // change\nstudent.school = \&quot;Queen&#x27;s College\&quot;; // add a new one\ndelete student.name;         // remove one\n\nconsole.log(student);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">student</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Ifeoma&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">age</span><span class="o">:</span><span class="w"> </span><span class="mf">15</span><span class="w"> </span><span class="p">};</span>
+
+<span class="nx">student</span><span class="p">.</span><span class="nx">age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">16</span><span class="p">;</span><span class="w">            </span><span class="c1">// change</span>
+<span class="nx">student</span><span class="p">.</span><span class="nx">school</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Queen&#39;s College&quot;</span><span class="p">;</span><span class="w"> </span><span class="c1">// add a new one</span>
+<span class="ow">delete</span><span class="w"> </span><span class="nx">student</span><span class="p">.</span><span class="nx">name</span><span class="p">;</span><span class="w">         </span><span class="c1">// remove one</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">student</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>{ age: 16, school: &quot;Queen&#x27;s College&quot; }</pre></div></figure>
+<h2>Objects inside objects, and arrays inside objects</h2>
+<p>Real data is often nested. Read it by chaining dots and brackets.</p>
+<figure class="example" id="ex5" data-lang="js" data-code="&quot;const student = {\n  name: \&quot;Musa\&quot;,\n  scores: [78, 64, 85],\n  address: { city: \&quot;Kano\&quot;, state: \&quot;Kano\&quot; },\n};\n\nconsole.log(student.scores[0]);\nconsole.log(student.address.city);\nconsole.log(`${student.name} lives in ${student.address.city}.`);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">student</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Musa&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">scores</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">78</span><span class="p">,</span><span class="w"> </span><span class="mf">64</span><span class="p">,</span><span class="w"> </span><span class="mf">85</span><span class="p">],</span>
+<span class="w">  </span><span class="nx">address</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">city</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Kano&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Kano&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="p">};</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">student</span><span class="p">.</span><span class="nx">scores</span><span class="p">[</span><span class="mf">0</span><span class="p">]);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">student</span><span class="p">.</span><span class="nx">address</span><span class="p">.</span><span class="nx">city</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">student</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb"> lives in </span><span class="si">${</span><span class="nx">student</span><span class="p">.</span><span class="nx">address</span><span class="p">.</span><span class="nx">city</span><span class="si">}</span><span class="sb">.`</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>78
+Kano
+Musa lives in Kano.</pre></div></figure>
+<h2>Methods: functions inside objects</h2>
+<p>A property can hold a function. Then it is called a <strong>method</strong>. Inside a method, <code>this</code> refers to the object itself.</p>
+<figure class="example" id="ex6" data-lang="js" data-code="&quot;const account = {\n  owner: \&quot;Chioma\&quot;,\n  balance: 5000,\n  deposit(amount) {\n    this.balance += amount;\n    return this.balance;\n  },\n};\n\naccount.deposit(2500);\nconsole.log(`${account.owner} now has ${account.balance} naira.`);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">account</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">owner</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Chioma&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">balance</span><span class="o">:</span><span class="w"> </span><span class="mf">5000</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">deposit</span><span class="p">(</span><span class="nx">amount</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="nx">balance</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nx">amount</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">balance</span><span class="p">;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="p">};</span>
+
+<span class="nx">account</span><span class="p">.</span><span class="nx">deposit</span><span class="p">(</span><span class="mf">2500</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">account</span><span class="p">.</span><span class="nx">owner</span><span class="si">}</span><span class="sb"> now has </span><span class="si">${</span><span class="nx">account</span><span class="p">.</span><span class="nx">balance</span><span class="si">}</span><span class="sb"> naira.`</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Chioma now has 7500 naira.</pre></div></figure>
+<h2>Looping over an object</h2>
+<figure class="example" id="ex7" data-lang="js" data-code="&quot;const scores = { Maths: 78, English: 64, Physics: 85 };\n\nfor (const subject in scores) {\n  console.log(`${subject}: ${scores[subject]}`);\n}\n\nconsole.log(Object.keys(scores));\nconsole.log(Object.values(scores));&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex7" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">scores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Maths</span><span class="o">:</span><span class="w"> </span><span class="mf">78</span><span class="p">,</span><span class="w"> </span><span class="nx">English</span><span class="o">:</span><span class="w"> </span><span class="mf">64</span><span class="p">,</span><span class="w"> </span><span class="nx">Physics</span><span class="o">:</span><span class="w"> </span><span class="mf">85</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">subject</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nx">scores</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">subject</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="nx">scores</span><span class="p">[</span><span class="nx">subject</span><span class="p">]</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nb">Object</span><span class="p">.</span><span class="nx">keys</span><span class="p">(</span><span class="nx">scores</span><span class="p">));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nb">Object</span><span class="p">.</span><span class="nx">values</span><span class="p">(</span><span class="nx">scores</span><span class="p">));</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Maths: 78
+English: 64
+Physics: 85
+[ &#x27;Maths&#x27;, &#x27;English&#x27;, &#x27;Physics&#x27; ]
+[ 78, 64, 85 ]</pre></div></figure>
+<h2>Arrays of objects</h2>
+<p>This is how most real data looks: a list of things, where each thing is an object.</p>
+<figure class="example" id="ex8" data-lang="js" data-code="&quot;const classList = [\n  { name: \&quot;Ada\&quot;, score: 82 },\n  { name: \&quot;Bayo\&quot;, score: 57 },\n  { name: \&quot;Chika\&quot;, score: 91 },\n];\n\nfor (const s of classList) {\n  console.log(`${s.name}: ${s.score}`);\n}&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex8" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">classList</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Ada&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">score</span><span class="o">:</span><span class="w"> </span><span class="mf">82</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Bayo&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">score</span><span class="o">:</span><span class="w"> </span><span class="mf">57</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Chika&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">score</span><span class="o">:</span><span class="w"> </span><span class="mf">91</span><span class="w"> </span><span class="p">},</span>
+<span class="p">];</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">s</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">classList</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">s</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="nx">s</span><span class="p">.</span><span class="nx">score</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Ada: 82
+Bayo: 57
+Chika: 91</pre></div></figure>
+<p>In the next lesson you will learn powerful array methods that make working with lists like this much easier.</p>
+<h2>Practice</h2>
+<p>Create an object for your favourite phone with properties for brand, model, price and storage. Add a method <code>describe()</code> that returns a sentence about the phone, then print it.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Dot notation reads a property by its name."><p class="q-text"><b>1.</b> Given <code>const s = { name: "Ife", age: 15 }</code>, how do you read the name?</p><label class="opt"><input type="radio" name="q0" value="0"><span><code>s(name)</code></span></label><label class="opt"><input type="radio" name="q0" value="1"><span><code>s.name</code></span></label><label class="opt"><input type="radio" name="q0" value="2"><span><code>s[0]</code></span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="When a property&#x27;s value is a function, we call it a method."><p class="q-text"><b>2.</b> What is a method?</p><label class="opt"><input type="radio" name="q1" value="0"><span>A function stored as a property of an object</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>A type of loop</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>A variable that cannot change</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="Object.keys gives you an array of the property names."><p class="q-text"><b>3.</b> What does <code>Object.keys({ a: 1, b: 2 })</code> return?</p><label class="opt"><input type="radio" name="q2" value="0"><span>[1, 2]</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>["a", "b"]</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>2</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="arrays.html">&lsaquo; Arrays</a><a class="btn" href="array-methods.html">Array Methods &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

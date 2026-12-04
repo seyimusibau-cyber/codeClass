@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Types | JavaScript Tutorial | CodeClass</title>
+<meta name="description" content="Strings, numbers, booleans, undefined and null, and how to check a value&#x27;s type with typeof.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/js/data-types.html">
+<meta property="og:title" content="Data Types | JavaScript Tutorial | CodeClass">
+<meta property="og:description" content="Strings, numbers, booleans, undefined and null, and how to check a value&#x27;s type with typeof.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="JavaScript lessons"><p class="side-h">JavaScript Tutorial</p><ol><li><a href="introduction.html" data-slug="js/introduction">JavaScript Introduction</a></li><li><a href="output-and-comments.html" data-slug="js/output-and-comments">Output and Comments</a></li><li><a href="variables.html" data-slug="js/variables">Variables</a></li><li><a href="data-types.html" data-slug="js/data-types">Data Types</a></li><li><a href="operators.html" data-slug="js/operators">Operators</a></li><li><a href="strings.html" data-slug="js/strings">Strings</a></li><li><a href="conditions.html" data-slug="js/conditions">If and Else</a></li><li><a href="loops.html" data-slug="js/loops">Loops</a></li><li><a href="functions.html" data-slug="js/functions">Functions</a></li><li><a href="arrays.html" data-slug="js/arrays">Arrays</a></li><li><a href="objects.html" data-slug="js/objects">Objects</a></li><li><a href="array-methods.html" data-slug="js/array-methods">Array Methods</a></li><li><a href="dom-and-events.html" data-slug="js/dom-and-events">The DOM and Events</a></li><li><a href="async-javascript.html" data-slug="js/async-javascript">Asynchronous JavaScript</a></li><li><a href="project-exam-quiz.html" data-slug="js/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="js/data-types"><p class="crumb"><a href="index.html">JavaScript</a> &rsaquo; Lesson 4 of 15</p><h1>Data Types</h1><p class="lede">Strings, numbers, booleans, undefined and null, and how to check a value&#x27;s type with typeof.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="variables.html">&lsaquo; Variables</a><a class="btn" href="operators.html">Operators &rsaquo;</a></nav><p>Every value in JavaScript has a <strong>type</strong>. The type decides what you can do with the value: you can multiply numbers, but you cannot multiply names.</p>
+<h2>The main types</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Example</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>string</code></td>
+<td><code>"Hello"</code></td>
+<td>text</td>
+</tr>
+<tr>
+<td><code>number</code></td>
+<td><code>42</code>, <code>3.5</code></td>
+<td>any number, whole or decimal</td>
+</tr>
+<tr>
+<td><code>boolean</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td>yes/no answers</td>
+</tr>
+<tr>
+<td><code>undefined</code></td>
+<td><code>undefined</code></td>
+<td>no value assigned yet</td>
+</tr>
+<tr>
+<td><code>null</code></td>
+<td><code>null</code></td>
+<td>deliberately "nothing"</td>
+</tr>
+</tbody>
+</table>
+<p>Later you will meet two more important ones: <strong>arrays</strong> (lists) and <strong>objects</strong> (groups of related values).</p>
+<h2>Checking a type with <code>typeof</code></h2>
+<figure class="example" id="ex1" data-lang="js" data-code="&quot;console.log(typeof \&quot;Ngozi\&quot;);\nconsole.log(typeof 17);\nconsole.log(typeof 98.5);\nconsole.log(typeof true);\nconsole.log(typeof undefined);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="s2">&quot;Ngozi&quot;</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="mf">17</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="mf">98.5</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="kc">undefined</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>string
+number
+number
+boolean
+undefined</pre></div></figure>
+<h2>Strings</h2>
+<p>A string is text inside quote marks. You can use double quotes, single quotes or backticks.</p>
+<figure class="example" id="ex2" data-lang="js" data-code="&quot;const a = \&quot;double quotes\&quot;;\nconst b = &#x27;single quotes&#x27;;\nconst c = `backticks`;\nconsole.log(a, b, c);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;double quotes&quot;</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;single quotes&#39;</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`backticks`</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">,</span><span class="w"> </span><span class="nx">c</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>double quotes single quotes backticks</pre></div></figure>
+<h2>Numbers</h2>
+<p>JavaScript has just one number type for whole numbers and decimals.</p>
+<figure class="example" id="ex3" data-lang="js" data-code="&quot;const students = 35;\nconst averageScore = 67.4;\nconst temperature = -2;\nconsole.log(students, averageScore, temperature);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">students</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">35</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">averageScore</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">67.4</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">temperature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">2</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">students</span><span class="p">,</span><span class="w"> </span><span class="nx">averageScore</span><span class="p">,</span><span class="w"> </span><span class="nx">temperature</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>35 67.4 -2</pre></div></figure>
+<h2>Booleans</h2>
+<p>A boolean is either <code>true</code> or <code>false</code>. They answer yes/no questions, and you will use them constantly with <code>if</code> statements.</p>
+<figure class="example" id="ex4" data-lang="js" data-code="&quot;const hasPaidFees = true;\nconst isLate = false;\nconsole.log(\&quot;Paid fees?\&quot;, hasPaidFees);\nconsole.log(\&quot;Late?\&quot;, isLate);\nconsole.log(10 &gt; 5);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">hasPaidFees</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">isLate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Paid fees?&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">hasPaidFees</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Late?&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">isLate</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="mf">10</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">5</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Paid fees? true
+Late? false
+true</pre></div></figure>
+<p><code>10 &gt; 5</code> is a question ("is 10 greater than 5?") and the answer is a boolean.</p>
+<h2><code>undefined</code> and <code>null</code></h2>
+<figure class="example" id="ex5" data-lang="js" data-code="&quot;let nextExam;\nconsole.log(nextExam);\n\nlet winner = null; // no winner yet, on purpose\nconsole.log(winner);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">let</span><span class="w"> </span><span class="nx">nextExam</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">nextExam</span><span class="p">);</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="nx">winner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span><span class="w"> </span><span class="c1">// no winner yet, on purpose</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">winner</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>undefined
+null</pre></div></figure>
+<ul>
+<li><code>undefined</code> means <em>no value has been given yet</em>. JavaScript sets it automatically.</li>
+<li><code>null</code> means <em>empty on purpose</em>. You set it yourself.</li>
+</ul>
+<h2>Watch out: "42" is not 42</h2>
+<p>A number in quote marks is a <strong>string</strong>, and that changes how <code>+</code> behaves.</p>
+<figure class="example" id="ex6" data-lang="js" data-code="&quot;console.log(42 + 8);\nconsole.log(\&quot;42\&quot; + 8);\nconsole.log(typeof \&quot;42\&quot;);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="mf">42</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">8</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;42&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">8</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="s2">&quot;42&quot;</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>50
+428
+string</pre></div></figure>
+<p>With two numbers, <code>+</code> adds. With a string, <code>+</code> <strong>joins</strong> the values together, so <code>"42" + 8</code> becomes <code>"428"</code>. This is one of the most common beginner bugs, and it is exactly the kind of mistake TypeScript catches for you (you will see that in the TypeScript course).</p>
+<p>To turn a string into a number, use <code>Number()</code>:</p>
+<figure class="example" id="ex7" data-lang="js" data-code="&quot;const typed = \&quot;42\&quot;;\nconsole.log(Number(typed) + 8);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex7" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">typed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;42&quot;</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nb">Number</span><span class="p">(</span><span class="nx">typed</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">8</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>50</pre></div></figure>
+<h2>Practice</h2>
+<p>Create one variable of each type: a string, a number, a boolean, one left <code>undefined</code> and one set to <code>null</code>. Print each with <code>typeof</code>.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Anything inside quote marks is a string, even if it looks like a number."><p class="q-text"><b>1.</b> What is the type of <code>"42"</code>?</p><label class="opt"><input type="radio" name="q0" value="0"><span>number</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>string</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>boolean</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="true and false are booleans."><p class="q-text"><b>2.</b> What does <code>typeof true</code> give?</p><label class="opt"><input type="radio" name="q1" value="0"><span>"string"</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>"boolean"</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>"true"</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="JavaScript uses undefined for &quot;no value has been assigned yet&quot;."><p class="q-text"><b>3.</b> A variable that has been created but not given a value is...</p><label class="opt"><input type="radio" name="q2" value="0"><span>null</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>0</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>undefined</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="variables.html">&lsaquo; Variables</a><a class="btn" href="operators.html">Operators &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

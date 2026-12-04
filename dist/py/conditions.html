@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If, Elif and Else | Python Tutorial | CodeClass</title>
+<meta name="description" content="Make decisions with if, elif and else, combine conditions, and use match for many options.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/py/conditions.html">
+<meta property="og:title" content="If, Elif and Else | Python Tutorial | CodeClass">
+<meta property="og:description" content="Make decisions with if, elif and else, combine conditions, and use match for many options.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Python lessons"><p class="side-h">Python Tutorial</p><ol><li><a href="introduction.html" data-slug="py/introduction">Python Introduction</a></li><li><a href="variables-and-types.html" data-slug="py/variables-and-types">Variables and Data Types</a></li><li><a href="numbers-and-operators.html" data-slug="py/numbers-and-operators">Numbers and Operators</a></li><li><a href="strings.html" data-slug="py/strings">Strings</a></li><li><a href="conditions.html" data-slug="py/conditions">If, Elif and Else</a></li><li><a href="loops.html" data-slug="py/loops">Loops</a></li><li><a href="lists-and-tuples.html" data-slug="py/lists-and-tuples">Lists and Tuples</a></li><li><a href="dictionaries.html" data-slug="py/dictionaries">Dictionaries and Sets</a></li><li><a href="functions.html" data-slug="py/functions">Functions</a></li><li><a href="errors-and-exceptions.html" data-slug="py/errors-and-exceptions">Errors and Exceptions</a></li><li><a href="modules-and-files.html" data-slug="py/modules-and-files">Modules and Files</a></li><li><a href="project-exam-quiz.html" data-slug="py/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="py/conditions"><p class="crumb"><a href="index.html">Python</a> &rsaquo; Lesson 5 of 12</p><h1>If, Elif and Else</h1><p class="lede">Make decisions with if, elif and else, combine conditions, and use match for many options.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="strings.html">&lsaquo; Strings</a><a class="btn" href="loops.html">Loops &rsaquo;</a></nav><h2>The <code>if</code> statement</h2>
+<figure class="example" id="ex1" data-lang="py" data-code="&quot;score = 72\n\nif score &gt;= 50:\n    print(\&quot;You passed!\&quot;)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">score</span> <span class="o">=</span> <span class="mi">72</span>
+
+<span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">50</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;You passed!&quot;</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>You passed!</pre></div></figure>
+<p>The line ends with a <strong>colon</strong>, and the code that belongs to the <code>if</code> is <strong>indented</strong>.</p>
+<h2><code>else</code> and <code>elif</code></h2>
+<p><code>elif</code> is short for "else if". Python checks each condition from the top and runs the <strong>first</strong> one that is true.</p>
+<figure class="example" id="ex2" data-lang="py" data-code="&quot;score = 64\n\nif score &gt;= 75:\n    grade = \&quot;A\&quot;\nelif score &gt;= 60:\n    grade = \&quot;B\&quot;\nelif score &gt;= 50:\n    grade = \&quot;C\&quot;\nelse:\n    grade = \&quot;F\&quot;\n\nprint(f\&quot;A score of {score} is grade {grade}\&quot;)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">score</span> <span class="o">=</span> <span class="mi">64</span>
+
+<span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">75</span><span class="p">:</span>
+    <span class="n">grade</span> <span class="o">=</span> <span class="s2">&quot;A&quot;</span>
+<span class="k">elif</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">:</span>
+    <span class="n">grade</span> <span class="o">=</span> <span class="s2">&quot;B&quot;</span>
+<span class="k">elif</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">50</span><span class="p">:</span>
+    <span class="n">grade</span> <span class="o">=</span> <span class="s2">&quot;C&quot;</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">grade</span> <span class="o">=</span> <span class="s2">&quot;F&quot;</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;A score of </span><span class="si">{</span><span class="n">score</span><span class="si">}</span><span class="s2"> is grade </span><span class="si">{</span><span class="n">grade</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>A score of 64 is grade B</pre></div></figure>
+<p class="callout watch"><strong>Watch out:</strong> Order matters. If you checked <code>score &gt;= 50</code> first, a score of 90 would get a C.</p>
+<h2>Combining conditions</h2>
+<figure class="example" id="ex3" data-lang="py" data-code="&quot;age = 17\nhas_consent = True\n\nif age &gt;= 18 or has_consent:\n    print(\&quot;You can join the coding club.\&quot;)\nelse:\n    print(\&quot;Please bring a consent form.\&quot;)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">age</span> <span class="o">=</span> <span class="mi">17</span>
+<span class="n">has_consent</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="k">if</span> <span class="n">age</span> <span class="o">&gt;=</span> <span class="mi">18</span> <span class="ow">or</span> <span class="n">has_consent</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;You can join the coding club.&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Please bring a consent form.&quot;</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>You can join the coding club.</pre></div></figure>
+<h2>One-line if: the conditional expression</h2>
+<figure class="example" id="ex4" data-lang="py" data-code="&quot;balance = 1500\nmessage = \&quot;Enough for data\&quot; if balance &gt;= 2000 else \&quot;Top up first\&quot;\nprint(message)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">balance</span> <span class="o">=</span> <span class="mi">1500</span>
+<span class="n">message</span> <span class="o">=</span> <span class="s2">&quot;Enough for data&quot;</span> <span class="k">if</span> <span class="n">balance</span> <span class="o">&gt;=</span> <span class="mi">2000</span> <span class="k">else</span> <span class="s2">&quot;Top up first&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Top up first</pre></div></figure>
+<h2>Truthy and falsy values</h2>
+<p><code>if</code> works with any value. These count as <strong>False</strong>: <code>False</code>, <code>0</code>, <code>""</code> (empty string), <code>[]</code> (empty list), <code>None</code>. Everything else counts as True.</p>
+<figure class="example" id="ex5" data-lang="py" data-code="&quot;username = \&quot;\&quot;\n\nif username:\n    print(f\&quot;Welcome, {username}\&quot;)\nelse:\n    print(\&quot;Please enter a username.\&quot;)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">username</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+
+<span class="k">if</span> <span class="n">username</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Welcome, </span><span class="si">{</span><span class="n">username</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Please enter a username.&quot;</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Please enter a username.</pre></div></figure>
+<h2><code>match</code>: comparing one value to many options</h2>
+<p>Python 3.10 added <code>match</code>, a tidy way to compare one value against a list of options:</p>
+<figure class="example" id="ex6" data-lang="py" data-code="&quot;day = \&quot;Saturday\&quot;\n\nmatch day:\n    case \&quot;Saturday\&quot; | \&quot;Sunday\&quot;:\n        print(\&quot;Weekend: time for a coding project!\&quot;)\n    case \&quot;Friday\&quot;:\n        print(\&quot;Almost the weekend.\&quot;)\n    case _:\n        print(\&quot;School day.\&quot;)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">day</span> <span class="o">=</span> <span class="s2">&quot;Saturday&quot;</span>
+
+<span class="k">match</span> <span class="n">day</span><span class="p">:</span>
+    <span class="k">case</span> <span class="s2">&quot;Saturday&quot;</span> <span class="o">|</span> <span class="s2">&quot;Sunday&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Weekend: time for a coding project!&quot;</span><span class="p">)</span>
+    <span class="k">case</span> <span class="s2">&quot;Friday&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Almost the weekend.&quot;</span><span class="p">)</span>
+    <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;School day.&quot;</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Weekend: time for a coding project!</pre></div></figure>
+<p><code>|</code> means "or", and <code>case _</code> catches everything else.</p>
+<h2>Practice</h2>
+<p>Write a program that stores a temperature and prints "Hot" above 30, "Warm" from 20 to 30, and "Cool" below 20. Change the temperature to test every branch.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="55 is not &gt;= 70, but it is &gt;= 50, so the elif branch runs."><p class="q-text"><b>1.</b> In the grade example on this page, which grade does a score of 55 get?</p><label class="opt"><input type="radio" name="q0" value="0"><span>A</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>C</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>F</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="The line ends with a colon, and the block below it is indented."><p class="q-text"><b>2.</b> What ends the condition line of an if statement in Python?</p><label class="opt"><input type="radio" name="q1" value="0"><span>A semicolon</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>A colon</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Curly braces</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="0, empty strings, empty lists and None all count as False."><p class="q-text"><b>3.</b> Which value counts as False in an if?</p><label class="opt"><input type="radio" name="q2" value="0"><span>"hello"</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>[1, 2]</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>0</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="strings.html">&lsaquo; Strings</a><a class="btn" href="loops.html">Loops &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

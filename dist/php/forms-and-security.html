@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forms, Input and Security | PHP Tutorial | CodeClass</title>
+<meta name="description" content="Read form data with $_GET and $_POST, validate it, and protect pages from XSS and SQL injection.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/php/forms-and-security.html">
+<meta property="og:title" content="Forms, Input and Security | PHP Tutorial | CodeClass">
+<meta property="og:description" content="Read form data with $_GET and $_POST, validate it, and protect pages from XSS and SQL injection.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="PHP lessons"><p class="side-h">PHP Tutorial</p><ol><li><a href="introduction.html" data-slug="php/introduction">PHP Introduction</a></li><li><a href="variables-and-types.html" data-slug="php/variables-and-types">Variables and Data Types</a></li><li><a href="operators-and-strings.html" data-slug="php/operators-and-strings">Operators and Strings</a></li><li><a href="conditions.html" data-slug="php/conditions">If, Else and Match</a></li><li><a href="loops.html" data-slug="php/loops">Loops</a></li><li><a href="arrays.html" data-slug="php/arrays">Arrays</a></li><li><a href="functions.html" data-slug="php/functions">Functions</a></li><li><a href="classes-and-objects.html" data-slug="php/classes-and-objects">Classes and Objects</a></li><li><a href="forms-and-security.html" data-slug="php/forms-and-security">Forms, Input and Security</a></li><li><a href="errors-and-json.html" data-slug="php/errors-and-json">Errors, Exceptions and JSON</a></li><li><a href="project-exam-quiz.html" data-slug="php/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="php/forms-and-security"><p class="crumb"><a href="index.html">PHP</a> &rsaquo; Lesson 9 of 11</p><h1>Forms, Input and Security</h1><p class="lede">Read form data with $_GET and $_POST, validate it, and protect pages from XSS and SQL injection.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="classes-and-objects.html">&lsaquo; Classes and Objects</a><a class="btn" href="errors-and-json.html">Errors, Exceptions and JSON &rsaquo;</a></nav><p>Websites take input from users: sign-up forms, search boxes, comments. Handling that input safely is the most important skill a PHP developer has.</p>
+<h2>A form and the page that receives it</h2>
+<figure class="example" id="ex1"><div class="code-head"><span>PHP</span></div><pre class="code"><code><span class="x">&lt;!-- form.html --&gt;</span>
+<span class="x">&lt;form action=&quot;register.php&quot; method=&quot;post&quot;&gt;</span>
+<span class="x">  &lt;input name=&quot;name&quot; placeholder=&quot;Your name&quot;&gt;</span>
+<span class="x">  &lt;input name=&quot;email&quot; type=&quot;email&quot; placeholder=&quot;Email&quot;&gt;</span>
+<span class="x">  &lt;button&gt;Register&lt;/button&gt;</span>
+<span class="x">&lt;/form&gt;</span>
+</code></pre></figure>
+<figure class="example" id="ex2"><div class="code-head"><span>PHP</span></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="c1">// register.php</span>
+<span class="nv">$name</span> <span class="o">=</span> <span class="nb">trim</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span> <span class="o">??</span> <span class="s2">&quot;&quot;</span><span class="p">);</span>
+<span class="nv">$email</span> <span class="o">=</span> <span class="nb">trim</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s2">&quot;email&quot;</span><span class="p">]</span> <span class="o">??</span> <span class="s2">&quot;&quot;</span><span class="p">);</span>
+</code></pre></figure>
+<p><code>$_POST</code> holds fields from a <code>method="post"</code> form; <code>$_GET</code> holds values from the address bar, like <code>search.php?q=physics</code>.</p>
+<h2>Validating input</h2>
+<p>Never trust input. Check every field:</p>
+<figure class="example" id="ex3" data-lang="php" data-code="&quot;&lt;?php\nfunction validate(array $input): array\n{\n    $errors = [];\n    $name = trim($input[\&quot;name\&quot;] ?? \&quot;\&quot;);\n    $email = trim($input[\&quot;email\&quot;] ?? \&quot;\&quot;);\n    $age = filter_var($input[\&quot;age\&quot;] ?? \&quot;\&quot;, FILTER_VALIDATE_INT, [\&quot;options\&quot; =&gt; [\&quot;min_range\&quot; =&gt; 10, \&quot;max_range\&quot; =&gt; 100]]);\n\n    if ($name === \&quot;\&quot;) $errors[] = \&quot;Name is required\&quot;;\n    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = \&quot;Email is not valid\&quot;;\n    if ($age === false) $errors[] = \&quot;Age must be a whole number from 10 to 100\&quot;;\n    return $errors;\n}\n\n// pretend these arrays came from $_POST\nprint_r(validate([\&quot;name\&quot; =&gt; \&quot;Ada\&quot;, \&quot;email\&quot; =&gt; \&quot;ada@example.com\&quot;, \&quot;age\&quot; =&gt; \&quot;16\&quot;]));\nprint_r(validate([\&quot;name\&quot; =&gt; \&quot; \&quot;, \&quot;email\&quot; =&gt; \&quot;ada@\&quot;, \&quot;age\&quot; =&gt; \&quot;sixteen\&quot;]));&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="k">function</span> <span class="nf">validate</span><span class="p">(</span><span class="k">array</span> <span class="nv">$input</span><span class="p">)</span><span class="o">:</span> <span class="k">array</span>
+<span class="p">{</span>
+    <span class="nv">$errors</span> <span class="o">=</span> <span class="p">[];</span>
+    <span class="nv">$name</span> <span class="o">=</span> <span class="nb">trim</span><span class="p">(</span><span class="nv">$input</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span> <span class="o">??</span> <span class="s2">&quot;&quot;</span><span class="p">);</span>
+    <span class="nv">$email</span> <span class="o">=</span> <span class="nb">trim</span><span class="p">(</span><span class="nv">$input</span><span class="p">[</span><span class="s2">&quot;email&quot;</span><span class="p">]</span> <span class="o">??</span> <span class="s2">&quot;&quot;</span><span class="p">);</span>
+    <span class="nv">$age</span> <span class="o">=</span> <span class="nb">filter_var</span><span class="p">(</span><span class="nv">$input</span><span class="p">[</span><span class="s2">&quot;age&quot;</span><span class="p">]</span> <span class="o">??</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nx">FILTER_VALIDATE_INT</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;options&quot;</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s2">&quot;min_range&quot;</span> <span class="o">=&gt;</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">&quot;max_range&quot;</span> <span class="o">=&gt;</span> <span class="mi">100</span><span class="p">]]);</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$name</span> <span class="o">===</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="nv">$errors</span><span class="p">[]</span> <span class="o">=</span> <span class="s2">&quot;Name is required&quot;</span><span class="p">;</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nb">filter_var</span><span class="p">(</span><span class="nv">$email</span><span class="p">,</span> <span class="nx">FILTER_VALIDATE_EMAIL</span><span class="p">))</span> <span class="nv">$errors</span><span class="p">[]</span> <span class="o">=</span> <span class="s2">&quot;Email is not valid&quot;</span><span class="p">;</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$age</span> <span class="o">===</span> <span class="k">false</span><span class="p">)</span> <span class="nv">$errors</span><span class="p">[]</span> <span class="o">=</span> <span class="s2">&quot;Age must be a whole number from 10 to 100&quot;</span><span class="p">;</span>
+    <span class="k">return</span> <span class="nv">$errors</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// pretend these arrays came from $_POST</span>
+<span class="nb">print_r</span><span class="p">(</span><span class="nx">validate</span><span class="p">([</span><span class="s2">&quot;name&quot;</span> <span class="o">=&gt;</span> <span class="s2">&quot;Ada&quot;</span><span class="p">,</span> <span class="s2">&quot;email&quot;</span> <span class="o">=&gt;</span> <span class="s2">&quot;ada@example.com&quot;</span><span class="p">,</span> <span class="s2">&quot;age&quot;</span> <span class="o">=&gt;</span> <span class="s2">&quot;16&quot;</span><span class="p">]));</span>
+<span class="nb">print_r</span><span class="p">(</span><span class="nx">validate</span><span class="p">([</span><span class="s2">&quot;name&quot;</span> <span class="o">=&gt;</span> <span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="s2">&quot;email&quot;</span> <span class="o">=&gt;</span> <span class="s2">&quot;ada@&quot;</span><span class="p">,</span> <span class="s2">&quot;age&quot;</span> <span class="o">=&gt;</span> <span class="s2">&quot;sixteen&quot;</span><span class="p">]));</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Array
+(
+)
+Array
+(
+    [0] =&gt; Name is required
+    [1] =&gt; Email is not valid
+    [2] =&gt; Age must be a whole number from 10 to 100
+)</pre></div></figure>
+<h2>Danger 1: Cross-site scripting (XSS)</h2>
+<p>If you print user input straight into a page, an attacker can type HTML or JavaScript and it will run in other visitors' browsers:</p>
+<figure class="example" id="ex4" data-lang="php" data-code="&quot;&lt;?php\n$comment = &#x27;&lt;script&gt;steal(document.cookie)&lt;/script&gt;Nice post!&#x27;;\n\necho \&quot;Unsafe: \&quot;, $comment, \&quot;\\n\&quot;;\necho \&quot;Safe:   \&quot;, htmlspecialchars($comment), \&quot;\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$comment</span> <span class="o">=</span> <span class="s1">&#39;&lt;script&gt;steal(document.cookie)&lt;/script&gt;Nice post!&#39;</span><span class="p">;</span>
+
+<span class="k">echo</span> <span class="s2">&quot;Unsafe: &quot;</span><span class="p">,</span> <span class="nv">$comment</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="s2">&quot;Safe:   &quot;</span><span class="p">,</span> <span class="nb">htmlspecialchars</span><span class="p">(</span><span class="nv">$comment</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Unsafe: &lt;script&gt;steal(document.cookie)&lt;/script&gt;Nice post!
+Safe:   &amp;lt;script&amp;gt;steal(document.cookie)&amp;lt;/script&amp;gt;Nice post!</pre></div></figure>
+<p>The safe version turns <code>&lt;</code> into <code>&amp;lt;</code>, so the browser shows the text instead of running it.</p>
+<p class="callout remember"><strong>Remember:</strong> Every time you echo something that came from a user, wrap it in <code>htmlspecialchars()</code>. Frameworks like Laravel do this for you automatically in their templates.</p>
+<h2>Danger 2: SQL injection</h2>
+<p>Building a SQL query by joining strings lets attackers rewrite your query:</p>
+<figure class="example" id="ex5" data-lang="php" data-code="&quot;&lt;?php\n$typed = \&quot;&#x27; OR &#x27;1&#x27;=&#x27;1\&quot;;\n$sql = \&quot;SELECT * FROM users WHERE email = &#x27;$typed&#x27;\&quot;;\necho $sql, \&quot;\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$typed</span> <span class="o">=</span> <span class="s2">&quot;&#39; OR &#39;1&#39;=&#39;1&quot;</span><span class="p">;</span>
+<span class="nv">$sql</span> <span class="o">=</span> <span class="s2">&quot;SELECT * FROM users WHERE email = &#39;</span><span class="si">$typed</span><span class="s2">&#39;&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nv">$sql</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>SELECT * FROM users WHERE email = &#x27;&#x27; OR &#x27;1&#x27;=&#x27;1&#x27;</pre></div></figure>
+<p>That query now matches <strong>every user</strong>. The fix is a <strong>prepared statement</strong>, where the data travels separately from the SQL:</p>
+<figure class="example" id="ex6"><div class="code-head"><span>PHP</span></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$pdo</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">PDO</span><span class="p">(</span><span class="s2">&quot;mysql:host=localhost;dbname=school&quot;</span><span class="p">,</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;password&quot;</span><span class="p">);</span>
+
+<span class="nv">$stmt</span> <span class="o">=</span> <span class="nv">$pdo</span><span class="o">-&gt;</span><span class="na">prepare</span><span class="p">(</span><span class="s2">&quot;SELECT * FROM users WHERE email = ?&quot;</span><span class="p">);</span>
+<span class="nv">$stmt</span><span class="o">-&gt;</span><span class="na">execute</span><span class="p">([</span><span class="nv">$email</span><span class="p">]);</span>          <span class="c1">// the email can never change the query</span>
+<span class="nv">$user</span> <span class="o">=</span> <span class="nv">$stmt</span><span class="o">-&gt;</span><span class="na">fetch</span><span class="p">();</span>
+</code></pre></figure>
+<h2>Passwords</h2>
+<p>Never store passwords as plain text. PHP has the right tools built in:</p>
+<figure class="example" id="ex7" data-lang="php" data-code="&quot;&lt;?php\n$hash = password_hash(\&quot;my-secret-pass\&quot;, PASSWORD_DEFAULT);\necho strlen($hash) &gt; 50 ? \&quot;Stored a hash, not the password\\n\&quot; : \&quot;\&quot;;\nvar_dump(password_verify(\&quot;my-secret-pass\&quot;, $hash));\nvar_dump(password_verify(\&quot;wrong-guess\&quot;, $hash));&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex7" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$hash</span> <span class="o">=</span> <span class="nb">password_hash</span><span class="p">(</span><span class="s2">&quot;my-secret-pass&quot;</span><span class="p">,</span> <span class="nx">PASSWORD_DEFAULT</span><span class="p">);</span>
+<span class="k">echo</span> <span class="nb">strlen</span><span class="p">(</span><span class="nv">$hash</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">50</span> <span class="o">?</span> <span class="s2">&quot;Stored a hash, not the password</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">:</span> <span class="s2">&quot;&quot;</span><span class="p">;</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nb">password_verify</span><span class="p">(</span><span class="s2">&quot;my-secret-pass&quot;</span><span class="p">,</span> <span class="nv">$hash</span><span class="p">));</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nb">password_verify</span><span class="p">(</span><span class="s2">&quot;wrong-guess&quot;</span><span class="p">,</span> <span class="nv">$hash</span><span class="p">));</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Stored a hash, not the password
+bool(true)
+bool(false)</pre></div></figure>
+<h2>Practice</h2>
+<p>Write a <code>validateScore(array $input)</code> function that checks <code>$input["score"]</code> is a whole number from 0 to 100 and returns a list of error messages.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="POST form fields arrive in the $_POST array."><p class="q-text"><b>1.</b> Where does data from a form sent with method="post" appear?</p><label class="opt"><input type="radio" name="q0" value="0"><span>$_GET</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>$_POST</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>$_FORM</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="It turns &lt; and &gt; into harmless text so injected scripts cannot run."><p class="q-text"><b>2.</b> Why use htmlspecialchars() when showing user input?</p><label class="opt"><input type="radio" name="q1" value="0"><span>To make text bold</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>To stop the input being run as HTML or JavaScript (XSS)</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>To save it to a database</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="Prepared statements keep data separate from the SQL, which prevents SQL injection."><p class="q-text"><b>3.</b> What is the safe way to put user input in a SQL query?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Join it into the SQL string</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Use a prepared statement with placeholders</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Remove the quotes first</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="classes-and-objects.html">&lsaquo; Classes and Objects</a><a class="btn" href="errors-and-json.html">Errors, Exceptions and JSON &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

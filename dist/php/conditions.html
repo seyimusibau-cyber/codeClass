@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If, Else and Match | PHP Tutorial | CodeClass</title>
+<meta name="description" content="Make decisions with if, elseif and else, the ternary and null coalescing operators, and match.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/php/conditions.html">
+<meta property="og:title" content="If, Else and Match | PHP Tutorial | CodeClass">
+<meta property="og:description" content="Make decisions with if, elseif and else, the ternary and null coalescing operators, and match.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="PHP lessons"><p class="side-h">PHP Tutorial</p><ol><li><a href="introduction.html" data-slug="php/introduction">PHP Introduction</a></li><li><a href="variables-and-types.html" data-slug="php/variables-and-types">Variables and Data Types</a></li><li><a href="operators-and-strings.html" data-slug="php/operators-and-strings">Operators and Strings</a></li><li><a href="conditions.html" data-slug="php/conditions">If, Else and Match</a></li><li><a href="loops.html" data-slug="php/loops">Loops</a></li><li><a href="arrays.html" data-slug="php/arrays">Arrays</a></li><li><a href="functions.html" data-slug="php/functions">Functions</a></li><li><a href="classes-and-objects.html" data-slug="php/classes-and-objects">Classes and Objects</a></li><li><a href="forms-and-security.html" data-slug="php/forms-and-security">Forms, Input and Security</a></li><li><a href="errors-and-json.html" data-slug="php/errors-and-json">Errors, Exceptions and JSON</a></li><li><a href="project-exam-quiz.html" data-slug="php/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="php/conditions"><p class="crumb"><a href="index.html">PHP</a> &rsaquo; Lesson 4 of 11</p><h1>If, Else and Match</h1><p class="lede">Make decisions with if, elseif and else, the ternary and null coalescing operators, and match.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="operators-and-strings.html">&lsaquo; Operators and Strings</a><a class="btn" href="loops.html">Loops &rsaquo;</a></nav><h2><code>if</code>, <code>elseif</code>, <code>else</code></h2>
+<figure class="example" id="ex1" data-lang="php" data-code="&quot;&lt;?php\n$score = 64;\n\nif ($score &gt;= 75) {\n    $grade = \&quot;A\&quot;;\n} elseif ($score &gt;= 60) {\n    $grade = \&quot;B\&quot;;\n} elseif ($score &gt;= 50) {\n    $grade = \&quot;C\&quot;;\n} else {\n    $grade = \&quot;F\&quot;;\n}\n\necho \&quot;A score of $score is grade $grade\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$score</span> <span class="o">=</span> <span class="mi">64</span><span class="p">;</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$score</span> <span class="o">&gt;=</span> <span class="mi">75</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$grade</span> <span class="o">=</span> <span class="s2">&quot;A&quot;</span><span class="p">;</span>
+<span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span><span class="nv">$score</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$grade</span> <span class="o">=</span> <span class="s2">&quot;B&quot;</span><span class="p">;</span>
+<span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span><span class="nv">$score</span> <span class="o">&gt;=</span> <span class="mi">50</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$grade</span> <span class="o">=</span> <span class="s2">&quot;C&quot;</span><span class="p">;</span>
+<span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+    <span class="nv">$grade</span> <span class="o">=</span> <span class="s2">&quot;F&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">echo</span> <span class="s2">&quot;A score of </span><span class="si">$score</span><span class="s2"> is grade </span><span class="si">$grade</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>A score of 64 is grade B</pre></div></figure>
+<h2>The ternary operator</h2>
+<figure class="example" id="ex2" data-lang="php" data-code="&quot;&lt;?php\n$balance = 1500;\necho $balance &gt;= 2000 ? \&quot;Enough for data\\n\&quot; : \&quot;Top up first\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$balance</span> <span class="o">=</span> <span class="mi">1500</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nv">$balance</span> <span class="o">&gt;=</span> <span class="mi">2000</span> <span class="o">?</span> <span class="s2">&quot;Enough for data</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">:</span> <span class="s2">&quot;Top up first</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Top up first</pre></div></figure>
+<h2>The null coalescing operator <code>??</code></h2>
+<p>On websites, values often come from forms that may be missing. <code>??</code> gives a default:</p>
+<figure class="example" id="ex3" data-lang="php" data-code="&quot;&lt;?php\n$form = [\&quot;name\&quot; =&gt; \&quot;Tolu\&quot;];              // pretend this came from a form\n\n$name = $form[\&quot;name\&quot;] ?? \&quot;Guest\&quot;;\n$city = $form[\&quot;city\&quot;] ?? \&quot;not given\&quot;;\necho \&quot;Name: $name, city: $city\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$form</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;name&quot;</span> <span class="o">=&gt;</span> <span class="s2">&quot;Tolu&quot;</span><span class="p">];</span>              <span class="c1">// pretend this came from a form</span>
+
+<span class="nv">$name</span> <span class="o">=</span> <span class="nv">$form</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span> <span class="o">??</span> <span class="s2">&quot;Guest&quot;</span><span class="p">;</span>
+<span class="nv">$city</span> <span class="o">=</span> <span class="nv">$form</span><span class="p">[</span><span class="s2">&quot;city&quot;</span><span class="p">]</span> <span class="o">??</span> <span class="s2">&quot;not given&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="s2">&quot;Name: </span><span class="si">$name</span><span class="s2">, city: </span><span class="si">$city</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Name: Tolu, city: not given</pre></div></figure>
+<h2><code>match</code></h2>
+<p><code>match</code> (PHP 8) returns a value based on strict comparisons. It is tidier and safer than the old <code>switch</code>.</p>
+<figure class="example" id="ex4" data-lang="php" data-code="&quot;&lt;?php\n$day = \&quot;Saturday\&quot;;\n\necho match ($day) {\n    \&quot;Saturday\&quot;, \&quot;Sunday\&quot; =&gt; \&quot;Weekend: time for a coding project!\&quot;,\n    \&quot;Friday\&quot; =&gt; \&quot;Almost the weekend.\&quot;,\n    default =&gt; \&quot;School day.\&quot;,\n}, \&quot;\\n\&quot;;\n\n$score = 82;\n$grade = match (true) {\n    $score &gt;= 75 =&gt; \&quot;A\&quot;,\n    $score &gt;= 60 =&gt; \&quot;B\&quot;,\n    $score &gt;= 50 =&gt; \&quot;C\&quot;,\n    default =&gt; \&quot;F\&quot;,\n};\necho \&quot;Grade $grade\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$day</span> <span class="o">=</span> <span class="s2">&quot;Saturday&quot;</span><span class="p">;</span>
+
+<span class="k">echo</span> <span class="k">match</span> <span class="p">(</span><span class="nv">$day</span><span class="p">)</span> <span class="p">{</span>
+    <span class="s2">&quot;Saturday&quot;</span><span class="p">,</span> <span class="s2">&quot;Sunday&quot;</span> <span class="o">=&gt;</span> <span class="s2">&quot;Weekend: time for a coding project!&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;Friday&quot;</span> <span class="o">=&gt;</span> <span class="s2">&quot;Almost the weekend.&quot;</span><span class="p">,</span>
+    <span class="k">default</span> <span class="o">=&gt;</span> <span class="s2">&quot;School day.&quot;</span><span class="p">,</span>
+<span class="p">},</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+
+<span class="nv">$score</span> <span class="o">=</span> <span class="mi">82</span><span class="p">;</span>
+<span class="nv">$grade</span> <span class="o">=</span> <span class="k">match</span> <span class="p">(</span><span class="k">true</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$score</span> <span class="o">&gt;=</span> <span class="mi">75</span> <span class="o">=&gt;</span> <span class="s2">&quot;A&quot;</span><span class="p">,</span>
+    <span class="nv">$score</span> <span class="o">&gt;=</span> <span class="mi">60</span> <span class="o">=&gt;</span> <span class="s2">&quot;B&quot;</span><span class="p">,</span>
+    <span class="nv">$score</span> <span class="o">&gt;=</span> <span class="mi">50</span> <span class="o">=&gt;</span> <span class="s2">&quot;C&quot;</span><span class="p">,</span>
+    <span class="k">default</span> <span class="o">=&gt;</span> <span class="s2">&quot;F&quot;</span><span class="p">,</span>
+<span class="p">};</span>
+<span class="k">echo</span> <span class="s2">&quot;Grade </span><span class="si">$grade</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Weekend: time for a coding project!
+Grade A</pre></div></figure>
+<p><code>match (true)</code> is a common trick: each arm is a condition, and the first true one wins.</p>
+<h2>Truthy and falsy</h2>
+<p>These count as false in an <code>if</code>: <code>false</code>, <code>0</code>, <code>0.0</code>, <code>""</code>, <code>"0"</code>, <code>[]</code> and <code>null</code>.</p>
+<figure class="example" id="ex5" data-lang="php" data-code="&quot;&lt;?php\n$username = \&quot;\&quot;;\nif ($username) {\n    echo \&quot;Welcome, $username\\n\&quot;;\n} else {\n    echo \&quot;Please enter a username.\\n\&quot;;\n}&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$username</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">;</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$username</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">echo</span> <span class="s2">&quot;Welcome, </span><span class="si">$username</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+    <span class="k">echo</span> <span class="s2">&quot;Please enter a username.</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Please enter a username.</pre></div></figure>
+<p class="callout watch"><strong>Watch out:</strong> The string <code>"0"</code> counts as false in PHP. If "0" is a valid value (for example a quantity), check with <code>$value !== ""</code> instead.</p>
+<h2>Practice</h2>
+<p>Use <code>match (true)</code> to print "Hot" above 30 degrees, "Warm" from 20 to 30, and "Cool" below 20.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="2" data-why="55 fails the first two checks and passes $score &gt;= 50."><p class="q-text"><b>1.</b> In the grade example on this page, which grade does 55 get?</p><label class="opt"><input type="radio" name="q0" value="0"><span>A</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>B</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>C</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="?? gives the right-hand value when the left is missing or null."><p class="q-text"><b>2.</b> What does <code>$name ?? "Guest"</code> give when $name is not set?</p><label class="opt"><input type="radio" name="q1" value="0"><span>null</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>"Guest"</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>An error</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="match uses strict comparison, unlike the old switch."><p class="q-text"><b>3.</b> How does match compare values?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Loosely, like ==</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Strictly, like ===</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Only by length</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="operators-and-strings.html">&lsaquo; Operators and Strings</a><a class="btn" href="loops.html">Loops &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

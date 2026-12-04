@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules and Files | Python Tutorial | CodeClass</title>
+<meta name="description" content="Use Python&#x27;s built-in modules, install packages with pip, and read and write files.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/py/modules-and-files.html">
+<meta property="og:title" content="Modules and Files | Python Tutorial | CodeClass">
+<meta property="og:description" content="Use Python&#x27;s built-in modules, install packages with pip, and read and write files.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Python lessons"><p class="side-h">Python Tutorial</p><ol><li><a href="introduction.html" data-slug="py/introduction">Python Introduction</a></li><li><a href="variables-and-types.html" data-slug="py/variables-and-types">Variables and Data Types</a></li><li><a href="numbers-and-operators.html" data-slug="py/numbers-and-operators">Numbers and Operators</a></li><li><a href="strings.html" data-slug="py/strings">Strings</a></li><li><a href="conditions.html" data-slug="py/conditions">If, Elif and Else</a></li><li><a href="loops.html" data-slug="py/loops">Loops</a></li><li><a href="lists-and-tuples.html" data-slug="py/lists-and-tuples">Lists and Tuples</a></li><li><a href="dictionaries.html" data-slug="py/dictionaries">Dictionaries and Sets</a></li><li><a href="functions.html" data-slug="py/functions">Functions</a></li><li><a href="errors-and-exceptions.html" data-slug="py/errors-and-exceptions">Errors and Exceptions</a></li><li><a href="modules-and-files.html" data-slug="py/modules-and-files">Modules and Files</a></li><li><a href="project-exam-quiz.html" data-slug="py/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="py/modules-and-files"><p class="crumb"><a href="index.html">Python</a> &rsaquo; Lesson 11 of 12</p><h1>Modules and Files</h1><p class="lede">Use Python&#x27;s built-in modules, install packages with pip, and read and write files.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="errors-and-exceptions.html">&lsaquo; Errors and Exceptions</a><a class="btn" href="project-exam-quiz.html">Project: Exam Practice Quiz &rsaquo;</a></nav><h2>Importing modules</h2>
+<p>A <strong>module</strong> is a file of ready-made code. Python comes with hundreds of them, the "standard library".</p>
+<figure class="example" id="ex1" data-lang="py" data-code="&quot;import math\n\nprint(math.sqrt(144))\nprint(math.pi)\nprint(math.ceil(4.2), math.floor(4.8))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">144</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="mf">4.2</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="mf">4.8</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>12.0
+3.141592653589793
+5 4</pre></div></figure>
+<p>You can import just the parts you need:</p>
+<figure class="example" id="ex2" data-lang="py" data-code="&quot;from datetime import date\n\nexam_day = date(2027, 5, 10)\ntoday = date(2026, 12, 4)\nprint((exam_day - today).days, \&quot;days until the exam\&quot;)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+
+<span class="n">exam_day</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="n">today</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">((</span><span class="n">exam_day</span> <span class="o">-</span> <span class="n">today</span><span class="p">)</span><span class="o">.</span><span class="n">days</span><span class="p">,</span> <span class="s2">&quot;days until the exam&quot;</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>157 days until the exam</pre></div></figure>
+<h2>A few useful built-in modules</h2>
+<figure class="example" id="ex3" data-lang="py" data-code="&quot;import random\nimport statistics\n\nrandom.seed(1)                       # makes the \&quot;random\&quot; results repeatable\nprint(random.randint(1, 6))          # roll a dice\nprint(random.choice([\&quot;Ada\&quot;, \&quot;Bayo\&quot;, \&quot;Chika\&quot;]))\n\nscores = [45, 72, 88, 61, 72]\nprint(statistics.mean(scores))\nprint(statistics.median(scores))\nprint(statistics.mode(scores))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">statistics</span>
+
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>                       <span class="c1"># makes the &quot;random&quot; results repeatable</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>          <span class="c1"># roll a dice</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="s2">&quot;Ada&quot;</span><span class="p">,</span> <span class="s2">&quot;Bayo&quot;</span><span class="p">,</span> <span class="s2">&quot;Chika&quot;</span><span class="p">]))</span>
+
+<span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="mi">45</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">88</span><span class="p">,</span> <span class="mi">61</span><span class="p">,</span> <span class="mi">72</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">statistics</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">statistics</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">statistics</span><span class="o">.</span><span class="n">mode</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>2
+Chika
+67.6
+72
+72</pre></div></figure>
+<h2>Installing packages with pip</h2>
+<p>Thousands more packages live on <strong>PyPI</strong> (the Python Package Index). Install them from a terminal:</p>
+<figure class="example" id="ex4"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>pip<span class="w"> </span>install<span class="w"> </span>pandas
+</code></pre></figure>
+<p>Then import them like any module. <code>pandas</code> for spreadsheets and data, <code>requests</code> for the web, and <code>matplotlib</code> for charts are three of the most popular.</p>
+<h2>Writing a file</h2>
+<figure class="example" id="ex5" data-lang="py" data-code="&quot;with open(\&quot;scores.txt\&quot;, \&quot;w\&quot;) as f:\n    f.write(\&quot;Ada,82\\n\&quot;)\n    f.write(\&quot;Bayo,47\\n\&quot;)\n    f.write(\&quot;Chika,91\\n\&quot;)\n\nprint(\&quot;Saved!\&quot;)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;scores.txt&quot;</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;Ada,82</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;Bayo,47</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;Chika,91</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Saved!&quot;</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Saved!</pre></div></figure>
+<p><code>"w"</code> means write (it replaces the file if it exists). Use <code>"a"</code> to add to the end instead.</p>
+<h2>Reading a file</h2>
+<figure class="example" id="ex6" data-lang="py" data-code="&quot;with open(\&quot;scores.txt\&quot;, \&quot;w\&quot;) as f:\n    f.write(\&quot;Ada,82\\nBayo,47\\nChika,91\\n\&quot;)\n\nwith open(\&quot;scores.txt\&quot;) as f:\n    for line in f:\n        name, score = line.strip().split(\&quot;,\&quot;)\n        print(f\&quot;{name} scored {score}\&quot;)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;scores.txt&quot;</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;Ada,82</span><span class="se">\n</span><span class="s2">Bayo,47</span><span class="se">\n</span><span class="s2">Chika,91</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;scores.txt&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">name</span><span class="p">,</span> <span class="n">score</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> scored </span><span class="si">{</span><span class="n">score</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Ada scored 82
+Bayo scored 47
+Chika scored 91</pre></div></figure>
+<p class="callout tip"><strong>Tip:</strong> Always use <code>with open(...)</code>. It closes the file automatically when the block ends, even if an error happens inside it.</p>
+<h2>CSV files</h2>
+<p>Spreadsheets are often saved as CSV (comma-separated values). The <code>csv</code> module reads them properly, including tricky cases like commas inside quotes:</p>
+<figure class="example" id="ex7" data-lang="py" data-code="&quot;import csv\n\nwith open(\&quot;class.csv\&quot;, \&quot;w\&quot;, newline=\&quot;\&quot;) as f:\n    writer = csv.writer(f)\n    writer.writerow([\&quot;name\&quot;, \&quot;score\&quot;])\n    writer.writerows([[\&quot;Ada\&quot;, 82], [\&quot;Bayo\&quot;, 47], [\&quot;Chika\&quot;, 91]])\n\nwith open(\&quot;class.csv\&quot;) as f:\n    rows = list(csv.DictReader(f))\n\nprint(rows[0])\nprint(\&quot;Average:\&quot;, sum(int(r[\&quot;score\&quot;]) for r in rows) / len(rows))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex7" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;class.csv&quot;</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">writer</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">([</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="s2">&quot;score&quot;</span><span class="p">])</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">writerows</span><span class="p">([[</span><span class="s2">&quot;Ada&quot;</span><span class="p">,</span> <span class="mi">82</span><span class="p">],</span> <span class="p">[</span><span class="s2">&quot;Bayo&quot;</span><span class="p">,</span> <span class="mi">47</span><span class="p">],</span> <span class="p">[</span><span class="s2">&quot;Chika&quot;</span><span class="p">,</span> <span class="mi">91</span><span class="p">]])</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;class.csv&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Average:&quot;</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">&quot;score&quot;</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>{&#x27;name&#x27;: &#x27;Ada&#x27;, &#x27;score&#x27;: &#x27;82&#x27;}
+Average: 73.33333333333333</pre></div></figure>
+<h2>Practice</h2>
+<p>Write a list of five students and scores to <code>results.csv</code>, then read it back and print only the students who scored 60 or more.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="import loads a module so you can use its functions."><p class="q-text"><b>1.</b> How do you use the math module in your code?</p><label class="opt"><input type="radio" name="q0" value="0"><span>include math</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>import math</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>require("math")</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="The with block always closes the file when it ends."><p class="q-text"><b>2.</b> Why is <code>with open(...) as f:</code> the recommended way to open files?</p><label class="opt"><input type="radio" name="q1" value="0"><span>It is faster</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>It closes the file automatically, even if an error happens</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>It is the only way</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="pip installs Python packages from PyPI."><p class="q-text"><b>3.</b> Which tool installs extra packages like pandas?</p><label class="opt"><input type="radio" name="q2" value="0"><span>pip</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>npm</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>git</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="errors-and-exceptions.html">&lsaquo; Errors and Exceptions</a><a class="btn" href="project-exam-quiz.html">Project: Exam Practice Quiz &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

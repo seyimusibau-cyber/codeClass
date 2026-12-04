@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions | JavaScript Tutorial | CodeClass</title>
+<meta name="description" content="Package code into reusable functions with parameters and return values, and write arrow functions.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/js/functions.html">
+<meta property="og:title" content="Functions | JavaScript Tutorial | CodeClass">
+<meta property="og:description" content="Package code into reusable functions with parameters and return values, and write arrow functions.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="JavaScript lessons"><p class="side-h">JavaScript Tutorial</p><ol><li><a href="introduction.html" data-slug="js/introduction">JavaScript Introduction</a></li><li><a href="output-and-comments.html" data-slug="js/output-and-comments">Output and Comments</a></li><li><a href="variables.html" data-slug="js/variables">Variables</a></li><li><a href="data-types.html" data-slug="js/data-types">Data Types</a></li><li><a href="operators.html" data-slug="js/operators">Operators</a></li><li><a href="strings.html" data-slug="js/strings">Strings</a></li><li><a href="conditions.html" data-slug="js/conditions">If and Else</a></li><li><a href="loops.html" data-slug="js/loops">Loops</a></li><li><a href="functions.html" data-slug="js/functions">Functions</a></li><li><a href="arrays.html" data-slug="js/arrays">Arrays</a></li><li><a href="objects.html" data-slug="js/objects">Objects</a></li><li><a href="array-methods.html" data-slug="js/array-methods">Array Methods</a></li><li><a href="dom-and-events.html" data-slug="js/dom-and-events">The DOM and Events</a></li><li><a href="async-javascript.html" data-slug="js/async-javascript">Asynchronous JavaScript</a></li><li><a href="project-exam-quiz.html" data-slug="js/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="js/functions"><p class="crumb"><a href="index.html">JavaScript</a> &rsaquo; Lesson 9 of 15</p><h1>Functions</h1><p class="lede">Package code into reusable functions with parameters and return values, and write arrow functions.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="loops.html">&lsaquo; Loops</a><a class="btn" href="arrays.html">Arrays &rsaquo;</a></nav><p>A <strong>function</strong> is a named block of code that does one job. You write it once and <strong>call</strong> it as many times as you like. Functions are the most important building block in programming.</p>
+<h2>Declaring and calling a function</h2>
+<figure class="example" id="ex1" data-lang="js" data-code="&quot;function greet() {\n  console.log(\&quot;Welcome to CodeClass!\&quot;);\n}\n\ngreet();\ngreet();&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">function</span><span class="w"> </span><span class="nx">greet</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Welcome to CodeClass!&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="nx">greet</span><span class="p">();</span>
+<span class="nx">greet</span><span class="p">();</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Welcome to CodeClass!
+Welcome to CodeClass!</pre></div></figure>
+<p>Writing the function only <em>defines</em> it. Nothing happens until you <strong>call</strong> it with its name and brackets: <code>greet()</code>.</p>
+<h2>Parameters: giving a function inputs</h2>
+<figure class="example" id="ex2" data-lang="js" data-code="&quot;function greet(name) {\n  console.log(`Welcome to CodeClass, ${name}!`);\n}\n\ngreet(\&quot;Femi\&quot;);\ngreet(\&quot;Zainab\&quot;);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">function</span><span class="w"> </span><span class="nx">greet</span><span class="p">(</span><span class="nx">name</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Welcome to CodeClass, </span><span class="si">${</span><span class="nx">name</span><span class="si">}</span><span class="sb">!`</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="nx">greet</span><span class="p">(</span><span class="s2">&quot;Femi&quot;</span><span class="p">);</span>
+<span class="nx">greet</span><span class="p">(</span><span class="s2">&quot;Zainab&quot;</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Welcome to CodeClass, Femi!
+Welcome to CodeClass, Zainab!</pre></div></figure>
+<p><code>name</code> is a <strong>parameter</strong>: a placeholder. The values you pass in (<code>"Femi"</code>, <code>"Zainab"</code>) are called <strong>arguments</strong>.</p>
+<h2>Return values: getting a result back</h2>
+<p><code>return</code> sends a value back to wherever the function was called. This is how functions calculate things for you.</p>
+<figure class="example" id="ex3" data-lang="js" data-code="&quot;function average(a, b, c) {\n  return (a + b + c) / 3;\n}\n\nconst result = average(70, 85, 64);\nconsole.log(\&quot;Average:\&quot;, result);\nconsole.log(\&quot;Rounded:\&quot;, Math.round(result));&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">function</span><span class="w"> </span><span class="nx">average</span><span class="p">(</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">,</span><span class="w"> </span><span class="nx">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="nx">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">c</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">average</span><span class="p">(</span><span class="mf">70</span><span class="p">,</span><span class="w"> </span><span class="mf">85</span><span class="p">,</span><span class="w"> </span><span class="mf">64</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Average:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Rounded:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">round</span><span class="p">(</span><span class="nx">result</span><span class="p">));</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Average: 73
+Rounded: 73</pre></div></figure>
+<p class="callout remember"><strong>Remember:</strong> <code>console.log</code> only <em>shows</em> a value. <code>return</code> <em>gives it back</em> so the rest of your program can use it. A function without <code>return</code> gives back <code>undefined</code>.</p>
+<h2>Functions make code reusable</h2>
+<figure class="example" id="ex4" data-lang="js" data-code="&quot;function getGrade(score) {\n  if (score &gt;= 75) return \&quot;A\&quot;;\n  if (score &gt;= 60) return \&quot;B\&quot;;\n  if (score &gt;= 50) return \&quot;C\&quot;;\n  return \&quot;F\&quot;;\n}\n\nconsole.log(getGrade(82));\nconsole.log(getGrade(55));\nconsole.log(getGrade(31));&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">function</span><span class="w"> </span><span class="nx">getGrade</span><span class="p">(</span><span class="nx">score</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">score</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">75</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s2">&quot;A&quot;</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">score</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">60</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s2">&quot;B&quot;</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">score</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">50</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s2">&quot;C&quot;</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="s2">&quot;F&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">getGrade</span><span class="p">(</span><span class="mf">82</span><span class="p">));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">getGrade</span><span class="p">(</span><span class="mf">55</span><span class="p">));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">getGrade</span><span class="p">(</span><span class="mf">31</span><span class="p">));</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>A
+C
+F</pre></div></figure>
+<p>As soon as <code>return</code> runs, the function stops. That is why we do not need <code>else</code> here.</p>
+<h2>Default parameters</h2>
+<figure class="example" id="ex5" data-lang="js" data-code="&quot;function orderData(gigabytes = 1) {\n  return `You ordered ${gigabytes}GB of data.`;\n}\n\nconsole.log(orderData(5));\nconsole.log(orderData());&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">function</span><span class="w"> </span><span class="nx">orderData</span><span class="p">(</span><span class="nx">gigabytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="sb">`You ordered </span><span class="si">${</span><span class="nx">gigabytes</span><span class="si">}</span><span class="sb">GB of data.`</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">orderData</span><span class="p">(</span><span class="mf">5</span><span class="p">));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">orderData</span><span class="p">());</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>You ordered 5GB of data.
+You ordered 1GB of data.</pre></div></figure>
+<h2>Arrow functions</h2>
+<p>Arrow functions are a shorter way to write functions. You will see them everywhere in modern JavaScript.</p>
+<figure class="example" id="ex6" data-lang="js" data-code="&quot;const square = (n) =&gt; n * n;\nconst add = (a, b) =&gt; a + b;\nconst sayHi = () =&gt; console.log(\&quot;Hi!\&quot;);\n\nconsole.log(square(9));\nconsole.log(add(4, 6));\nsayHi();&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">square</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">n</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">n</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">add</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">b</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">sayHi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Hi!&quot;</span><span class="p">);</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">square</span><span class="p">(</span><span class="mf">9</span><span class="p">));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">add</span><span class="p">(</span><span class="mf">4</span><span class="p">,</span><span class="w"> </span><span class="mf">6</span><span class="p">));</span>
+<span class="nx">sayHi</span><span class="p">();</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>81
+10
+Hi!</pre></div></figure>
+<p>When an arrow function's body is a single expression, its result is returned automatically, so you do not need <code>return</code> or curly braces.</p>
+<h2>Scope: where variables live</h2>
+<p>A variable created inside a function only exists inside that function.</p>
+<figure class="example" id="ex7" data-lang="js" data-code="&quot;function makeMessage() {\n  const message = \&quot;I only exist inside makeMessage\&quot;;\n  return message;\n}\n\nconsole.log(makeMessage());\nconsole.log(typeof message); // message does not exist out here&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex7" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">function</span><span class="w"> </span><span class="nx">makeMessage</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;I only exist inside makeMessage&quot;</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">message</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">makeMessage</span><span class="p">());</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">message</span><span class="p">);</span><span class="w"> </span><span class="c1">// message does not exist out here</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>I only exist inside makeMessage
+undefined</pre></div></figure>
+<p>This is a good thing: each function keeps its own variables to itself, so different parts of a program cannot accidentally interfere with each other.</p>
+<h2>Practice</h2>
+<p>Write a function <code>toNaira(dollars, rate)</code> that converts dollars to naira and returns the result. Then write an arrow function <code>isEven(n)</code> that returns <code>true</code> for even numbers.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="return hands a result back. console.log only prints it."><p class="q-text"><b>1.</b> What does <code>return</code> do in a function?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Prints a value</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Sends a value back to the code that called the function</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Restarts the function</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="The arguments 2 and 3 become a and b, and a + b is returned."><p class="q-text"><b>2.</b> Given <code>function add(a, b) { return a + b; }</code>, what is <code>add(2, 3)</code>?</p><label class="opt"><input type="radio" name="q1" value="0"><span>"23"</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>5</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>undefined</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Arrow functions use =&gt; between the parameters and the body."><p class="q-text"><b>3.</b> Which is an arrow function?</p><label class="opt"><input type="radio" name="q2" value="0"><span><code>const double = (n) =&gt; n * 2;</code></span></label><label class="opt"><input type="radio" name="q2" value="1"><span><code>function =&gt; double(n)</code></span></label><label class="opt"><input type="radio" name="q2" value="2"><span><code>double(n) -&gt; n * 2</code></span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="loops.html">&lsaquo; Loops</a><a class="btn" href="arrays.html">Arrays &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

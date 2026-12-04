@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrays | PHP Tutorial | CodeClass</title>
+<meta name="description" content="Store lists and key-value data in arrays, change them, sort them, and transform them with array functions.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/php/arrays.html">
+<meta property="og:title" content="Arrays | PHP Tutorial | CodeClass">
+<meta property="og:description" content="Store lists and key-value data in arrays, change them, sort them, and transform them with array functions.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="PHP lessons"><p class="side-h">PHP Tutorial</p><ol><li><a href="introduction.html" data-slug="php/introduction">PHP Introduction</a></li><li><a href="variables-and-types.html" data-slug="php/variables-and-types">Variables and Data Types</a></li><li><a href="operators-and-strings.html" data-slug="php/operators-and-strings">Operators and Strings</a></li><li><a href="conditions.html" data-slug="php/conditions">If, Else and Match</a></li><li><a href="loops.html" data-slug="php/loops">Loops</a></li><li><a href="arrays.html" data-slug="php/arrays">Arrays</a></li><li><a href="functions.html" data-slug="php/functions">Functions</a></li><li><a href="classes-and-objects.html" data-slug="php/classes-and-objects">Classes and Objects</a></li><li><a href="forms-and-security.html" data-slug="php/forms-and-security">Forms, Input and Security</a></li><li><a href="errors-and-json.html" data-slug="php/errors-and-json">Errors, Exceptions and JSON</a></li><li><a href="project-exam-quiz.html" data-slug="php/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="php/arrays"><p class="crumb"><a href="index.html">PHP</a> &rsaquo; Lesson 6 of 11</p><h1>Arrays</h1><p class="lede">Store lists and key-value data in arrays, change them, sort them, and transform them with array functions.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="loops.html">&lsaquo; Loops</a><a class="btn" href="functions.html">Functions &rsaquo;</a></nav><p>PHP's <strong>array</strong> does two jobs: an ordered list, and a set of named key-value pairs.</p>
+<h2>Indexed arrays (lists)</h2>
+<figure class="example" id="ex1" data-lang="php" data-code="&quot;&lt;?php\n$subjects = [\&quot;Maths\&quot;, \&quot;English\&quot;, \&quot;Physics\&quot;];\necho $subjects[0], \&quot;\\n\&quot;;\necho $subjects[count($subjects) - 1], \&quot;\\n\&quot;;\necho count($subjects), \&quot;\\n\&quot;;\n\n$subjects[] = \&quot;Chemistry\&quot;;   // add to the end\nprint_r($subjects);&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$subjects</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Maths&quot;</span><span class="p">,</span> <span class="s2">&quot;English&quot;</span><span class="p">,</span> <span class="s2">&quot;Physics&quot;</span><span class="p">];</span>
+<span class="k">echo</span> <span class="nv">$subjects</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nv">$subjects</span><span class="p">[</span><span class="nb">count</span><span class="p">(</span><span class="nv">$subjects</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$subjects</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+
+<span class="nv">$subjects</span><span class="p">[]</span> <span class="o">=</span> <span class="s2">&quot;Chemistry&quot;</span><span class="p">;</span>   <span class="c1">// add to the end</span>
+<span class="nb">print_r</span><span class="p">(</span><span class="nv">$subjects</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Maths
+Physics
+3
+Array
+(
+    [0] =&gt; Maths
+    [1] =&gt; English
+    [2] =&gt; Physics
+    [3] =&gt; Chemistry
+)</pre></div></figure>
+<p><code>print_r()</code> prints a whole array in a readable way.</p>
+<h2>Associative arrays</h2>
+<figure class="example" id="ex2" data-lang="php" data-code="&quot;&lt;?php\n$student = [\n    \&quot;name\&quot; =&gt; \&quot;Ifeoma\&quot;,\n    \&quot;age\&quot; =&gt; 15,\n    \&quot;class\&quot; =&gt; \&quot;SS2\&quot;,\n];\necho $student[\&quot;name\&quot;], \&quot;\\n\&quot;;\n\n$student[\&quot;age\&quot;] = 16;             // change\n$student[\&quot;school\&quot;] = \&quot;Kings\&quot;;     // add\nunset($student[\&quot;class\&quot;]);         // remove\nprint_r($student);\n\nvar_dump(isset($student[\&quot;phone\&quot;]));\necho $student[\&quot;phone\&quot;] ?? \&quot;no phone\&quot;, \&quot;\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$student</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">&quot;name&quot;</span> <span class="o">=&gt;</span> <span class="s2">&quot;Ifeoma&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;age&quot;</span> <span class="o">=&gt;</span> <span class="mi">15</span><span class="p">,</span>
+    <span class="s2">&quot;class&quot;</span> <span class="o">=&gt;</span> <span class="s2">&quot;SS2&quot;</span><span class="p">,</span>
+<span class="p">];</span>
+<span class="k">echo</span> <span class="nv">$student</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">],</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+
+<span class="nv">$student</span><span class="p">[</span><span class="s2">&quot;age&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">16</span><span class="p">;</span>             <span class="c1">// change</span>
+<span class="nv">$student</span><span class="p">[</span><span class="s2">&quot;school&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;Kings&quot;</span><span class="p">;</span>     <span class="c1">// add</span>
+<span class="nb">unset</span><span class="p">(</span><span class="nv">$student</span><span class="p">[</span><span class="s2">&quot;class&quot;</span><span class="p">]);</span>         <span class="c1">// remove</span>
+<span class="nb">print_r</span><span class="p">(</span><span class="nv">$student</span><span class="p">);</span>
+
+<span class="nb">var_dump</span><span class="p">(</span><span class="nb">isset</span><span class="p">(</span><span class="nv">$student</span><span class="p">[</span><span class="s2">&quot;phone&quot;</span><span class="p">]));</span>
+<span class="k">echo</span> <span class="nv">$student</span><span class="p">[</span><span class="s2">&quot;phone&quot;</span><span class="p">]</span> <span class="o">??</span> <span class="s2">&quot;no phone&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Ifeoma
+Array
+(
+    [name] =&gt; Ifeoma
+    [age] =&gt; 16
+    [school] =&gt; Kings
+)
+bool(false)
+no phone</pre></div></figure>
+<h2>Adding and removing</h2>
+<figure class="example" id="ex3" data-lang="php" data-code="&quot;&lt;?php\n$queue = [\&quot;Tobi\&quot;, \&quot;Musa\&quot;];\narray_push($queue, \&quot;Grace\&quot;);\narray_unshift($queue, \&quot;Ibrahim\&quot;);  // add to the start\n$served = array_shift($queue);     // remove from the start\necho \&quot;Served: $served\\n\&quot;;\necho implode(\&quot;, \&quot;, $queue), \&quot;\\n\&quot;;\nvar_dump(in_array(\&quot;Musa\&quot;, $queue));&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$queue</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Tobi&quot;</span><span class="p">,</span> <span class="s2">&quot;Musa&quot;</span><span class="p">];</span>
+<span class="nb">array_push</span><span class="p">(</span><span class="nv">$queue</span><span class="p">,</span> <span class="s2">&quot;Grace&quot;</span><span class="p">);</span>
+<span class="nb">array_unshift</span><span class="p">(</span><span class="nv">$queue</span><span class="p">,</span> <span class="s2">&quot;Ibrahim&quot;</span><span class="p">);</span>  <span class="c1">// add to the start</span>
+<span class="nv">$served</span> <span class="o">=</span> <span class="nb">array_shift</span><span class="p">(</span><span class="nv">$queue</span><span class="p">);</span>     <span class="c1">// remove from the start</span>
+<span class="k">echo</span> <span class="s2">&quot;Served: </span><span class="si">$served</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nb">implode</span><span class="p">(</span><span class="s2">&quot;, &quot;</span><span class="p">,</span> <span class="nv">$queue</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nb">in_array</span><span class="p">(</span><span class="s2">&quot;Musa&quot;</span><span class="p">,</span> <span class="nv">$queue</span><span class="p">));</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Served: Ibrahim
+Tobi, Musa, Grace
+bool(true)</pre></div></figure>
+<h2>Sorting</h2>
+<figure class="example" id="ex4" data-lang="php" data-code="&quot;&lt;?php\n$scores = [40, 100, 7, 63];\nsort($scores);\necho implode(\&quot;, \&quot;, $scores), \&quot;\\n\&quot;;\nrsort($scores);\necho implode(\&quot;, \&quot;, $scores), \&quot;\\n\&quot;;\n\n$results = [\&quot;Ada\&quot; =&gt; 82, \&quot;Bayo\&quot; =&gt; 47, \&quot;Chika\&quot; =&gt; 91];\narsort($results);                   // sort by value, keep the keys\nprint_r($results);&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$scores</span> <span class="o">=</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">63</span><span class="p">];</span>
+<span class="nb">sort</span><span class="p">(</span><span class="nv">$scores</span><span class="p">);</span>
+<span class="k">echo</span> <span class="nb">implode</span><span class="p">(</span><span class="s2">&quot;, &quot;</span><span class="p">,</span> <span class="nv">$scores</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="nb">rsort</span><span class="p">(</span><span class="nv">$scores</span><span class="p">);</span>
+<span class="k">echo</span> <span class="nb">implode</span><span class="p">(</span><span class="s2">&quot;, &quot;</span><span class="p">,</span> <span class="nv">$scores</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+
+<span class="nv">$results</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Ada&quot;</span> <span class="o">=&gt;</span> <span class="mi">82</span><span class="p">,</span> <span class="s2">&quot;Bayo&quot;</span> <span class="o">=&gt;</span> <span class="mi">47</span><span class="p">,</span> <span class="s2">&quot;Chika&quot;</span> <span class="o">=&gt;</span> <span class="mi">91</span><span class="p">];</span>
+<span class="nb">arsort</span><span class="p">(</span><span class="nv">$results</span><span class="p">);</span>                   <span class="c1">// sort by value, keep the keys</span>
+<span class="nb">print_r</span><span class="p">(</span><span class="nv">$results</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>7, 40, 63, 100
+100, 63, 40, 7
+Array
+(
+    [Chika] =&gt; 91
+    [Ada] =&gt; 82
+    [Bayo] =&gt; 47
+)</pre></div></figure>
+<h2>Useful array functions</h2>
+<figure class="example" id="ex5" data-lang="php" data-code="&quot;&lt;?php\n$scores = [72, 58, 91, 45, 66];\necho max($scores), \&quot; \&quot;, min($scores), \&quot; \&quot;, array_sum($scores), \&quot;\\n\&quot;;\necho round(array_sum($scores) / count($scores), 1), \&quot;\\n\&quot;;\n\n$curved = array_map(fn($s) =&gt; $s + 5, $scores);\n$passed = array_filter($scores, fn($s) =&gt; $s &gt;= 60);\necho implode(\&quot;, \&quot;, $curved), \&quot;\\n\&quot;;\necho implode(\&quot;, \&quot;, $passed), \&quot;\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$scores</span> <span class="o">=</span> <span class="p">[</span><span class="mi">72</span><span class="p">,</span> <span class="mi">58</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">66</span><span class="p">];</span>
+<span class="k">echo</span> <span class="nb">max</span><span class="p">(</span><span class="nv">$scores</span><span class="p">),</span> <span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="nv">$scores</span><span class="p">),</span> <span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="nb">array_sum</span><span class="p">(</span><span class="nv">$scores</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nb">round</span><span class="p">(</span><span class="nb">array_sum</span><span class="p">(</span><span class="nv">$scores</span><span class="p">)</span> <span class="o">/</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$scores</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+
+<span class="nv">$curved</span> <span class="o">=</span> <span class="nb">array_map</span><span class="p">(</span><span class="nx">fn</span><span class="p">(</span><span class="nv">$s</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="nv">$s</span> <span class="o">+</span> <span class="mi">5</span><span class="p">,</span> <span class="nv">$scores</span><span class="p">);</span>
+<span class="nv">$passed</span> <span class="o">=</span> <span class="nb">array_filter</span><span class="p">(</span><span class="nv">$scores</span><span class="p">,</span> <span class="nx">fn</span><span class="p">(</span><span class="nv">$s</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="nv">$s</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">);</span>
+<span class="k">echo</span> <span class="nb">implode</span><span class="p">(</span><span class="s2">&quot;, &quot;</span><span class="p">,</span> <span class="nv">$curved</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nb">implode</span><span class="p">(</span><span class="s2">&quot;, &quot;</span><span class="p">,</span> <span class="nv">$passed</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>91 45 332
+66.4
+77, 63, 96, 50, 71
+72, 91, 66</pre></div></figure>
+<p><code>fn($s) =&gt; $s + 5</code> is an <strong>arrow function</strong>: a tiny function written inline.</p>
+<h2>Arrays of arrays</h2>
+<p>Rows from a database usually look like this:</p>
+<figure class="example" id="ex6" data-lang="php" data-code="&quot;&lt;?php\n$classList = [\n    [\&quot;name\&quot; =&gt; \&quot;Ada\&quot;, \&quot;score\&quot; =&gt; 82],\n    [\&quot;name\&quot; =&gt; \&quot;Bayo\&quot;, \&quot;score\&quot; =&gt; 47],\n    [\&quot;name\&quot; =&gt; \&quot;Chika\&quot;, \&quot;score\&quot; =&gt; 91],\n];\n\nforeach ($classList as $s) {\n    $status = $s[\&quot;score\&quot;] &gt;= 50 ? \&quot;pass\&quot; : \&quot;fail\&quot;;\n    printf(\&quot;%-6s %3d  %s\\n\&quot;, $s[\&quot;name\&quot;], $s[\&quot;score\&quot;], $status);\n}\n\nusort($classList, fn($a, $b) =&gt; $b[\&quot;score\&quot;] &lt;=&gt; $a[\&quot;score\&quot;]);\necho \&quot;Top: \&quot;, $classList[0][\&quot;name\&quot;], \&quot;\\n\&quot;;\necho implode(\&quot;, \&quot;, array_column($classList, \&quot;name\&quot;)), \&quot;\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$classList</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">&quot;name&quot;</span> <span class="o">=&gt;</span> <span class="s2">&quot;Ada&quot;</span><span class="p">,</span> <span class="s2">&quot;score&quot;</span> <span class="o">=&gt;</span> <span class="mi">82</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">&quot;name&quot;</span> <span class="o">=&gt;</span> <span class="s2">&quot;Bayo&quot;</span><span class="p">,</span> <span class="s2">&quot;score&quot;</span> <span class="o">=&gt;</span> <span class="mi">47</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">&quot;name&quot;</span> <span class="o">=&gt;</span> <span class="s2">&quot;Chika&quot;</span><span class="p">,</span> <span class="s2">&quot;score&quot;</span> <span class="o">=&gt;</span> <span class="mi">91</span><span class="p">],</span>
+<span class="p">];</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$classList</span> <span class="k">as</span> <span class="nv">$s</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$status</span> <span class="o">=</span> <span class="nv">$s</span><span class="p">[</span><span class="s2">&quot;score&quot;</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">50</span> <span class="o">?</span> <span class="s2">&quot;pass&quot;</span> <span class="o">:</span> <span class="s2">&quot;fail&quot;</span><span class="p">;</span>
+    <span class="nb">printf</span><span class="p">(</span><span class="s2">&quot;%-6s %3d  %s</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nv">$s</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">],</span> <span class="nv">$s</span><span class="p">[</span><span class="s2">&quot;score&quot;</span><span class="p">],</span> <span class="nv">$status</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="nb">usort</span><span class="p">(</span><span class="nv">$classList</span><span class="p">,</span> <span class="nx">fn</span><span class="p">(</span><span class="nv">$a</span><span class="p">,</span> <span class="nv">$b</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="nv">$b</span><span class="p">[</span><span class="s2">&quot;score&quot;</span><span class="p">]</span> <span class="o">&lt;=&gt;</span> <span class="nv">$a</span><span class="p">[</span><span class="s2">&quot;score&quot;</span><span class="p">]);</span>
+<span class="k">echo</span> <span class="s2">&quot;Top: &quot;</span><span class="p">,</span> <span class="nv">$classList</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;name&quot;</span><span class="p">],</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nb">implode</span><span class="p">(</span><span class="s2">&quot;, &quot;</span><span class="p">,</span> <span class="nb">array_column</span><span class="p">(</span><span class="nv">$classList</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">)),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Ada     82  pass
+Bayo    47  fail
+Chika   91  pass
+Top: Chika
+Chika, Ada, Bayo</pre></div></figure>
+<p><code>&lt;=&gt;</code> (the "spaceship" operator) compares two values for sorting.</p>
+<h2>Practice</h2>
+<p>Make an associative array of five subjects and scores. Print each with pass or fail, then print the subject with the highest score.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="0" data-why="Empty square brackets append to the array."><p class="q-text"><b>1.</b> How do you add an item to the end of an array?</p><label class="opt"><input type="radio" name="q0" value="0"><span>$list[] = $item;</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>$list.push($item);</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>add($list, $item);</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Associative arrays map named keys to values."><p class="q-text"><b>2.</b> What is an associative array?</p><label class="opt"><input type="radio" name="q1" value="0"><span>An array with string keys, like a dictionary</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>An array of numbers only</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>An array that cannot change</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="array_filter keeps the items where your function returns true."><p class="q-text"><b>3.</b> What does <code>array_filter</code> do?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Sorts an array</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Keeps only the items that pass a test</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Counts items</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="loops.html">&lsaquo; Loops</a><a class="btn" href="functions.html">Functions &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

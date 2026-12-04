@@ -1,0 +1,248 @@
+/* CodeClass: live "Try it yourself" editor, quizzes and lesson progress. */
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const KEY = 'codeclass-done';
+  const done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
+  const save = () => localStorage.setItem(KEY, JSON.stringify([...done]));
+
+  // ---------- mobile lesson menu
+  const menu = $('.menu');
+  if (menu) {
+    if (!$('.side')) menu.style.display = 'none';
+    menu.addEventListener('click', () => {
+      const open = document.body.classList.toggle('nav-open');
+      menu.setAttribute('aria-expanded', open);
+    });
+  }
+
+  // ---------- active lesson + progress marks
+  const here = location.pathname.split('/').pop();
+  $$('.side a').forEach((a) => { if (a.getAttribute('href') === here) a.classList.add('active'); });
+  const paint = () => {
+    $$('[data-slug]').forEach((a) => { if (a.tagName === 'A') a.classList.toggle('done', done.has(a.dataset.slug)); });
+    $$('.progress-line').forEach((p) => {
+      const n = [...done].filter((s) => s.startsWith(p.dataset.track + '/')).length;
+      p.textContent = n ? `You have finished ${n} of ${p.dataset.total} lessons` : '';
+    });
+  };
+  const lesson = $('.lesson');
+  const box = $('.mark-done');
+  if (lesson && box) {
+    box.checked = done.has(lesson.dataset.slug);
+    box.addEventListener('change', () => {
+      box.checked ? done.add(lesson.dataset.slug) : done.delete(lesson.dataset.slug);
+      save(); paint();
+    });
+  }
+  paint();
+
+  // ---------- quizzes
+  $$('.check-quiz').forEach((btn) => btn.addEventListener('click', () => {
+    const quiz = btn.closest('.quiz');
+    let right = 0; const qs = $$('.q', quiz);
+    qs.forEach((q) => {
+      const pick = $('input:checked', q);
+      const ans = q.dataset.answer;
+      const res = $('.q-result', q);
+      $$('.opt', q).forEach((o) => o.classList.remove('right', 'wrong'));
+      if (!pick) { res.textContent = 'Pick an answer first.'; res.className = 'q-result no'; return; }
+      const ok = pick.value === ans;
+      if (ok) right++;
+      pick.closest('.opt').classList.add(ok ? 'right' : 'wrong');
+      if (!ok) $$('.opt', q)[+ans].classList.add('right');
+      res.textContent = (ok ? 'Correct. ' : 'Not quite. ') + (q.dataset.why || '');
+      res.className = 'q-result ' + (ok ? 'ok' : 'no');
+    });
+    $('.quiz-score', quiz).textContent = `You scored ${right} out of ${qs.length}.` +
+      (right === qs.length ? ' Excellent work!' : ' Read the hints, then try again.');
+    if (right === qs.length && lesson && box && !box.checked) { box.checked = true; box.dispatchEvent(new Event('change')); }
+  }));
+
+  // ---------- live editor
+  // The runner page lives inside a sandboxed iframe (no same-origin access), and posts console output back.
+  const RUNNER = `<script>
+    const send = (type, args) => parent.postMessage({ __cc: 1, type, text: args.map(fmt).join(' ') }, '*');
+    function fmt(v, depth = 0, top = true) {
+      if (typeof v === 'string') return top ? v : JSON.stringify(v).replace(/^"|"$/g, "'");
+      if (typeof v === 'function') return '[Function: ' + (v.name || 'anonymous') + ']';
+      if (v === undefined) return 'undefined';
+      if (v === null || typeof v !== 'object') return String(v);
+      if (v instanceof Error) return v.name + ': ' + v.message;
+      if (depth > 2) return Array.isArray(v) ? '[Array]' : '[Object]';
+      if (Array.isArray(v)) return v.length ? '[ ' + v.map((x) => fmt(x, depth + 1, false)).join(', ') + ' ]' : '[]';
+      const keys = Object.keys(v);
+      return keys.length ? '{ ' + keys.map((k) => (/^[A-Za-z_$][\\w$]*$/.test(k) ? k : "'" + k + "'") + ': ' + fmt(v[k], depth + 1, false)).join(', ') + ' }' : '{}';
+    }
+    ['log', 'info', 'warn', 'error'].forEach((m) => { console[m] = (...a) => send(m, a); });
+    window.onerror = (msg) => { send('error', [String(msg).replace(/^Uncaught /, '')]); return true; };
+    window.onunhandledrejection = (e) => send('error', ['Unhandled promise rejection: ' + (e.reason && e.reason.message || e.reason)]);
+  <\/script>`;
+
+  let ts = null;
+  const loadTS = () => ts || (ts = new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/typescript@5.9.3/lib/typescript.min.js';
+    s.onload = () => ok(window.ts); s.onerror = () => fail(new Error('Could not load the TypeScript compiler. Check your connection.'));
+    document.head.appendChild(s);
+  }));
+
+  window.addEventListener('message', (e) => {
+    const d = e.data; if (!d || !d.__cc) return;
+    const out = runs.get(e.source); if (!out) return;
+    const line = document.createElement('div');
+    if (d.type === 'error') line.className = 'err';
+    line.textContent = d.text;
+    if (out.dataset.empty) { out.textContent = ''; delete out.dataset.empty; }
+    out.appendChild(line);
+  });
+  const runs = new Map();
+
+  // ---------- Python (Pyodide in a worker, so a runaway loop can be stopped)
+  const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/';
+  const PY_WORKER = `import { loadPyodide } from '${PYODIDE}pyodide.mjs';
+    const ready = loadPyodide({ indexURL: '${PYODIDE}' });
+    onmessage = async (e) => {
+      const { id, code } = e.data;
+      const py = await ready;
+      postMessage({ id, t: 'ready' });
+      py.setStdout({ batched: (s) => postMessage({ id, t: 'out', s }) });
+      py.setStderr({ batched: (s) => postMessage({ id, t: 'err', s }) });
+      try {
+        // a fresh namespace per run, so variables from an earlier run never leak into this one
+        await py.runPythonAsync(code, { globals: py.toPy({ __name__: '__main__' }) });
+      } catch (x) {
+        const lines = String(x.message).trim().split('\\n');
+        const at = lines.filter((l) => l.includes('File "<exec>"')).pop();
+        const m = at && at.match(/line (\\d+)/);
+        postMessage({ id, t: 'err', s: (m ? 'Line ' + m[1] + ': ' : '') + lines.pop() });
+      }
+      postMessage({ id, t: 'end' });
+    };`;
+  let pyWorker = null, pyBusy = false, pyWarm = false, pyRun = 0;
+  function runPy(code, pre) {
+    const id = ++pyRun;
+    if (pyWorker && pyBusy) { pyWorker.terminate(); pyWorker = null; }  // a new run replaces one still going
+    if (!pyWorker) {
+      pyWorker = new Worker(URL.createObjectURL(new Blob([PY_WORKER], { type: 'text/javascript' })), { type: 'module' });
+    }
+    const w = pyWorker;
+    pre.textContent = pyWarm ? '(running…)' : 'Loading Python in your browser (first run only, about 10 MB)…';
+    let stop = setTimeout(() => fail('Python took too long to load. Check your connection and press Run again.'), 60000);
+    function fail(msg) {
+      if (w === pyWorker) { w.terminate(); pyWorker = null; pyBusy = false; }
+      if (id === pyRun) add(pre, msg, 'err');
+    }
+    pyBusy = true;
+    w.onmessage = (e) => {
+      const d = e.data;
+      if (d.id !== pyRun) return;                       // output from an old run
+      if (d.t === 'ready') {
+        pyWarm = true; pre.textContent = ''; pre.dataset.empty = '1';
+        clearTimeout(stop);                              // infinite-loop guard starts once Python is loaded
+        stop = setTimeout(() => fail('Stopped: the code ran for more than 20 seconds (is there a loop that never ends?)'), 20000);
+        return;
+      }
+      if (d.t === 'end') {
+        clearTimeout(stop); pyBusy = false;
+        if (pre.dataset.empty) pre.textContent = '(no output: use print() to show something)';
+        return;
+      }
+      add(pre, d.s, d.t === 'err' ? 'err' : '');
+    };
+    w.onerror = (e) => { clearTimeout(stop); fail('Could not start Python: ' + (e.message || 'check your connection')); };
+    w.postMessage({ id, code });
+  }
+
+  // ---------- PHP (php-wasm): a fresh interpreter for every run, so functions and variables never carry over
+  let phpMod = null, phpRun = 0;
+  const loadPhpMod = () => phpMod || (phpMod = import('https://cdn.jsdelivr.net/npm/php-wasm@0.2.0/PhpWeb.mjs'));
+  async function runPhp(code, pre) {
+    const id = ++phpRun;
+    pre.textContent = phpMod ? '(running…)' : 'Loading PHP in your browser (first run only)…';
+    try {
+      const { PhpWeb } = await loadPhpMod();
+      const php = new PhpWeb();
+      const mine = () => id === phpRun;
+      php.addEventListener('output', (e) => mine() && add(pre, String(e.detail).replace(/\n$/, ''), ''));
+      php.addEventListener('error', (e) => mine() && add(pre, String(e.detail).replace(/\n$/, ''), 'err'));
+      await new Promise((ok) => php.addEventListener('ready', ok, { once: true }));
+      if (!mine()) return;
+      pre.textContent = ''; pre.dataset.empty = '1';
+      await php.run(code);
+      if (mine() && pre.dataset.empty) pre.textContent = '(no output: use echo to show something)';
+    } catch (err) { if (id === phpRun) { pre.textContent = ''; add(pre, 'Could not load PHP: ' + err.message, 'err'); } }
+  }
+
+  function add(pre, text, cls) {
+    if (pre.dataset.empty) { pre.textContent = ''; delete pre.dataset.empty; }
+    const line = document.createElement('div');
+    if (cls) line.className = cls;
+    line.textContent = text;
+    pre.appendChild(line);
+  }
+
+  async function run(fig, code, outBox) {
+    outBox.innerHTML = '';
+    const lang = fig.dataset.lang;
+    if (lang === 'py' || lang === 'php') {
+      const pre = document.createElement('pre');
+      outBox.appendChild(pre);
+      return lang === 'py' ? runPy(code, pre) : runPhp(code, pre);
+    }
+    const frame = document.createElement('iframe');
+    frame.setAttribute('sandbox', 'allow-scripts allow-modals');
+    frame.title = 'Code output';
+    if (lang === 'html') {
+      frame.srcdoc = RUNNER + code;
+      outBox.appendChild(frame);
+      return;
+    }
+    let js = code;
+    if (lang === 'ts') {
+      outBox.innerHTML = '<pre>Loading the TypeScript compiler…</pre>';
+      try {
+        const T = await loadTS();
+        js = T.transpileModule(code, { compilerOptions: { target: T.ScriptTarget.ES2020, module: T.ModuleKind.None } }).outputText;
+      } catch (err) { outBox.innerHTML = ''; const p = document.createElement('pre'); p.className = 'err'; p.textContent = err.message; outBox.appendChild(p); return; }
+      outBox.innerHTML = '';
+    }
+    const pre = document.createElement('pre'); pre.dataset.empty = '1'; pre.textContent = '(running…)';
+    frame.style.display = 'none';
+    outBox.append(pre, frame);
+    frame.srcdoc = RUNNER + '<script>var exports = {};\n' + js.replace(/<\/script/gi, '<\\/script') + '\n<\/script>';
+    runs.set(frame.contentWindow, pre);
+    frame.addEventListener('load', () => runs.set(frame.contentWindow, pre));
+    setTimeout(() => { if (pre.dataset.empty) pre.textContent = '(no output: use console.log to print something)'; }, 1500);
+    setTimeout(() => frame.remove(), 15000); // stops runaway code
+  }
+
+  $$('.try').forEach((btn) => btn.addEventListener('click', () => {
+    const fig = document.getElementById(btn.dataset.target);
+    const original = JSON.parse(fig.dataset.code);
+    btn.remove();
+    const pre = $('pre.code', fig);
+    const out = $('.output', fig);
+    const ed = document.createElement('textarea');
+    ed.className = 'editor'; ed.value = original; ed.spellcheck = false;
+    ed.setAttribute('aria-label', 'Code editor');
+    ed.rows = Math.min(28, original.split('\n').length + 2);
+    const bar = document.createElement('div'); bar.className = 'editor-bar';
+    bar.innerHTML = '<button type="button" class="run">Run ▶</button><button type="button" class="reset">Reset</button>' +
+      ({ ts: '<span class="note-small">Runs in your browser. Type errors are checked on the TypeScript Playground.</span>',
+         py: '<span class="note-small">Real Python, running in your browser. Ctrl/Cmd + Enter to run</span>',
+         php: '<span class="note-small">Real PHP, running in your browser. Ctrl/Cmd + Enter to run</span>' }[fig.dataset.lang]
+        || '<span class="note-small">Ctrl/Cmd + Enter to run</span>');
+    const live = document.createElement('div'); live.className = 'live-out';
+    pre.replaceWith(ed); if (out) out.remove();
+    ed.after(bar); bar.after(live);
+    const go = () => run(fig, ed.value, live);
+    $('.run', bar).addEventListener('click', go);
+    $('.reset', bar).addEventListener('click', () => { ed.value = original; go(); });
+    ed.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); go(); }
+      if (e.key === 'Tab') { e.preventDefault(); const s = ed.selectionStart; ed.setRangeText('  ', s, ed.selectionEnd, 'end'); }
+    });
+    ed.focus(); go();
+  }));
+})();

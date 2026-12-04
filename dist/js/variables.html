@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variables | JavaScript Tutorial | CodeClass</title>
+<meta name="description" content="Store values with let and const, give them good names, and update them as your program runs.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/js/variables.html">
+<meta property="og:title" content="Variables | JavaScript Tutorial | CodeClass">
+<meta property="og:description" content="Store values with let and const, give them good names, and update them as your program runs.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="JavaScript lessons"><p class="side-h">JavaScript Tutorial</p><ol><li><a href="introduction.html" data-slug="js/introduction">JavaScript Introduction</a></li><li><a href="output-and-comments.html" data-slug="js/output-and-comments">Output and Comments</a></li><li><a href="variables.html" data-slug="js/variables">Variables</a></li><li><a href="data-types.html" data-slug="js/data-types">Data Types</a></li><li><a href="operators.html" data-slug="js/operators">Operators</a></li><li><a href="strings.html" data-slug="js/strings">Strings</a></li><li><a href="conditions.html" data-slug="js/conditions">If and Else</a></li><li><a href="loops.html" data-slug="js/loops">Loops</a></li><li><a href="functions.html" data-slug="js/functions">Functions</a></li><li><a href="arrays.html" data-slug="js/arrays">Arrays</a></li><li><a href="objects.html" data-slug="js/objects">Objects</a></li><li><a href="array-methods.html" data-slug="js/array-methods">Array Methods</a></li><li><a href="dom-and-events.html" data-slug="js/dom-and-events">The DOM and Events</a></li><li><a href="async-javascript.html" data-slug="js/async-javascript">Asynchronous JavaScript</a></li><li><a href="project-exam-quiz.html" data-slug="js/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="js/variables"><p class="crumb"><a href="index.html">JavaScript</a> &rsaquo; Lesson 3 of 15</p><h1>Variables</h1><p class="lede">Store values with let and const, give them good names, and update them as your program runs.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="output-and-comments.html">&lsaquo; Output and Comments</a><a class="btn" href="data-types.html">Data Types &rsaquo;</a></nav><p>A <strong>variable</strong> is a named box that holds a value. You put a value in, give the box a name, and use the name later instead of repeating the value.</p>
+<h2>Creating variables with <code>let</code> and <code>const</code></h2>
+<figure class="example" id="ex1" data-lang="js" data-code="&quot;let studentName = \&quot;Amina\&quot;;\nconst schoolName = \&quot;Lagos Model College\&quot;;\n\nconsole.log(studentName);\nconsole.log(schoolName);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">let</span><span class="w"> </span><span class="nx">studentName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Amina&quot;</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">schoolName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Lagos Model College&quot;</span><span class="p">;</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">studentName</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">schoolName</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Amina
+Lagos Model College</pre></div></figure>
+<ul>
+<li><code>let</code> creates a variable whose value <strong>can change</strong> later.</li>
+<li><code>const</code> creates a variable that <strong>cannot be reassigned</strong>. "const" is short for <em>constant</em>.</li>
+</ul>
+<h2>Changing a variable</h2>
+<p>Use <code>=</code> to give a <code>let</code> variable a new value. Notice you do not write <code>let</code> again.</p>
+<figure class="example" id="ex2" data-lang="js" data-code="&quot;let score = 50;\nconsole.log(\&quot;Start:\&quot;, score);\n\nscore = 65;\nconsole.log(\&quot;After the test:\&quot;, score);\n\nscore = score + 10; // take the current score, add 10, store it back\nconsole.log(\&quot;After bonus marks:\&quot;, score);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">let</span><span class="w"> </span><span class="nx">score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">50</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Start:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">score</span><span class="p">);</span>
+
+<span class="nx">score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">65</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;After the test:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">score</span><span class="p">);</span>
+
+<span class="nx">score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">score</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">10</span><span class="p">;</span><span class="w"> </span><span class="c1">// take the current score, add 10, store it back</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;After bonus marks:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">score</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Start: 50
+After the test: 65
+After bonus marks: 75</pre></div></figure>
+<p class="callout remember"><strong>Remember:</strong> In programming, <code>=</code> means <em>store this value</em>, not <em>is equal to</em>. <code>score = score + 10</code> makes perfect sense: work out the right side, then store it in <code>score</code>.</p>
+<h2>What happens if you change a <code>const</code>?</h2>
+<figure class="example" id="ex3"><div class="code-head"><span>JavaScript</span></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">pi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3.14</span><span class="p">;</span>
+<span class="nx">pi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3</span><span class="p">;</span><span class="w"> </span><span class="c1">// TypeError: Assignment to constant variable.</span>
+</code></pre></figure>
+<p>JavaScript stops with an error. That is a good thing: <code>const</code> protects values that should never change by accident.</p>
+<p class="callout tip"><strong>Tip:</strong> Use <code>const</code> by default. Only switch to <code>let</code> when you know the value needs to change. This makes your code easier to read, because anyone can see which values stay fixed.</p>
+<h2>Naming rules</h2>
+<p>Variable names:</p>
+<ul>
+<li>can contain letters, numbers, <code>_</code> and <code>$</code></li>
+<li><strong>cannot start with a number</strong> (<code>2ndPlace</code> is not allowed)</li>
+<li>cannot contain spaces or dashes (<code>first-name</code> is not allowed)</li>
+<li>are case-sensitive: <code>age</code> and <code>Age</code> are two different variables</li>
+<li>cannot be reserved words such as <code>let</code>, <code>if</code> or <code>function</code></li>
+</ul>
+<p>JavaScript programmers write multi-word names in <strong>camelCase</strong>: the first word lowercase, then a capital letter for each new word.</p>
+<figure class="example" id="ex4" data-lang="js" data-code="&quot;const firstName = \&quot;Tunde\&quot;;\nconst numberOfSubjects = 9;\nconst isRegistered = true;\n\nconsole.log(firstName, numberOfSubjects, isRegistered);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">firstName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Tunde&quot;</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">numberOfSubjects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">9</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">isRegistered</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">firstName</span><span class="p">,</span><span class="w"> </span><span class="nx">numberOfSubjects</span><span class="p">,</span><span class="w"> </span><span class="nx">isRegistered</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Tunde 9 true</pre></div></figure>
+<h2>Choose names that explain themselves</h2>
+<figure class="example" id="ex5" data-lang="js" data-code="&quot;// Hard to understand\nconst x = 2500;\nconst y = 4;\nconsole.log(x * y);\n\n// Easy to understand\nconst ticketPrice = 2500;\nconst numberOfTickets = 4;\nconsole.log(ticketPrice * numberOfTickets);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="c1">// Hard to understand</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2500</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">y</span><span class="p">);</span>
+
+<span class="c1">// Easy to understand</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">ticketPrice</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2500</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">numberOfTickets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">ticketPrice</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">numberOfTickets</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>10000
+10000</pre></div></figure>
+<p>Both print the same number, but the second version tells you what the number <em>means</em>.</p>
+<h2>What about <code>var</code>?</h2>
+<p>You will see <code>var</code> in older code and tutorials. It is the original way to create variables, but it has some confusing behaviour. Modern JavaScript uses <code>let</code> and <code>const</code>, and so will we.</p>
+<h2>Practice</h2>
+<p>Create variables for your name, your age and your favourite subject. Print a sentence that uses all three. Then change your age with a <code>let</code> variable and print it again.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="const creates a variable that cannot be reassigned. Use it by default."><p class="q-text"><b>1.</b> Which keyword should you use for a value that will never be reassigned?</p><label class="opt"><input type="radio" name="q0" value="0"><span>let</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>const</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>var</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="Names cannot start with a number or contain dashes. firstName (camelCase) is the usual style."><p class="q-text"><b>2.</b> Which is a valid variable name?</p><label class="opt"><input type="radio" name="q1" value="0"><span><code>2ndPlace</code></span></label><label class="opt"><input type="radio" name="q1" value="1"><span><code>first-name</code></span></label><label class="opt"><input type="radio" name="q1" value="2"><span><code>firstName</code></span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="The right side is worked out first (10 + 5) and the result is stored back in score."><p class="q-text"><b>3.</b> After <code>let score = 10; score = score + 5;</code>, what is <code>score</code>?</p><label class="opt"><input type="radio" name="q2" value="0"><span>10</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>15</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>score + 5</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="output-and-comments.html">&lsaquo; Output and Comments</a><a class="btn" href="data-types.html">Data Types &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

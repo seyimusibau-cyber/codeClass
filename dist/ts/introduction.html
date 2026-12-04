@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeScript Introduction | TypeScript Tutorial | CodeClass</title>
+<meta name="description" content="What TypeScript is, why developers use it, and how it catches mistakes before your code runs.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/ts/introduction.html">
+<meta property="og:title" content="TypeScript Introduction | TypeScript Tutorial | CodeClass">
+<meta property="og:description" content="What TypeScript is, why developers use it, and how it catches mistakes before your code runs.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="TypeScript lessons"><p class="side-h">TypeScript Tutorial</p><ol><li><a href="introduction.html" data-slug="ts/introduction">TypeScript Introduction</a></li><li><a href="basic-types.html" data-slug="ts/basic-types">Basic Types</a></li><li><a href="arrays-and-tuples.html" data-slug="ts/arrays-and-tuples">Arrays and Tuples</a></li><li><a href="functions.html" data-slug="ts/functions">Functions</a></li><li><a href="objects-and-interfaces.html" data-slug="ts/objects-and-interfaces">Objects and Interfaces</a></li><li><a href="union-and-literal-types.html" data-slug="ts/union-and-literal-types">Union and Literal Types</a></li><li><a href="generics.html" data-slug="ts/generics">Generics</a></li><li><a href="utility-types-and-enums.html" data-slug="ts/utility-types-and-enums">Utility Types and Enums</a></li><li><a href="project-typed-quiz.html" data-slug="ts/project-typed-quiz">Project: A Type-Safe Exam Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="ts/introduction"><p class="crumb"><a href="index.html">TypeScript</a> &rsaquo; Lesson 1 of 9</p><h1>TypeScript Introduction</h1><p class="lede">What TypeScript is, why developers use it, and how it catches mistakes before your code runs.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; TypeScript home</a><a class="btn" href="basic-types.html">Basic Types &rsaquo;</a></nav><p><strong>TypeScript</strong> is JavaScript with <strong>types</strong>. You write normal JavaScript, and you can also say what <em>kind</em> of value each variable, parameter and return value should hold. A tool called the TypeScript compiler checks your code against those types <strong>before it runs</strong>, then turns it into plain JavaScript.</p>
+<p>TypeScript was created by Microsoft and is now used by most large JavaScript projects, including VS Code, Slack, Airbnb and many Nigerian fintechs.</p>
+<h2>Why bother with types?</h2>
+<p>JavaScript is forgiving. That sounds nice, but it means many mistakes run silently and give wrong answers. Look at this JavaScript:</p>
+<figure class="example" id="ex1" data-lang="js" data-code="&quot;function addMarks(current, bonus) {\n  return current + bonus;\n}\n\nconsole.log(addMarks(60, 5));\nconsole.log(addMarks(60, \&quot;5\&quot;)); // the bonus came from a form, so it is text&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">function</span><span class="w"> </span><span class="nx">addMarks</span><span class="p">(</span><span class="nx">current</span><span class="p">,</span><span class="w"> </span><span class="nx">bonus</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">current</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">bonus</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">addMarks</span><span class="p">(</span><span class="mf">60</span><span class="p">,</span><span class="w"> </span><span class="mf">5</span><span class="p">));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">addMarks</span><span class="p">(</span><span class="mf">60</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;5&quot;</span><span class="p">));</span><span class="w"> </span><span class="c1">// the bonus came from a form, so it is text</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>65
+605</pre></div></figure>
+<p>The second line prints <code>605</code> instead of <code>65</code>. No error, no warning: a student just got a score of 605 out of 100.</p>
+<p>Now the same function in TypeScript, with types:</p>
+<figure class="example" id="ex2"><div class="code-head"><span>TypeScript</span></div><pre class="code"><code><span class="kd">function</span><span class="w"> </span><span class="nx">addMarks</span><span class="p">(</span><span class="nx">current</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="nx">bonus</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">current</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">bonus</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">addMarks</span><span class="p">(</span><span class="mf">60</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;5&quot;</span><span class="p">));</span>
+</code></pre><div class="output error"><div class="out-label">TypeScript says</div><pre>Line 5: error TS2345: Argument of type &#x27;string&#x27; is not assignable to parameter of type &#x27;number&#x27;.</pre></div></figure>
+<p>TypeScript refuses to compile it and points at the exact line. The bug is caught while you are writing the code, not after a student complains.</p>
+<h2>TypeScript is still JavaScript</h2>
+<p>Every JavaScript program is already a valid TypeScript program. You add types gradually. When there are no errors, TypeScript produces normal JavaScript:</p>
+<figure class="example" id="ex3" data-lang="ts" data-code="&quot;function addMarks(current: number, bonus: number): number {\n  return current + bonus;\n}\n\nconsole.log(addMarks(60, 5));&quot;"><div class="code-head"><span>TypeScript</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">function</span><span class="w"> </span><span class="nx">addMarks</span><span class="p">(</span><span class="nx">current</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="nx">bonus</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">current</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">bonus</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">addMarks</span><span class="p">(</span><span class="mf">60</span><span class="p">,</span><span class="w"> </span><span class="mf">5</span><span class="p">));</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>65</pre></div></figure>
+<p>The <code>: number</code> parts are removed when the code is compiled. They exist only to help you while you write.</p>
+<h2>How to run TypeScript</h2>
+<p><strong>In your browser, no install:</strong> every example on this site has a <strong>Try it yourself</strong> button. For full type checking with red underlines, you can also paste code into the official <strong>TypeScript Playground</strong> at typescriptlang.org/play.</p>
+<p><strong>On your computer:</strong> install Node.js, then in your project folder:</p>
+<figure class="example" id="ex4"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>npm<span class="w"> </span>install<span class="w"> </span>typescript
+npx<span class="w"> </span>tsc<span class="w"> </span>--init
+npx<span class="w"> </span>tsc<span class="w"> </span>hello.ts
+node<span class="w"> </span>hello.js
+</code></pre></figure>
+<p><code>tsc</code> is the TypeScript compiler. It checks <code>hello.ts</code> and writes <code>hello.js</code>, which Node.js runs.</p>
+<p class="callout tip"><strong>Tip:</strong> Use VS Code as your editor. It understands TypeScript out of the box and underlines mistakes in red as you type, so you see errors before you even run the compiler.</p>
+<h2>Before you start</h2>
+<p>This course assumes you know basic JavaScript: variables, functions, arrays and objects. If those are new, take the JavaScript course first.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="TypeScript is a superset of JavaScript. All JavaScript is valid TypeScript, plus you can add types."><p class="q-text"><b>1.</b> What is TypeScript?</p><label class="opt"><input type="radio" name="q0" value="0"><span>A completely different language from JavaScript</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>JavaScript with types added</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>A JavaScript framework like React</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="The TypeScript compiler checks your code before it runs."><p class="q-text"><b>2.</b> When does TypeScript report type errors?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Before the code runs, while you write or compile it</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Only after users report a bug</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Never, it only runs code faster</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="TypeScript is compiled (turned) into plain JavaScript, and that is what runs."><p class="q-text"><b>3.</b> What do browsers and Node.js actually run?</p><label class="opt"><input type="radio" name="q2" value="0"><span>TypeScript directly</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>The JavaScript that TypeScript compiles to</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; TypeScript home</a><a class="btn" href="basic-types.html">Basic Types &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classes and Objects | C# and .NET Tutorial | CodeClass</title>
+<meta name="description" content="Model real things with classes, properties, constructors and methods, plus records for simple data.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/cs/classes-and-objects.html">
+<meta property="og:title" content="Classes and Objects | C# and .NET Tutorial | CodeClass">
+<meta property="og:description" content="Model real things with classes, properties, constructors and methods, plus records for simple data.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="C# and .NET lessons"><p class="side-h">C# and .NET Tutorial</p><ol><li><a href="introduction.html" data-slug="cs/introduction">C# and .NET Introduction</a></li><li><a href="variables-and-types.html" data-slug="cs/variables-and-types">Variables and Types</a></li><li><a href="operators-and-strings.html" data-slug="cs/operators-and-strings">Operators and Strings</a></li><li><a href="conditions.html" data-slug="cs/conditions">If, Else and Switch</a></li><li><a href="loops.html" data-slug="cs/loops">Loops</a></li><li><a href="arrays-and-lists.html" data-slug="cs/arrays-and-lists">Arrays and Lists</a></li><li><a href="methods.html" data-slug="cs/methods">Methods</a></li><li><a href="classes-and-objects.html" data-slug="cs/classes-and-objects">Classes and Objects</a></li><li><a href="dictionaries-and-linq.html" data-slug="cs/dictionaries-and-linq">Dictionaries and LINQ</a></li><li><a href="exceptions-and-null.html" data-slug="cs/exceptions-and-null">Exceptions and Null Safety</a></li><li><a href="web-api-with-aspnet.html" data-slug="cs/web-api-with-aspnet">Your First Web API with ASP.NET Core</a></li><li><a href="project-exam-quiz.html" data-slug="cs/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="cs/classes-and-objects"><p class="crumb"><a href="index.html">C# and .NET</a> &rsaquo; Lesson 8 of 12</p><h1>Classes and Objects</h1><p class="lede">Model real things with classes, properties, constructors and methods, plus records for simple data.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="methods.html">&lsaquo; Methods</a><a class="btn" href="dictionaries-and-linq.html">Dictionaries and LINQ &rsaquo;</a></nav><p>C# is an <strong>object-oriented</strong> language. A <strong>class</strong> is a blueprint describing some data and the things you can do with it. An <strong>object</strong> is one thing built from that blueprint.</p>
+<h2>A first class</h2>
+<figure class="example" id="ex1"><div class="code-head"><span>C#</span><span class="run-note">Run it with <code>dotnet run</code></span></div><pre class="code"><code><span class="kt">var</span><span class="w"> </span><span class="n">ada</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Student</span><span class="p">(</span><span class="s">&quot;Ada&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;SS2&quot;</span><span class="p">);</span>
+<span class="n">ada</span><span class="p">.</span><span class="n">AddScore</span><span class="p">(</span><span class="mi">82</span><span class="p">);</span>
+<span class="n">ada</span><span class="p">.</span><span class="n">AddScore</span><span class="p">(</span><span class="mi">74</span><span class="p">);</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">bayo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Student</span><span class="p">(</span><span class="s">&quot;Bayo&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;SS1&quot;</span><span class="p">);</span>
+<span class="n">bayo</span><span class="p">.</span><span class="n">AddScore</span><span class="p">(</span><span class="mi">47</span><span class="p">);</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">ada</span><span class="p">.</span><span class="n">Summary</span><span class="p">());</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">bayo</span><span class="p">.</span><span class="n">Summary</span><span class="p">());</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Student</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">ClassName</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">scores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">();</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">Student</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">className</span><span class="p">)</span><span class="w">   </span><span class="c1">// constructor</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="w">        </span><span class="n">ClassName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">className</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">AddScore</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">score</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">scores</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="n">score</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">Average</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">scores</span><span class="p">.</span><span class="n">Count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">scores</span><span class="p">.</span><span class="n">Average</span><span class="p">();</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Summary</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">$&quot;{Name} ({ClassName}): average {Average:F1}&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Ada (SS2): average 78.0
+Bayo (SS1): average 47.0</pre></div></figure>
+<p class="callout note"><strong>Note:</strong> In a single-file program, classes go <strong>after</strong> the top-level code that uses them.</p>
+<ul>
+<li><strong>Properties</strong> (<code>Name</code>, <code>ClassName</code>) hold data. <code>{ get; }</code> can only be read; <code>{ get; set; }</code> can also be changed.</li>
+<li>The <strong>constructor</strong> has the class's name and runs when you write <code>new Student(...)</code>.</li>
+<li><code>scores</code> is <strong>private</strong>: code outside the class cannot touch it directly.</li>
+</ul>
+<h2>Encapsulation: protecting your data</h2>
+<figure class="example" id="ex2"><div class="code-head"><span>C#</span></div><pre class="code"><code><span class="kt">var</span><span class="w"> </span><span class="n">ada</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Student</span><span class="p">(</span><span class="s">&quot;Ada&quot;</span><span class="p">);</span>
+<span class="n">ada</span><span class="p">.</span><span class="n">scores</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Student</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">scores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">();</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">Student</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">name</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><div class="output error"><div class="out-label">The C# compiler says</div><pre>Line 2: error CS0122: &#x27;Student.scores&#x27; is inaccessible due to its protection level</pre></div></figure>
+<p>Because <code>scores</code> is private, nobody can sneak in an impossible score of 500. They have to use a method, and the method can check the value.</p>
+<h2>Validating in a method</h2>
+<figure class="example" id="ex3"><div class="code-head"><span>C#</span><span class="run-note">Run it with <code>dotnet run</code></span></div><pre class="code"><code><span class="kt">var</span><span class="w"> </span><span class="n">account</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Wallet</span><span class="p">();</span>
+<span class="n">account</span><span class="p">.</span><span class="n">Deposit</span><span class="p">(</span><span class="mi">5000</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">account</span><span class="p">.</span><span class="n">Withdraw</span><span class="p">(</span><span class="mi">7000</span><span class="p">));</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">account</span><span class="p">.</span><span class="n">Withdraw</span><span class="p">(</span><span class="mi">2000</span><span class="p">));</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;Balance: {account.Balance}&quot;</span><span class="p">);</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Wallet</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">decimal</span><span class="w"> </span><span class="n">Balance</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Deposit</span><span class="p">(</span><span class="kt">decimal</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">amount</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArgumentException</span><span class="p">(</span><span class="s">&quot;Deposit must be positive&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Balance</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">amount</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Withdraw</span><span class="p">(</span><span class="kt">decimal</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">amount</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">Balance</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;Insufficient funds&quot;</span><span class="p">;</span>
+<span class="w">        </span><span class="n">Balance</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">amount</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">$&quot;Withdrew {amount}&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Insufficient funds
+Withdrew 2000
+Balance: 3000</pre></div></figure>
+<p><code>private set</code> means anyone can read <code>Balance</code>, but only the class can change it.</p>
+<h2>Records: classes for simple data</h2>
+<p>When a type just holds data, a <strong>record</strong> saves a lot of typing:</p>
+<figure class="example" id="ex4"><div class="code-head"><span>C#</span><span class="run-note">Run it with <code>dotnet run</code></span></div><pre class="code"><code><span class="kt">var</span><span class="w"> </span><span class="n">q1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Question</span><span class="p">(</span><span class="s">&quot;Physics&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;SI unit of force?&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Newton&quot;</span><span class="p">);</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">q2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">q1</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Subject</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Science&quot;</span><span class="w"> </span><span class="p">};</span><span class="w">   </span><span class="c1">// copy with one change</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">q1</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">q2</span><span class="p">.</span><span class="n">Subject</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">q1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Question</span><span class="p">(</span><span class="s">&quot;Physics&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;SI unit of force?&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Newton&quot;</span><span class="p">));</span>
+
+<span class="k">record</span><span class="w"> </span><span class="nf">Question</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">Subject</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Text</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Answer</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Question { Subject = Physics, Text = SI unit of force?, Answer = Newton }
+Science
+True</pre></div></figure>
+<p>Records print nicely and compare by value: two records with the same data are equal.</p>
+<h2>Practice</h2>
+<p>Write a <code>BankAccount</code> class with an owner name, a balance that only the class can change, and <code>Deposit</code> and <code>Withdraw</code> methods that refuse negative amounts.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="A class is the blueprint; each object is one thing built from it."><p class="q-text"><b>1.</b> What is an object?</p><label class="opt"><input type="radio" name="q0" value="0"><span>A keyword</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>A value created from a class, with its own data</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>A type of loop</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="private hides the field so other code must go through the class&#x27;s methods."><p class="q-text"><b>2.</b> What does <code>private</code> mean on a field?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Only code inside the class can use it</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Nobody can use it</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>It cannot change</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="The constructor sets up a new object."><p class="q-text"><b>3.</b> When is a constructor called?</p><label class="opt"><input type="radio" name="q2" value="0"><span>When the program ends</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>When an object is created with new</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Every time a method runs</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="methods.html">&lsaquo; Methods</a><a class="btn" href="dictionaries-and-linq.html">Dictionaries and LINQ &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

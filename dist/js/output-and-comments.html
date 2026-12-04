@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Output and Comments | JavaScript Tutorial | CodeClass</title>
+<meta name="description" content="Print several values at once, write clear output, and leave notes for yourself with comments.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/js/output-and-comments.html">
+<meta property="og:title" content="Output and Comments | JavaScript Tutorial | CodeClass">
+<meta property="og:description" content="Print several values at once, write clear output, and leave notes for yourself with comments.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="JavaScript lessons"><p class="side-h">JavaScript Tutorial</p><ol><li><a href="introduction.html" data-slug="js/introduction">JavaScript Introduction</a></li><li><a href="output-and-comments.html" data-slug="js/output-and-comments">Output and Comments</a></li><li><a href="variables.html" data-slug="js/variables">Variables</a></li><li><a href="data-types.html" data-slug="js/data-types">Data Types</a></li><li><a href="operators.html" data-slug="js/operators">Operators</a></li><li><a href="strings.html" data-slug="js/strings">Strings</a></li><li><a href="conditions.html" data-slug="js/conditions">If and Else</a></li><li><a href="loops.html" data-slug="js/loops">Loops</a></li><li><a href="functions.html" data-slug="js/functions">Functions</a></li><li><a href="arrays.html" data-slug="js/arrays">Arrays</a></li><li><a href="objects.html" data-slug="js/objects">Objects</a></li><li><a href="array-methods.html" data-slug="js/array-methods">Array Methods</a></li><li><a href="dom-and-events.html" data-slug="js/dom-and-events">The DOM and Events</a></li><li><a href="async-javascript.html" data-slug="js/async-javascript">Asynchronous JavaScript</a></li><li><a href="project-exam-quiz.html" data-slug="js/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="js/output-and-comments"><p class="crumb"><a href="index.html">JavaScript</a> &rsaquo; Lesson 2 of 15</p><h1>Output and Comments</h1><p class="lede">Print several values at once, write clear output, and leave notes for yourself with comments.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="introduction.html">&lsaquo; JavaScript Introduction</a><a class="btn" href="variables.html">Variables &rsaquo;</a></nav><h2>Printing more than one thing</h2>
+<p>You can give <code>console.log()</code> several values separated by commas. It prints them all on one line with spaces in between.</p>
+<figure class="example" id="ex1" data-lang="js" data-code="&quot;console.log(\&quot;Name:\&quot;, \&quot;Chinedu\&quot;);\nconsole.log(\&quot;Age:\&quot;, 16);\nconsole.log(\&quot;Score:\&quot;, 72, \&quot;out of\&quot;, 100);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Name:&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Chinedu&quot;</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Age:&quot;</span><span class="p">,</span><span class="w"> </span><span class="mf">16</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Score:&quot;</span><span class="p">,</span><span class="w"> </span><span class="mf">72</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;out of&quot;</span><span class="p">,</span><span class="w"> </span><span class="mf">100</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Name: Chinedu
+Age: 16
+Score: 72 out of 100</pre></div></figure>
+<h2>Doing maths in your output</h2>
+<p>JavaScript works out calculations before printing them.</p>
+<figure class="example" id="ex2" data-lang="js" data-code="&quot;console.log(\&quot;Total cost:\&quot;, 1500 + 2500);\nconsole.log(\&quot;Half of 90 is\&quot;, 90 / 2);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Total cost:&quot;</span><span class="p">,</span><span class="w"> </span><span class="mf">1500</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">2500</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Half of 90 is&quot;</span><span class="p">,</span><span class="w"> </span><span class="mf">90</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Total cost: 4000
+Half of 90 is 45</pre></div></figure>
+<h2>Statements and semicolons</h2>
+<p>Each instruction in JavaScript is called a <strong>statement</strong>. Statements usually go on their own line and end with a semicolon <code>;</code>.</p>
+<figure class="example" id="ex3" data-lang="js" data-code="&quot;console.log(\&quot;First\&quot;);\nconsole.log(\&quot;Second\&quot;);\nconsole.log(\&quot;Third\&quot;);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;First&quot;</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Second&quot;</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Third&quot;</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>First
+Second
+Third</pre></div></figure>
+<p>JavaScript runs your statements <strong>from top to bottom</strong>, in order. That is why "First" always prints before "Second".</p>
+<p class="callout note"><strong>Note:</strong> JavaScript can often guess where a semicolon belongs if you leave it out, but writing them yourself is a good habit and avoids rare, confusing bugs.</p>
+<h2>Comments: notes for humans</h2>
+<p>A <strong>comment</strong> is text in your code that JavaScript ignores. Comments explain <em>why</em> the code does something, for other people and for you in three weeks' time.</p>
+<figure class="example" id="ex4" data-lang="js" data-code="&quot;// A single-line comment starts with two slashes\nconsole.log(\&quot;Comments are ignored\&quot;); // they can go at the end of a line too\n\n/*\n  A multi-line comment starts with slash-star\n  and ends with star-slash.\n*/\nconsole.log(\&quot;Only the code runs\&quot;);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="c1">// A single-line comment starts with two slashes</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Comments are ignored&quot;</span><span class="p">);</span><span class="w"> </span><span class="c1">// they can go at the end of a line too</span>
+
+<span class="cm">/*</span>
+<span class="cm">  A multi-line comment starts with slash-star</span>
+<span class="cm">  and ends with star-slash.</span>
+<span class="cm">*/</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Only the code runs&quot;</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Comments are ignored
+Only the code runs</pre></div></figure>
+<p>Comments are also useful for switching code off while you test something:</p>
+<figure class="example" id="ex5" data-lang="js" data-code="&quot;console.log(\&quot;This line runs\&quot;);\n// console.log(\&quot;This line is switched off\&quot;);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;This line runs&quot;</span><span class="p">);</span>
+<span class="c1">// console.log(&quot;This line is switched off&quot;);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>This line runs</pre></div></figure>
+<h2>Good comments vs bad comments</h2>
+<table>
+<thead>
+<tr>
+<th>Bad comment</th>
+<th>Good comment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>// add 5</code> above <code>price + 5</code></td>
+<td><code>// delivery fee is a flat 5 naira</code></td>
+</tr>
+<tr>
+<td><code>// loop</code></td>
+<td><code>// check every student's score</code></td>
+</tr>
+</tbody>
+</table>
+<p>A good comment explains the <em>reason</em>, not what the code obviously already says.</p>
+<h2>Practice</h2>
+<p>In a Try it yourself box, print three lines about yourself: your name, your school and your favourite subject. Add a comment above each line.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Anything after // on a line is a comment."><p class="q-text"><b>1.</b> Which line is a comment that JavaScript will ignore?</p><label class="opt"><input type="radio" name="q0" value="0"><span><code>console.log("hi")</code></span></label><label class="opt"><input type="radio" name="q0" value="1"><span><code>// this is a note</code></span></label><label class="opt"><input type="radio" name="q0" value="2"><span><code>print("hi")</code></span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="Values separated by commas are printed with a space between them, and 10 + 5 is worked out first."><p class="q-text"><b>2.</b> What does <code>console.log("Total:", 10 + 5)</code> print?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Total: 10 + 5</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Total: 15</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Total:,15</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="/* starts a multi-line comment and */ ends it."><p class="q-text"><b>3.</b> How do you write a comment that spans several lines?</p><label class="opt"><input type="radio" name="q2" value="0"><span><code>/* ... */</code></span></label><label class="opt"><input type="radio" name="q2" value="1"><span><code>&lt;!-- ... --&gt;</code></span></label><label class="opt"><input type="radio" name="q2" value="2"><span><code>## ... ##</code></span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="introduction.html">&lsaquo; JavaScript Introduction</a><a class="btn" href="variables.html">Variables &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classes and Objects | PHP Tutorial | CodeClass</title>
+<meta name="description" content="Model real things with classes, constructor promotion, readonly properties, methods and enums.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/php/classes-and-objects.html">
+<meta property="og:title" content="Classes and Objects | PHP Tutorial | CodeClass">
+<meta property="og:description" content="Model real things with classes, constructor promotion, readonly properties, methods and enums.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="PHP lessons"><p class="side-h">PHP Tutorial</p><ol><li><a href="introduction.html" data-slug="php/introduction">PHP Introduction</a></li><li><a href="variables-and-types.html" data-slug="php/variables-and-types">Variables and Data Types</a></li><li><a href="operators-and-strings.html" data-slug="php/operators-and-strings">Operators and Strings</a></li><li><a href="conditions.html" data-slug="php/conditions">If, Else and Match</a></li><li><a href="loops.html" data-slug="php/loops">Loops</a></li><li><a href="arrays.html" data-slug="php/arrays">Arrays</a></li><li><a href="functions.html" data-slug="php/functions">Functions</a></li><li><a href="classes-and-objects.html" data-slug="php/classes-and-objects">Classes and Objects</a></li><li><a href="forms-and-security.html" data-slug="php/forms-and-security">Forms, Input and Security</a></li><li><a href="errors-and-json.html" data-slug="php/errors-and-json">Errors, Exceptions and JSON</a></li><li><a href="project-exam-quiz.html" data-slug="php/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="php/classes-and-objects"><p class="crumb"><a href="index.html">PHP</a> &rsaquo; Lesson 8 of 11</p><h1>Classes and Objects</h1><p class="lede">Model real things with classes, constructor promotion, readonly properties, methods and enums.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="functions.html">&lsaquo; Functions</a><a class="btn" href="forms-and-security.html">Forms, Input and Security &rsaquo;</a></nav><p>A <strong>class</strong> is a blueprint; an <strong>object</strong> is one thing made from it. Laravel, WordPress plugins and almost all modern PHP are built from classes.</p>
+<h2>A first class</h2>
+<figure class="example" id="ex1" data-lang="php" data-code="&quot;&lt;?php\nclass Student\n{\n    private array $scores = [];\n\n    public function __construct(\n        public readonly string $name,\n        public string $className,\n    ) {}\n\n    public function addScore(int $score): void\n    {\n        $this-&gt;scores[] = $score;\n    }\n\n    public function average(): float\n    {\n        return $this-&gt;scores ? array_sum($this-&gt;scores) / count($this-&gt;scores) : 0;\n    }\n\n    public function summary(): string\n    {\n        return sprintf(\&quot;%s (%s): average %.1f\&quot;, $this-&gt;name, $this-&gt;className, $this-&gt;average());\n    }\n}\n\n$ada = new Student(\&quot;Ada\&quot;, \&quot;SS2\&quot;);\n$ada-&gt;addScore(82);\n$ada-&gt;addScore(74);\necho $ada-&gt;summary(), \&quot;\\n\&quot;;\necho $ada-&gt;name, \&quot;\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="k">class</span> <span class="nc">Student</span>
+<span class="p">{</span>
+    <span class="k">private</span> <span class="k">array</span> <span class="nv">$scores</span> <span class="o">=</span> <span class="p">[];</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">(</span>
+        <span class="k">public</span> <span class="nx">readonly</span> <span class="nx">string</span> <span class="nv">$name</span><span class="p">,</span>
+        <span class="k">public</span> <span class="nx">string</span> <span class="nv">$className</span><span class="p">,</span>
+    <span class="p">)</span> <span class="p">{}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">addScore</span><span class="p">(</span><span class="nx">int</span> <span class="nv">$score</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">scores</span><span class="p">[]</span> <span class="o">=</span> <span class="nv">$score</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">average</span><span class="p">()</span><span class="o">:</span> <span class="nx">float</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">scores</span> <span class="o">?</span> <span class="nb">array_sum</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">scores</span><span class="p">)</span> <span class="o">/</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">scores</span><span class="p">)</span> <span class="o">:</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">summary</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="nb">sprintf</span><span class="p">(</span><span class="s2">&quot;%s (%s): average %.1f&quot;</span><span class="p">,</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">,</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">className</span><span class="p">,</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">average</span><span class="p">());</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$ada</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Student</span><span class="p">(</span><span class="s2">&quot;Ada&quot;</span><span class="p">,</span> <span class="s2">&quot;SS2&quot;</span><span class="p">);</span>
+<span class="nv">$ada</span><span class="o">-&gt;</span><span class="na">addScore</span><span class="p">(</span><span class="mi">82</span><span class="p">);</span>
+<span class="nv">$ada</span><span class="o">-&gt;</span><span class="na">addScore</span><span class="p">(</span><span class="mi">74</span><span class="p">);</span>
+<span class="k">echo</span> <span class="nv">$ada</span><span class="o">-&gt;</span><span class="na">summary</span><span class="p">(),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nv">$ada</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Ada (SS2): average 78.0
+Ada</pre></div></figure>
+<ul>
+<li><code>__construct</code> runs when you write <code>new Student(...)</code>. Putting <code>public</code> in front of a parameter creates the property for you (<strong>constructor promotion</strong>).</li>
+<li><code>readonly</code> means the name can be set once and never changed.</li>
+<li><code>$this-&gt;scores</code> means "this object's scores".</li>
+<li><code>-&gt;</code> reaches into an object.</li>
+</ul>
+<h2>Protecting data</h2>
+<figure class="example" id="ex2" data-lang="php" data-code="&quot;&lt;?php\nclass Wallet\n{\n    private float $balance = 0;\n\n    public function deposit(float $amount): void\n    {\n        if ($amount &lt;= 0) {\n            throw new InvalidArgumentException(\&quot;Deposit must be positive\&quot;);\n        }\n        $this-&gt;balance += $amount;\n    }\n\n    public function withdraw(float $amount): string\n    {\n        if ($amount &gt; $this-&gt;balance) {\n            return \&quot;Insufficient funds\&quot;;\n        }\n        $this-&gt;balance -= $amount;\n        return \&quot;Withdrew $amount\&quot;;\n    }\n\n    public function balance(): float\n    {\n        return $this-&gt;balance;\n    }\n}\n\n$w = new Wallet();\n$w-&gt;deposit(5000);\necho $w-&gt;withdraw(7000), \&quot;\\n\&quot;;\necho $w-&gt;withdraw(2000), \&quot;\\n\&quot;;\necho \&quot;Balance: \&quot;, $w-&gt;balance(), \&quot;\\n\&quot;;\n\ntry {\n    $w-&gt;deposit(-50);\n} catch (InvalidArgumentException $e) {\n    echo \&quot;Error: \&quot;, $e-&gt;getMessage(), \&quot;\\n\&quot;;\n}&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="k">class</span> <span class="nc">Wallet</span>
+<span class="p">{</span>
+    <span class="k">private</span> <span class="nx">float</span> <span class="nv">$balance</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">deposit</span><span class="p">(</span><span class="nx">float</span> <span class="nv">$amount</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$amount</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">throw</span> <span class="k">new</span> <span class="nx">InvalidArgumentException</span><span class="p">(</span><span class="s2">&quot;Deposit must be positive&quot;</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">balance</span> <span class="o">+=</span> <span class="nv">$amount</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">withdraw</span><span class="p">(</span><span class="nx">float</span> <span class="nv">$amount</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$amount</span> <span class="o">&gt;</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">balance</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="s2">&quot;Insufficient funds&quot;</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">balance</span> <span class="o">-=</span> <span class="nv">$amount</span><span class="p">;</span>
+        <span class="k">return</span> <span class="s2">&quot;Withdrew </span><span class="si">$amount</span><span class="s2">&quot;</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">balance</span><span class="p">()</span><span class="o">:</span> <span class="nx">float</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">balance</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$w</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Wallet</span><span class="p">();</span>
+<span class="nv">$w</span><span class="o">-&gt;</span><span class="na">deposit</span><span class="p">(</span><span class="mi">5000</span><span class="p">);</span>
+<span class="k">echo</span> <span class="nv">$w</span><span class="o">-&gt;</span><span class="na">withdraw</span><span class="p">(</span><span class="mi">7000</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nv">$w</span><span class="o">-&gt;</span><span class="na">withdraw</span><span class="p">(</span><span class="mi">2000</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="s2">&quot;Balance: &quot;</span><span class="p">,</span> <span class="nv">$w</span><span class="o">-&gt;</span><span class="na">balance</span><span class="p">(),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+
+<span class="k">try</span> <span class="p">{</span>
+    <span class="nv">$w</span><span class="o">-&gt;</span><span class="na">deposit</span><span class="p">(</span><span class="o">-</span><span class="mi">50</span><span class="p">);</span>
+<span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="nx">InvalidArgumentException</span> <span class="nv">$e</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">echo</span> <span class="s2">&quot;Error: &quot;</span><span class="p">,</span> <span class="nv">$e</span><span class="o">-&gt;</span><span class="na">getMessage</span><span class="p">(),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Insufficient funds
+Withdrew 2000
+Balance: 3000
+Error: Deposit must be positive</pre></div></figure>
+<h2>Inheritance</h2>
+<p>A class can <strong>extend</strong> another and reuse its code:</p>
+<figure class="example" id="ex3" data-lang="php" data-code="&quot;&lt;?php\nclass Person\n{\n    public function __construct(public string $name) {}\n\n    public function introduce(): string\n    {\n        return \&quot;I am {$this-&gt;name}\&quot;;\n    }\n}\n\nclass Teacher extends Person\n{\n    public function __construct(string $name, public string $subject)\n    {\n        parent::__construct($name);\n    }\n\n    public function introduce(): string\n    {\n        return parent::introduce() . \&quot; and I teach {$this-&gt;subject}\&quot;;\n    }\n}\n\necho (new Person(\&quot;Tobi\&quot;))-&gt;introduce(), \&quot;\\n\&quot;;\necho (new Teacher(\&quot;Mrs Okafor\&quot;, \&quot;Chemistry\&quot;))-&gt;introduce(), \&quot;\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="k">class</span> <span class="nc">Person</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">(</span><span class="k">public</span> <span class="nx">string</span> <span class="nv">$name</span><span class="p">)</span> <span class="p">{}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">introduce</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="s2">&quot;I am </span><span class="si">{</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">class</span> <span class="nc">Teacher</span> <span class="k">extends</span> <span class="nx">Person</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$name</span><span class="p">,</span> <span class="k">public</span> <span class="nx">string</span> <span class="nv">$subject</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="k">parent</span><span class="o">::</span><span class="na">__construct</span><span class="p">(</span><span class="nv">$name</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">introduce</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="k">parent</span><span class="o">::</span><span class="na">introduce</span><span class="p">()</span> <span class="o">.</span> <span class="s2">&quot; and I teach </span><span class="si">{</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">subject</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">echo</span> <span class="p">(</span><span class="k">new</span> <span class="nx">Person</span><span class="p">(</span><span class="s2">&quot;Tobi&quot;</span><span class="p">))</span><span class="o">-&gt;</span><span class="na">introduce</span><span class="p">(),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="p">(</span><span class="k">new</span> <span class="nx">Teacher</span><span class="p">(</span><span class="s2">&quot;Mrs Okafor&quot;</span><span class="p">,</span> <span class="s2">&quot;Chemistry&quot;</span><span class="p">))</span><span class="o">-&gt;</span><span class="na">introduce</span><span class="p">(),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>I am Tobi
+I am Mrs Okafor and I teach Chemistry</pre></div></figure>
+<h2>Enums</h2>
+<p>An <strong>enum</strong> lists a fixed set of allowed values:</p>
+<figure class="example" id="ex4" data-lang="php" data-code="&quot;&lt;?php\nenum Subject: string\n{\n    case Maths = \&quot;Mathematics\&quot;;\n    case Bio = \&quot;Biology\&quot;;\n    case Phy = \&quot;Physics\&quot;;\n}\n\n$s = Subject::Phy;\necho $s-&gt;value, \&quot;\\n\&quot;;\necho Subject::from(\&quot;Biology\&quot;)-&gt;name, \&quot;\\n\&quot;;\nvar_dump(Subject::tryFrom(\&quot;Physic\&quot;));   // a typo gives null, not a wrong subject&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nx">enum</span> <span class="nx">Subject</span><span class="o">:</span> <span class="nx">string</span>
+<span class="p">{</span>
+    <span class="k">case</span> <span class="nx">Maths</span> <span class="o">=</span> <span class="s2">&quot;Mathematics&quot;</span><span class="p">;</span>
+    <span class="k">case</span> <span class="nx">Bio</span> <span class="o">=</span> <span class="s2">&quot;Biology&quot;</span><span class="p">;</span>
+    <span class="k">case</span> <span class="nx">Phy</span> <span class="o">=</span> <span class="s2">&quot;Physics&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nv">$s</span> <span class="o">=</span> <span class="nx">Subject</span><span class="o">::</span><span class="na">Phy</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nv">$s</span><span class="o">-&gt;</span><span class="na">value</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nx">Subject</span><span class="o">::</span><span class="na">from</span><span class="p">(</span><span class="s2">&quot;Biology&quot;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nx">Subject</span><span class="o">::</span><span class="na">tryFrom</span><span class="p">(</span><span class="s2">&quot;Physic&quot;</span><span class="p">));</span>   <span class="c1">// a typo gives null, not a wrong subject</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Physics
+Bio
+NULL</pre></div></figure>
+<h2>Practice</h2>
+<p>Write a <code>BankAccount</code> class with a readonly owner, a private balance, and <code>deposit</code> and <code>withdraw</code> methods that refuse negative amounts.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="PHP uses the arrow -&gt; for properties and methods of an object."><p class="q-text"><b>1.</b> How do you call a method on an object?</p><label class="opt"><input type="radio" name="q0" value="0"><span>$obj.method()</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>$obj-&gt;method()</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>$obj::method()</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Private properties are hidden from code outside the class."><p class="q-text"><b>2.</b> What does <code>private</code> mean on a property?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Only code inside the class can use it</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>It can never change</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>It is deleted</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Inside a method, $this is the object the method was called on."><p class="q-text"><b>3.</b> What does <code>$this</code> refer to?</p><label class="opt"><input type="radio" name="q2" value="0"><span>The current object</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>The class name</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>The last variable</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="functions.html">&lsaquo; Functions</a><a class="btn" href="forms-and-security.html">Forms, Input and Security &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

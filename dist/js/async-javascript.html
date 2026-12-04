@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asynchronous JavaScript | JavaScript Tutorial | CodeClass</title>
+<meta name="description" content="Understand code that finishes later, using setTimeout, promises and async/await.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/js/async-javascript.html">
+<meta property="og:title" content="Asynchronous JavaScript | JavaScript Tutorial | CodeClass">
+<meta property="og:description" content="Understand code that finishes later, using setTimeout, promises and async/await.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="JavaScript lessons"><p class="side-h">JavaScript Tutorial</p><ol><li><a href="introduction.html" data-slug="js/introduction">JavaScript Introduction</a></li><li><a href="output-and-comments.html" data-slug="js/output-and-comments">Output and Comments</a></li><li><a href="variables.html" data-slug="js/variables">Variables</a></li><li><a href="data-types.html" data-slug="js/data-types">Data Types</a></li><li><a href="operators.html" data-slug="js/operators">Operators</a></li><li><a href="strings.html" data-slug="js/strings">Strings</a></li><li><a href="conditions.html" data-slug="js/conditions">If and Else</a></li><li><a href="loops.html" data-slug="js/loops">Loops</a></li><li><a href="functions.html" data-slug="js/functions">Functions</a></li><li><a href="arrays.html" data-slug="js/arrays">Arrays</a></li><li><a href="objects.html" data-slug="js/objects">Objects</a></li><li><a href="array-methods.html" data-slug="js/array-methods">Array Methods</a></li><li><a href="dom-and-events.html" data-slug="js/dom-and-events">The DOM and Events</a></li><li><a href="async-javascript.html" data-slug="js/async-javascript">Asynchronous JavaScript</a></li><li><a href="project-exam-quiz.html" data-slug="js/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="js/async-javascript"><p class="crumb"><a href="index.html">JavaScript</a> &rsaquo; Lesson 14 of 15</p><h1>Asynchronous JavaScript</h1><p class="lede">Understand code that finishes later, using setTimeout, promises and async/await.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="dom-and-events.html">&lsaquo; The DOM and Events</a><a class="btn" href="project-exam-quiz.html">Project: Exam Practice Quiz &rsaquo;</a></nav><p>Some things take time: downloading data, reading a file, waiting for a timer. JavaScript does not stop and wait for them. It starts the slow job, carries on with other work, and comes back when the job is done. Code that works like this is called <strong>asynchronous</strong>.</p>
+<h2>Waiting with <code>setTimeout</code></h2>
+<figure class="example" id="ex1" data-lang="js" data-code="&quot;console.log(\&quot;Order placed\&quot;);\n\nsetTimeout(() =&gt; {\n  console.log(\&quot;Food delivered!\&quot;);\n}, 1000); // 1000 milliseconds = 1 second\n\nconsole.log(\&quot;Waiting for delivery...\&quot;);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Order placed&quot;</span><span class="p">);</span>
+
+<span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Food delivered!&quot;</span><span class="p">);</span>
+<span class="p">},</span><span class="w"> </span><span class="mf">1000</span><span class="p">);</span><span class="w"> </span><span class="c1">// 1000 milliseconds = 1 second</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Waiting for delivery...&quot;</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Order placed
+Waiting for delivery...
+Food delivered!</pre></div></figure>
+<p>Notice the order: "Waiting for delivery..." prints <strong>before</strong> "Food delivered!" even though it comes later in the code. <code>setTimeout</code> schedules the function for later, and JavaScript moves straight on.</p>
+<h2>Promises</h2>
+<p>A <strong>promise</strong> is an object that represents a result that is not ready yet, like a receipt for food you ordered. Later it is either <strong>fulfilled</strong> (you get your food) or <strong>rejected</strong> (something went wrong).</p>
+<figure class="example" id="ex2" data-lang="js" data-code="&quot;function cookJollof() {\n  return new Promise((resolve) =&gt; {\n    setTimeout(() =&gt; resolve(\&quot;A plate of jollof rice\&quot;), 500);\n  });\n}\n\ncookJollof().then((meal) =&gt; {\n  console.log(\&quot;Ready:\&quot;, meal);\n});\n\nconsole.log(\&quot;The kitchen is cooking...\&quot;);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">function</span><span class="w"> </span><span class="nx">cookJollof</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Promise</span><span class="p">((</span><span class="nx">resolve</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">resolve</span><span class="p">(</span><span class="s2">&quot;A plate of jollof rice&quot;</span><span class="p">),</span><span class="w"> </span><span class="mf">500</span><span class="p">);</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">}</span>
+
+<span class="nx">cookJollof</span><span class="p">().</span><span class="nx">then</span><span class="p">((</span><span class="nx">meal</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Ready:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">meal</span><span class="p">);</span>
+<span class="p">});</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;The kitchen is cooking...&quot;</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>The kitchen is cooking...
+Ready: A plate of jollof rice</pre></div></figure>
+<h2><code>async</code> and <code>await</code>: the easy way</h2>
+<p><code>.then()</code> works, but <code>async</code>/<code>await</code> lets you write asynchronous code that reads from top to bottom like normal code.</p>
+<figure class="example" id="ex3" data-lang="js" data-code="&quot;function wait(ms) {\n  return new Promise((resolve) =&gt; setTimeout(resolve, ms));\n}\n\nasync function morningRoutine() {\n  console.log(\&quot;Wake up\&quot;);\n  await wait(300);\n  console.log(\&quot;Shower\&quot;);\n  await wait(300);\n  console.log(\&quot;Breakfast\&quot;);\n  return \&quot;Ready for school\&quot;;\n}\n\nmorningRoutine().then((status) =&gt; console.log(status));&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">function</span><span class="w"> </span><span class="nx">wait</span><span class="p">(</span><span class="nx">ms</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Promise</span><span class="p">((</span><span class="nx">resolve</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setTimeout</span><span class="p">(</span><span class="nx">resolve</span><span class="p">,</span><span class="w"> </span><span class="nx">ms</span><span class="p">));</span>
+<span class="p">}</span>
+
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">morningRoutine</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Wake up&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">wait</span><span class="p">(</span><span class="mf">300</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Shower&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">wait</span><span class="p">(</span><span class="mf">300</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Breakfast&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="s2">&quot;Ready for school&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nx">morningRoutine</span><span class="p">().</span><span class="nx">then</span><span class="p">((</span><span class="nx">status</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">status</span><span class="p">));</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Wake up
+Shower
+Breakfast
+Ready for school</pre></div></figure>
+<ul>
+<li>Put <code>async</code> before a function to allow <code>await</code> inside it.</li>
+<li><code>await</code> pauses <strong>that function</strong> until the promise finishes, then gives you its result.</li>
+<li>The rest of your program keeps running in the meantime.</li>
+</ul>
+<h2>Handling errors with <code>try</code>/<code>catch</code></h2>
+<p>When a promise is rejected, <code>await</code> throws an error. Catch it with <code>try</code>/<code>catch</code>.</p>
+<figure class="example" id="ex4" data-lang="js" data-code="&quot;function checkResult(examNumber) {\n  return new Promise((resolve, reject) =&gt; {\n    setTimeout(() =&gt; {\n      if (examNumber.startsWith(\&quot;WAEC\&quot;)) {\n        resolve({ examNumber, grade: \&quot;B2\&quot; });\n      } else {\n        reject(new Error(\&quot;Exam number not recognised\&quot;));\n      }\n    }, 300);\n  });\n}\n\nasync function main() {\n  try {\n    const result = await checkResult(\&quot;WAEC-2026-0042\&quot;);\n    console.log(\&quot;Result:\&quot;, result.grade);\n\n    await checkResult(\&quot;ABC123\&quot;);\n  } catch (error) {\n    console.log(\&quot;Something went wrong:\&quot;, error.message);\n  }\n}\n\nmain();&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">function</span><span class="w"> </span><span class="nx">checkResult</span><span class="p">(</span><span class="nx">examNumber</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Promise</span><span class="p">((</span><span class="nx">resolve</span><span class="p">,</span><span class="w"> </span><span class="nx">reject</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">examNumber</span><span class="p">.</span><span class="nx">startsWith</span><span class="p">(</span><span class="s2">&quot;WAEC&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">resolve</span><span class="p">({</span><span class="w"> </span><span class="nx">examNumber</span><span class="p">,</span><span class="w"> </span><span class="nx">grade</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;B2&quot;</span><span class="w"> </span><span class="p">});</span>
+<span class="w">      </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">reject</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s2">&quot;Exam number not recognised&quot;</span><span class="p">));</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span><span class="w"> </span><span class="mf">300</span><span class="p">);</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">}</span>
+
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">checkResult</span><span class="p">(</span><span class="s2">&quot;WAEC-2026-0042&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Result:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="p">.</span><span class="nx">grade</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">checkResult</span><span class="p">(</span><span class="s2">&quot;ABC123&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Something went wrong:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nx">main</span><span class="p">();</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Result: B2
+Something went wrong: Exam number not recognised</pre></div></figure>
+<h2>Real data with <code>fetch</code></h2>
+<p>In a real app, the slow job is usually a request to a server. <code>fetch</code> asks a web address for data and returns a promise:</p>
+<figure class="example" id="ex5"><div class="code-head"><span>JavaScript</span></div><pre class="code"><code><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">loadQuestions</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s2">&quot;https://example.com/api/questions&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">questions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Loaded </span><span class="si">${</span><span class="nx">questions</span><span class="p">.</span><span class="nx">length</span><span class="si">}</span><span class="sb"> questions`</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Could not load questions:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></figure>
+<p><code>fetch</code> gives back a response, and <code>response.json()</code> (also asynchronous) turns the body into JavaScript objects and arrays. The pattern is always the same: <code>await</code>, then handle the result, with <code>try</code>/<code>catch</code> around it.</p>
+<h2>Running jobs at the same time</h2>
+<p>If two jobs do not depend on each other, start them together with <code>Promise.all</code> instead of waiting for one before starting the next.</p>
+<figure class="example" id="ex6" data-lang="js" data-code="&quot;const wait = (ms, value) =&gt; new Promise((r) =&gt; setTimeout(() =&gt; r(value), ms));\n\nasync function main() {\n  const start = Date.now();\n  const [maths, english] = await Promise.all([\n    wait(400, \&quot;Maths: 78\&quot;),\n    wait(400, \&quot;English: 66\&quot;),\n  ]);\n  console.log(maths, \&quot;|\&quot;, english);\n  console.log(Date.now() - start &lt; 700 ? \&quot;Both finished together\&quot; : \&quot;One after the other\&quot;);\n}\n\nmain();&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">wait</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">ms</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Promise</span><span class="p">((</span><span class="nx">r</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">r</span><span class="p">(</span><span class="nx">value</span><span class="p">),</span><span class="w"> </span><span class="nx">ms</span><span class="p">));</span>
+
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">();</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">maths</span><span class="p">,</span><span class="w"> </span><span class="nx">english</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">([</span>
+<span class="w">    </span><span class="nx">wait</span><span class="p">(</span><span class="mf">400</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Maths: 78&quot;</span><span class="p">),</span>
+<span class="w">    </span><span class="nx">wait</span><span class="p">(</span><span class="mf">400</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;English: 66&quot;</span><span class="p">),</span>
+<span class="w">  </span><span class="p">]);</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">maths</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;|&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">english</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">700</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s2">&quot;Both finished together&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;One after the other&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="nx">main</span><span class="p">();</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Maths: 78 | English: 66
+Both finished together</pre></div></figure>
+<h2>Practice</h2>
+<p>Write an async function <code>downloadFile(name)</code> that waits 500ms and then returns <code>"&lt;name&gt; downloaded"</code>. Call it for three files one after another with <code>await</code>, then try it again with <code>Promise.all</code> and compare.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="setTimeout schedules its function for later, so the rest of the code runs first, even with a 0 delay."><p class="q-text"><b>1.</b> What prints first?</p>
+<p><code>setTimeout(() =&gt; console.log("A"), 0); console.log("B");</code></p><label class="opt"><input type="radio" name="q0" value="0"><span>A</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>B</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="await waits for the promise&#x27;s result without freezing the rest of the program."><p class="q-text"><b>2.</b> What does the <code>await</code> keyword do?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Pauses the async function until a promise finishes</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Makes code run faster</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Creates a new variable</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Wrap the await in try { ... } catch (error) { ... }."><p class="q-text"><b>3.</b> How do you handle an error from an awaited promise?</p><label class="opt"><input type="radio" name="q2" value="0"><span>With try / catch</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>With a for loop</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Errors cannot be handled</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="dom-and-events.html">&lsaquo; The DOM and Events</a><a class="btn" href="project-exam-quiz.html">Project: Exam Practice Quiz &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

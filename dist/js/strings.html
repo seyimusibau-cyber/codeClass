@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strings | JavaScript Tutorial | CodeClass</title>
+<meta name="description" content="Join text, use template literals, and work with string length and handy string methods.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/js/strings.html">
+<meta property="og:title" content="Strings | JavaScript Tutorial | CodeClass">
+<meta property="og:description" content="Join text, use template literals, and work with string length and handy string methods.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="JavaScript lessons"><p class="side-h">JavaScript Tutorial</p><ol><li><a href="introduction.html" data-slug="js/introduction">JavaScript Introduction</a></li><li><a href="output-and-comments.html" data-slug="js/output-and-comments">Output and Comments</a></li><li><a href="variables.html" data-slug="js/variables">Variables</a></li><li><a href="data-types.html" data-slug="js/data-types">Data Types</a></li><li><a href="operators.html" data-slug="js/operators">Operators</a></li><li><a href="strings.html" data-slug="js/strings">Strings</a></li><li><a href="conditions.html" data-slug="js/conditions">If and Else</a></li><li><a href="loops.html" data-slug="js/loops">Loops</a></li><li><a href="functions.html" data-slug="js/functions">Functions</a></li><li><a href="arrays.html" data-slug="js/arrays">Arrays</a></li><li><a href="objects.html" data-slug="js/objects">Objects</a></li><li><a href="array-methods.html" data-slug="js/array-methods">Array Methods</a></li><li><a href="dom-and-events.html" data-slug="js/dom-and-events">The DOM and Events</a></li><li><a href="async-javascript.html" data-slug="js/async-javascript">Asynchronous JavaScript</a></li><li><a href="project-exam-quiz.html" data-slug="js/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="js/strings"><p class="crumb"><a href="index.html">JavaScript</a> &rsaquo; Lesson 6 of 15</p><h1>Strings</h1><p class="lede">Join text, use template literals, and work with string length and handy string methods.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="operators.html">&lsaquo; Operators</a><a class="btn" href="conditions.html">If and Else &rsaquo;</a></nav><p>Strings hold text: names, messages, questions, anything made of characters.</p>
+<h2>Joining strings</h2>
+<p>The <code>+</code> operator joins strings together. This is called <strong>concatenation</strong>.</p>
+<figure class="example" id="ex1" data-lang="js" data-code="&quot;const firstName = \&quot;Kemi\&quot;;\nconst lastName = \&quot;Adeyemi\&quot;;\nconsole.log(firstName + \&quot; \&quot; + lastName);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">firstName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Kemi&quot;</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">lastName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Adeyemi&quot;</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">firstName</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">&quot; &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">lastName</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Kemi Adeyemi</pre></div></figure>
+<h2>Template literals: the easy way</h2>
+<p>Joining with <code>+</code> gets messy quickly. <strong>Template literals</strong> use backticks <code>`</code> and let you drop values straight into the text with <code>${ }</code>.</p>
+<figure class="example" id="ex2" data-lang="js" data-code="&quot;const name = \&quot;Kemi\&quot;;\nconst subject = \&quot;Chemistry\&quot;;\nconst score = 81;\n\nconsole.log(`${name} scored ${score} in ${subject}.`);\nconsole.log(`Next year she wants ${score + 10}.`);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Kemi&quot;</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">subject</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Chemistry&quot;</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">81</span><span class="p">;</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">name</span><span class="si">}</span><span class="sb"> scored </span><span class="si">${</span><span class="nx">score</span><span class="si">}</span><span class="sb"> in </span><span class="si">${</span><span class="nx">subject</span><span class="si">}</span><span class="sb">.`</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Next year she wants </span><span class="si">${</span><span class="nx">score</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">10</span><span class="si">}</span><span class="sb">.`</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Kemi scored 81 in Chemistry.
+Next year she wants 91.</pre></div></figure>
+<p>Anything inside <code>${ }</code> is worked out first, even calculations. Template literals can also span several lines:</p>
+<figure class="example" id="ex3" data-lang="js" data-code="&quot;const receipt = `RECEIPT\nItem: Textbook\nPrice: 3500 naira`;\nconsole.log(receipt);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">receipt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`RECEIPT</span>
+<span class="sb">Item: Textbook</span>
+<span class="sb">Price: 3500 naira`</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">receipt</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>RECEIPT
+Item: Textbook
+Price: 3500 naira</pre></div></figure>
+<p class="callout tip"><strong>Tip:</strong> Use template literals whenever you mix text with values. They are easier to read and you are less likely to forget a space.</p>
+<h2>String length</h2>
+<p>Every string knows how many characters it has.</p>
+<figure class="example" id="ex4" data-lang="js" data-code="&quot;const password = \&quot;lagos2026\&quot;;\nconsole.log(password.length);\nconsole.log(password.length &gt;= 8 ? \&quot;Long enough\&quot; : \&quot;Too short\&quot;);&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;lagos2026&quot;</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">password</span><span class="p">.</span><span class="nx">length</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">password</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">8</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s2">&quot;Long enough&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Too short&quot;</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>9
+Long enough</pre></div></figure>
+<h2>Getting a single character</h2>
+<p>Characters are numbered starting from <strong>0</strong>.</p>
+<figure class="example" id="ex5" data-lang="js" data-code="&quot;const city = \&quot;Ibadan\&quot;;\nconsole.log(city[0]);\nconsole.log(city[1]);\nconsole.log(city[city.length - 1]); // the last character&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">city</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Ibadan&quot;</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">city</span><span class="p">[</span><span class="mf">0</span><span class="p">]);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">city</span><span class="p">[</span><span class="mf">1</span><span class="p">]);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">city</span><span class="p">[</span><span class="nx">city</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">]);</span><span class="w"> </span><span class="c1">// the last character</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>I
+b
+n</pre></div></figure>
+<h2>Useful string methods</h2>
+<p>A <strong>method</strong> is an action a value can perform. You call it with a dot and brackets.</p>
+<figure class="example" id="ex6" data-lang="js" data-code="&quot;const text = \&quot;  JavaScript is Fun  \&quot;;\n\nconsole.log(text.toUpperCase());\nconsole.log(text.toLowerCase());\nconsole.log(text.trim());              // removes spaces at both ends\nconsole.log(text.includes(\&quot;Fun\&quot;));     // does it contain \&quot;Fun\&quot;?\nconsole.log(text.trim().startsWith(\&quot;Java\&quot;));\nconsole.log(text.replace(\&quot;Fun\&quot;, \&quot;Powerful\&quot;));&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;  JavaScript is Fun  &quot;</span><span class="p">;</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">text</span><span class="p">.</span><span class="nx">toUpperCase</span><span class="p">());</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">text</span><span class="p">.</span><span class="nx">toLowerCase</span><span class="p">());</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">text</span><span class="p">.</span><span class="nx">trim</span><span class="p">());</span><span class="w">              </span><span class="c1">// removes spaces at both ends</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">text</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="s2">&quot;Fun&quot;</span><span class="p">));</span><span class="w">     </span><span class="c1">// does it contain &quot;Fun&quot;?</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">text</span><span class="p">.</span><span class="nx">trim</span><span class="p">().</span><span class="nx">startsWith</span><span class="p">(</span><span class="s2">&quot;Java&quot;</span><span class="p">));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">text</span><span class="p">.</span><span class="nx">replace</span><span class="p">(</span><span class="s2">&quot;Fun&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Powerful&quot;</span><span class="p">));</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>  JAVASCRIPT IS FUN  
+  javascript is fun  
+JavaScript is Fun
+true
+true
+  JavaScript is Powerful</pre></div></figure>
+<p class="callout note"><strong>Note:</strong> String methods never change the original string. They give you back a <strong>new</strong> string. If you want to keep the result, store it in a variable.</p>
+<h2>Cutting out part of a string</h2>
+<p><code>slice(start, end)</code> returns the characters from <code>start</code> up to, but not including, <code>end</code>.</p>
+<figure class="example" id="ex7" data-lang="js" data-code="&quot;const course = \&quot;Computer Science\&quot;;\nconsole.log(course.slice(0, 8));\nconsole.log(course.slice(9));&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex7" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">course</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Computer Science&quot;</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">course</span><span class="p">.</span><span class="nx">slice</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">8</span><span class="p">));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">course</span><span class="p">.</span><span class="nx">slice</span><span class="p">(</span><span class="mf">9</span><span class="p">));</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Computer
+Science</pre></div></figure>
+<h2>Splitting a string into pieces</h2>
+<figure class="example" id="ex8" data-lang="js" data-code="&quot;const subjects = \&quot;Maths,English,Biology\&quot;;\nconsole.log(subjects.split(\&quot;,\&quot;));&quot;"><div class="code-head"><span>JavaScript</span><button class="try" data-target="ex8" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">subjects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Maths,English,Biology&quot;</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">subjects</span><span class="p">.</span><span class="nx">split</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">));</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>[ &#x27;Maths&#x27;, &#x27;English&#x27;, &#x27;Biology&#x27; ]</pre></div></figure>
+<p><code>split</code> gives you an <strong>array</strong> (a list). You will learn all about arrays soon.</p>
+<h2>Practice</h2>
+<p>Store a student's full name in one variable. Print it in capital letters, print how many characters it has, and print only the first name using <code>split(" ")</code>.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Template literals (backticks) replace ${...} with the value inside."><p class="q-text"><b>1.</b> What does <code>`Hello, ${name}!`</code> do when name is "Bola"?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Prints the text exactly as written</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Gives "Hello, Bola!"</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Causes an error</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="s-c-h-o-o-l is 6 characters."><p class="q-text"><b>2.</b> What is <code>"school".length</code>?</p><label class="opt"><input type="radio" name="q1" value="0"><span>5</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>6</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>7</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Positions start at 0, so [0] is the first character."><p class="q-text"><b>3.</b> What is <code>"Lagos"[0]</code>?</p><label class="opt"><input type="radio" name="q2" value="0"><span>"L"</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>"a"</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>undefined</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="operators.html">&lsaquo; Operators</a><a class="btn" href="conditions.html">If and Else &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

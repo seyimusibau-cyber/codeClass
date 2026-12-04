@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loops | PHP Tutorial | CodeClass</title>
+<meta name="description" content="Repeat code with for, foreach, while and do-while, and control loops with break and continue.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/php/loops.html">
+<meta property="og:title" content="Loops | PHP Tutorial | CodeClass">
+<meta property="og:description" content="Repeat code with for, foreach, while and do-while, and control loops with break and continue.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="PHP lessons"><p class="side-h">PHP Tutorial</p><ol><li><a href="introduction.html" data-slug="php/introduction">PHP Introduction</a></li><li><a href="variables-and-types.html" data-slug="php/variables-and-types">Variables and Data Types</a></li><li><a href="operators-and-strings.html" data-slug="php/operators-and-strings">Operators and Strings</a></li><li><a href="conditions.html" data-slug="php/conditions">If, Else and Match</a></li><li><a href="loops.html" data-slug="php/loops">Loops</a></li><li><a href="arrays.html" data-slug="php/arrays">Arrays</a></li><li><a href="functions.html" data-slug="php/functions">Functions</a></li><li><a href="classes-and-objects.html" data-slug="php/classes-and-objects">Classes and Objects</a></li><li><a href="forms-and-security.html" data-slug="php/forms-and-security">Forms, Input and Security</a></li><li><a href="errors-and-json.html" data-slug="php/errors-and-json">Errors, Exceptions and JSON</a></li><li><a href="project-exam-quiz.html" data-slug="php/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="php/loops"><p class="crumb"><a href="index.html">PHP</a> &rsaquo; Lesson 5 of 11</p><h1>Loops</h1><p class="lede">Repeat code with for, foreach, while and do-while, and control loops with break and continue.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="conditions.html">&lsaquo; If, Else and Match</a><a class="btn" href="arrays.html">Arrays &rsaquo;</a></nav><h2><code>for</code></h2>
+<figure class="example" id="ex1" data-lang="php" data-code="&quot;&lt;?php\nfor ($i = 1; $i &lt;= 5; $i++) {\n    echo \&quot;Question $i\\n\&quot;;\n}&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&lt;=</span> <span class="mi">5</span><span class="p">;</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">echo</span> <span class="s2">&quot;Question </span><span class="si">$i</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Question 1
+Question 2
+Question 3
+Question 4
+Question 5</pre></div></figure>
+<h2>Times tables</h2>
+<figure class="example" id="ex2" data-lang="php" data-code="&quot;&lt;?php\n$n = 7;\nfor ($i = 1; $i &lt;= 12; $i++) {\n    printf(\&quot;%d x %2d = %3d\\n\&quot;, $n, $i, $n * $i);\n}&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$n</span> <span class="o">=</span> <span class="mi">7</span><span class="p">;</span>
+<span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&lt;=</span> <span class="mi">12</span><span class="p">;</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">printf</span><span class="p">(</span><span class="s2">&quot;%d x %2d = %3d</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nv">$n</span><span class="p">,</span> <span class="nv">$i</span><span class="p">,</span> <span class="nv">$n</span> <span class="o">*</span> <span class="nv">$i</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>7 x  1 =   7
+7 x  2 =  14
+7 x  3 =  21
+7 x  4 =  28
+7 x  5 =  35
+7 x  6 =  42
+7 x  7 =  49
+7 x  8 =  56
+7 x  9 =  63
+7 x 10 =  70
+7 x 11 =  77
+7 x 12 =  84</pre></div></figure>
+<h2><code>foreach</code>: the loop you will use most</h2>
+<figure class="example" id="ex3" data-lang="php" data-code="&quot;&lt;?php\n$subjects = [\&quot;Maths\&quot;, \&quot;English\&quot;, \&quot;Physics\&quot;];\nforeach ($subjects as $subject) {\n    echo \&quot;Revising $subject...\\n\&quot;;\n}\n\n$scores = [\&quot;Maths\&quot; =&gt; 78, \&quot;English\&quot; =&gt; 64];\nforeach ($scores as $subject =&gt; $score) {\n    echo \&quot;$subject: $score\\n\&quot;;\n}&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$subjects</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Maths&quot;</span><span class="p">,</span> <span class="s2">&quot;English&quot;</span><span class="p">,</span> <span class="s2">&quot;Physics&quot;</span><span class="p">];</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$subjects</span> <span class="k">as</span> <span class="nv">$subject</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">echo</span> <span class="s2">&quot;Revising </span><span class="si">$subject</span><span class="s2">...</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nv">$scores</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Maths&quot;</span> <span class="o">=&gt;</span> <span class="mi">78</span><span class="p">,</span> <span class="s2">&quot;English&quot;</span> <span class="o">=&gt;</span> <span class="mi">64</span><span class="p">];</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$scores</span> <span class="k">as</span> <span class="nv">$subject</span> <span class="o">=&gt;</span> <span class="nv">$score</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">echo</span> <span class="s2">&quot;</span><span class="si">$subject</span><span class="s2">: </span><span class="si">$score</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Revising Maths...
+Revising English...
+Revising Physics...
+Maths: 78
+English: 64</pre></div></figure>
+<h2><code>while</code> and <code>do-while</code></h2>
+<figure class="example" id="ex4" data-lang="php" data-code="&quot;&lt;?php\n$savings = 0;\n$weeks = 0;\nwhile ($savings &lt; 10000) {\n    $savings += 1500;\n    $weeks++;\n}\necho \&quot;It takes $weeks weeks to save $savings naira.\\n\&quot;;\n\n$attempts = 0;\ndo {\n    $attempts++;\n} while ($attempts &lt; 3);\necho \&quot;Tried $attempts times\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="nv">$savings</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+<span class="nv">$weeks</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+<span class="k">while</span> <span class="p">(</span><span class="nv">$savings</span> <span class="o">&lt;</span> <span class="mi">10000</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$savings</span> <span class="o">+=</span> <span class="mi">1500</span><span class="p">;</span>
+    <span class="nv">$weeks</span><span class="o">++</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">echo</span> <span class="s2">&quot;It takes </span><span class="si">$weeks</span><span class="s2"> weeks to save </span><span class="si">$savings</span><span class="s2"> naira.</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+
+<span class="nv">$attempts</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+<span class="k">do</span> <span class="p">{</span>
+    <span class="nv">$attempts</span><span class="o">++</span><span class="p">;</span>
+<span class="p">}</span> <span class="k">while</span> <span class="p">(</span><span class="nv">$attempts</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">);</span>
+<span class="k">echo</span> <span class="s2">&quot;Tried </span><span class="si">$attempts</span><span class="s2"> times</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>It takes 7 weeks to save 10500 naira.
+Tried 3 times</pre></div></figure>
+<h2><code>break</code> and <code>continue</code></h2>
+<figure class="example" id="ex5" data-lang="php" data-code="&quot;&lt;?php\nforeach ([45, 62, 38, 91, 70] as $score) {\n    if ($score &gt; 90) {\n        echo \&quot;Found a score above 90: $score\\n\&quot;;\n        break;\n    }\n}\n\nfor ($i = 1; $i &lt;= 10; $i++) {\n    if ($i % 2 !== 0) {\n        continue;\n    }\n    echo $i, \&quot; \&quot;;\n}\necho \&quot;\\n\&quot;;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="k">foreach</span> <span class="p">([</span><span class="mi">45</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">38</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="mi">70</span><span class="p">]</span> <span class="k">as</span> <span class="nv">$score</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$score</span> <span class="o">&gt;</span> <span class="mi">90</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">echo</span> <span class="s2">&quot;Found a score above 90: </span><span class="si">$score</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+        <span class="k">break</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&lt;=</span> <span class="mi">10</span><span class="p">;</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">!==</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">continue</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="k">echo</span> <span class="nv">$i</span><span class="p">,</span> <span class="s2">&quot; &quot;</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">echo</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Found a score above 90: 91
+2 4 6 8 10</pre></div></figure>
+<h2>Loops that build HTML</h2>
+<p>On a real website, a loop often produces a list or table:</p>
+<figure class="example" id="ex6" data-lang="php" data-code="&quot;&lt;?php $students = [\&quot;Ada\&quot; =&gt; 82, \&quot;Bayo\&quot; =&gt; 47, \&quot;Chika\&quot; =&gt; 91]; ?&gt;\n&lt;table&gt;\n&lt;?php foreach ($students as $name =&gt; $score): ?&gt;\n  &lt;tr&gt;&lt;td&gt;&lt;?= $name ?&gt;&lt;/td&gt;&lt;td&gt;&lt;?= $score ?&gt;&lt;/td&gt;&lt;td&gt;&lt;?= $score &gt;= 50 ? \&quot;Pass\&quot; : \&quot;Fail\&quot; ?&gt;&lt;/td&gt;&lt;/tr&gt;\n&lt;?php endforeach; ?&gt;\n&lt;/table&gt;&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span> <span class="nv">$students</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Ada&quot;</span> <span class="o">=&gt;</span> <span class="mi">82</span><span class="p">,</span> <span class="s2">&quot;Bayo&quot;</span> <span class="o">=&gt;</span> <span class="mi">47</span><span class="p">,</span> <span class="s2">&quot;Chika&quot;</span> <span class="o">=&gt;</span> <span class="mi">91</span><span class="p">];</span> <span class="cp">?&gt;</span>
+<span class="x">&lt;table&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$students</span> <span class="k">as</span> <span class="nv">$name</span> <span class="o">=&gt;</span> <span class="nv">$score</span><span class="p">)</span><span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">  &lt;tr&gt;&lt;td&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$name</span> <span class="cp">?&gt;</span><span class="x">&lt;/td&gt;&lt;td&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$score</span> <span class="cp">?&gt;</span><span class="x">&lt;/td&gt;&lt;td&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$score</span> <span class="o">&gt;=</span> <span class="mi">50</span> <span class="o">?</span> <span class="s2">&quot;Pass&quot;</span> <span class="o">:</span> <span class="s2">&quot;Fail&quot;</span> <span class="cp">?&gt;</span><span class="x">&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">endforeach</span><span class="p">;</span> <span class="cp">?&gt;</span>
+<span class="x">&lt;/table&gt;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>&lt;table&gt;
+  &lt;tr&gt;&lt;td&gt;Ada&lt;/td&gt;&lt;td&gt;82&lt;/td&gt;&lt;td&gt;Pass&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Bayo&lt;/td&gt;&lt;td&gt;47&lt;/td&gt;&lt;td&gt;Fail&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Chika&lt;/td&gt;&lt;td&gt;91&lt;/td&gt;&lt;td&gt;Pass&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre></div></figure>
+<p><code>foreach (...):</code> and <code>endforeach;</code> is an alternative syntax that reads nicely inside HTML templates.</p>
+<h2>Practice</h2>
+<p>Write FizzBuzz for 1 to 20.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="foreach goes through every element of an array."><p class="q-text"><b>1.</b> Which loop is designed for arrays?</p><label class="opt"><input type="radio" name="q0" value="0"><span>for</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>foreach</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>do-while</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="The variable before =&gt; receives each key."><p class="q-text"><b>2.</b> In <code>foreach ($scores as $subject =&gt; $score)</code>, what is $subject?</p><label class="opt"><input type="radio" name="q1" value="0"><span>The value</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>The key</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>The position count</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="continue skips the rest of this round and moves on."><p class="q-text"><b>3.</b> What does <code>continue</code> do?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Stops the loop</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Skips to the next round</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Restarts the program</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="conditions.html">&lsaquo; If, Else and Match</a><a class="btn" href="arrays.html">Arrays &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strings | Python Tutorial | CodeClass</title>
+<meta name="description" content="Work with text using f-strings, indexing, slicing and string methods.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/py/strings.html">
+<meta property="og:title" content="Strings | Python Tutorial | CodeClass">
+<meta property="og:description" content="Work with text using f-strings, indexing, slicing and string methods.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Python lessons"><p class="side-h">Python Tutorial</p><ol><li><a href="introduction.html" data-slug="py/introduction">Python Introduction</a></li><li><a href="variables-and-types.html" data-slug="py/variables-and-types">Variables and Data Types</a></li><li><a href="numbers-and-operators.html" data-slug="py/numbers-and-operators">Numbers and Operators</a></li><li><a href="strings.html" data-slug="py/strings">Strings</a></li><li><a href="conditions.html" data-slug="py/conditions">If, Elif and Else</a></li><li><a href="loops.html" data-slug="py/loops">Loops</a></li><li><a href="lists-and-tuples.html" data-slug="py/lists-and-tuples">Lists and Tuples</a></li><li><a href="dictionaries.html" data-slug="py/dictionaries">Dictionaries and Sets</a></li><li><a href="functions.html" data-slug="py/functions">Functions</a></li><li><a href="errors-and-exceptions.html" data-slug="py/errors-and-exceptions">Errors and Exceptions</a></li><li><a href="modules-and-files.html" data-slug="py/modules-and-files">Modules and Files</a></li><li><a href="project-exam-quiz.html" data-slug="py/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="py/strings"><p class="crumb"><a href="index.html">Python</a> &rsaquo; Lesson 4 of 12</p><h1>Strings</h1><p class="lede">Work with text using f-strings, indexing, slicing and string methods.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="numbers-and-operators.html">&lsaquo; Numbers and Operators</a><a class="btn" href="conditions.html">If, Elif and Else &rsaquo;</a></nav><p>A <strong>string</strong> is text inside quote marks. Single and double quotes both work.</p>
+<figure class="example" id="ex1" data-lang="py" data-code="&quot;city = \&quot;Ibadan\&quot;\ngreeting = &#x27;Good morning&#x27;\nprint(greeting, city)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">city</span> <span class="o">=</span> <span class="s2">&quot;Ibadan&quot;</span>
+<span class="n">greeting</span> <span class="o">=</span> <span class="s1">&#39;Good morning&#39;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">greeting</span><span class="p">,</span> <span class="n">city</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Good morning Ibadan</pre></div></figure>
+<h2>f-strings: the best way to mix text and values</h2>
+<p>Put an <code>f</code> before the opening quote, then write any value inside <code>{ }</code>:</p>
+<figure class="example" id="ex2" data-lang="py" data-code="&quot;name = \&quot;Kemi\&quot;\nsubject = \&quot;Chemistry\&quot;\nscore = 81\n\nprint(f\&quot;{name} scored {score} in {subject}.\&quot;)\nprint(f\&quot;Next year she wants {score + 10}.\&quot;)\nprint(f\&quot;Her average is {245 / 3:.1f}\&quot;)   # :.1f = one decimal place&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;Kemi&quot;</span>
+<span class="n">subject</span> <span class="o">=</span> <span class="s2">&quot;Chemistry&quot;</span>
+<span class="n">score</span> <span class="o">=</span> <span class="mi">81</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> scored </span><span class="si">{</span><span class="n">score</span><span class="si">}</span><span class="s2"> in </span><span class="si">{</span><span class="n">subject</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Next year she wants </span><span class="si">{</span><span class="n">score</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">10</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Her average is </span><span class="si">{</span><span class="mi">245</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">3</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>   <span class="c1"># :.1f = one decimal place</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Kemi scored 81 in Chemistry.
+Next year she wants 91.
+Her average is 81.7</pre></div></figure>
+<p class="callout tip"><strong>Tip:</strong> Use f-strings whenever you build a sentence from values. They are easier to read than joining with <code>+</code> and they convert numbers for you.</p>
+<h2>Length, indexing and slicing</h2>
+<figure class="example" id="ex3" data-lang="py" data-code="&quot;word = \&quot;Abuja\&quot;\nprint(len(word))     # number of characters\nprint(word[0])       # first character (positions start at 0)\nprint(word[-1])      # last character (negative counts from the end)\nprint(word[0:3])     # slice: positions 0, 1, 2\nprint(word[2:])      # from position 2 to the end&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">word</span> <span class="o">=</span> <span class="s2">&quot;Abuja&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">))</span>     <span class="c1"># number of characters</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">word</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>       <span class="c1"># first character (positions start at 0)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">word</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>      <span class="c1"># last character (negative counts from the end)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">word</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">])</span>     <span class="c1"># slice: positions 0, 1, 2</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">word</span><span class="p">[</span><span class="mi">2</span><span class="p">:])</span>      <span class="c1"># from position 2 to the end</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>5
+A
+a
+Abu
+uja</pre></div></figure>
+<h2>String methods</h2>
+<p>A <strong>method</strong> is a function that belongs to a value. Call it with a dot:</p>
+<figure class="example" id="ex4" data-lang="py" data-code="&quot;text = \&quot;  Python is Fun  \&quot;\n\nprint(text.upper())\nprint(text.lower())\nprint(text.strip())                  # remove spaces at both ends\nprint(text.strip().replace(\&quot;Fun\&quot;, \&quot;Powerful\&quot;))\nprint(\&quot;Fun\&quot; in text)                 # does it contain \&quot;Fun\&quot;?\nprint(text.strip().startswith(\&quot;Py\&quot;))\nprint(text.count(\&quot;n\&quot;))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;  Python is Fun  &quot;</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>                  <span class="c1"># remove spaces at both ends</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;Fun&quot;</span><span class="p">,</span> <span class="s2">&quot;Powerful&quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Fun&quot;</span> <span class="ow">in</span> <span class="n">text</span><span class="p">)</span>                 <span class="c1"># does it contain &quot;Fun&quot;?</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;Py&quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">&quot;n&quot;</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>  PYTHON IS FUN  
+  python is fun  
+Python is Fun
+Python is Powerful
+True
+True
+2</pre></div></figure>
+<p class="callout note"><strong>Note:</strong> Strings cannot be changed in place. Methods like <code>upper()</code> give you a <strong>new</strong> string. Store it in a variable if you want to keep it.</p>
+<h2>Splitting and joining</h2>
+<figure class="example" id="ex5" data-lang="py" data-code="&quot;subjects = \&quot;Maths,English,Biology\&quot;\nparts = subjects.split(\&quot;,\&quot;)\nprint(parts)\n\nprint(\&quot; | \&quot;.join(parts))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">subjects</span> <span class="o">=</span> <span class="s2">&quot;Maths,English,Biology&quot;</span>
+<span class="n">parts</span> <span class="o">=</span> <span class="n">subjects</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot; | &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>[&#x27;Maths&#x27;, &#x27;English&#x27;, &#x27;Biology&#x27;]
+Maths | English | Biology</pre></div></figure>
+<h2>Multi-line strings</h2>
+<p>Use three quote marks for text that spans several lines:</p>
+<figure class="example" id="ex6" data-lang="py" data-code="&quot;receipt = \&quot;\&quot;\&quot;RECEIPT\nItem:  Textbook\nPrice: 3500 naira\&quot;\&quot;\&quot;\nprint(receipt)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="n">receipt</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;RECEIPT</span>
+<span class="s2">Item:  Textbook</span>
+<span class="s2">Price: 3500 naira&quot;&quot;&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">receipt</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>RECEIPT
+Item:  Textbook
+Price: 3500 naira</pre></div></figure>
+<h2>Practice</h2>
+<p>Store a full name like <code>"amina bello"</code>. Print it in title case (try <code>.title()</code>), print the number of characters, and print just the first name using <code>split()</code>.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="An f-string replaces each {...} with the value inside it."><p class="q-text"><b>1.</b> What does <code>f"{name} is {age}"</code> give when name = "Ola" and age = 15?</p><label class="opt"><input type="radio" name="q0" value="0"><span>"{name} is {age}"</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>"Ola is 15"</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>An error</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="A slice [0:2] takes positions 0 and 1, stopping before 2."><p class="q-text"><b>2.</b> What is <code>"Python"[0:2]</code>?</p><label class="opt"><input type="radio" name="q1" value="0"><span>"Py"</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>"Pyt"</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>"yt"</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="upper() returns a new string with every letter in capitals."><p class="q-text"><b>3.</b> What does <code>"lagos".upper()</code> give?</p><label class="opt"><input type="radio" name="q2" value="0"><span>"Lagos"</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>"LAGOS"</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>"lagos"</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="numbers-and-operators.html">&lsaquo; Numbers and Operators</a><a class="btn" href="conditions.html">If, Elif and Else &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

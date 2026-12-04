@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exceptions and Null Safety | C# and .NET Tutorial | CodeClass</title>
+<meta name="description" content="Handle run-time errors with try, catch and finally, throw your own exceptions, and avoid null crashes.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/cs/exceptions-and-null.html">
+<meta property="og:title" content="Exceptions and Null Safety | C# and .NET Tutorial | CodeClass">
+<meta property="og:description" content="Handle run-time errors with try, catch and finally, throw your own exceptions, and avoid null crashes.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="C# and .NET lessons"><p class="side-h">C# and .NET Tutorial</p><ol><li><a href="introduction.html" data-slug="cs/introduction">C# and .NET Introduction</a></li><li><a href="variables-and-types.html" data-slug="cs/variables-and-types">Variables and Types</a></li><li><a href="operators-and-strings.html" data-slug="cs/operators-and-strings">Operators and Strings</a></li><li><a href="conditions.html" data-slug="cs/conditions">If, Else and Switch</a></li><li><a href="loops.html" data-slug="cs/loops">Loops</a></li><li><a href="arrays-and-lists.html" data-slug="cs/arrays-and-lists">Arrays and Lists</a></li><li><a href="methods.html" data-slug="cs/methods">Methods</a></li><li><a href="classes-and-objects.html" data-slug="cs/classes-and-objects">Classes and Objects</a></li><li><a href="dictionaries-and-linq.html" data-slug="cs/dictionaries-and-linq">Dictionaries and LINQ</a></li><li><a href="exceptions-and-null.html" data-slug="cs/exceptions-and-null">Exceptions and Null Safety</a></li><li><a href="web-api-with-aspnet.html" data-slug="cs/web-api-with-aspnet">Your First Web API with ASP.NET Core</a></li><li><a href="project-exam-quiz.html" data-slug="cs/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="cs/exceptions-and-null"><p class="crumb"><a href="index.html">C# and .NET</a> &rsaquo; Lesson 10 of 12</p><h1>Exceptions and Null Safety</h1><p class="lede">Handle run-time errors with try, catch and finally, throw your own exceptions, and avoid null crashes.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="dictionaries-and-linq.html">&lsaquo; Dictionaries and LINQ</a><a class="btn" href="web-api-with-aspnet.html">Your First Web API with ASP.NET Core &rsaquo;</a></nav><p>The compiler catches many mistakes, but some problems only appear while the program runs: bad input, a missing file, a network failure. C# reports these as <strong>exceptions</strong>.</p>
+<h2>Catching exceptions</h2>
+<figure class="example" id="ex1"><div class="code-head"><span>C#</span><span class="run-note">Run it with <code>dotnet run</code></span></div><pre class="code"><code><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">inputs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;42&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;forty&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;7&quot;</span><span class="w"> </span><span class="p">};</span>
+<span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">typed</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">inputs</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">try</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">typed</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;{typed} -&gt; {n * 2}&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">FormatException</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;\&quot;{typed}\&quot; is not a whole number&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>42 -&gt; 84
+&quot;forty&quot; is not a whole number
+7 -&gt; 14</pre></div></figure>
+<h2>Several catch blocks and finally</h2>
+<figure class="example" id="ex2"><div class="code-head"><span>C#</span><span class="run-note">Run it with <code>dotnet run</code></span></div><pre class="code"><code><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Divide</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">try</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">DivideByZeroException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;Problem: {e.Message}&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">finally</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Done&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">Divide</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="n">Divide</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>5
+Done
+Problem: Attempted to divide by zero.
+Done</pre></div></figure>
+<h2>Throwing your own exceptions</h2>
+<figure class="example" id="ex3"><div class="code-head"><span>C#</span><span class="run-note">Run it with <code>dotnet run</code></span></div><pre class="code"><code><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">SetScore</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">score</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">score</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">score</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span>
+<span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">ArgumentOutOfRangeException</span><span class="p">(</span><span class="k">nameof</span><span class="p">(</span><span class="n">score</span><span class="p">),</span><span class="w"> </span><span class="s">$&quot;must be 0 to 100, got {score}&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">score</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">try</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">SetScore</span><span class="p">(</span><span class="mi">150</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">ArgumentOutOfRangeException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">Message</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>must be 0 to 100, got 150 (Parameter &#x27;score&#x27;)</pre></div></figure>
+<h2>Null safety</h2>
+<p><code>null</code> means "no value". Using a null value as if it were real is one of the most common crashes in programming. Modern C# helps: a plain <code>string</code> should never be null, and <code>string?</code> means "might be null".</p>
+<figure class="example" id="ex4"><div class="code-head"><span>C#</span><span class="run-note">Run it with <code>dotnet run</code></span></div><pre class="code"><code><span class="kt">string?</span><span class="w"> </span><span class="n">nickname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">;</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">nickname</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s">&quot;Guest&quot;</span><span class="p">);</span><span class="w">            </span><span class="c1">// ?? : use a default</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">nickname</span><span class="o">?.</span><span class="n">Length</span><span class="p">);</span><span class="w">               </span><span class="c1">// ?. : only if not null (prints an empty line)</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">nickname</span><span class="o">?.</span><span class="n">Length</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+
+<span class="n">nickname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Ade&quot;</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">nickname</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">nickname</span><span class="p">.</span><span class="n">ToUpper</span><span class="p">());</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Guest
+
+0
+ADE</pre></div></figure>
+<p>The compiler warns you when you might be using a null value. Many teams turn those warnings into errors, so code like this does not build at all. (The first line switches that setting on for a single-file program; in a full project it goes in the <code>.csproj</code> file as <code>&lt;WarningsAsErrors&gt;nullable&lt;/WarningsAsErrors&gt;</code>.)</p>
+<figure class="example" id="ex5"><div class="code-head"><span>C#</span></div><pre class="code"><code><span class="err">#</span><span class="p">:</span><span class="n">property</span><span class="w"> </span><span class="n">WarningsAsErrors</span><span class="o">=</span><span class="n">nullable</span>
+<span class="kt">string?</span><span class="w"> </span><span class="n">nickname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">nickname</span><span class="p">.</span><span class="n">Length</span><span class="p">);</span>
+</code></pre><div class="output error"><div class="out-label">The C# compiler says</div><pre>Line 3: error CS8602: Dereference of a possibly null reference.</pre></div></figure>
+<p>Without that setting, the program would compile with a warning and then crash with a <code>NullReferenceException</code> the moment it ran.</p>
+<p class="callout tip"><strong>Tip:</strong> Treat nullable warnings as errors in real projects. It removes a whole family of crashes.</p>
+<h2>Practice</h2>
+<p>Write <code>ParseScore(string text)</code> that returns an <code>int?</code>: the score if the text is a number from 0 to 100, or <code>null</code> otherwise. Print the result for <code>"85"</code>, <code>"abc"</code> and <code>"150"</code> using <code>??</code> to show "invalid" for nulls.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="0" data-why="The ? marks a type that is allowed to be null."><p class="q-text"><b>1.</b> What does <code>string?</code> mean?</p><label class="opt"><input type="radio" name="q0" value="0"><span>A string that might be null</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>A string that is always empty</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>A question</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="?? uses the right-hand value when the left is null."><p class="q-text"><b>2.</b> What does <code>name ?? "Guest"</code> give when name is null?</p><label class="opt"><input type="radio" name="q1" value="0"><span>null</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>"Guest"</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>An error</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="finally always runs, which makes it ideal for clean-up."><p class="q-text"><b>3.</b> When does a finally block run?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Only if there was an error</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Only if there was no error</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Always</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="dictionaries-and-linq.html">&lsaquo; Dictionaries and LINQ</a><a class="btn" href="web-api-with-aspnet.html">Your First Web API with ASP.NET Core &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C# and .NET Introduction | C# and .NET Tutorial | CodeClass</title>
+<meta name="description" content="What C# and .NET are, what people build with them, and how to run your first program.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/cs/introduction.html">
+<meta property="og:title" content="C# and .NET Introduction | C# and .NET Tutorial | CodeClass">
+<meta property="og:description" content="What C# and .NET are, what people build with them, and how to run your first program.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="C# and .NET lessons"><p class="side-h">C# and .NET Tutorial</p><ol><li><a href="introduction.html" data-slug="cs/introduction">C# and .NET Introduction</a></li><li><a href="variables-and-types.html" data-slug="cs/variables-and-types">Variables and Types</a></li><li><a href="operators-and-strings.html" data-slug="cs/operators-and-strings">Operators and Strings</a></li><li><a href="conditions.html" data-slug="cs/conditions">If, Else and Switch</a></li><li><a href="loops.html" data-slug="cs/loops">Loops</a></li><li><a href="arrays-and-lists.html" data-slug="cs/arrays-and-lists">Arrays and Lists</a></li><li><a href="methods.html" data-slug="cs/methods">Methods</a></li><li><a href="classes-and-objects.html" data-slug="cs/classes-and-objects">Classes and Objects</a></li><li><a href="dictionaries-and-linq.html" data-slug="cs/dictionaries-and-linq">Dictionaries and LINQ</a></li><li><a href="exceptions-and-null.html" data-slug="cs/exceptions-and-null">Exceptions and Null Safety</a></li><li><a href="web-api-with-aspnet.html" data-slug="cs/web-api-with-aspnet">Your First Web API with ASP.NET Core</a></li><li><a href="project-exam-quiz.html" data-slug="cs/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="cs/introduction"><p class="crumb"><a href="index.html">C# and .NET</a> &rsaquo; Lesson 1 of 12</p><h1>C# and .NET Introduction</h1><p class="lede">What C# and .NET are, what people build with them, and how to run your first program.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; C# and .NET home</a><a class="btn" href="variables-and-types.html">Variables and Types &rsaquo;</a></nav><p><strong>C#</strong> (said "C sharp") is a modern programming language made by Microsoft. <strong>.NET</strong> is the free, open-source platform that runs it: the compiler, the runtime and a huge library of ready-made code.</p>
+<p>C# is <strong>typed</strong> and <strong>compiled</strong>. Before your program runs, the compiler checks it carefully and refuses to run code with mistakes it can see. That makes C# a favourite for big, serious systems where bugs are expensive.</p>
+<h2>What can you build with C# and .NET?</h2>
+<ul>
+<li><strong>Web apps and APIs</strong> with ASP.NET Core (banks, fintechs and big companies use it)</li>
+<li><strong>Games</strong> with the Unity engine</li>
+<li><strong>Desktop apps</strong> for Windows and Mac</li>
+<li><strong>Mobile apps</strong> with .NET MAUI</li>
+<li><strong>Cloud services</strong> on Microsoft Azure and elsewhere</li>
+</ul>
+<h2>Your first C# program</h2>
+<figure class="example" id="ex1"><div class="code-head"><span>C#</span><span class="run-note">Run it with <code>dotnet run</code></span></div><pre class="code"><code><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Hello, world!&quot;</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Hello, world!</pre></div></figure>
+<p><code>Console.WriteLine</code> prints a line of text. The semicolon <code>;</code> ends the statement.</p>
+<figure class="example" id="ex2"><div class="code-head"><span>C#</span><span class="run-note">Run it with <code>dotnet run</code></span></div><pre class="code"><code><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;My name is Ada&quot;</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="mi">10</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;No new line after this, &quot;</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;so this continues it.&quot;</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>My name is Ada
+15
+No new line after this, so this continues it.</pre></div></figure>
+<h2>The compiler checks your code first</h2>
+<p>Forget a semicolon or misspell a name, and C# will not run at all. It tells you the line and the problem:</p>
+<figure class="example" id="ex3"><div class="code-head"><span>C#</span></div><pre class="code"><code><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Hello&quot;</span><span class="p">)</span>
+<span class="n">Consol</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;World&quot;</span><span class="p">);</span>
+</code></pre><div class="output error"><div class="out-label">The C# compiler says</div><pre>Line 1: error CS1002: ; expected</pre></div></figure>
+<p class="callout note"><strong>Note:</strong> Compiler errors feel strict at first, but they are a gift: every mistake the compiler catches is a bug your users never see.</p>
+<h2>Comments</h2>
+<figure class="example" id="ex4"><div class="code-head"><span>C#</span><span class="run-note">Run it with <code>dotnet run</code></span></div><pre class="code"><code><span class="c1">// A single-line comment</span>
+<span class="cm">/* A comment that can</span>
+<span class="cm">   span several lines */</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Comments are ignored&quot;</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Comments are ignored</pre></div></figure>
+<h2>Setting up .NET on your computer</h2>
+<ol>
+<li>Download the <strong>.NET SDK</strong> from <strong>dot.net</strong> (it is free, for Windows, Mac and Linux).</li>
+<li>Install <strong>VS Code</strong> with the <strong>C# Dev Kit</strong> extension, or <strong>Visual Studio</strong>.</li>
+<li>Check it works in a terminal:</li>
+</ol>
+<figure class="example" id="ex5"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>dotnet<span class="w"> </span>--version
+</code></pre></figure>
+<p>There are two ways to run code:</p>
+<figure class="example" id="ex6"><div class="code-head"><span>Terminal</span></div><pre class="code"><code><span class="c1"># Quick: run a single file (.NET 10 and later)</span>
+dotnet<span class="w"> </span>run<span class="w"> </span>hello.cs
+
+<span class="c1"># A full project, the way real apps are built</span>
+dotnet<span class="w"> </span>new<span class="w"> </span>console<span class="w"> </span>-o<span class="w"> </span>MyFirstApp
+<span class="nb">cd</span><span class="w"> </span>MyFirstApp
+dotnet<span class="w"> </span>run
+</code></pre></figure>
+<p class="callout tip"><strong>Tip:</strong> C# cannot run inside a web page the way JavaScript can, so this course has no in-browser editor. Every output you see here came from compiling and running the example with the real .NET compiler. Copy any example into a <code>.cs</code> file and run it with <code>dotnet run</code>.</p>
+<h2>What's next?</h2>
+<p>In the next lesson you will store values in <strong>variables</strong> and meet C#'s types.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why=".NET is the runtime, compiler tools and libraries that C# programs use."><p class="q-text"><b>1.</b> What is .NET?</p><label class="opt"><input type="radio" name="q0" value="0"><span>A website</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>The platform that compiles and runs C# programs, with a huge library</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>A text editor</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="Console.WriteLine writes a line of text to the console."><p class="q-text"><b>2.</b> Which line prints text in C#?</p><label class="opt"><input type="radio" name="q1" value="0"><span>print("Hi");</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Console.WriteLine("Hi");</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>echo "Hi";</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="Each C# statement ends with a semicolon."><p class="q-text"><b>3.</b> What ends most statements in C#?</p><label class="opt"><input type="radio" name="q2" value="0"><span>A colon</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>A semicolon</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>A new line</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; C# and .NET home</a><a class="btn" href="variables-and-types.html">Variables and Types &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>

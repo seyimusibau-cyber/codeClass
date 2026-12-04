@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project: Exam Practice Quiz | PHP Tutorial | CodeClass</title>
+<meta name="description" content="Combine classes, enums, arrays, functions and match into a quiz that marks answers and scores each subject.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass.vercel.app/php/project-exam-quiz.html">
+<meta property="og:title" content="Project: Exam Practice Quiz | PHP Tutorial | CodeClass">
+<meta property="og:description" content="Combine classes, enums, arrays, functions and match into a quiz that marks answers and scores each subject.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="PHP lessons"><p class="side-h">PHP Tutorial</p><ol><li><a href="introduction.html" data-slug="php/introduction">PHP Introduction</a></li><li><a href="variables-and-types.html" data-slug="php/variables-and-types">Variables and Data Types</a></li><li><a href="operators-and-strings.html" data-slug="php/operators-and-strings">Operators and Strings</a></li><li><a href="conditions.html" data-slug="php/conditions">If, Else and Match</a></li><li><a href="loops.html" data-slug="php/loops">Loops</a></li><li><a href="arrays.html" data-slug="php/arrays">Arrays</a></li><li><a href="functions.html" data-slug="php/functions">Functions</a></li><li><a href="classes-and-objects.html" data-slug="php/classes-and-objects">Classes and Objects</a></li><li><a href="forms-and-security.html" data-slug="php/forms-and-security">Forms, Input and Security</a></li><li><a href="errors-and-json.html" data-slug="php/errors-and-json">Errors, Exceptions and JSON</a></li><li><a href="project-exam-quiz.html" data-slug="php/project-exam-quiz">Project: Exam Practice Quiz</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="php/project-exam-quiz"><p class="crumb"><a href="index.html">PHP</a> &rsaquo; Lesson 11 of 11</p><h1>Project: Exam Practice Quiz</h1><p class="lede">Combine classes, enums, arrays, functions and match into a quiz that marks answers and scores each subject.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="errors-and-json.html">&lsaquo; Errors, Exceptions and JSON</a><a class="btn" href="../index.html">All courses &rsaquo;</a></nav><p>Time to bring the course together: a quiz that marks a student's answers for exam practice (WAEC, JAMB or university exams), shows corrections, gives a grade and scores each subject. The same logic could sit behind a real website form.</p>
+<h2>The complete program</h2>
+<figure class="example" id="ex1" data-lang="php" data-code="&quot;&lt;?php\ndeclare(strict_types=1);\n\nenum Subject: string\n{\n    case Maths = \&quot;Mathematics\&quot;;\n    case English = \&quot;English\&quot;;\n    case Biology = \&quot;Biology\&quot;;\n    case Physics = \&quot;Physics\&quot;;\n}\n\nfinal class Question\n{\n    public function __construct(\n        public readonly Subject $subject,\n        public readonly string $text,\n        public readonly array $options,\n        public readonly int $answer,\n    ) {}\n\n    public function isCorrect(int $choice): bool\n    {\n        return $choice === $this-&gt;answer;\n    }\n}\n\nfunction getGrade(int $percent): string\n{\n    return match (true) {\n        $percent &gt;= 75 =&gt; \&quot;A\&quot;,\n        $percent &gt;= 60 =&gt; \&quot;B\&quot;,\n        $percent &gt;= 50 =&gt; \&quot;C\&quot;,\n        default =&gt; \&quot;F\&quot;,\n    };\n}\n\n$questions = [\n    new Question(Subject::Maths, \&quot;Simplify 2^3 x 2^2\&quot;, [\&quot;2^5\&quot;, \&quot;2^6\&quot;, \&quot;4^5\&quot;, \&quot;2^1\&quot;], 0),\n    new Question(Subject::Biology, \&quot;Which organelle is the powerhouse of the cell?\&quot;, [\&quot;Nucleus\&quot;, \&quot;Ribosome\&quot;, \&quot;Mitochondrion\&quot;, \&quot;Vacuole\&quot;], 2),\n    new Question(Subject::Physics, \&quot;What is the SI unit of force?\&quot;, [\&quot;Joule\&quot;, \&quot;Newton\&quot;, \&quot;Watt\&quot;, \&quot;Pascal\&quot;], 1),\n    new Question(Subject::Maths, \&quot;What is 15% of 200?\&quot;, [\&quot;15\&quot;, \&quot;20\&quot;, \&quot;30\&quot;, \&quot;45\&quot;], 2),\n    new Question(Subject::English, \&quot;Choose the correctly spelt word.\&quot;, [\&quot;Accomodate\&quot;, \&quot;Accommodate\&quot;, \&quot;Acommodate\&quot;, \&quot;Acomodate\&quot;], 1),\n];\n\n$choices = [0, 2, 3, 2, 0];   // on a website, these would come from $_POST\n\n$results = array_map(\n    fn(Question $q, int $c) =&gt; [\&quot;q\&quot; =&gt; $q, \&quot;choice\&quot; =&gt; $c, \&quot;correct\&quot; =&gt; $q-&gt;isCorrect($c)],\n    $questions,\n    $choices,\n);\n\nforeach ($results as $r) {\n    if (!$r[\&quot;correct\&quot;]) {\n        echo \&quot;Wrong: {$r[&#x27;q&#x27;]-&gt;text}\\n\&quot;;\n        echo \&quot;  You chose \\\&quot;{$r[&#x27;q&#x27;]-&gt;options[$r[&#x27;choice&#x27;]]}\\\&quot;, the answer is \\\&quot;{$r[&#x27;q&#x27;]-&gt;options[$r[&#x27;q&#x27;]-&gt;answer]}\\\&quot;\\n\&quot;;\n    }\n}\n\n$score = count(array_filter($results, fn($r) =&gt; $r[\&quot;correct\&quot;]));\n$percent = (int) round($score / count($results) * 100);\necho \&quot;\\nScore: $score/\&quot; . count($results) . \&quot; ($percent%), Grade \&quot; . getGrade($percent) . \&quot;\\n\&quot;;\n\n$bySubject = [];\nforeach ($results as $r) {\n    $name = $r[\&quot;q\&quot;]-&gt;subject-&gt;value;\n    $bySubject[$name] ??= [\&quot;right\&quot; =&gt; 0, \&quot;total\&quot; =&gt; 0];\n    $bySubject[$name][\&quot;total\&quot;]++;\n    $bySubject[$name][\&quot;right\&quot;] += (int) $r[\&quot;correct\&quot;];\n}\n\necho \&quot;\\nBy subject:\\n\&quot;;\nforeach ($bySubject as $name =&gt; $s) {\n    printf(\&quot;  %-12s %d/%d\\n\&quot;, $name, $s[\&quot;right\&quot;], $s[\&quot;total\&quot;]);\n}&quot;"><div class="code-head"><span>PHP</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;?php</span>
+<span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
+
+<span class="nx">enum</span> <span class="nx">Subject</span><span class="o">:</span> <span class="nx">string</span>
+<span class="p">{</span>
+    <span class="k">case</span> <span class="nx">Maths</span> <span class="o">=</span> <span class="s2">&quot;Mathematics&quot;</span><span class="p">;</span>
+    <span class="k">case</span> <span class="nx">English</span> <span class="o">=</span> <span class="s2">&quot;English&quot;</span><span class="p">;</span>
+    <span class="k">case</span> <span class="nx">Biology</span> <span class="o">=</span> <span class="s2">&quot;Biology&quot;</span><span class="p">;</span>
+    <span class="k">case</span> <span class="nx">Physics</span> <span class="o">=</span> <span class="s2">&quot;Physics&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">final</span> <span class="k">class</span> <span class="nc">Question</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">(</span>
+        <span class="k">public</span> <span class="nx">readonly</span> <span class="nx">Subject</span> <span class="nv">$subject</span><span class="p">,</span>
+        <span class="k">public</span> <span class="nx">readonly</span> <span class="nx">string</span> <span class="nv">$text</span><span class="p">,</span>
+        <span class="k">public</span> <span class="nx">readonly</span> <span class="k">array</span> <span class="nv">$options</span><span class="p">,</span>
+        <span class="k">public</span> <span class="nx">readonly</span> <span class="nx">int</span> <span class="nv">$answer</span><span class="p">,</span>
+    <span class="p">)</span> <span class="p">{}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">isCorrect</span><span class="p">(</span><span class="nx">int</span> <span class="nv">$choice</span><span class="p">)</span><span class="o">:</span> <span class="nx">bool</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="nv">$choice</span> <span class="o">===</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">answer</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">function</span> <span class="nf">getGrade</span><span class="p">(</span><span class="nx">int</span> <span class="nv">$percent</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span>
+<span class="p">{</span>
+    <span class="k">return</span> <span class="k">match</span> <span class="p">(</span><span class="k">true</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$percent</span> <span class="o">&gt;=</span> <span class="mi">75</span> <span class="o">=&gt;</span> <span class="s2">&quot;A&quot;</span><span class="p">,</span>
+        <span class="nv">$percent</span> <span class="o">&gt;=</span> <span class="mi">60</span> <span class="o">=&gt;</span> <span class="s2">&quot;B&quot;</span><span class="p">,</span>
+        <span class="nv">$percent</span> <span class="o">&gt;=</span> <span class="mi">50</span> <span class="o">=&gt;</span> <span class="s2">&quot;C&quot;</span><span class="p">,</span>
+        <span class="k">default</span> <span class="o">=&gt;</span> <span class="s2">&quot;F&quot;</span><span class="p">,</span>
+    <span class="p">};</span>
+<span class="p">}</span>
+
+<span class="nv">$questions</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="k">new</span> <span class="nx">Question</span><span class="p">(</span><span class="nx">Subject</span><span class="o">::</span><span class="na">Maths</span><span class="p">,</span> <span class="s2">&quot;Simplify 2^3 x 2^2&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;2^5&quot;</span><span class="p">,</span> <span class="s2">&quot;2^6&quot;</span><span class="p">,</span> <span class="s2">&quot;4^5&quot;</span><span class="p">,</span> <span class="s2">&quot;2^1&quot;</span><span class="p">],</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="k">new</span> <span class="nx">Question</span><span class="p">(</span><span class="nx">Subject</span><span class="o">::</span><span class="na">Biology</span><span class="p">,</span> <span class="s2">&quot;Which organelle is the powerhouse of the cell?&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;Nucleus&quot;</span><span class="p">,</span> <span class="s2">&quot;Ribosome&quot;</span><span class="p">,</span> <span class="s2">&quot;Mitochondrion&quot;</span><span class="p">,</span> <span class="s2">&quot;Vacuole&quot;</span><span class="p">],</span> <span class="mi">2</span><span class="p">),</span>
+    <span class="k">new</span> <span class="nx">Question</span><span class="p">(</span><span class="nx">Subject</span><span class="o">::</span><span class="na">Physics</span><span class="p">,</span> <span class="s2">&quot;What is the SI unit of force?&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;Joule&quot;</span><span class="p">,</span> <span class="s2">&quot;Newton&quot;</span><span class="p">,</span> <span class="s2">&quot;Watt&quot;</span><span class="p">,</span> <span class="s2">&quot;Pascal&quot;</span><span class="p">],</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="k">new</span> <span class="nx">Question</span><span class="p">(</span><span class="nx">Subject</span><span class="o">::</span><span class="na">Maths</span><span class="p">,</span> <span class="s2">&quot;What is 15% of 200?&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;15&quot;</span><span class="p">,</span> <span class="s2">&quot;20&quot;</span><span class="p">,</span> <span class="s2">&quot;30&quot;</span><span class="p">,</span> <span class="s2">&quot;45&quot;</span><span class="p">],</span> <span class="mi">2</span><span class="p">),</span>
+    <span class="k">new</span> <span class="nx">Question</span><span class="p">(</span><span class="nx">Subject</span><span class="o">::</span><span class="na">English</span><span class="p">,</span> <span class="s2">&quot;Choose the correctly spelt word.&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;Accomodate&quot;</span><span class="p">,</span> <span class="s2">&quot;Accommodate&quot;</span><span class="p">,</span> <span class="s2">&quot;Acommodate&quot;</span><span class="p">,</span> <span class="s2">&quot;Acomodate&quot;</span><span class="p">],</span> <span class="mi">1</span><span class="p">),</span>
+<span class="p">];</span>
+
+<span class="nv">$choices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">];</span>   <span class="c1">// on a website, these would come from $_POST</span>
+
+<span class="nv">$results</span> <span class="o">=</span> <span class="nb">array_map</span><span class="p">(</span>
+    <span class="nx">fn</span><span class="p">(</span><span class="nx">Question</span> <span class="nv">$q</span><span class="p">,</span> <span class="nx">int</span> <span class="nv">$c</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s2">&quot;q&quot;</span> <span class="o">=&gt;</span> <span class="nv">$q</span><span class="p">,</span> <span class="s2">&quot;choice&quot;</span> <span class="o">=&gt;</span> <span class="nv">$c</span><span class="p">,</span> <span class="s2">&quot;correct&quot;</span> <span class="o">=&gt;</span> <span class="nv">$q</span><span class="o">-&gt;</span><span class="na">isCorrect</span><span class="p">(</span><span class="nv">$c</span><span class="p">)],</span>
+    <span class="nv">$questions</span><span class="p">,</span>
+    <span class="nv">$choices</span><span class="p">,</span>
+<span class="p">);</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$results</span> <span class="k">as</span> <span class="nv">$r</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nv">$r</span><span class="p">[</span><span class="s2">&quot;correct&quot;</span><span class="p">])</span> <span class="p">{</span>
+        <span class="k">echo</span> <span class="s2">&quot;Wrong: </span><span class="si">{</span><span class="nv">$r</span><span class="p">[</span><span class="s1">&#39;q&#39;</span><span class="p">]</span><span class="o">-&gt;</span><span class="na">text</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+        <span class="k">echo</span> <span class="s2">&quot;  You chose </span><span class="se">\&quot;</span><span class="si">{</span><span class="nv">$r</span><span class="p">[</span><span class="s1">&#39;q&#39;</span><span class="p">]</span><span class="o">-&gt;</span><span class="na">options</span><span class="p">[</span><span class="nv">$r</span><span class="p">[</span><span class="s1">&#39;choice&#39;</span><span class="p">]]</span><span class="si">}</span><span class="se">\&quot;</span><span class="s2">, the answer is </span><span class="se">\&quot;</span><span class="si">{</span><span class="nv">$r</span><span class="p">[</span><span class="s1">&#39;q&#39;</span><span class="p">]</span><span class="o">-&gt;</span><span class="na">options</span><span class="p">[</span><span class="nv">$r</span><span class="p">[</span><span class="s1">&#39;q&#39;</span><span class="p">]</span><span class="o">-&gt;</span><span class="na">answer</span><span class="p">]</span><span class="si">}</span><span class="se">\&quot;\n</span><span class="s2">&quot;</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$score</span> <span class="o">=</span> <span class="nb">count</span><span class="p">(</span><span class="nb">array_filter</span><span class="p">(</span><span class="nv">$results</span><span class="p">,</span> <span class="nx">fn</span><span class="p">(</span><span class="nv">$r</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="nv">$r</span><span class="p">[</span><span class="s2">&quot;correct&quot;</span><span class="p">]));</span>
+<span class="nv">$percent</span> <span class="o">=</span> <span class="p">(</span><span class="nx">int</span><span class="p">)</span> <span class="nb">round</span><span class="p">(</span><span class="nv">$score</span> <span class="o">/</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$results</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">);</span>
+<span class="k">echo</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Score: </span><span class="si">$score</span><span class="s2">/&quot;</span> <span class="o">.</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$results</span><span class="p">)</span> <span class="o">.</span> <span class="s2">&quot; (</span><span class="si">$percent</span><span class="s2">%), Grade &quot;</span> <span class="o">.</span> <span class="nx">getGrade</span><span class="p">(</span><span class="nv">$percent</span><span class="p">)</span> <span class="o">.</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+
+<span class="nv">$bySubject</span> <span class="o">=</span> <span class="p">[];</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$results</span> <span class="k">as</span> <span class="nv">$r</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$name</span> <span class="o">=</span> <span class="nv">$r</span><span class="p">[</span><span class="s2">&quot;q&quot;</span><span class="p">]</span><span class="o">-&gt;</span><span class="na">subject</span><span class="o">-&gt;</span><span class="na">value</span><span class="p">;</span>
+    <span class="nv">$bySubject</span><span class="p">[</span><span class="nv">$name</span><span class="p">]</span> <span class="o">??=</span> <span class="p">[</span><span class="s2">&quot;right&quot;</span> <span class="o">=&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;total&quot;</span> <span class="o">=&gt;</span> <span class="mi">0</span><span class="p">];</span>
+    <span class="nv">$bySubject</span><span class="p">[</span><span class="nv">$name</span><span class="p">][</span><span class="s2">&quot;total&quot;</span><span class="p">]</span><span class="o">++</span><span class="p">;</span>
+    <span class="nv">$bySubject</span><span class="p">[</span><span class="nv">$name</span><span class="p">][</span><span class="s2">&quot;right&quot;</span><span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="nx">int</span><span class="p">)</span> <span class="nv">$r</span><span class="p">[</span><span class="s2">&quot;correct&quot;</span><span class="p">];</span>
+<span class="p">}</span>
+
+<span class="k">echo</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">By subject:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$bySubject</span> <span class="k">as</span> <span class="nv">$name</span> <span class="o">=&gt;</span> <span class="nv">$s</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">printf</span><span class="p">(</span><span class="s2">&quot;  %-12s %d/%d</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nv">$name</span><span class="p">,</span> <span class="nv">$s</span><span class="p">[</span><span class="s2">&quot;right&quot;</span><span class="p">],</span> <span class="nv">$s</span><span class="p">[</span><span class="s2">&quot;total&quot;</span><span class="p">]);</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Wrong: What is the SI unit of force?
+  You chose &quot;Pascal&quot;, the answer is &quot;Newton&quot;
+Wrong: Choose the correctly spelt word.
+  You chose &quot;Accomodate&quot;, the answer is &quot;Accommodate&quot;
+
+Score: 3/5 (60%), Grade B
+
+By subject:
+  Mathematics  2/2
+  Biology      1/1
+  Physics      0/1
+  English      0/1</pre></div></figure>
+<h2>How it works</h2>
+<ol>
+<li><strong><code>enum Subject</code></strong> fixes the list of subjects, so a typo cannot invent a new one.</li>
+<li><strong><code>Question</code></strong> uses constructor promotion and <code>readonly</code> properties: once a question is created, nobody can change its answer.</li>
+<li><strong><code>array_map</code></strong> walks the questions and choices side by side and builds one result per question.</li>
+<li><strong><code>array_filter</code></strong> keeps the correct results, and <code>count</code> turns them into a score.</li>
+<li><strong><code>??=</code></strong> creates a subject's counter the first time we see it.</li>
+</ol>
+<h2>Make it a web page</h2>
+<p>Put the questions in a form with radio buttons named <code>answer[0]</code>, <code>answer[1]</code> and so on, post it back to the same page, and read the choices with:</p>
+<figure class="example" id="ex2"><div class="code-head"><span>PHP</span></div><pre class="code"><code><span class="x">$choices = array_map(&quot;intval&quot;, $_POST[&quot;answer&quot;] ?? []);</span>
+</code></pre></figure>
+<p>Remember to wrap anything you echo in <code>htmlspecialchars()</code>.</p>
+<h2>You finished the PHP course!</h2>
+<p>You can now write modern, strictly typed PHP with arrays, functions, classes and enums, handle forms safely, and speak JSON. That is the foundation for WordPress development, Laravel applications and the back ends of countless websites.</p>
+<p><strong>Where next?</strong> Install <strong>Composer</strong> (PHP's package manager) and try <strong>Laravel</strong>, the most popular PHP framework.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Only the listed cases exist, so every question belongs to a real subject."><p class="q-text"><b>1.</b> Why is Subject an enum?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Enums are faster</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>A typo in a subject name cannot create a new, wrong subject</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>PHP needs enums for arrays</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="array_map can walk two arrays side by side."><p class="q-text"><b>2.</b> Which function pairs each question with the student's choice by position?</p><label class="opt"><input type="radio" name="q1" value="0"><span>array_map with two arrays</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>array_filter</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>sort</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="errors-and-json.html">&lsaquo; Errors, Exceptions and JSON</a><a class="btn" href="../index.html">All courses &rsaquo;</a></nav></article></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<script src="../app.js"></script>
+</body>
+</html>
