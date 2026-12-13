@@ -4,9 +4,15 @@
   "description": "CodeClass: free JavaScript and TypeScript tutorials for students, by Seyi Musibau",
   "scripts": {
     "build": "python3 build.py",
-    "check": "python3 build.py --check"
+    "check": "python3 build.py --check",
+    "dev": "node tools/dev-server.mjs"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "typescript": "5.9.3"
-  }
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  },
+  "type": "module"
 }
