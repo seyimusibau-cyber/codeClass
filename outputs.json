@@ -76,6 +76,90 @@
  "cs/12-project-exam-quiz.md": [
   "Wrong: What is the SI unit of force?\n  You chose \"Pascal\", the answer is \"Newton\"\nWrong: Choose the correctly spelt word.\n  You chose \"Accomodate\", the answer is \"Accommodate\"\n\nScore: 3/5 (60%), Grade B\n\nBy subject:\n  Mathematics  2/2\n  Biology      1/1\n  Physics      0/1\n  English      0/1"
  ],
+ "data/01-introduction.md": [
+  "   order_id        date    city        product  quantity\n0      1001  2026-01-01   Lagos     Calculator         2\n1      1002  2026-01-02   Abuja      Lunch box         1\n2      1003  2026-01-02  Ibadan  Exercise book        22\n3      1004  2026-01-02   Lagos       Pen pack         3\n4      1005  2026-01-03   Abuja  Exercise book        18",
+  "Orders: 300\ncity\nLagos     119\nAbuja      77\nIbadan     69\nEnugu      35\nName: count, dtype: int64"
+ ],
+ "data/02-tables-with-pandas.md": [
+  "    name  score\n0    Ada     82\n1   Bayo     47\n2  Chika     91",
+  "0    82\n1    47\n2    91\nName: score, dtype: int64\nHighest: 91\nAverage: 73.3",
+  "(300, 8)\n['order_id', 'date', 'city', 'product', 'category', 'quantity', 'unit_price', 'payment']",
+  "           date    product  quantity  unit_price\n297  2026-06-25   Pen pack         3        1200\n298  2026-06-27  Lunch box         1        4200\n299  2026-06-30   Backpack         1       14500\n\norder_id      int64\ndate            str\ncity            str\nproduct         str\ncategory        str\nquantity      int64\nunit_price    int64\npayment         str\ndtype: object\n\norder_id      0\ndate          0\ncity          0\nproduct       0\ncategory      0\nquantity      0\nunit_price    0\npayment       0\ndtype: int64",
+  "       quantity  unit_price\ncount     300.0       300.0\nmean        6.6      3764.0\nstd         6.8      4303.5\nmin         1.0       400.0\n25%         2.0       400.0\n50%         3.0      1200.0\n75%         8.2      4200.0\nmax        24.0     14500.0"
+ ],
+ "data/03-selecting-and-filtering.md": [
+  "     city        product  quantity\n0   Lagos     Calculator         2\n1   Abuja      Lunch box         1\n2  Ibadan  Exercise book        22",
+  "Orders from Lagos: 119\n    order_id   city       product\n0       1001  Lagos    Calculator\n3       1004  Lagos      Pen pack\n10      1011  Lagos  Water bottle",
+  "0     True\n1    False\n2    False\n3     True\n4    False\nName: city, dtype: bool",
+  "Orders of 2 or more backpacks: 14\nPaid by cash or card: 143",
+  "Abuja and Enugu: 112\n['Calculator', 'Lunch box', 'Water bottle']\nNot Lagos: 181",
+  "     order_id        product  quantity\n18       1019  Exercise book        23\n22       1023  Exercise book        23\n50       1051  Exercise book        24\n103      1104  Exercise book        23\n264      1265  Exercise book        23"
+ ],
+ "data/04-sorting-and-new-columns.md": [
+  "         product  quantity  unit_price  total\n0     Calculator         2        8500  17000\n1      Lunch box         1        4200   4200\n2  Exercise book        22         400   8800\nAll sales: \u20a62,693,600",
+  "         product    supplier  cost_price\n3       Backpack     CarryCo        9800\n2     Calculator  TechSource        6100\n5      Desk lamp  TechSource        5200\n4      Lunch box     CarryCo        2900\n1       Pen pack  PaperWorks         750\n0  Exercise book  PaperWorks         260",
+  "      city     product  total\n88   Abuja    Backpack  29000\n140  Abuja    Backpack  29000\n188  Abuja    Backpack  29000\n6    Abuja  Calculator  17000",
+  "          product  quantity\n50  Exercise book        24\n18  Exercise book        23\n22  Exercise book        23",
+  "size\nmedium    173\nsmall      92\nlarge      35\nName: count, dtype: int64",
+  "['date', 'city', 'product', 'quantity', 'price', 'payment']"
+ ],
+ "data/05-cleaning-messy-data.md": [
+  "   order_id        date    city        product  quantity unit_price\n0         1  2026-03-02   Lagos       Backpack       1.0      14500\n1         2  2026-03-02  lagos        Pen pack       3.0       1200\n2         3  2026-03-03   ABUJA     Calculator       NaN       8500\n3         4  2026-03-04   Abuja      Lunch box       2.0      4,200\n4         4  2026-03-04   Abuja      Lunch box       2.0      4,200\n5         5   not known  Ibadan       Pen pack       2.0       1200\n6         6  2026-03-06     NaN   Water bottle       1.0       3500\n7         7  2026-03-07   Enugu  Exercise book     200.0        400\n8         8  2026-03-07  Ibadan  Exercise book      12.0        400\n9         9  2026-03-08   Lagos       Backpack       1.0      14500",
+  "Before: 10\nAfter: 9",
+  "['Lagos', 'lagos ', 'ABUJA', 'Abuja', 'Ibadan', nan, ' Enugu']\n['Lagos', 'Abuja', 'Ibadan', nan, 'Enugu']",
+  "   order_id       date  unit_price\n0         1 2026-03-02       14500\n1         2 2026-03-02        1200\n2         3 2026-03-03        8500\n3         4 2026-03-04        4200\n5         5        NaT        1200\n6         6 2026-03-06        3500\n7         7 2026-03-07         400\n8         8 2026-03-07         400\n9         9 2026-03-08       14500",
+  "order_id      0\ndate          0\ncity          1\nproduct       0\nquantity      1\nunit_price    0\ndtype: int64\nRows left: 8",
+  "   order_id        date    city        product  quantity unit_price\n7         7  2026-03-07   Enugu  Exercise book     200.0        400",
+  "   order_id     city        product    total\n0         1    Lagos       Backpack  14500.0\n1         2    Lagos       Pen pack   3600.0\n3         4    Abuja      Lunch box   8400.0\n5         5   Ibadan       Pen pack   2400.0\n6         6  Unknown   Water bottle   3500.0\n7         7    Enugu  Exercise book  80000.0\n8         8   Ibadan  Exercise book   4800.0\n9         9    Lagos       Backpack  14500.0"
+ ],
+ "data/06-averages-and-spread.md": [
+  "Mean:   246.0\nMedian: 60.0",
+  "Mean order:   \u20a68,979\nMedian order: \u20a68,400",
+  "Exercise book",
+  "A mean: 60.0 range: 4 std: 1.4\nB mean: 60.0 range: 75 std: 35.2",
+  "0.25     4400.0\n0.50     8400.0\n0.75    10500.0\ndtype: float64",
+  "Limit: 19650.0\nproduct\nBackpack    14\nName: count, dtype: int64"
+ ],
+ "data/07-grouping.md": [
+  "city\nLagos     1101600\nIbadan     668200\nAbuja      652100\nEnugu      271700\nName: total, dtype: int64",
+  "        orders  revenue  average\ncity                            \nLagos      119  1101600   9257.0\nIbadan      69   668200   9684.0\nAbuja       77   652100   8469.0\nEnugu       35   271700   7763.0",
+  "product\nBackpack         23.1\nExercise book    20.3\nCalculator       17.0\nPen pack         14.5\nWater bottle     14.2\nLunch box        10.9\nName: total, dtype: float64",
+  "payment\nTransfer    157\nCard         86\nCash         57\nName: count, dtype: int64\npayment\nTransfer    52.3\nCard        28.7\nCash        19.0\nName: proportion, dtype: float64",
+  "payment  Card  Cash  Transfer\ncity                         \nAbuja      19    13        45\nEnugu      11     4        20\nIbadan     19    12        38\nLagos      37    28        54"
+ ],
+ "data/08-dates-and-trends.md": [
+  "datetime64[us]\nFirst order: 2026-01-01\nLast order:  2026-06-30",
+  "        date    month   weekday\n0 2026-01-01  January  Thursday\n1 2026-01-02  January    Friday\n2 2026-01-02  January    Friday",
+  "date\n2026-01    685100\n2026-02    372500\n2026-03    507400\n2026-04    440500\n2026-05    454900\n2026-06    233200\nFreq: M, Name: total, dtype: int64",
+  "date\n2026-01     NaN\n2026-02   -45.6\n2026-03    36.2\n2026-04   -13.2\n2026-05     3.3\n2026-06   -48.7\nFreq: M, Name: total, dtype: float64",
+  "date\nMonday       33\nTuesday      40\nWednesday    46\nThursday     41\nFriday       50\nSaturday     70\nSunday       20\nName: count, dtype: int64",
+  "Orders in April: 55"
+ ],
+ "data/09-joining-tables.md": [
+  "         product    supplier  cost_price\n0  Exercise book  PaperWorks         260\n1       Pen pack  PaperWorks         750\n2     Calculator  TechSource        6100\n3       Backpack     CarryCo        9800\n4      Lunch box     CarryCo        2900\n5      Desk lamp  TechSource        5200",
+  "   order_id        product  unit_price  cost_price\n0      1001     Calculator        8500      6100.0\n1      1002      Lunch box        4200      2900.0\n2      1003  Exercise book         400       260.0\n3      1004       Pen pack        1200       750.0",
+  "Sales: 300\nLeft:  300\nInner: 256",
+  "product\nWater bottle    44\nName: count, dtype: int64",
+  "product\nBackpack         202100.0\nExercise book    190960.0\nPen pack         146250.0\nCalculator       129600.0\nLunch box         91000.0\nName: profit, dtype: float64",
+  "    product  quantity\n0  Pen pack        40\n1  Pen pack        25"
+ ],
+ "data/10-charts.md": [
+  "",
+  "",
+  "",
+  ""
+ ],
+ "data/11-honest-conclusions.md": [
+  "          hours  absences  score\nhours      1.00     -0.95   0.99\nabsences  -0.95      1.00  -0.96\nscore      0.99     -0.96   1.00",
+  "hospital\nNorth    72.8\nSouth    91.5\ndtype: float64\n\nhospital  North  South\ncase                  \neasy       98.0   95.0\nserious    70.0   60.0",
+  ""
+ ],
+ "data/12-project-shop-report.md": [
+  "Rows: 300\nRepeated orders: 0\nEmpty cells: 0\nQuantities from 1 to 24\nDates from 2026-01-01 to 2026-06-30",
+  "Total: \u20a62,693,600\n         orders  revenue\ndate                    \n2026-01      72   685100\n2026-02      41   372500\n2026-03      52   507400\n2026-04      55   440500\n2026-05      49   454900\n2026-06      31   233200",
+  "               orders  revenue  share\nproduct                              \nBackpack           29   623500   23.1\nExercise book      87   545600   20.3\nCalculator         33   459000   17.0\nPen pack           70   390000   14.5\nWater bottle       44   381500   14.2\nLunch box          37   294000   10.9",
+  ""
+ ],
  "js/01-introduction.md": [
   "Hello, world!",
   "My name is Ada and I am learning JavaScript\n5"

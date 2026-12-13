@@ -23,10 +23,15 @@ Code fences:
     ```html run    rendered live in a sandboxed frame; "Try it" editor
     ```py run      executed with python3; output shown; "Try it" editor (Pyodide in the browser)
     ```py error    must raise; the last line of the traceback is shown
+    ```py data     like py run, but with pandas/matplotlib (.venv) and the files in static/data/;
+                   every plt.show() becomes a picture under the code
     ```cs run      executed with `dotnet run file.cs` (.NET 10+); output shown (no in-browser editor)
     ```cs error    must FAIL to compile; the real C# compiler errors are shown
     ```php run     executed with php; output shown; "Try it" editor (php-wasm in the browser)
     ```js / ```ts / ```html / ```bash / ```py / ```cs / ```php   shown only
+
+The data course needs: python3 -m venv .venv && .venv/bin/pip install -r requirements-data.txt
+(the same versions the browser uses, so both print the same thing).
 
 Running examples needs node, python3, php and dotnet (10+) on PATH, and typescript in
 ./node_modules (npm install). Results are cached in .cache/ by a hash of the code, so only
@@ -55,7 +60,7 @@ STATIC = os.path.join(ROOT, 'static')
 DIST = os.path.join(ROOT, 'dist')
 SITE = 'CodeClass'
 AUTHOR = 'Seyi Musibau'
-BASE_URL = os.environ.get('CODECLASS_URL', 'https://codeclass.vercel.app')
+BASE_URL = os.environ.get('CODECLASS_URL', 'https://codeclass-five.vercel.app')
 TSC = os.path.join(ROOT, 'node_modules', '.bin', 'tsc')
 
 CACHE = os.path.join(ROOT, '.cache')
@@ -66,12 +71,15 @@ TRACKS = [
     ('py', 'Python', 'The friendliest first language: readable code for automation, data and AI.'),
     ('cs', 'C# and .NET', "Microsoft's modern, typed language for apps, games, APIs and enterprise systems."),
     ('php', 'PHP', 'The server-side language behind WordPress, Laravel and much of the web.'),
+    ('data', 'Data Analysis', 'Turn rows of raw data into clear answers and charts, with Python and pandas.'),
 ]
+COURSE_NAMES = ', '.join(t[1] for t in TRACKS[:-1]) + f' and {TRACKS[-1][1]}'
+BADGE = {'cs': 'C#', 'data': 'DATA'}
 LABELS = {'js': 'JavaScript', 'ts': 'TypeScript', 'html': 'HTML', 'bash': 'Terminal',
           'py': 'Python', 'cs': 'C#', 'php': 'PHP', 'text': 'Text'}
 BROWSER_RUN = ('js', 'ts', 'html', 'py', 'php')   # languages with a live "Try it" editor
 
-FENCE = re.compile(r'^```([\w-]+)?(?:[ \t]+(run|error))?[ \t]*\n(.*?)^```[ \t]*$', re.S | re.M)
+FENCE = re.compile(r'^```([\w-]+)?(?:[ \t]+(run|error|data))?[ \t]*\n(.*?)^```[ \t]*$', re.S | re.M)
 FMT = HtmlFormatter(nowrap=True)
 
 
@@ -169,6 +177,51 @@ def py_error(code):
         return ((out + '\n') if out else '') + (f'Line {line}: ' if line else '') + tb[-1]
 
 
+DATA_PY = os.path.join(ROOT, '.venv', 'bin', 'python')
+# Runs the example, saving a picture (and its title, for screen readers) at every plt.show()
+DATA_WRAP = '''import json, runpy, sys
+import matplotlib; matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+titles = []
+def show(*a, **k):
+    for n in plt.get_fignums():
+        f = plt.figure(n)
+        titles.append(" / ".join(x.get_title() for x in f.axes if x.get_title()))
+        f.savefig(f"chart-{len(titles)}.png", dpi=144, bbox_inches="tight")
+    plt.close("all")
+plt.show = show
+runpy.run_path("ex.py", run_name="__main__")
+if plt.get_fignums(): sys.exit("chart made but plt.show() never called")
+json.dump(titles, open("titles.json", "w"))
+'''
+
+
+def run_data(code):
+    """-> JSON {out, charts: [{file, title}]}; the pictures are kept in .cache/."""
+    data = os.path.join(STATIC, 'data')
+    with tempfile.TemporaryDirectory() as d:
+        for f in os.listdir(data):
+            shutil.copy(os.path.join(data, f), d)
+        open(os.path.join(d, 'ex.py'), 'w').write(code)
+        r = subprocess.run([DATA_PY, '-c', DATA_WRAP], capture_output=True, text=True, timeout=120, cwd=d)
+        if r.returncode != 0 or 'Warning' in r.stderr:
+            raise RuntimeError(f'Data example failed:\n{code}\n---\n{r.stdout}{r.stderr}')
+        charts = []
+        for i, t in enumerate(json.load(open(os.path.join(d, 'titles.json'))), 1):
+            if not t:
+                raise RuntimeError(f'Give this chart a title:\n{code}')
+            name = f'{hashlib.sha256(code.encode()).hexdigest()[:12]}-{i}.png'
+            shutil.copy(os.path.join(d, f'chart-{i}.png'), os.path.join(CACHE, name))
+            charts.append({'file': name, 'title': t})
+        return json.dumps({'out': r.stdout.rstrip(), 'charts': charts})
+
+
+def data_key(code):
+    """The result also depends on the data files, so they are part of the cache key."""
+    d = os.path.join(STATIC, 'data')
+    return hashlib.sha256(b''.join(open(os.path.join(d, f), 'rb').read() for f in sorted(os.listdir(d)))).hexdigest()[:12]
+
+
 DOTNET_ENV = dict(os.environ, DOTNET_CLI_TELEMETRY_OPTOUT='1', DOTNET_NOLOGO='1')
 
 
@@ -225,9 +278,19 @@ def render_block(lang, mode, code, ctx):
     label = LABELS.get(lang, lang or 'Code')
     head = f'<div class="code-head"><span>{label}</span>'
     out_html = ''
-    runnable = mode == 'run' and lang in BROWSER_RUN
+    if (lang, mode) == ('py', 'data'):
+        res = json.loads(cached(f'py-data-{data_key(code)}', code, run_data))
+        ctx['outputs'].append(res['out'])
+        pics = ''
+        for c in res['charts']:
+            os.makedirs(os.path.join(DIST, 'charts'), exist_ok=True)
+            shutil.copy(os.path.join(CACHE, c['file']), os.path.join(DIST, 'charts', c['file']))
+            pics += f'<img class="chart" loading="lazy" src="../charts/{c["file"]}" alt="Chart: {esc(c["title"])}">'
+        text = f'<pre>{esc(res["out"])}</pre>' if res['out'] or not pics else ''
+        out_html = f'<div class="output"><div class="out-label">Output</div>{text}{pics}</div>'
+    runnable = mode in ('run', 'data') and lang in BROWSER_RUN
     fn = RUNNERS.get((lang, mode))
-    if mode and lang != 'html' and not fn:
+    if mode and lang != 'html' and mode != 'data' and not fn:
         raise RuntimeError(f'unknown fence "{lang} {mode}"')
     if fn:
         out = cached(f'{lang}-{mode}', code, fn)
@@ -292,6 +355,21 @@ def quiz_html(quiz):
             f'<p class="quiz-score" aria-live="polite"></p></section>')
 
 
+def comments_html(page_id):
+    """The comment box. static/comments.js fills it in from /api/comments."""
+    return f'''<section class="comments" data-page="{page_id}" data-author="{AUTHOR}" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section>'''
+
+
 # ---------------------------------------------------------------- page shell
 def page(title, desc, body, rel, nav_html='', canonical='', extra_head=''):
     up = '../' * rel
@@ -314,7 +392,7 @@ def page(title, desc, body, rel, nav_html='', canonical='', extra_head=''):
 <body>
 <header class="top">
   <a class="brand" href="{up}index.html"><span class="logo">{{ }}</span> {SITE}</a>
-  <nav class="tracks-nav">{''.join(f'<a href="{up}{t}/index.html">{n}</a>' for t, n, _ in TRACKS)}</nav>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses">{''.join(f'<a href="{up}{t}/index.html">{n}</a>' for t, n, _ in TRACKS)}</nav></details>
   <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
 </header>
 <div class="layout{' with-nav' if nav_html else ''}">
@@ -324,6 +402,7 @@ def page(title, desc, body, rel, nav_html='', canonical='', extra_head=''):
 <footer class="foot">Written by <b>{AUTHOR}</b>, for students learning to code. Free to use for learning.
 <span class="sep">&middot;</span> Last updated {datetime.date.today():%d %B %Y}</footer>
 <script src="{up}app.js"></script>
+<script src="{up}comments.js"></script>
 </body>
 </html>'''
 
@@ -363,7 +442,7 @@ def build(check=False):
                    f'<h1>{esc(L["title"])}</h1><p class="lede">{esc(L["summary"])}</p>{pager}{body}'
                    f'{quiz_html(L.get("quiz"))}'
                    f'<label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label>'
-                   f'{pager}</article>')
+                   f'{pager}</article>{comments_html(tid + "/" + L["slug"])}')
             open(os.path.join(DIST, tid, f'{L["slug"]}.html'), 'w').write(
                 page(f'{L["title"]} | {tname} Tutorial | {SITE}', L['summary'], art, 1, side,
                      f'{tid}/{L["slug"]}.html'))
@@ -383,29 +462,32 @@ def build(check=False):
         sitemap.append(f'{tid}/index.html')
     # home
     tcards = ''.join(
-        f'<a class="track-card {tid}" href="{tid}/index.html"><span class="badge">{"C#" if tid == "cs" else tid.upper()}</span>'
+        f'<a class="track-card {tid}" href="{tid}/index.html"><span class="badge">{BADGE.get(tid, tid.upper())}</span>'
         f'<h2>{tname}</h2><p>{tdesc}</p><p class="meta">{len(ls)} lessons &middot; quizzes &middot; {"real compiler output" if tid == "cs" else "live code editor"}</p>'
         f'<p class="progress-line" data-track="{tid}" data-total="{len(ls)}"></p><span class="btn">Start learning &rsaquo;</span></a>'
         for tid, tname, tdesc, ls in tracks_data)
     home = f'''<section class="hero">
 <h1>Learn to code, one small step at a time.</h1>
-<p class="lede">Free, beginner-friendly lessons in JavaScript, TypeScript, Python, C# and PHP, with real examples and quizzes. Most examples run right here in your browser. No installation needed.</p>
+<p class="lede">Free, beginner-friendly lessons in {COURSE_NAMES}, with real examples and quizzes. Most examples run right here in your browser. No installation needed.</p>
 </section>
 <div class="track-grid">{tcards}</div>
 <section class="how">
 <div><h3>Read</h3><p>Short lessons in plain English, each focused on one idea.</p></div>
-<div><h3>Try</h3><p>Examples in JavaScript, TypeScript, Python and PHP have a <b>Try it yourself</b> button. Change the code and run it.</p></div>
+<div><h3>Try</h3><p>Most examples have a <b>Try it yourself</b> button. Change the code and run it.</p></div>
 <div><h3>Check</h3><p>A quick quiz at the end of each lesson shows what stuck.</p></div>
 <div><h3>Build</h3><p>Each course ends with a real project you can keep improving.</p></div>
 </section>'''
     open(os.path.join(DIST, 'index.html'), 'w').write(
-        page(f'{SITE}: Free Coding Tutorials for Students', 'Free, beginner-friendly JavaScript, TypeScript, Python, C# and PHP tutorials with live code examples and quizzes, by Seyi Musibau.', home, 0, '', ''))
+        page(f'{SITE}: Free Coding Tutorials for Students', f'Free, beginner-friendly {COURSE_NAMES} tutorials with live code examples and quizzes, by Seyi Musibau.', home, 0, '', ''))
     today = f'{datetime.date.today():%Y-%m-%d}'
     open(os.path.join(DIST, 'sitemap.xml'), 'w').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + ''.join(f'  <url><loc>{BASE_URL}/{u}</loc><lastmod>{today}</lastmod></url>\n' for u in sitemap)
         + '</urlset>\n')
     open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n')
+    # the API only accepts comments for lessons that exist
+    json.dump([u[:-5] for u in sitemap if u and not u.endswith('/index.html')],
+              open(os.path.join(ROOT, 'api', '_lib', 'pages.json'), 'w'), indent=0)
     # snapshot of every example's output, so --check catches drift
     snap = os.path.join(ROOT, 'outputs.json')
     if check and os.path.exists(snap):

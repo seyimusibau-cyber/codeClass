@@ -16,6 +16,13 @@
     });
   }
 
+  // ---------- courses menu: close it on Escape or a click elsewhere
+  const courses = $('.courses');
+  if (courses) {
+    document.addEventListener('click', (e) => { if (!courses.contains(e.target)) courses.open = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && courses.open) { courses.open = false; $('summary', courses).focus(); } });
+  }
+
   // ---------- active lesson + progress marks
   const here = location.pathname.split('/').pop();
   $$('.side a').forEach((a) => { if (a.getAttribute('href') === here) a.classList.add('active'); });
@@ -101,10 +108,41 @@
   // ---------- Python (Pyodide in a worker, so a runaway loop can be stopped)
   const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/';
   const PY_WORKER = `import { loadPyodide } from '${PYODIDE}pyodide.mjs';
+    let cur = 0;
+    const PLOT = \`
+import matplotlib; matplotlib.use('Agg')
+import matplotlib.pyplot as _plt, io as _io, base64 as _b64, warnings as _w
+def _show(*a, **k):
+    for n in _plt.get_fignums():
+        b = _io.BytesIO()
+        with _w.catch_warnings():
+            _w.simplefilter('ignore')   # matplotlib's notes to itself, not about the student's code
+            _plt.figure(n).savefig(b, dpi=144, bbox_inches='tight', format='png')
+        _cc_send(_b64.b64encode(b.getvalue()).decode())
+    _plt.close('all')
+_plt.close('all'); _plt.show = _show
+\`;
     const ready = loadPyodide({ indexURL: '${PYODIDE}' });
     onmessage = async (e) => {
-      const { id, code } = e.data;
+      const { id, code, files } = e.data;
       const py = await ready;
+      try {
+        if (/^\\s*(import|from)\\s+(pandas|numpy|matplotlib)/m.test(code)) {
+          postMessage({ id, t: 'load', s: 'Loading the data tools (first run only, this can take a minute)…' });
+          await py.loadPackagesFromImports(code, { messageCallback() {}, errorCallback() {} });
+          // every plt.show() sends a picture to the page
+          if (/matplotlib|\\.plot/.test(code)) {
+            await py.loadPackage('matplotlib', { messageCallback() {}, errorCallback() {} });
+            py.globals.set('_cc_send', (s) => postMessage({ id: cur, t: 'img', s }));
+            await py.runPythonAsync(PLOT);
+          }
+        }
+        for (const [name, url] of files) {
+          const r = await fetch(url); if (!r.ok) throw new Error('Could not load ' + name);
+          py.FS.writeFile(name, new Uint8Array(await r.arrayBuffer()));
+        }
+      } catch (x) { postMessage({ id, t: 'ready' }); postMessage({ id, t: 'err', s: 'Could not load the data tools. Check your connection and press Run again.' }); postMessage({ id, t: 'end' }); return; }
+      cur = id;
       postMessage({ id, t: 'ready' });
       py.setStdout({ batched: (s) => postMessage({ id, t: 'out', s }) });
       py.setStderr({ batched: (s) => postMessage({ id, t: 'err', s }) });
@@ -128,7 +166,7 @@
     }
     const w = pyWorker;
     pre.textContent = pyWarm ? '(running…)' : 'Loading Python in your browser (first run only, about 10 MB)…';
-    let stop = setTimeout(() => fail('Python took too long to load. Check your connection and press Run again.'), 60000);
+    let stop = setTimeout(() => fail('Python took too long to load. Check your connection and press Run again.'), 150000);
     function fail(msg) {
       if (w === pyWorker) { w.terminate(); pyWorker = null; pyBusy = false; }
       if (id === pyRun) add(pre, msg, 'err');
@@ -137,6 +175,13 @@
     w.onmessage = (e) => {
       const d = e.data;
       if (d.id !== pyRun) return;                       // output from an old run
+      if (d.t === 'load') { pre.textContent = d.s; return; }
+      if (d.t === 'img') {
+        if (pre.dataset.empty) { pre.textContent = ''; delete pre.dataset.empty; }
+        const img = document.createElement('img');
+        img.className = 'chart'; img.alt = 'Your chart'; img.src = 'data:image/png;base64,' + d.s;
+        pre.appendChild(img); return;
+      }
       if (d.t === 'ready') {
         pyWarm = true; pre.textContent = ''; pre.dataset.empty = '1';
         clearTimeout(stop);                              // infinite-loop guard starts once Python is loaded
@@ -151,7 +196,10 @@
       add(pre, d.s, d.t === 'err' ? 'err' : '');
     };
     w.onerror = (e) => { clearTimeout(stop); fail('Could not start Python: ' + (e.message || 'check your connection')); };
-    w.postMessage({ id, code });
+    // practice files used by the Data Analysis course, sent to Python only when the code names them
+    const files = ['shop_sales.csv', 'products.csv', 'messy_orders.csv', 'study.csv'].filter((f) => code.includes(f))
+      .map((f) => [f, new URL('/data/' + f, location.href).href]);
+    w.postMessage({ id, code, files });
   }
 
   // ---------- PHP (php-wasm): a fresh interpreter for every run, so functions and variables never carry over

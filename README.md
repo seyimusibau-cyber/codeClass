@@ -48,3 +48,19 @@ Import the folder as a project. `vercel.json` sets the output directory to `dist
   A clean build of all C# examples takes about 90 seconds.
 - In the browser: Python runs in Pyodide (in a Web Worker, 20-second loop guard), PHP in php-wasm (fresh
   interpreter per run). C# has no in-browser editor; its pages show the real compiler output instead.
+
+## Comments (added 13 Dec 2026)
+
+- Every lesson has a "Questions and comments" box. Students need no account. New comments wait until approved at `/admin.html`.
+- `api/comments.js` (public) and `api/moderate.js` (password needed) run as Vercel functions; the data is in Neon Postgres. Tables are created on first use.
+- Needs two settings in Vercel: `DATABASE_URL` (added by the Neon integration) and `ADMIN_PASSWORD` (12+ characters, set by hand). Redeploy after adding them.
+- `npm run dev` previews the site with a throwaway in-memory database, so it never touches real comments.
+- `build.py` writes `api/_lib/pages.json`, the list of lessons that accept comments. Commit it with `dist/`.
+
+## Data Analysis (added 13 Dec 2026)
+
+- `content/data` (12 lessons, pandas 3 and matplotlib). Fence: ` ```py data `. Examples can read the practice files in `static/data/`
+  (an invented shop, made by `tools/make_data.py`), and every `plt.show()` becomes a picture in `dist/charts/`.
+- Build setup, once: `python3 -m venv .venv && .venv/bin/pip install -r requirements-data.txt`. These versions match the ones the
+  browser loads (Pyodide v314.0.8), so the page and "Try it yourself" print the same thing. Change both together.
+- The header now has one "Courses" menu, so new courses in `TRACKS` appear there and on the home page by themselves.
