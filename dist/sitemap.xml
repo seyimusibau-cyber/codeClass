@@ -1,6 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://codeclass-five.vercel.app/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/html/introduction.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/html/page-structure.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/html/text.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/html/links.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/html/images.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/html/lists.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/html/tables.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/html/forms.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/html/semantic-html.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/html/project-profile-page.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/html/index.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/css/introduction.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/css/selectors.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/css/colours-and-text.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/css/the-box-model.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/css/display-and-position.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/css/flexbox.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/css/grid.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/css/responsive-design.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/css/transitions-and-variables.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/css/project-school-website.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/css/index.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://codeclass-five.vercel.app/js/introduction.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://codeclass-five.vercel.app/js/output-and-comments.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://codeclass-five.vercel.app/js/variables.html</loc><lastmod>2026-12-13</lastmod></url>
@@ -27,6 +49,38 @@
   <url><loc>https://codeclass-five.vercel.app/ts/utility-types-and-enums.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://codeclass-five.vercel.app/ts/project-typed-quiz.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://codeclass-five.vercel.app/ts/index.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/react/introduction.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/react/jsx.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/react/props.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/react/state-and-events.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/react/conditions-and-lists.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/react/forms.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/react/sharing-state.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/react/effects-and-data.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/react/project-task-list.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/react/index.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/node/introduction.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/node/modules-and-npm.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/node/files.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/node/async.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/node/http-server.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/node/express.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/node/configuration-and-security.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/node/testing.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/node/project-notes-api.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/node/index.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/php/introduction.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/php/variables-and-types.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/php/operators-and-strings.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/php/conditions.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/php/loops.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/php/arrays.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/php/functions.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/php/classes-and-objects.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/php/forms-and-security.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/php/errors-and-json.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/php/project-exam-quiz.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/php/index.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://codeclass-five.vercel.app/py/introduction.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://codeclass-five.vercel.app/py/variables-and-types.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://codeclass-five.vercel.app/py/numbers-and-operators.html</loc><lastmod>2026-12-13</lastmod></url>
@@ -53,18 +107,39 @@
   <url><loc>https://codeclass-five.vercel.app/cs/web-api-with-aspnet.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://codeclass-five.vercel.app/cs/project-exam-quiz.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://codeclass-five.vercel.app/cs/index.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://codeclass-five.vercel.app/php/introduction.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://codeclass-five.vercel.app/php/variables-and-types.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://codeclass-five.vercel.app/php/operators-and-strings.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://codeclass-five.vercel.app/php/conditions.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://codeclass-five.vercel.app/php/loops.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://codeclass-five.vercel.app/php/arrays.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://codeclass-five.vercel.app/php/functions.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://codeclass-five.vercel.app/php/classes-and-objects.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://codeclass-five.vercel.app/php/forms-and-security.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://codeclass-five.vercel.app/php/errors-and-json.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://codeclass-five.vercel.app/php/project-exam-quiz.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://codeclass-five.vercel.app/php/index.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/java/introduction.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/java/variables-and-types.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/java/decisions-and-loops.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/java/methods.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/java/arrays-and-lists.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/java/classes-and-objects.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/java/inheritance-and-interfaces.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/java/exceptions-and-files.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/java/lambdas-and-streams.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/java/project-library.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/java/index.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/c/introduction.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/c/variables-and-types.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/c/input-and-decisions.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/c/loops.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/c/functions.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/c/arrays-and-strings.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/c/pointers.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/c/structs.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/c/memory.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/c/project-student-records.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/c/index.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/sql/introduction.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/sql/filtering.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/sql/sorting-and-limits.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/sql/counting-and-grouping.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/sql/joins.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/sql/subqueries.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/sql/changing-data.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/sql/creating-tables.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/sql/safe-sql.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/sql/project-school-report.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/sql/index.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://codeclass-five.vercel.app/data/introduction.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://codeclass-five.vercel.app/data/tables-with-pandas.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://codeclass-five.vercel.app/data/selecting-and-filtering.html</loc><lastmod>2026-12-13</lastmod></url>
@@ -78,4 +153,24 @@
   <url><loc>https://codeclass-five.vercel.app/data/honest-conclusions.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://codeclass-five.vercel.app/data/project-shop-report.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://codeclass-five.vercel.app/data/index.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/git/introduction.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/git/saving-your-work.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/git/undoing-things.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/git/branches.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/git/merge-conflicts.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/git/github.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/git/working-together.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/git/gitignore-and-good-habits.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/git/project-publish-a-website.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/git/index.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/linux/introduction.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/linux/files-and-folders.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/linux/reading-and-writing.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/linux/searching-and-pipes.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/linux/permissions.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/linux/programs-and-processes.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/linux/shell-scripts.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/linux/networks-and-servers.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/linux/project-backup-script.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://codeclass-five.vercel.app/linux/index.html</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>

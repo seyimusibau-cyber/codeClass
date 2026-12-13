@@ -86,6 +86,10 @@
     window.onunhandledrejection = (e) => send('error', ['Unhandled promise rejection: ' + (e.reason && e.reason.message || e.reason)]);
   <\/script>`;
 
+  const PREVIEW_CSS = '<style>body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}</style>';
+  const SIZER = '<script>(()=>{const s=()=>parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},"*");addEventListener("load",s);new ResizeObserver(s).observe(document.documentElement);})()<\/script>';
+  const REACT = 'https://esm.sh/';
+
   let ts = null;
   const loadTS = () => ts || (ts = new Promise((ok, fail) => {
     const s = document.createElement('script');
@@ -93,6 +97,13 @@
     s.onload = () => ok(window.ts); s.onerror = () => fail(new Error('Could not load the TypeScript compiler. Check your connection.'));
     document.head.appendChild(s);
   }));
+
+  // previews and live pages tell us how tall they are, so nothing is cut off
+  window.addEventListener('message', (e) => {
+    const h = e.data && e.data.__cch; if (!(h > 0)) return;
+    const f = $$('.preview iframe, .live-out iframe').find((x) => x.contentWindow === e.source);
+    if (f) f.style.height = Math.min(Math.max(h, 60), 900) + 2 + 'px';
+  });
 
   window.addEventListener('message', (e) => {
     const d = e.data; if (!d || !d.__cc) return;
@@ -202,6 +213,44 @@ _plt.close('all'); _plt.show = _show
     w.postMessage({ id, code, files });
   }
 
+  // ---------- SQL (SQLite compiled to WebAssembly): a fresh copy of the practice database for every run
+  const SQLJS = 'https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/';
+  let sqlMod = null;
+  const loadSql = () => sqlMod || (sqlMod = (async () => {
+    await new Promise((ok, fail) => { const s = document.createElement('script'); s.src = SQLJS + 'sql-wasm.js'; s.onload = ok; s.onerror = () => fail(new Error('check your connection')); document.head.appendChild(s); });
+    const [SQL, seed] = await Promise.all([window.initSqlJs({ locateFile: (f) => SQLJS + f }), fetch('/data/school.sql').then((r) => r.text())]);
+    return { SQL, seed };
+  })().catch((e) => { sqlMod = null; throw e; }));
+  function sqlTable(cols, rows) {
+    const body = rows.map((r) => r.map((v) => (v === null ? 'NULL' : String(v))));
+    const num = cols.map((_, i) => rows.length > 0 && rows.every((r) => r[i] === null || typeof r[i] === 'number'));
+    const w = cols.map((c, i) => Math.max(c.length, ...body.map((b) => b[i].length)));
+    const line = (v) => v.map((x, i) => (num[i] ? x.padStart(w[i]) : x.padEnd(w[i]))).join('  ').trimEnd();
+    return [line(cols), w.map((n) => '-'.repeat(n)).join('  '), ...body.map(line), ...(rows.length ? [] : ['(no rows)'])].join('\n');
+  }
+  async function runSql(code, pre) {
+    pre.textContent = 'Loading the database (first run only)…';
+    let mod;
+    try { mod = await loadSql(); } catch (e) { pre.textContent = ''; add(pre, 'Could not load the database: ' + e.message, 'err'); return; }
+    const db = new mod.SQL.Database();
+    pre.textContent = ''; pre.dataset.empty = '1';
+    const gap = () => { if (!pre.dataset.empty) add(pre, '\u00a0', ''); };
+    try {
+      db.run(mod.seed);
+      for (const st of db.iterateStatements(code)) {
+        const text = st.getSQL().replace(/--.*$/gm, '').trim();
+        if (!text) continue;
+        const cols = st.getColumnNames(), rows = [];
+        while (st.step()) { rows.push(st.get()); if (rows.length >= 500) break; }
+        gap();
+        if (cols.length) add(pre, sqlTable(cols, rows), '');
+        else if (/^(insert|update|delete)\b/i.test(text)) { const n = db.getRowsModified(); add(pre, n + ' row' + (n === 1 ? '' : 's') + ' changed', ''); }
+        else add(pre, 'Done', '');
+      }
+      if (pre.dataset.empty) pre.textContent = '(nothing to run: write a SQL statement ending with ;)';
+    } catch (e) { gap(); add(pre, 'Error: ' + e.message, 'err'); } finally { db.close(); }
+  }
+
   // ---------- PHP (php-wasm): a fresh interpreter for every run, so functions and variables never carry over
   let phpMod = null, phpRun = 0;
   const loadPhpMod = () => phpMod || (phpMod = import('https://cdn.jsdelivr.net/npm/php-wasm@0.2.0/PhpWeb.mjs'));
@@ -233,17 +282,39 @@ _plt.close('all'); _plt.show = _show
   async function run(fig, code, outBox) {
     outBox.innerHTML = '';
     const lang = fig.dataset.lang;
-    if (lang === 'py' || lang === 'php') {
+    if (lang === 'py' || lang === 'php' || lang === 'sql') {
       const pre = document.createElement('pre');
       outBox.appendChild(pre);
-      return lang === 'py' ? runPy(code, pre) : runPhp(code, pre);
+      return { py: runPy, php: runPhp, sql: runSql }[lang](code, pre);
     }
     const frame = document.createElement('iframe');
     frame.setAttribute('sandbox', 'allow-scripts allow-modals');
     frame.title = 'Code output';
-    if (lang === 'html') {
-      frame.srcdoc = RUNNER + code;
-      outBox.appendChild(frame);
+    if (lang === 'html' || lang === 'jsx') {
+      const log = document.createElement('pre'); log.className = 'live-log'; log.dataset.empty = '1';   // console.log and errors
+      let doc;
+      const base = /<style|<link/.test(code) && lang === 'html' ? '' : PREVIEW_CSS;
+      if (lang === 'html') {
+        // the helpers go after <!doctype html>, so the page is never pushed into old "quirks" mode
+        const dt = (code.match(/^\s*<!doctype[^>]*>/i) || ['<!doctype html>'])[0];
+        doc = dt + base + RUNNER + SIZER + code.replace(/^\s*<!doctype[^>]*>/i, '');
+      } else {
+        outBox.innerHTML = '<pre>Loading React…</pre>';
+        try {
+          const T = await loadTS();
+          const out = T.transpileModule(code + '\nimport { createRoot as __c } from "react-dom/client"; __c(document.getElementById("root")).render(<App />);',
+            { fileName: 'app.tsx', reportDiagnostics: true, compilerOptions: { target: T.ScriptTarget.ES2022, module: T.ModuleKind.ESNext, jsx: T.JsxEmit.ReactJSX } });
+          const bad = out.diagnostics[0];
+          if (bad) throw new Error('Line ' + (code.slice(0, bad.start).split('\n').length) + ': ' + T.flattenDiagnosticMessageText(bad.messageText, ' '));
+          doc = '<!doctype html>' + base + RUNNER + SIZER + '<script type="importmap">' + JSON.stringify({ imports: {
+            react: REACT + 'react@19.3.1', 'react/jsx-runtime': REACT + 'react@19.3.1/jsx-runtime', 'react-dom': REACT + 'react-dom@19.3.1?external=react', 'react-dom/client': REACT + 'react-dom@19.3.1/client?external=react' } })
+            + '<\/script><div id="root"></div><script type="module">' + out.outputText.replace(/<\/script/gi, '<\\/script') + '<\/script>';
+        } catch (err) { outBox.innerHTML = ''; const p = document.createElement('pre'); p.className = 'err'; p.textContent = err.message; outBox.appendChild(p); return; }
+        outBox.innerHTML = '';
+      }
+      frame.srcdoc = doc;
+      outBox.append(frame, log);
+      runs.set(frame.contentWindow, log);
       return;
     }
     let js = code;
@@ -279,6 +350,7 @@ _plt.close('all'); _plt.show = _show
     bar.innerHTML = '<button type="button" class="run">Run ▶</button><button type="button" class="reset">Reset</button>' +
       ({ ts: '<span class="note-small">Runs in your browser. Type errors are checked on the TypeScript Playground.</span>',
          py: '<span class="note-small">Real Python, running in your browser. Ctrl/Cmd + Enter to run</span>',
+         sql: '<span class="note-small">Real SQLite, running in your browser. Every run starts with a fresh database.</span>',
          php: '<span class="note-small">Real PHP, running in your browser. Ctrl/Cmd + Enter to run</span>' }[fig.dataset.lang]
         || '<span class="note-small">Ctrl/Cmd + Enter to run</span>');
     const live = document.createElement('div'); live.className = 'live-out';

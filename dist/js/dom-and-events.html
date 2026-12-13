@@ -17,7 +17,7 @@
 <body>
 <header class="top">
   <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
-  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
   <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
 </header>
 <div class="layout with-nav">
@@ -36,7 +36,17 @@
 <span class="w">  </span><span class="nx">note</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;JavaScript changed this paragraph.&quot;</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">note</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;green&quot;</span><span class="p">;</span>
 <span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
-</code></pre></figure>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 1" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;h1 id=&quot;title&quot;&gt;Hello!&lt;/h1&gt;
+&lt;p class=&quot;note&quot;&gt;This text will change.&lt;/p&gt;
+
+&lt;script&gt;
+  const title = document.querySelector(&quot;#title&quot;);
+  title.textContent = &quot;Welcome to CodeClass&quot;;
+
+  const note = document.querySelector(&quot;.note&quot;);
+  note.textContent = &quot;JavaScript changed this paragraph.&quot;;
+  note.style.color = &quot;green&quot;;
+&lt;/script&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
 <ul>
 <li><code>document.querySelector()</code> finds the <strong>first</strong> element matching a CSS selector: <code>#id</code>, <code>.class</code> or a tag name like <code>p</code>.</li>
 <li><code>textContent</code> changes the text inside an element.</li>
@@ -57,7 +67,19 @@
 <span class="w">    </span><span class="nx">count</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`You have clicked </span><span class="si">${</span><span class="nx">clicks</span><span class="si">}</span><span class="sb"> times.`</span><span class="p">;</span>
 <span class="w">  </span><span class="p">});</span>
 <span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
-</code></pre></figure>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 2" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;button id=&quot;btn&quot;&gt;Click me&lt;/button&gt;
+&lt;p id=&quot;count&quot;&gt;You have clicked 0 times.&lt;/p&gt;
+
+&lt;script&gt;
+  let clicks = 0;
+  const btn = document.querySelector(&quot;#btn&quot;);
+  const count = document.querySelector(&quot;#count&quot;);
+
+  btn.addEventListener(&quot;click&quot;, () =&gt; {
+    clicks++;
+    count.textContent = `You have clicked ${clicks} times.`;
+  });
+&lt;/script&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
 <h2>Reading what the user types</h2>
 <p>The <code>value</code> property of an input holds whatever the user has typed.</p>
 <figure class="example" id="ex3" data-lang="html" data-code="&quot;&lt;label&gt;Your name: &lt;input id=\&quot;name\&quot; placeholder=\&quot;Type here\&quot;&gt;&lt;/label&gt;\n&lt;button id=\&quot;greet\&quot;&gt;Greet me&lt;/button&gt;\n&lt;p id=\&quot;out\&quot;&gt;&lt;/p&gt;\n\n&lt;script&gt;\n  document.querySelector(\&quot;#greet\&quot;).addEventListener(\&quot;click\&quot;, () =&gt; {\n    const name = document.querySelector(\&quot;#name\&quot;).value.trim();\n    document.querySelector(\&quot;#out\&quot;).textContent =\n      name ? `Hello, ${name}! Welcome to the class.` : \&quot;Please type your name first.\&quot;;\n  });\n&lt;/script&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;</span>Your name: <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;name&quot;</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">&quot;Type here&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
@@ -71,7 +93,17 @@
 <span class="w">      </span><span class="nx">name</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`Hello, </span><span class="si">${</span><span class="nx">name</span><span class="si">}</span><span class="sb">! Welcome to the class.`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Please type your name first.&quot;</span><span class="p">;</span>
 <span class="w">  </span><span class="p">});</span>
 <span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
-</code></pre></figure>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 3" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;label&gt;Your name: &lt;input id=&quot;name&quot; placeholder=&quot;Type here&quot;&gt;&lt;/label&gt;
+&lt;button id=&quot;greet&quot;&gt;Greet me&lt;/button&gt;
+&lt;p id=&quot;out&quot;&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.querySelector(&quot;#greet&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    const name = document.querySelector(&quot;#name&quot;).value.trim();
+    document.querySelector(&quot;#out&quot;).textContent =
+      name ? `Hello, ${name}! Welcome to the class.` : &quot;Please type your name first.&quot;;
+  });
+&lt;/script&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
 <h2>Creating new elements</h2>
 <p>You can build new parts of the page with JavaScript, for example a list from an array.</p>
 <figure class="example" id="ex4" data-lang="html" data-code="&quot;&lt;h3&gt;Today&#x27;s subjects&lt;/h3&gt;\n&lt;ul id=\&quot;list\&quot;&gt;&lt;/ul&gt;\n\n&lt;script&gt;\n  const subjects = [\&quot;Maths\&quot;, \&quot;English\&quot;, \&quot;Computer Studies\&quot;, \&quot;Physics\&quot;];\n  const list = document.querySelector(\&quot;#list\&quot;);\n\n  for (const subject of subjects) {\n    const li = document.createElement(\&quot;li\&quot;);\n    li.textContent = subject;\n    list.appendChild(li);\n  }\n&lt;/script&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>Today&#39;s subjects<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
@@ -87,7 +119,19 @@
 <span class="w">    </span><span class="nx">list</span><span class="p">.</span><span class="nx">appendChild</span><span class="p">(</span><span class="nx">li</span><span class="p">);</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
-</code></pre></figure>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 4" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;h3&gt;Today&#x27;s subjects&lt;/h3&gt;
+&lt;ul id=&quot;list&quot;&gt;&lt;/ul&gt;
+
+&lt;script&gt;
+  const subjects = [&quot;Maths&quot;, &quot;English&quot;, &quot;Computer Studies&quot;, &quot;Physics&quot;];
+  const list = document.querySelector(&quot;#list&quot;);
+
+  for (const subject of subjects) {
+    const li = document.createElement(&quot;li&quot;);
+    li.textContent = subject;
+    list.appendChild(li);
+  }
+&lt;/script&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
 <h2>A mini app: a score checker</h2>
 <p>Putting it all together: read a number, decide a grade, show the result.</p>
 <figure class="example" id="ex5" data-lang="html" data-code="&quot;&lt;label&gt;Score: &lt;input id=\&quot;score\&quot; type=\&quot;number\&quot; min=\&quot;0\&quot; max=\&quot;100\&quot; value=\&quot;68\&quot;&gt;&lt;/label&gt;\n&lt;button id=\&quot;check\&quot;&gt;Check grade&lt;/button&gt;\n&lt;p id=\&quot;result\&quot;&gt;&lt;/p&gt;\n\n&lt;script&gt;\n  function getGrade(score) {\n    if (score &gt;= 75) return \&quot;A\&quot;;\n    if (score &gt;= 60) return \&quot;B\&quot;;\n    if (score &gt;= 50) return \&quot;C\&quot;;\n    return \&quot;F\&quot;;\n  }\n\n  document.querySelector(\&quot;#check\&quot;).addEventListener(\&quot;click\&quot;, () =&gt; {\n    const score = Number(document.querySelector(\&quot;#score\&quot;).value);\n    const grade = getGrade(score);\n    const result = document.querySelector(\&quot;#result\&quot;);\n    result.textContent = `A score of ${score} is grade ${grade}.`;\n    result.style.color = grade === \&quot;F\&quot; ? \&quot;crimson\&quot; : \&quot;seagreen\&quot;;\n  });\n&lt;/script&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;</span>Score: <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;score&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;number&quot;</span> <span class="na">min</span><span class="o">=</span><span class="s">&quot;0&quot;</span> <span class="na">max</span><span class="o">=</span><span class="s">&quot;100&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;68&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
@@ -110,10 +154,29 @@
 <span class="w">    </span><span class="nx">result</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">grade</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">&quot;F&quot;</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s2">&quot;crimson&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;seagreen&quot;</span><span class="p">;</span>
 <span class="w">  </span><span class="p">});</span>
 <span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
-</code></pre></figure>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 5" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;label&gt;Score: &lt;input id=&quot;score&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;68&quot;&gt;&lt;/label&gt;
+&lt;button id=&quot;check&quot;&gt;Check grade&lt;/button&gt;
+&lt;p id=&quot;result&quot;&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  function getGrade(score) {
+    if (score &gt;= 75) return &quot;A&quot;;
+    if (score &gt;= 60) return &quot;B&quot;;
+    if (score &gt;= 50) return &quot;C&quot;;
+    return &quot;F&quot;;
+  }
+
+  document.querySelector(&quot;#check&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    const score = Number(document.querySelector(&quot;#score&quot;).value);
+    const grade = getGrade(score);
+    const result = document.querySelector(&quot;#result&quot;);
+    result.textContent = `A score of ${score} is grade ${grade}.`;
+    result.style.color = grade === &quot;F&quot; ? &quot;crimson&quot; : &quot;seagreen&quot;;
+  });
+&lt;/script&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
 <p class="callout note"><strong>Note:</strong> Input values are always <strong>strings</strong>, even when the input type is number. That is why we wrap the value in <code>Number()</code> before comparing it.</p>
 <h2>Practice</h2>
-<p>Build a tip calculator: an input for the bill amount, a button, and a paragraph that shows a 10% tip and the total.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="0" data-why="querySelector takes a CSS selector such as &quot;#title&quot; or &quot;.btn&quot;."><p class="q-text"><b>1.</b> Which method finds the first element that matches a CSS selector?</p><label class="opt"><input type="radio" name="q0" value="0"><span>document.querySelector()</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>document.find()</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>console.select()</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="textContent sets or reads the text inside an element."><p class="q-text"><b>2.</b> Which property changes the text inside an element?</p><label class="opt"><input type="radio" name="q1" value="0"><span>textContent</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>value</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>length</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="addEventListener runs your function every time the event happens."><p class="q-text"><b>3.</b> How do you run code when a button is clicked?</p><label class="opt"><input type="radio" name="q2" value="0"><span>button.onClick = true</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>button.addEventListener("click", fn)</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>button.click(fn)</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="array-methods.html">&lsaquo; Array Methods</a><a class="btn" href="async-javascript.html">Asynchronous JavaScript &rsaquo;</a></nav></article><section class="comments" data-page="js/dom-and-events" data-author="Seyi Musibau" aria-labelledby="c-h">
+<p>Build a tip calculator: an input for the bill amount, a button, and a paragraph that shows a 10% tip and the total.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="0" data-why="querySelector takes a CSS selector such as &quot;#title&quot; or &quot;.btn&quot;."><p class="q-text"><b>1.</b> Which method finds the first element that matches a CSS selector?</p><label class="opt"><input type="radio" name="q0" value="0"><span>document.querySelector()</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>document.find()</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>console.select()</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="textContent sets or reads the text inside an element."><p class="q-text"><b>2.</b> Which property changes the text inside an element?</p><label class="opt"><input type="radio" name="q1" value="0"><span>textContent</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>value</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>length</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="addEventListener runs your function every time the event happens."><p class="q-text"><b>3.</b> How do you run code when a button is clicked?</p><label class="opt"><input type="radio" name="q2" value="0"><span>button.onClick = true</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>button.addEventListener("click", fn)</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>button.click(fn)</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="array-methods.html">&lsaquo; Array Methods</a><a class="btn" href="async-javascript.html">Asynchronous JavaScript &rsaquo;</a></nav></article><section class="comments" data-page="js/dom-and-events" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
 <h2 id="c-h">Questions and comments</h2>
 <div class="c-list"><p class="c-empty">Loading comments…</p></div>
 <form class="c-form">
