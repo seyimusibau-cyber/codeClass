@@ -1,6 +1,6 @@
 # CodeClass
 
-Free, beginner-friendly JavaScript and TypeScript tutorials in the style of a coding class: short lessons, runnable examples, a quiz per lesson and a project at the end of each course. Written by Seyi Musibau for student engagement.
+Free, beginner-friendly coding tutorials (15 courses, 157 lessons) in the style of a coding class: short lessons, runnable examples, a quiz per lesson and a project at the end of each course. Written by Seyi Musibau for student engagement.
 
 - **JavaScript:** 15 lessons (introduction → variables → … → DOM → async → exam-quiz project)
 - **TypeScript:** 9 lessons (basic types → interfaces → unions → generics → utility types → typed-quiz project)
@@ -51,7 +51,7 @@ Import the folder as a project. `vercel.json` sets the output directory to `dist
 
 ## Comments (added 13 Dec 2026)
 
-- Every lesson has a "Questions and comments" box. Students need no account. New comments wait until approved at `/admin.html`.
+- The home page and every lesson have a comment box (the home page is saved as `home`). Students need no account. New comments wait until approved at `/admin.html`.
 - `api/comments.js` (public) and `api/moderate.js` (password needed) run as Vercel functions; the data is in Neon Postgres. Tables are created on first use.
 - Needs two settings in Vercel: `DATABASE_URL` (added by the Neon integration) and `ADMIN_PASSWORD` (12+ characters, set by hand). Redeploy after adding them.
 - `npm run dev` previews the site with a throwaway in-memory database, so it never touches real comments.
@@ -64,3 +64,22 @@ Import the folder as a project. `vercel.json` sets the output directory to `dist
 - Build setup, once: `python3 -m venv .venv && .venv/bin/pip install -r requirements-data.txt`. These versions match the ones the
   browser loads (Pyodide v314.0.8), so the page and "Try it yourself" print the same thing. Change both together.
 - The header now has one "Courses" menu, so new courses in `TRACKS` appear there and on the home page by themselves.
+
+## Nine more courses (added 13 Dec 2026)
+
+HTML, CSS, SQL, React, Node.js, Java, C, Git and GitHub, Linux. The home page groups are set in `GROUPS` in `build.py`.
+
+| Fence | What happens at build time | In the browser |
+|---|---|---|
+| ` ```sql run ` / ` ```sql error ` | run on SQLite with the practice school in `static/data/school.sql` | yes (sql.js), fresh database every run |
+| ` ```jsx run ` | rendered with `react-dom/server`; must define `App` | yes (React from esm.sh) |
+| ` ```html run ` | tags checked, result shown in a sandboxed frame | yes |
+| ` ```node run ` | run with Node; `express` is available | no |
+| ` ```c run ` / ` ```c error ` | `clang -std=c17 -Wall -Wextra -Werror` with memory checks | no |
+| ` ```java run ` / ` ```java error ` | run with the JDK in `.tools/jdk` | no |
+| ` ```bash session ` | commands run one by one in an empty home folder; lines above `%%` are hidden setup | no |
+
+- A first line `// input: 5 7` (C and Java) is typed into the program; `|` means Enter.
+- Build setup, once: `npm install`, Xcode command line tools (clang, git), and a JDK unpacked so that `.tools/jdk/Contents/Home/bin/java` exists
+  (Temurin 25 from adoptium.net). `.tools` is not committed. Vercel only serves `dist/`, so it needs none of this.
+- Check one course quickly, without a full build: `python3 tools/check_lessons.py java -v`.

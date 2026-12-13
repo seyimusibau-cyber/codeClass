@@ -1,4 +1,66 @@
 {
+ "c/01-introduction.md": [
+  "Hello, world!",
+  "Line 4: error: expected ';' after expression"
+ ],
+ "c/02-variables-and-types.md": [
+  "Age: 17\nPrice: 1250.50\nGrade: A",
+  "9\n3\n1\n3.5",
+  "Wrong: 62\nRight: 62.50",
+  "21\n1075.00",
+  "Line 5: error: variable 'total' is uninitialized when used here",
+  "int uses 4 bytes\nThe largest int is 2147483647"
+ ],
+ "c/03-input-and-decisions.md": [
+  "How old are you? \nNext year you will be 18.",
+  "Pass",
+  "Line 5: error: using the result of an assignment as a condition without parentheses",
+  "Come in",
+  "Weekend"
+ ],
+ "c/04-loops.md": [
+  "1 x 7 = 7\n2 x 7 = 14\n3 x 7 = 21\n4 x 7 = 28\n5 x 7 = 35",
+  "7 weeks, with N10500 saved",
+  "Type a number from 1 to 10: 0\nType a number from 1 to 10: 15\nType a number from 1 to 10: 7\nThank you, you chose 7",
+  "1 3 5 7",
+  "*\n**\n***\n****"
+ ],
+ "c/05-functions.md": [
+  "1075.00\n4515.00",
+  "------------\n  RECEIPT\n------------",
+  "30",
+  "Inside:  999\nOutside: 5",
+  "120"
+ ],
+ "c/06-arrays-and-strings.md": [
+  "First: 82\nLast: 63\nAverage: 70.75",
+  "91",
+  "Ada has 3 letters\nIt uses 4 bytes\n0: A\n1: d\n2: a",
+  "Welcome to Lagos!",
+  "Hello, Ada Obi!"
+ ],
+ "c/07-pointers.md": [
+  "age is 17\n*p is 17\nage is now 18",
+  "x = 2, y = 1",
+  "17 / 5 = 3, remainder 2\nYou cannot divide by zero",
+  "82\n47\n91",
+  "The site is example.com"
+ ],
+ "c/08-structs.md": [
+  "Ada is 18 and scored 82.5",
+  "Area: 600",
+  "Backpack      14500 \nCalculator     8500 (sold out)\nPen pack       1200 \nStock is worth N91500",
+  "Ada: 15",
+  "Paid\nPlease send this order"
+ ],
+ "c/09-memory.md": [
+  "1 4 9 16 25",
+  "Grew to 4 places\nGrew to 8 places\nHolding 5 numbers, and the last is 50",
+  "Goal!"
+ ],
+ "c/10-project-student-records.md": [
+  "Dayo: that score is not possible\n1. Chika Eze     91  Pass\n2. Ada Obi       82  Pass\n3. Bayo Ade      47  Try again\nAverage: 73.3"
+ ],
  "cs/01-introduction.md": [
   "Hello, world!",
   "My name is Ada\n15\nNo new line after this, so this continues it.",
@@ -76,6 +138,16 @@
  "cs/12-project-exam-quiz.md": [
   "Wrong: What is the SI unit of force?\n  You chose \"Pascal\", the answer is \"Newton\"\nWrong: Choose the correctly spelt word.\n  You chose \"Accomodate\", the answer is \"Accommodate\"\n\nScore: 3/5 (60%), Grade B\n\nBy subject:\n  Mathematics  2/2\n  Biology      1/1\n  Physics      0/1\n  English      0/1"
  ],
+ "css/01-introduction.md": [],
+ "css/02-selectors.md": [],
+ "css/03-colours-and-text.md": [],
+ "css/04-the-box-model.md": [],
+ "css/05-display-and-position.md": [],
+ "css/06-flexbox.md": [],
+ "css/07-grid.md": [],
+ "css/08-responsive-design.md": [],
+ "css/09-transitions-and-variables.md": [],
+ "css/10-project-school-website.md": [],
  "data/01-introduction.md": [
   "   order_id        date    city        product  quantity\n0      1001  2026-01-01   Lagos     Calculator         2\n1      1002  2026-01-02   Abuja      Lunch box         1\n2      1003  2026-01-02  Ibadan  Exercise book        22\n3      1004  2026-01-02   Lagos       Pen pack         3\n4      1005  2026-01-03   Abuja  Exercise book        18",
   "Orders: 300\ncity\nLagos     119\nAbuja      77\nIbadan     69\nEnugu      35\nName: count, dtype: int64"
@@ -159,6 +231,120 @@
   "Total: \u20a62,693,600\n         orders  revenue\ndate                    \n2026-01      72   685100\n2026-02      41   372500\n2026-03      52   507400\n2026-04      55   440500\n2026-05      49   454900\n2026-06      31   233200",
   "               orders  revenue  share\nproduct                              \nBackpack           29   623500   23.1\nExercise book      87   545600   20.3\nCalculator         33   459000   17.0\nPen pack           70   390000   14.5\nWater bottle       44   381500   14.2\nLunch box          37   294000   10.9",
   ""
+ ],
+ "git/01-introduction.md": [
+  "$ mkdir my-site\n\n$ cd my-site\n\n$ git init | sed \"s|$HOME|/home/ada|\"\nInitialized empty Git repository in /home/ada/my-site/.git/\n$ git status\nOn branch main\n\nNo commits yet\n\nnothing to commit (create/copy files and use \"git add\" to track)"
+ ],
+ "git/02-saving-your-work.md": [
+  "$ echo \"<h1>My site</h1>\" > index.html\n\n$ git status --short\n?? index.html\n$ git add index.html\n\n$ git status --short\nA  index.html\n$ git commit -m \"Add the home page\"\n[main (root-commit) 40c1aab] Add the home page\n 1 file changed, 1 insertion(+)\n create mode 100644 index.html\n$ git status\nOn branch main\nnothing to commit, working tree clean",
+  "$ echo \"<p>Welcome!</p>\" >> index.html\n\n$ git diff\ndiff --git a/index.html b/index.html\nindex d45cde9..abd7088 100644\n--- a/index.html\n+++ b/index.html\n@@ -1 +1,2 @@\n <h1>My site</h1>\n+<p>Welcome!</p>\n$ git add index.html\n\n$ git commit -m \"Welcome visitors on the home page\"\n[main ebcd937] Welcome visitors on the home page\n 1 file changed, 1 insertion(+)\n$ git log --oneline\nebcd937 Welcome visitors on the home page\n59c5618 Add the home page"
+ ],
+ "git/03-undoing-things.md": [
+  "$ git log --oneline\nb42003e Add desk price\ne4fa533 Add bag price\nfb76162 Add pen price\n$ git show HEAD\ncommit b42003e72b149cbb7e36ab74c865ead69f216050\nAuthor: Ada Obi <ada@example.com>\nDate:   Thu Jan 1 10:02:00 2026 +0100\n\n    Add desk price\n\ndiff --git a/prices.txt b/prices.txt\nindex 54149c3..96bc303 100644\n--- a/prices.txt\n+++ b/prices.txt\n@@ -1,2 +1,3 @@\n Pens: 100\n Bags: 5000\n+Desks: 9000\n$ git show HEAD~1:prices.txt\nPens: 100\nBags: 5000",
+  "$ echo \"oops\" > prices.txt\n\n$ git status --short\n M prices.txt\n$ git restore prices.txt\n\n$ cat prices.txt\nPens: 100",
+  "$ echo \"private\" > diary.txt\n\n$ git add .\n\n$ git status --short\nA  diary.txt\n$ git restore --staged diary.txt\n\n$ git status --short\n?? diary.txt",
+  "$ cat prices.txt\nPens: 100\nCars: 5\n$ git revert --no-edit HEAD > /dev/null\n\n$ cat prices.txt\nPens: 100\n$ git log --oneline\n588a19e Revert \"Add car price\"\n5ec9852 Add car price\nfb76162 Add pen price"
+ ],
+ "git/04-branches.md": [
+  "$ git switch -c dark-mode\nSwitched to a new branch 'dark-mode'\n$ echo \"background: black\" > style.css\n\n$ git commit -am \"Try a dark background\"\n[dark-mode 49cf513] Try a dark background\n 1 file changed, 1 insertion(+), 1 deletion(-)\n$ git branch\n* dark-mode\n  main",
+  "$ cat style.css\nbackground: black\n$ git switch main\nSwitched to branch 'main'\n$ cat style.css\nbackground: white",
+  "$ git merge dark-mode\nUpdating 2b66690..7091070\nFast-forward\n style.css | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n$ cat style.css\nbackground: black\n$ git branch -d dark-mode\nDeleted branch dark-mode (was 7091070).\n$ git log --oneline\n7091070 Try a dark background\n2b66690 Add a style",
+  "$ git merge about --no-edit\nMerge made by the 'ort' strategy.\n about.html | 1 +\n 1 file changed, 1 insertion(+)\n create mode 100644 about.html\n$ git log --oneline --graph\n*   3d075e8 Merge branch 'about'\n|\\  \n| * 2a3b3ca Add about page\n* | adc6279 Add contact page\n|/  \n* 543b87d Add home page"
+ ],
+ "git/05-merge-conflicts.md": [
+  "$ git merge sale\nAuto-merging pens.txt\nCONFLICT (content): Merge conflict in pens.txt\nAutomatic merge failed; fix conflicts and then commit the result.\n$ cat pens.txt\nPens\n<<<<<<< HEAD\nPrice: 1500\n=======\nPrice: 900\n>>>>>>> sale\nIn stock\n$ git status --short\nUU pens.txt",
+  "$ printf 'Pens\\nPrice: 1500 (sale price: 900)\\nIn stock\\n' > pens.txt\n\n$ git add pens.txt\n\n$ git commit -m \"Merge the sale price\"\n[main 7e93609] Merge the sale price\n$ git log --oneline --graph\n*   7e93609 Merge the sale price\n|\\  \n| * 6e96436 Lower the price for the sale\n* | b853f62 Raise the price\n|/  \n* 38239d5 Add pens"
+ ],
+ "git/06-github.md": [
+  "$ git remote add origin ~/github.git\n\n$ git push -q -u origin main\n\n$ git status\nOn branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean",
+  "$ ls\nindex.html\n$ git pull -q\n\n$ ls\ncontact.html\nindex.html\n$ git log --oneline\nadc6279 Add contact page\n543b87d Add home page"
+ ],
+ "git/07-working-together.md": [],
+ "git/08-gitignore-and-good-habits.md": [
+  "$ git status --short\n?? .env\n?? app.js\n?? debug.log\n?? node_modules/\n$ printf 'node_modules/\\n.env\\n*.log\\n' > .gitignore\n\n$ git status --short\n?? .gitignore\n?? app.js",
+  "$ echo \".env\" > .gitignore\n\n$ git rm --cached .env\nrm '.env'\n$ git add .gitignore\n\n$ git commit -qm \"Stop tracking .env\"\n\n$ ls -a | grep env\n.env",
+  "$ git tag -a v1.0.0 -m \"First release\"\n\n$ git tag\nv1.0.0\n$ git log --oneline\n6cb62fd Finish the first version",
+  "$ git blame --date=short app.py\n^d2d723c (Ada Obi  2026-01-01 1) price = 100\n184c300a (Bayo Ade 2026-01-01 2) tax = 0.075\n$ git log --oneline -- app.py\n184c300 Add tax\nd2d723c Set the price"
+ ],
+ "git/09-project-publish-a-website.md": [
+  "$ mkdir ada-site && cd ada-site\n\n$ git init -q\n\n$ cat > index.html << 'END'\n<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Ada Obi</title></head>\n<body><h1>Ada Obi</h1><p>I am learning to build websites.</p></body>\n</html>\nEND\n\n$ printf '# Ada site\\n\\nMy first website.\\n' > README.md\n\n$ printf '.DS_Store\\n*.log\\n' > .gitignore\n\n$ git add .\n\n$ git status --short\nA  .gitignore\nA  README.md\nA  index.html\n$ git commit -qm \"Start the site with a home page\"\n",
+  "$ git switch -c contact-page\nSwitched to a new branch 'contact-page'\n$ echo '<h1>Contact</h1>' > contact.html\n\n$ echo '<a href=\"contact.html\">Contact</a>' >> index.html\n\n$ git diff\ndiff --git a/index.html b/index.html\nindex c004c7e..69c3a73 100644\n--- a/index.html\n+++ b/index.html\n@@ -1 +1,2 @@\n <h1>Ada Obi</h1>\n+<a href=\"contact.html\">Contact</a>\n$ git add .\n\n$ git commit -qm \"Add a contact page and link to it\"\n\n$ git switch main\nSwitched to branch 'main'\n$ git merge contact-page\nUpdating 6913a89..521cb7b\nFast-forward\n contact.html | 1 +\n index.html   | 1 +\n 2 files changed, 2 insertions(+)\n create mode 100644 contact.html\n$ git log --oneline\n521cb7b Add a contact page and link to it\n6913a89 Start the site with a home page",
+  "$ git log --oneline\n79ed9b0 Add a flashing advert\n1a32bd1 Start the site with a home page\n$ git revert --no-edit HEAD > /dev/null\n\n$ cat index.html\n<h1>Ada Obi</h1>\n$ git log --oneline\n1bb9cac Revert \"Add a flashing advert\"\n79ed9b0 Add a flashing advert\n1a32bd1 Start the site with a home page"
+ ],
+ "html/01-introduction.md": [],
+ "html/02-page-structure.md": [],
+ "html/03-text.md": [],
+ "html/04-links.md": [],
+ "html/05-images.md": [],
+ "html/06-lists.md": [],
+ "html/07-tables.md": [],
+ "html/08-forms.md": [],
+ "html/09-semantic-html.md": [],
+ "html/10-project-profile-page.md": [],
+ "java/01-introduction.md": [
+  "Hello, world!",
+  "Hello, world!",
+  "Line 3: error: ';' expected"
+ ],
+ "java/02-variables-and-types.md": [
+  "Ada is 17\nPrice: 1250.5\nStudent? true",
+  "Line 3: error: incompatible types: String cannot be converted to int",
+  "9\n3\n1\n3.5\n1024.0\n5",
+  "Backpack costs N14,500.00\nBackpack  |    3",
+  "13\nPORT HARCOURT\ntrue\nPort\nP\nfalse\ntrue",
+  "Ibadan\n1075.0"
+ ],
+ "java/03-decisions-and-loops.md": [
+  "Pass\nCome in\nAda passed",
+  "Rest",
+  "1 x 7 = 7\n2 x 7 = 14\n3 x 7 = 21\n4 x 7 = 28\n5 x 7 = 35",
+  "7 weeks",
+  "1 3 5 7",
+  "Pick a number: \nDouble is 24"
+ ],
+ "java/04-methods.md": [
+  "1075.00\n4515.00",
+  "----------------\nPen pack: N1200\n----------------",
+  "25\n15",
+  "5",
+  "A\nB\nNot a real score"
+ ],
+ "java/05-arrays-and-lists.md": [
+  "82\n4\nAverage: 70.75\n[47, 63, 82, 91]",
+  "Exception in thread \"main\" java.lang.ArrayIndexOutOfBoundsException: Index 3 out of bounds for length 3\n    at line 4",
+  "[Ada, Bayo]\n2\nAda\nfalse",
+  "1300\n0\nBackpack = 14500\nPen pack = 1300",
+  "{beans=2, rice=3, yam=1}"
+ ],
+ "java/06-classes-and-objects.md": [
+  "Rex says woof!\nBingo says woof!",
+  "Ada scored 82",
+  "true\nfalse\nAda: N3000",
+  "Learn Java\nBook[title=Learn Java, author=Ada Obi, pages=240]\ntrue"
+ ],
+ "java/07-inheritance-and-interfaces.md": [
+  "Bike moves\nSchool bus drives with 40 seats",
+  "Card charged N4500\nWaiting for a transfer of N4500",
+  "Line 5: error: Cash is not abstract and does not override abstract method pay(int) in Payment",
+  "We are packing your order"
+ ],
+ "java/08-exceptions-and-files.md": [
+  "Exception in thread \"main\" java.lang.NumberFormatException: For input string: \"seventeen\"\n    at line 3",
+  "17\n\"seventeen\" is not a number, so I will use 0\n0",
+  "Ada is enrolled\nProblem: Tobi is too young\nFinished",
+  "Hello, Ada\nHello, Bayo\nHello, Chika",
+  "Line 6: error: unreported exception IOException; must be caught or declared to be thrown",
+  "3 scores, total 220"
+ ],
+ "java/09-lambdas-and-streams.md": [
+  "Hello, Chika\nHello, Ada\nHello, Bayo\n[Ada, Bayo, Chika]",
+  "[Ada, Chika, Dayo]",
+  "283 70.75 3",
+  "Best: 91\nNo scores yet",
+  "{Abuja=[Bayo], Lagos=[Ada, Dayo]}"
+ ],
+ "java/10-project-library.md": [
+  "Sorry: Learn Java is already with Ada\nSorry: No book with code X9\nSearch: [J1 Learn Java (with Ada), P1 Learn Python]\nOn the shelf: [P1 Learn Python, M1 Maths for Everyone]\nOn the shelf: 3 books"
  ],
  "js/01-introduction.md": [
   "Hello, world!",
@@ -270,6 +456,99 @@
  ],
  "js/15-project-exam-quiz.md": [
   "Wrong: What is the SI unit of force?\n  You chose \"Pascal\", the answer is \"Newton\"\nWrong: Choose the correctly spelt word.\n  You chose \"Accomodate\", the answer is \"Accommodate\"\n\nScore: 3/5 (60%), Grade B\n\nBy subject:\n  Mathematics: 2/2\n  Biology: 1/1\n  Physics: 0/1\n  English: 0/1"
+ ],
+ "linux/01-introduction.md": [
+  "$ pwd\n/home/ada\n$ ls\nschool\n$ cd school\n\n$ pwd\n/home/ada/school\n$ ls\nnotes\nphotos\ntimetable.txt",
+  "$ cd school/photos/2026\n\n$ pwd\n/home/ada/school/photos/2026\n$ cd ..\n\n$ pwd\n/home/ada/school/photos\n$ cd ~\n\n$ pwd\n/home/ada",
+  "$ ls\ndocs\nhello.txt\n$ ls -a\n.\n..\n.gitconfig\n.hidden\ndocs\nhello.txt\n$ ls -l hello.txt\n-rw-r--r-- 1 ada ada  6 Jan 12  2026 hello.txt"
+ ],
+ "linux/02-files-and-folders.md": [
+  "$ mkdir projects\n\n$ touch notes.txt\n\n$ ls\nnotes.txt\nprojects\n$ mkdir -p projects/website/images\n\n$ ls projects/website\nimages",
+  "$ cp notes.txt backup/\n\n$ ls backup\nnotes.txt\n$ mv notes.txt shopping.txt\n\n$ ls\nbackup\nshopping.txt\n$ mv shopping.txt backup/\n\n$ ls backup\nnotes.txt\nshopping.txt",
+  "$ rm old.txt\n\n$ rmdir empty\n\n$ ls\nkeep.txt",
+  "$ ls *.txt\nfeb.txt\njan.txt\nmar.txt\n$ ls photo?.jpg\nphoto1.jpg\nphoto2.jpg\n$ ls photo*.jpg\nphoto1.jpg\nphoto10.jpg\nphoto2.jpg\n$ echo {jan,feb}.txt\njan.txt feb.txt",
+  "$ mkdir \"My Photos\"\n\n$ ls\nMy Photos\n$ cd \"My Photos\"\n\n$ pwd\n/home/ada/My Photos"
+ ],
+ "linux/03-reading-and-writing.md": [
+  "$ cat scores.csv\nAda,82\nBayo,47\nChika,91\nDayo,63\nEfe,55\nFemi,39\n$ head -n 2 scores.csv\nAda,82\nBayo,47\n$ tail -n 1 scores.csv\nFemi,39\n$ wc -l scores.csv\n6 scores.csv",
+  "$ echo \"Buy pens\" > list.txt\n\n$ echo \"Call Bayo\" >> list.txt\n\n$ cat list.txt\nBuy pens\nCall Bayo\n$ echo \"Start again\" > list.txt\n\n$ cat list.txt\nStart again",
+  "$ cat > welcome.txt << END\nWelcome to class.\nPlease sit down.\nEND\n\n$ cat welcome.txt\nWelcome to class.\nPlease sit down.",
+  "$ cat real.txt missing.txt 2> errors.txt\nI exist\n$ wc -l errors.txt\n1 errors.txt",
+  "$ diff monday.txt tuesday.txt\n2c2\n< beans\n---\n> plantain"
+ ],
+ "linux/04-searching-and-pipes.md": [
+  "$ grep Lagos people.csv\nAda,Lagos,82\nDayo,Lagos,63\n$ grep -i lagos people.csv | wc -l\n2\n$ grep -v Lagos people.csv\nBayo,Abuja,47\nChika,Enugu,91\n$ grep -n Chika people.csv\n3:Chika,Enugu,91",
+  "$ cut -d, -f2 people.csv\nLagos\nAbuja\nEnugu\nLagos\nIbadan\n$ cut -d, -f2 people.csv | sort | uniq -c\n      1 Abuja\n      1 Enugu\n      1 Ibadan\n      2 Lagos\n$ sort -t, -k3 -nr people.csv | head -n 2\nChika,Enugu,91\nAda,Lagos,82",
+  "$ cut -d' ' -f1 access.log | sort | uniq -c | sort -nr\n      3 10.0.0.9\n      2 10.0.0.5\n      1 10.0.0.7\n$ grep 401 access.log | wc -l\n3",
+  "$ find site -name \"*.html\" | sort\nsite/about.html\nsite/index.html\n$ find site -type d | sort\nsite\nsite/css\nsite/img",
+  "$ echo \"I like tea and tea\" | sed 's/tea/coffee/'\nI like coffee and tea\n$ echo \"I like tea and tea\" | sed 's/tea/coffee/g'\nI like coffee and coffee\n$ echo \"lagos\" | tr a-z A-Z\nLAGOS"
+ ],
+ "linux/05-permissions.md": [
+  "$ ls -l answers.txt\n-rw-r--r-- 1 ada ada  13 Jan 12  2026 answers.txt",
+  "$ chmod go-r answers.txt\n\n$ ls -l answers.txt\n-rw------- 1 ada ada  13 Jan 12  2026 answers.txt\n$ chmod u-w answers.txt\n\n$ ls -l answers.txt\n-r-------- 1 ada ada  13 Jan 12  2026 answers.txt",
+  "$ chmod 600 key.txt\n\n$ chmod 644 page.html\n\n$ chmod 755 run.sh\n\n$ ls -l key.txt page.html run.sh\n-rw------- 1 ada ada  0 Jan 12  2026 key.txt\n-rw-r--r-- 1 ada ada  0 Jan 12  2026 page.html\n-rwxr-xr-x 1 ada ada  0 Jan 12  2026 run.sh",
+  "$ ./hello.sh\nbash: ./hello.sh: Permission denied\n$ chmod +x hello.sh\n\n$ ./hello.sh\nIt works!"
+ ],
+ "linux/06-programs-and-processes.md": [
+  "$ grep hello file.txt\nhello\n$ echo $?\n0\n$ grep goodbye file.txt\n\n$ echo $?\n1\n$ mkdir new && echo \"Made it\"\nMade it\n$ mkdir new 2> /dev/null || echo \"It is already there\"\nIt is already there"
+ ],
+ "linux/07-shell-scripts.md": [
+  "$ cat > hello.sh << 'END'\n#!/bin/bash\n# My first script\nname=\"Ada\"\necho \"Hello, $name\"\necho \"There are $(ls | wc -l) things in this folder\"\nEND\n\n$ chmod +x hello.sh\n\n$ ./hello.sh\nHello, Ada\nThere are 3 things in this folder",
+  "$ cat > greet.sh << 'END'\n#!/bin/bash\nif [ $# -eq 0 ]; then\n  echo \"Please give me a name\"\n  exit 1\nfi\necho \"Hello, $1. You gave me $# word(s).\"\nEND\n\n$ bash greet.sh\nPlease give me a name\n$ bash greet.sh Bayo\nHello, Bayo. You gave me 1 word(s).",
+  "$ cat > check.sh << 'END'\n#!/bin/bash\nfile=\"$1\"\nif [ -f \"$file\" ]; then\n  echo \"$file has $(wc -l < \"$file\") lines\"\nelif [ -d \"$file\" ]; then\n  echo \"$file is a folder\"\nelse\n  echo \"I cannot find $file\"\nfi\nEND\n\n$ bash check.sh check.sh\ncheck.sh has 9 lines\n$ bash check.sh nothing.txt\nI cannot find nothing.txt",
+  "$ for photo in *.jpg; do echo \"Found: $photo\"; done\nFound: class photo.jpg\nFound: trip.jpg\n$ for n in 1 2 3; do echo \"Copy $n\"; done\nCopy 1\nCopy 2\nCopy 3"
+ ],
+ "linux/08-networks-and-servers.md": [
+  "$ tar -czf photos.tar.gz photos\n\n$ tar -tzf photos.tar.gz | sort\nphotos/\nphotos/a.txt\nphotos/b.txt\n$ mkdir restored\n\n$ tar -xzf photos.tar.gz -C restored\n\n$ ls restored/photos\na.txt\nb.txt"
+ ],
+ "linux/09-project-backup-script.md": [
+  "$ cat > backup.sh << 'END'\n#!/bin/bash\nset -euo pipefail\n\nfolder=\"${1:-}\"\nstore=\"$HOME/backups\"\nkeep=3\n\nif [ ! -d \"$folder\" ]; then\n  echo \"Usage: backup.sh FOLDER\" >&2\n  exit 1\nfi\n\nmkdir -p \"$store\"\nname=\"$(basename \"$folder\")\"\nfile=\"$store/$name-$(date +%Y-%m-%d_%H%M).tar.gz\"\n\ntar -czf \"$file\" \"$folder\"\n\nif tar -tzf \"$file\" > /dev/null; then\n  echo \"Saved $(basename \"$file\")\"\nelse\n  echo \"The backup is damaged!\" >&2\n  exit 1\nfi\n\n# The names contain the date, so sorting by name puts the newest first\nls \"$store/$name\"-*.tar.gz | sort -r | tail -n +$((keep + 1)) | while read -r old; do\n  rm -- \"$old\"\n  echo \"Deleted $(basename \"$old\")\"\ndone\nEND\n\n$ bash backup.sh\nUsage: backup.sh FOLDER\n$ bash backup.sh school\nSaved school-2026-01-15_1830.tar.gz\n$ ls backups\nschool-2026-01-15_1830.tar.gz",
+  "$ ls backups\nschool-2026-01-11_1830.tar.gz\nschool-2026-01-12_1830.tar.gz\nschool-2026-01-13_1830.tar.gz\nschool-2026-01-14_1830.tar.gz\n$ bash backup.sh school\nSaved school-2026-01-15_1830.tar.gz\nDeleted school-2026-01-12_1830.tar.gz\nDeleted school-2026-01-11_1830.tar.gz\n$ ls backups\nschool-2026-01-13_1830.tar.gz\nschool-2026-01-14_1830.tar.gz\nschool-2026-01-15_1830.tar.gz"
+ ],
+ "node/01-introduction.md": [
+  "Hello from Node!\n2 + 3 = 5",
+  "undefined\nobject",
+  "Extra words: []\nHello, stranger"
+ ],
+ "node/02-modules-and-npm.md": [
+  "photos/2026/lagos.jpg\n.pdf\nDice roll is from 1 to 6: true\nThis computer has processors: true"
+ ],
+ "node/03-files.md": [
+  "Buy pens\nCall Bayo\n\nLines: 2",
+  "That file does not exist yet.",
+  "3 students saved\nBest: Chika",
+  "feb.txt 21 bytes\njan.txt 10 bytes"
+ ],
+ "node/04-async.md": [
+  "1. Order the rice\n2. Lay the table\n3. The rice is ready",
+  "Rice is ready\nBeans is ready",
+  "One by one: about 600 ms\nTogether: about 200 ms\n[ 'Rice', 'Beans', 'Plantain' ]",
+  "Paid \u20a6500\nPayment failed: The amount must be more than zero\nDone",
+  "fulfilled - Lagos: 31\u00b0C\nrejected - Abuja: no answer",
+  "Promise { 82 }\n82",
+  "Gave up: AbortError"
+ ],
+ "node/05-http-server.md": [
+  "200 / -> <h1>Welcome</h1>\n200 /hello?name=Ada -> Hello, Ada\n404 /nothing -> Page not found",
+  "SQL"
+ ],
+ "node/06-express.md": [
+  "200 /courses [{\"id\":1,\"title\":\"Python\"},{\"id\":2,\"title\":\"SQL\"}]\n200 /courses/2 {\"id\":2,\"title\":\"SQL\"}\n404 /courses/9 {\"error\":\"No such course\"}",
+  "201 {\"id\":1,\"name\":\"Ada\",\"age\":17}\n400 {\"error\":\"Please give a name\"}\n400 {\"error\":\"Please give a real age\"}",
+  "Visitor asked for GET /marks\n403\nVisitor asked for GET /marks\n200"
+ ],
+ "node/07-configuration-and-security.md": [
+  "Port: 3000\nSHOP_API_KEY is missing, so I will not start",
+  "Saved text is 161 characters long\nRight password: true\nWrong password: false",
+  "uploads/photo.jpg\nNot allowed"
+ ],
+ "node/08-testing.md": [
+  "All correct\nExpected C but got B",
+  "15\nNaN",
+  "All correct"
+ ],
+ "node/09-project-notes-api.md": [
+  "201 POST /notes {\"id\":1,\"text\":\"Learn Node\",\"done\":false}\n400 POST /notes {\"error\":\"text must be 1 to 500 characters\"}\n200 PATCH /notes/1 {\"id\":1,\"text\":\"Learn Node\",\"done\":true}\n200 GET /notes [{\"id\":1,\"text\":\"Learn Node\",\"done\":true}]\n204 DELETE /notes/1 \n404 DELETE /notes/1 \nEvery check passed"
  ],
  "php/01-introduction.md": [
   "Hello, world!\nWelcome to CodeClass",
@@ -441,6 +720,129 @@
  ],
  "py/12-project-exam-quiz.md": [
   "Wrong: What is the SI unit of force?\n  You chose 'Pascal', the answer is 'Newton'\nWrong: Choose the correctly spelt word.\n  You chose 'Accomodate', the answer is 'Accommodate'\n\nScore: 3/5 (60%), Grade B\n\nBy subject:\n  Mathematics  2/2\n  Biology      1/1\n  Physics      0/1\n  English      0/1"
+ ],
+ "react/01-introduction.md": [
+  "<h1>Hello, React!</h1>",
+  "<div><h2>Our shop</h2><p>\ud83c\udf92 Backpack, \u20a614,500</p><p>\ud83c\udf92 Backpack, \u20a614,500</p><p>\ud83c\udf92 Backpack, \u20a614,500</p></div>",
+  "<button>\u2764\ufe0f 0</button>"
+ ],
+ "react/02-jsx.md": [
+  "<div><h2>Hello, ADA!</h2><p>You took 3 tests. Your best score is 91.</p><p>Next year is 2027.</p></div>",
+  "<div style=\"border:2px solid #087ea4;border-radius:12px;padding:16px;background-color:#eef9fd\"><label for=\"city\">City</label><br/><input id=\"city\" value=\"Lagos\"/></div>",
+  "<h2>Two things</h2><p>Wrapped in a fragment.</p>",
+  "<div><p>Only this does.</p></div>",
+  "<p>&lt;b&gt;Hello&lt;/b&gt; &lt;script&gt;steal()&lt;/script&gt;</p>"
+ ],
+ "react/03-props.md": [
+  "<div><p><strong>Backpack</strong>: \u20a614,500</p><p><strong>Calculator</strong>: \u20a68,500</p><p><strong>Pen pack</strong>: \u20a61,200</p></div>",
+  "<p>Welcome, Bayo!</p><p>Welcome, student!</p>",
+  "<p>Ada lives in Lagos.</p>",
+  "<section style=\"border:1px solid #ccc;border-radius:10px;padding:14px;margin-bottom:10px\"><h3 style=\"margin:0\">News</h3><p>Term starts on Monday.</p></section><section style=\"border:1px solid #ccc;border-radius:10px;padding:14px;margin-bottom:10px\"><h3 style=\"margin:0\">Links</h3><ul><li>Timetable</li><li>Fees</li></ul></section>",
+  "<button>Buy Pen pack</button>"
+ ],
+ "react/04-state-and-events.md": [
+  "<div><p>You clicked 0 times.</p><button>Add one</button><button>Start again</button></div>",
+  "<p>Ada <button>\u2764\ufe0f 0</button></p><p>Bayo <button>\u2764\ufe0f 0</button></p>",
+  "<button>Total: 0 (add 3)</button>",
+  "<div><p>Ada has 10 points.</p><button>Add 5 points</button></div>"
+ ],
+ "react/05-conditions-and-lists.md": [
+  "<p>82 \u2705 Pass</p><p>41 \u274c Try again</p>",
+  "<p>Hello!<strong> You have 3 new messages.</strong></p><p>Hello!</p>",
+  "<p>Loading\u2026</p><p>Something went wrong. Please try again.</p><p>Here is your timetable.</p>",
+  "<ul><li>Python (4 places)</li><li>Web design (full)</li><li>Robotics (9 places)</li></ul>",
+  "<h3>Passed: 2</h3><ol><li>Ada</li><li>Chika</li></ol>"
+ ],
+ "react/06-forms.md": [
+  "<div><label>Your name <input value=\"\"/></label><p>Type your name.</p></div>",
+  "<form><label>Email <input type=\"email\" required=\"\" value=\"\"/></label> <button>Join</button></form>",
+  "<form><p><label>Name <input name=\"name\" value=\"\"/></label></p><p><label>Course <select name=\"course\"><option value=\"python\" selected=\"\">Python</option><option value=\"web\">Web design</option></select></label></p><p><label><input type=\"checkbox\" name=\"agree\"/> I agree</label></p><pre>{&quot;name&quot;:&quot;&quot;,&quot;course&quot;:&quot;python&quot;,&quot;agree&quot;:false}</pre></form>",
+  "<form><label for=\"pw\">New password</label><br/><input id=\"pw\" type=\"password\" aria-describedby=\"pw-help\" value=\"\"/> <button>Save</button><p id=\"pw-help\" style=\"color:inherit\">At least 12 characters.</p></form>"
+ ],
+ "react/07-sharing-state.md": [
+  "<p>\ud83d\uded2 0 items, \u20a60</p><ul><li>Pen pack \u20a61200 <button>Add</button></li><li>Lunch box \u20a64200 <button>Add</button></li></ul>",
+  "<select aria-label=\"Language\"><option value=\"en\" selected=\"\">English</option><option value=\"yo\">Yor\u00f9b\u00e1</option><option value=\"fr\">Fran\u00e7ais</option></select><main><h2>Welcome!</h2></main>"
+ ],
+ "react/08-effects-and-data.md": [
+  "<p>You have been here for 0 seconds.</p>",
+  "<p>Loading\u2026</p>"
+ ],
+ "react/09-project-task-list.md": [
+  "<main><h1>My tasks</h1><form><label>New task <input value=\"\"/></label> <button>Add</button></form><p><button aria-pressed=\"true\" style=\"font-weight:700\">all</button><button aria-pressed=\"false\" style=\"font-weight:400\">to do</button><button aria-pressed=\"false\" style=\"font-weight:400\">done</button></p><ul><li><label style=\"text-decoration:none\"><input type=\"checkbox\"/> Finish the React course</label> <button aria-label=\"Delete Finish the React course\">\u2715</button></li><li><label style=\"text-decoration:line-through\"><input type=\"checkbox\" checked=\"\"/> Learn about props</label> <button aria-label=\"Delete Learn about props\">\u2715</button></li></ul><p>1 left to do</p></main>"
+ ],
+ "sql/01-introduction.md": [
+  "id  name   city    age\n--  -----  ------  ---\n 1  Ada    Lagos    17\n 2  Bayo   Abuja    19\n 3  Chika  Enugu    18\n 4  Dayo   Lagos    21\n 5  Efe    Ibadan   17\n 6  Femi   Lagos    20\n 7  Grace  NULL     19\n 8  Hauwa  Abuja    18",
+  "id  title       teacher      fee\n--  ----------  ---------  -----\n 1  Python      Mrs Bello  15000\n 2  Web Design  Mr Okoro   12000\n 3  Databases   Mrs Bello  18000\n 4  Robotics    Dr Sani    30000\n\nstudent_id  course_id  score\n----------  ---------  -----\n         1          1     82\n         1          3     74\n         2          1     47\n         3          2     91\n         3          1     88\n         4          2     63\n         5          1     55\n         5          2     70\n         6          3     39\n         7          3   NULL\n         2          3     66",
+  "name   city\n-----  ------\nAda    Lagos\nBayo   Abuja\nChika  Enugu\nDayo   Lagos\nEfe    Ibadan\nFemi   Lagos\nGrace  NULL\nHauwa  Abuja"
+ ],
+ "sql/02-filtering.md": [
+  "name  age\n----  ---\nAda    17\nDayo   21\nFemi   20",
+  "name  city   age\n----  -----  ---\nDayo  Lagos   21\nFemi  Lagos   20",
+  "name   city   age\n-----  -----  ---\nAda    Lagos   17\nBayo   Abuja   19\nHauwa  Abuja   18",
+  "name   city\n-----  -----\nBayo   Abuja\nChika  Enugu\nHauwa  Abuja\n\nname   age\n-----  ---\nBayo    19\nChika   18\nGrace   19\nHauwa   18",
+  "name\n-----\nAda\nChika\nHauwa\n\ntitle      teacher\n---------  ---------\nPython     Mrs Bello\nDatabases  Mrs Bello",
+  "name\n----\n(no rows)\n\nname\n-----\nGrace",
+  "name   city\n-----  ------\nBayo   Abuja\nChika  Enugu\nEfe    Ibadan\nHauwa  Abuja"
+ ],
+ "sql/03-sorting-and-limits.md": [
+  "name   age\n-----  ---\nDayo    21\nFemi    20\nBayo    19\nGrace   19\nChika   18\nHauwa   18\nAda     17\nEfe     17",
+  "title        fee\n---------  -----\nRobotics   30000\nDatabases  18000",
+  "name\n----\nDayo\nEfe\nFemi",
+  "city\n------\nAbuja\nEnugu\nIbadan\nLagos",
+  "title         fee  discounted  per_month\n----------  -----  ----------  ---------\nWeb Design  12000       10800       4000\nPython      15000       13500       5000\nDatabases   18000       16200       6000\nRobotics    30000       27000      10000",
+  "name   letters  label\n-----  -------  ----------------\nADA          3  Ada from Lagos\nBAYO         4  Bayo from Abuja\nCHIKA        5  Chika from Enugu",
+  "name   city\n-----  ---------\nFemi   Lagos\nGrace  Not given\nHauwa  Abuja"
+ ],
+ "sql/04-counting-and-grouping.md": [
+  "students  youngest  oldest  average\n--------  --------  ------  -------\n       8        17      21   18.625",
+  "enrolments  with_a_score  average\n----------  ------------  -------\n        11            10     67.5",
+  "city    students\n------  --------\nLagos          3\nAbuja          2\nNULL           1\nEnugu          1\nIbadan         1",
+  "course_id  students  best  average\n---------  --------  ----  -------\n        1         4    88       68\n        2         3    91     74.7\n        3         4    74     59.7",
+  "city   students\n-----  --------\nAbuja         2\nLagos         3",
+  "result       students\n-----------  --------\nDistinction         5\nPass                3\nTry again           2\nNot taken           1"
+ ],
+ "sql/05-joins.md": [
+  "name   course_id  score\n-----  ---------  -----\nAda            1     82\nAda            3     74\nBayo           1     47\nBayo           3     66\nChika          1     88\nChika          2     91\nDayo           2     63\nEfe            1     55\nEfe            2     70\nFemi           3     39\nGrace          3   NULL",
+  "name   title       score\n-----  ----------  -----\nAda    Databases      74\nBayo   Databases      66\nFemi   Databases      39\nGrace  Databases    NULL\nChika  Python         88\nAda    Python         82\nEfe    Python         55\nBayo   Python         47\nChika  Web Design     91\nEfe    Web Design     70\nDayo   Web Design     63",
+  "name   course_id\n-----  ---------\nFemi           3\nGrace          3\nHauwa       NULL",
+  "course_with_no_students\n-----------------------\nRobotics",
+  "title       students  income\n----------  --------  ------\nDatabases          4   72000\nPython             4   60000\nWeb Design         3   36000\nRobotics           0       0"
+ ],
+ "sql/06-subqueries.md": [
+  "title       fee\n--------  -----\nRobotics  30000",
+  "name\n-----\nAda\nChika",
+  "name\n-----\nHauwa",
+  "name   average\n-----  -------\nChika     89.5\nAda         78",
+  "title       name   score  place\n----------  -----  -----  -----\nDatabases   Ada       74      1\nDatabases   Bayo      66      2\nDatabases   Femi      39      3\nPython      Chika     88      1\nPython      Ada       82      2\nPython      Efe       55      3\nPython      Bayo      47      4\nWeb Design  Chika     91      1\nWeb Design  Efe       70      2\nWeb Design  Dayo      63      3",
+  "title       name   score\n----------  -----  -----\nDatabases   Ada       74\nPython      Chika     88\nWeb Design  Chika     91"
+ ],
+ "sql/07-changing-data.md": [
+  "2 rows changed\n\nid  name   city    age\n--  -----  ------  ---\n 8  Hauwa  Abuja    18\n 9  Ife    Ibadan   18\n10  John   Jos      20",
+  "1 row changed\n\nid  name   city  age\n--  -----  ----  ---\n 7  Grace  Kano   19",
+  "2 rows changed\n\ntitle         fee\n----------  -----\nPython      16000\nWeb Design  12000\nDatabases   19000\nRobotics    30000",
+  "1 row changed\n\nleft_over\n---------\n       10",
+  "8 rows changed\n\nname   city\n-----  -----\nAda    Lagos\nBayo   Lagos\nChika  Lagos\nDayo   Lagos\nEfe    Lagos\nFemi   Lagos\nGrace  Lagos\nHauwa  Lagos",
+  "Done\n\n4 rows changed\n\ntitle       fee\n----------  ---\nPython        0\nWeb Design    0\nDatabases     0\nRobotics      0\n\nDone\n\ntitle         fee\n----------  -----\nPython      15000\nWeb Design  12000\nDatabases   18000\nRobotics    30000"
+ ],
+ "sql/08-creating-tables.md": [
+  "Done\n\n1 row changed\n\nid  title      price  in_stock\n--  ---------  -----  --------\n 1  Learn SQL   4500         1",
+  "Error: CHECK constraint failed: price >= 0",
+  "Error: FOREIGN KEY constraint failed",
+  "Done\n\n1 row changed\n\nid  name  email\n--  ----  ---------------\n 1  Ada   ada@example.com\n 2  Bayo  NULL",
+  "Done\n\nid  parent  notused  detail\n--  ------  -------  -----------------------------------------------------\n 3       0       62  SEARCH students USING INDEX students_by_city (city=?)"
+ ],
+ "sql/09-safe-sql.md": [
+  "('ada', 'student')\n('bello', 'teacher')",
+  "SELECT name, role FROM users WHERE name = 'nobody' OR '1'='1'\n[('ada', 'student'), ('bello', 'teacher')]",
+  "[]"
+ ],
+ "sql/10-project-school-report.md": [
+  "students  courses  enrolments\n--------  -------  ----------\n       8        4          11",
+  "title       teacher    students  average  income\n----------  ---------  --------  -------  ------\nDatabases   Mrs Bello         4     59.7   72000\nPython      Mrs Bello         4       68   60000\nWeb Design  Mr Okoro          3     74.7   36000\nRobotics    Dr Sani           0     NULL       0",
+  "name  title      score\n----  ---------  -----\nFemi  Databases     39\nBayo  Python        47",
+  "name   tests  average\n-----  -----  -------\nChika      2     89.5\nAda        2       78\nEfe        2     62.5",
+  "name   to_do\n-----  --------------------------------\nGrace  Has not taken the Databases test\nHauwa  Has not chosen a course",
+  "Done\n\nname   title   score\n-----  ------  -----\nChika  Python     88\nAda    Python     82\nEfe    Python     55\nBayo   Python     47"
  ],
  "ts/01-introduction.md": [
   "65\n605",

@@ -44,9 +44,11 @@ import json
 import os
 import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
+from html.parser import HTMLParser
 
 import markdown
 import yaml
@@ -66,20 +68,36 @@ TSC = os.path.join(ROOT, 'node_modules', '.bin', 'tsc')
 CACHE = os.path.join(ROOT, '.cache')
 
 TRACKS = [
+    ('html', 'HTML', 'The structure of every web page: headings, links, images, tables and forms.'),
+    ('css', 'CSS', 'Make web pages look good on every screen, with colours, spacing and layout.'),
     ('js', 'JavaScript', 'The language of the web, from your first line of code to working with real data.'),
     ('ts', 'TypeScript', 'JavaScript with types: catch mistakes before your users do.'),
+    ('react', 'React', 'Build interactive websites from small, reusable pieces called components.'),
+    ('node', 'Node.js', 'Use JavaScript outside the browser to build servers, APIs and tools.'),
+    ('php', 'PHP', 'The server-side language behind WordPress, Laravel and much of the web.'),
     ('py', 'Python', 'The friendliest first language: readable code for automation, data and AI.'),
     ('cs', 'C# and .NET', "Microsoft's modern, typed language for apps, games, APIs and enterprise systems."),
-    ('php', 'PHP', 'The server-side language behind WordPress, Laravel and much of the web.'),
+    ('java', 'Java', 'A classic typed language for Android, banking and large business systems.'),
+    ('c', 'C', 'A small, powerful language that shows you how computers really work.'),
+    ('sql', 'SQL', 'Ask questions of a database and get exactly the answer you need.'),
     ('data', 'Data Analysis', 'Turn rows of raw data into clear answers and charts, with Python and pandas.'),
+    ('git', 'Git and GitHub', 'Save every version of your work, undo mistakes and build with a team.'),
+    ('linux', 'Linux Command Line', 'Control a computer by typing: files, searching, permissions and scripts.'),
 ]
-COURSE_NAMES = ', '.join(t[1] for t in TRACKS[:-1]) + f' and {TRACKS[-1][1]}'
-BADGE = {'cs': 'C#', 'data': 'DATA'}
+GROUPS = [('Build for the web', ('html', 'css', 'js', 'ts', 'react', 'node')),
+          ('Programming languages', ('py', 'php', 'cs', 'java', 'c')),
+          ('Work with data', ('sql', 'data')),
+          ('Tools every developer uses', ('git', 'linux'))]
+# what the course card says instead of "live code editor", for courses that cannot run in a browser
+NO_EDITOR = {'cs': 'real compiler output', 'java': 'real compiler output', 'c': 'real compiler output',
+             'node': 'real program output', 'git': 'real terminal sessions', 'linux': 'real terminal sessions'}
+BADGE = {'cs': 'C#', 'node': 'NODE', 'react': 'REACT'}
 LABELS = {'js': 'JavaScript', 'ts': 'TypeScript', 'html': 'HTML', 'bash': 'Terminal',
-          'py': 'Python', 'cs': 'C#', 'php': 'PHP', 'text': 'Text'}
-BROWSER_RUN = ('js', 'ts', 'html', 'py', 'php')   # languages with a live "Try it" editor
+          'py': 'Python', 'cs': 'C#', 'php': 'PHP', 'text': 'Text', 'css': 'CSS', 'sql': 'SQL', 'jsx': 'React',
+          'node': 'Node.js', 'c': 'C', 'java': 'Java', 'json': 'JSON'}
+BROWSER_RUN = ('js', 'ts', 'html', 'py', 'php', 'sql', 'jsx')   # languages with a live "Try it" editor
 
-FENCE = re.compile(r'^```([\w-]+)?(?:[ \t]+(run|error|data))?[ \t]*\n(.*?)^```[ \t]*$', re.S | re.M)
+FENCE = re.compile(r'^```([\w-]+)?(?:[ \t]+(run|error|data|session))?[ \t]*\n(.*?)^```[ \t]*$', re.S | re.M)
 FMT = HtmlFormatter(nowrap=True)
 
 
@@ -90,7 +108,8 @@ def esc(s):
 def hl(code, lang):
     try:
         lexer = get_lexer_by_name({'ts': 'typescript', 'js': 'javascript', 'bash': 'bash', 'py': 'python',
-                                   'cs': 'csharp', 'php': 'php', 'html': 'html', 'text': 'text'}.get(lang, lang))
+                                   'cs': 'csharp', 'php': 'php', 'html': 'html', 'text': 'text', 'css': 'css',
+                                   'sql': 'sql', 'jsx': 'jsx', 'node': 'javascript', 'c': 'c', 'java': 'java', 'json': 'json'}.get(lang, lang))
     except Exception:
         lexer = get_lexer_by_name('text')
     return highlight(code, lexer, FMT)
@@ -264,10 +283,240 @@ def run_php(code):
         return out
 
 
-RUNNERS = {('js', 'run'): run_js, ('ts', 'run'): run_ts, ('ts', 'error'): ts_errors,
+def sql_table(cols, rows):
+    """The same plain-text table that static/app.js prints in the browser."""
+    def cell(v):
+        return 'NULL' if v is None else str(int(v)) if isinstance(v, float) and v == int(v) else str(v)
+    body = [[cell(v) for v in row] for row in rows]
+    num = [bool(rows) and all(isinstance(row[i], (int, float)) or row[i] is None for row in rows) for i in range(len(cols))]
+    width = [max([len(c)] + [len(b[i]) for b in body]) for i, c in enumerate(cols)]
+    line = lambda vals: '  '.join(v.rjust(w) if n else v.ljust(w) for v, w, n in zip(vals, width, num)).rstrip()
+    out = [line(cols), '  '.join('-' * w for w in width)] + [line(b) for b in body]
+    return '\n'.join(out + ([] if rows else ['(no rows)']))
+
+
+def sql_parts(code):
+    parts, cur = [], ''
+    for ch in code:
+        cur += ch
+        if ch == ';' and sqlite3.complete_statement(cur):
+            parts.append(cur)
+            cur = ''
+    if re.sub(r'--.*', '', cur).strip():
+        raise RuntimeError(f'SQL statement without a semicolon:\n{cur}')
+    return parts
+
+
+def run_sql(code):
+    con = sqlite3.connect(':memory:', isolation_level=None)
+    con.executescript(open(os.path.join(STATIC, 'data', 'school.sql')).read())
+    out = []
+    for part in sql_parts(code):
+        cur = con.execute(part)
+        word = re.sub(r'--.*', '', part).split()[0].upper()
+        if cur.description:
+            out.append(sql_table([c[0] for c in cur.description], cur.fetchall()))
+        elif word in ('INSERT', 'UPDATE', 'DELETE'):
+            out.append(f'{cur.rowcount} row{"" if cur.rowcount == 1 else "s"} changed')
+        else:
+            out.append('Done')
+    return '\n\n'.join(out)
+
+
+def sql_error(code):
+    try:
+        run_sql(code)
+    except sqlite3.Error as e:
+        return f'Error: {e}'
+    raise RuntimeError(f'"sql error" example ran cleanly:\n{code}')
+
+
+def stdin_for(code):
+    """A first line such as `// input: 5 7` is typed into the program for the reader."""
+    m = re.search(r'^// input: (.*)$', code, re.M)
+    return m.group(1).replace('|', '\n') + '\n' if m else ''
+
+
+def link_modules(d):
+    os.symlink(os.path.join(ROOT, 'node_modules'), os.path.join(d, 'node_modules'))
+
+
+def run_node(code):
+    with tempfile.TemporaryDirectory() as d:
+        link_modules(d)
+        open(os.path.join(d, 'app.mjs'), 'w').write(code)
+        r = subprocess.run(['node', 'app.mjs'], capture_output=True, text=True, timeout=20, cwd=d, input=stdin_for(code))
+        if r.returncode != 0:
+            raise RuntimeError(f'Node example failed:\n{code}\n---\n{r.stdout}{r.stderr}')
+        return (r.stdout + r.stderr).rstrip().replace(os.path.realpath(d), '/home/ada/project')
+
+
+JSX_RUN = """import ts from 'typescript'; import fs from 'node:fs';
+const src = fs.readFileSync('ex.jsx', 'utf8') + "\\nimport { renderToStaticMarkup as __r } from 'react-dom/server';\\nprocess.stdout.write(__r(<App />));\\n";
+const o = ts.transpileModule(src, { fileName: 'ex.tsx', reportDiagnostics: true, compilerOptions: { target: 99, module: 99, jsx: 4 } });
+if (o.diagnostics.length) { console.error(o.diagnostics.map((d) => ts.flattenDiagnosticMessageText(d.messageText, ' ')).join('\\n')); process.exit(1); }
+fs.writeFileSync('out.mjs', o.outputText); await import('./out.mjs');
+"""
+
+
+def run_jsx(code):
+    """-> the HTML the component first renders to (checked with React itself)"""
+    with tempfile.TemporaryDirectory() as d:
+        link_modules(d)
+        open(os.path.join(d, 'ex.jsx'), 'w').write(code)
+        open(os.path.join(d, 'run.mjs'), 'w').write(JSX_RUN)
+        r = subprocess.run(['node', 'run.mjs'], capture_output=True, text=True, timeout=30, cwd=d)
+        if r.returncode != 0 or r.stderr.strip():
+            raise RuntimeError(f'React example failed:\n{code}\n---\n{r.stdout}{r.stderr}')
+        return r.stdout
+
+
+def run_c(code, expect_error=False):
+    with tempfile.TemporaryDirectory() as d:
+        open(os.path.join(d, 'ex.c'), 'w').write(code)
+        c = subprocess.run(['clang', '-std=c17', '-Wall', '-Wextra', '-Werror', '-Wno-error=unused', '-fno-color-diagnostics',
+                            '-fsanitize=address,undefined', 'ex.c', '-o', 'ex', '-lm'], capture_output=True, text=True, timeout=60, cwd=d)
+        if expect_error:
+            lines = [f'Line {a}: error: {b}' for a, b in re.findall(r'^ex\.c:(\d+):\d+: error: (.*?)(?: \[-W.*\])?$', c.stderr, re.M)]
+            if not lines:
+                raise RuntimeError(f'"c error" example compiled cleanly:\n{code}\n{c.stderr}')
+            return '\n'.join(lines)
+        if c.returncode != 0 or 'warning' in c.stderr:
+            raise RuntimeError(f'C example failed to compile:\n{code}\n---\n{c.stderr}')
+        r = subprocess.run(['./ex'], capture_output=True, text=True, timeout=20, cwd=d, input=stdin_for(code))
+        if r.returncode != 0 or r.stderr:
+            raise RuntimeError(f'C example crashed:\n{code}\n---\n{r.stdout}{r.stderr}')
+        return r.stdout.rstrip()
+
+
+def c_error(code):
+    return run_c(code, True)
+
+
+JAVA = os.path.join(ROOT, '.tools', 'jdk', 'Contents', 'Home', 'bin', 'java')
+
+
+def run_java(code, expect_error=False):
+    with tempfile.TemporaryDirectory() as d:
+        open(os.path.join(d, 'Main.java'), 'w').write(code)
+        r = subprocess.run([JAVA, '-Xlint:all', 'Main.java'] if False else [JAVA, 'Main.java'], capture_output=True, text=True,
+                           timeout=60, cwd=d, input=stdin_for(code))
+        if expect_error:
+            if r.returncode == 0:
+                raise RuntimeError(f'"java error" example ran cleanly:\n{code}')
+            lines = [f'Line {a}: error: {b}' for a, b in re.findall(r'^Main\.java:(\d+): error: (.*)$', r.stderr, re.M)]
+            if not lines:      # it compiled, then stopped with an exception
+                m = re.search(r'^(Exception in thread.*)$', r.stderr, re.M)
+                at = re.search(r'\(Main\.java:(\d+)\)', r.stderr)
+                lines = [(r.stdout.rstrip() + '\n' if r.stdout.strip() else '') + m.group(1), f'    at line {at.group(1)}']
+            return '\n'.join(lines)
+        if r.returncode != 0 or r.stderr:
+            raise RuntimeError(f'Java example failed:\n{code}\n---\n{r.stdout}{r.stderr}')
+        return r.stdout.rstrip()
+
+
+def java_error(code):
+    return run_java(code, True)
+
+
+# Terminal sessions run for real in an empty home folder. The small wrappers make the Mac's tools print like Linux's.
+SESSION_HEAD = r"""wc() { command wc "$@" | sed 's/^ *//'; }
+uniq() { if [[ "$1" == -c* ]]; then command uniq "$@" | awk '{ n=$1; sub(/^ *[0-9]+ /, ""); printf "%7d %s\n", n, $0 }'; else command uniq "$@"; fi; }
+ls() { command ls "$@" | sed -E 's/^([-dl][-rwx]{9})[@+]/\1/; s/^([-dl][-rwx]{9}) +([0-9])/\1 \2/'; }
+export -f wc uniq ls
+"""
+HEREDOC = re.compile(r"<<\s*'?(\w+)'?")
+
+
+def run_session(code):
+    """Runs the commands one by one in a single shell. Lines above a %% line are hidden setup. -> JSON [[command, output]]"""
+    setup, _, shown = code.rpartition('\n%%\n') if '\n%%\n' in code else ('', '', code)
+    cmds, cur = [], ''
+    for ln in shown.split('\n'):
+        cur = f'{cur}\n{ln}' if cur else ln
+        if not cur.strip():
+            cur = ''
+            continue
+        doc = HEREDOC.search(cur.split('\n')[0])
+        if doc and cur.split('\n')[-1] != doc.group(1):
+            continue                                          # still inside << END ... END
+        chk = subprocess.run(['/bin/bash', '-n', '-c', cur], capture_output=True, text=True)
+        if chk.returncode == 0 and not cur.endswith('\\'):
+            cmds.append(cur)
+            cur = ''
+    if cur:
+        raise RuntimeError(f'unfinished command: {cur}')
+    mark = '@@CMD@@'
+    with tempfile.TemporaryDirectory() as d:
+        home = os.path.join(os.path.realpath(d), 'ada')
+        os.mkdir(home)
+        script = SESSION_HEAD + f'export HOME={home}; cd\n' + 'git config --global init.defaultBranch main; git config --global user.name "Ada Obi"; git config --global user.email ada@example.com; git config --global advice.detachedHead false; git config --global core.pager cat\n'
+        t = 1767258000                                            # every command is one minute after the last
+        stamp = lambda n: f'export GIT_AUTHOR_DATE="{t + 60 * n} +0100" GIT_COMMITTER_DATE="{t + 60 * n} +0100"\n'
+        for n, ln in enumerate([setup] if setup and '<<' in setup else [x for x in setup.split('\n') if x]):
+            script += stamp(n) + ln + '\n'
+        script = script + 'exec 2>&1\n'
+        for n, c in enumerate(cmds):
+            script += f'__s=$?; printf "%s\\n" "{mark}"; ' + stamp(500 + n) + '(exit $__s)\n' + c + '\n'
+        f = os.path.join(d, 's.sh')
+        open(f, 'w').write(script)
+        env = {'PATH': '/usr/bin:/bin:/usr/sbin:/sbin', 'LANG': 'en_US.UTF-8', 'LC_COLLATE': 'C', 'TZ': 'Africa/Lagos', 'TERM': 'dumb', 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_EDITOR': 'true'}
+        r = subprocess.run(['/bin/bash', f], capture_output=True, text=True, timeout=60, env=env, cwd=home)
+        if r.stderr and 'fatal' in r.stderr:
+            raise RuntimeError(f'session setup failed:\n{code}\n{r.stderr}')
+        outs = r.stdout.split(mark + '\n')[1:]
+        if len(outs) != len(cmds):
+            raise RuntimeError(f'session stopped early:\n{code}\n{r.stdout}\n{r.stderr}')
+        import getpass
+        me = getpass.getuser()
+        fix = lambda o: re.sub(r'bash: line \d+: ', 'bash: ', re.sub(rf'\b{me} +staff\b', 'ada ada', o.replace(home, '/home/ada').replace(f'{f}: ', 'bash: '))).replace(me, 'ada').rstrip()
+        return json.dumps([[c, fix(o)] for c, o in zip(cmds, outs)])
+
+
+VOID = {'area', 'base', 'br', 'col', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
+
+
+def check_html(code):
+    """Every tag in an HTML example must be closed in the right order."""
+    stack = []
+
+    class P(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            if tag not in VOID:
+                stack.append(tag)
+
+        def handle_endtag(self, tag):
+            if not stack or stack.pop() != tag:
+                raise RuntimeError(f'</{tag}> does not match in:\n{code}')
+    P().feed(code)
+    if stack:
+        raise RuntimeError(f'not closed: {stack} in:\n{code}')
+
+
+PREVIEW_CSS = '<style>body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}</style>'
+PREVIEW_JS = ('<script>(()=>{const s=()=>parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},"*");'
+              'addEventListener("load",s);new ResizeObserver(s).observe(document.documentElement);})()</script>')
+
+
+def preview(code, title):
+    base = '' if '<style' in code or '<link' in code else PREVIEW_CSS
+    doc = code if code.lstrip().lower().startswith('<!doctype') else '<!doctype html>' + base + code
+    return (f'<div class="output preview"><div class="out-label">Result</div>'
+            f'<iframe class="pv" sandbox="allow-scripts" loading="lazy" title="{title}" srcdoc="{esc(doc + PREVIEW_JS)}"></iframe></div>')
+
+
+RUNNERS = {('sql', 'run'): run_sql, ('sql', 'error'): sql_error, ('node', 'run'): run_node, ('c', 'run'): run_c,
+           ('c', 'error'): c_error, ('java', 'run'): run_java, ('java', 'error'): java_error,
+           ('js', 'run'): run_js, ('ts', 'run'): run_ts, ('ts', 'error'): ts_errors,
            ('py', 'run'): run_py, ('py', 'error'): py_error, ('cs', 'run'): run_cs,
            ('cs', 'error'): cs_errors, ('php', 'run'): run_php}
-ERROR_LABEL = {'ts': 'TypeScript says', 'cs': 'The C# compiler says', 'py': 'Python says'}
+ERROR_LABEL = {'ts': 'TypeScript says', 'cs': 'The C# compiler says', 'py': 'Python says', 'sql': 'SQLite says',
+               'c': 'The C compiler says', 'java': 'Java says'}
+
+
+RUN_WITH = {'cs': 'dotnet run', 'node': 'node app.mjs', 'java': 'java Main.java', 'c': 'gcc main.c -o main && ./main'}
+_sql = os.path.join(STATIC, 'data', 'school.sql')
+SQL_KEY = hashlib.sha256(open(_sql, 'rb').read()).hexdigest()[:12] if os.path.exists(_sql) else ''
 
 
 # ---------------------------------------------------------------- rendering a lesson
@@ -289,18 +538,33 @@ def render_block(lang, mode, code, ctx):
         text = f'<pre>{esc(res["out"])}</pre>' if res['out'] or not pics else ''
         out_html = f'<div class="output"><div class="out-label">Output</div>{text}{pics}</div>'
     runnable = mode in ('run', 'data') and lang in BROWSER_RUN
+    if mode == 'session':
+        steps = json.loads(cached('session', code, run_session))
+        ctx['outputs'].append('\n'.join(f'$ {c}\n{o}' for c, o in steps))
+        body = ''
+        for c, o in steps:
+            lines = esc(c).split('\n')
+            body += f'<span class="cmd"><i>$ </i>{lines[0]}' + ''.join(f'\n<i>&gt; </i>{x}' for x in lines[1:]) + '</span>\n' + (f'{esc(o)}\n' if o else '')
+        return (f'<figure class="example" id="{bid}">{head}</div><pre class="code term"><code>{body.rstrip()}</code></pre></figure>')
+    if lang == 'html' and mode == 'run':
+        check_html(code)
+        out_html = preview(code, f'Result of example {ctx["n"]}')
+    if lang == 'jsx' and mode == 'run':
+        res = cached('jsx-run', code, run_jsx)
+        ctx['outputs'].append(res)
+        out_html = preview(res, f'Result of example {ctx["n"]}')
     fn = RUNNERS.get((lang, mode))
-    if mode and lang != 'html' and mode != 'data' and not fn:
+    if mode and lang not in ('html', 'jsx') and mode != 'data' and not fn:
         raise RuntimeError(f'unknown fence "{lang} {mode}"')
     if fn:
-        out = cached(f'{lang}-{mode}', code, fn)
+        out = cached(f'{lang}-{mode}' + (f'-{SQL_KEY}' if lang == 'sql' else ''), code, fn)
         ctx['outputs'].append(out)
         if mode == 'error':
             out_html = f'<div class="output error"><div class="out-label">{ERROR_LABEL[lang]}</div><pre>{esc(out)}</pre></div>'
         else:
             out_html = f'<div class="output"><div class="out-label">Output</div><pre>{esc(out) or "(no output)"}</pre></div>'
-    if mode == 'run' and lang == 'cs':
-        head += '<span class="run-note">Run it with <code>dotnet run</code></span>'
+    if mode == 'run' and lang in RUN_WITH:
+        head += f'<span class="run-note">Run it with <code>{RUN_WITH[lang]}</code></span>'
     if runnable:
         head += f'<button class="try" data-target="{bid}" type="button">Try it yourself &rsaquo;</button>'
     head += '</div>'
@@ -355,10 +619,10 @@ def quiz_html(quiz):
             f'<p class="quiz-score" aria-live="polite"></p></section>')
 
 
-def comments_html(page_id):
+def comments_html(page_id, title="Questions and comments", empty="No comments yet. Ask the first question!"):
     """The comment box. static/comments.js fills it in from /api/comments."""
-    return f'''<section class="comments" data-page="{page_id}" data-author="{AUTHOR}" aria-labelledby="c-h">
-<h2 id="c-h">Questions and comments</h2>
+    return f'''<section class="comments" data-page="{page_id}" data-author="{AUTHOR}" data-empty="{empty}" aria-labelledby="c-h">
+<h2 id="c-h">{title}</h2>
 <div class="c-list"><p class="c-empty">Loading comments…</p></div>
 <form class="c-form">
 <label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
@@ -416,6 +680,8 @@ def build(check=False):
     tracks_data = []
     for tid, tname, tdesc in TRACKS:
         tdir = os.path.join(CONTENT, tid)
+        if not os.path.isdir(tdir):
+            raise SystemExit(f'content/{tid} is missing')
         files = sorted(f for f in os.listdir(tdir) if f.endswith('.md'))
         lessons = []
         for f in files:
@@ -461,32 +727,35 @@ def build(check=False):
             page(f'{tname} Tutorial for Beginners | {SITE}', tdesc, tbody, 1, side, f'{tid}/index.html'))
         sitemap.append(f'{tid}/index.html')
     # home
-    tcards = ''.join(
-        f'<a class="track-card {tid}" href="{tid}/index.html"><span class="badge">{BADGE.get(tid, tid.upper())}</span>'
-        f'<h2>{tname}</h2><p>{tdesc}</p><p class="meta">{len(ls)} lessons &middot; quizzes &middot; {"real compiler output" if tid == "cs" else "live code editor"}</p>'
-        f'<p class="progress-line" data-track="{tid}" data-total="{len(ls)}"></p><span class="btn">Start learning &rsaquo;</span></a>'
-        for tid, tname, tdesc, ls in tracks_data)
+    def card(tid, tname, tdesc, ls):
+        return (f'<a class="track-card {tid}" href="{tid}/index.html"><span class="badge">{BADGE.get(tid, tid.upper())}</span>'
+                f'<h3>{tname}</h3><p>{tdesc}</p><p class="meta">{len(ls)} lessons &middot; quizzes &middot; {NO_EDITOR.get(tid, "live code editor")}</p>'
+                f'<p class="progress-line" data-track="{tid}" data-total="{len(ls)}"></p><span class="btn">Start learning &rsaquo;</span></a>')
+    by_id = {t[0]: t for t in tracks_data}
+    tcards = ''.join(f'<h2 class="group-h">{g}</h2><div class="track-grid">{"".join(card(*by_id[t]) for t in ids if t in by_id)}</div>'
+                     for g, ids in GROUPS)
     home = f'''<section class="hero">
 <h1>Learn to code, one small step at a time.</h1>
-<p class="lede">Free, beginner-friendly lessons in {COURSE_NAMES}, with real examples and quizzes. Most examples run right here in your browser. No installation needed.</p>
+<p class="lede">Free, beginner-friendly lessons in web development, programming, data and developer tools, with real examples and quizzes. Most examples run right here in your browser. No installation needed.</p>
 </section>
-<div class="track-grid">{tcards}</div>
+{tcards}
 <section class="how">
 <div><h3>Read</h3><p>Short lessons in plain English, each focused on one idea.</p></div>
 <div><h3>Try</h3><p>Most examples have a <b>Try it yourself</b> button. Change the code and run it.</p></div>
 <div><h3>Check</h3><p>A quick quiz at the end of each lesson shows what stuck.</p></div>
 <div><h3>Build</h3><p>Each course ends with a real project you can keep improving.</p></div>
-</section>'''
+</section>
+{comments_html("home", "What do you think of CodeClass?", "No comments yet. Be the first to say hello!")}'''
     open(os.path.join(DIST, 'index.html'), 'w').write(
-        page(f'{SITE}: Free Coding Tutorials for Students', f'Free, beginner-friendly {COURSE_NAMES} tutorials with live code examples and quizzes, by Seyi Musibau.', home, 0, '', ''))
+        page(f'{SITE}: Free Coding Tutorials for Students', 'Free, beginner-friendly tutorials in HTML, CSS, JavaScript, React, Python, SQL, Git and more, with live code examples and quizzes, by Seyi Musibau.', home, 0, '', ''))
     today = f'{datetime.date.today():%Y-%m-%d}'
     open(os.path.join(DIST, 'sitemap.xml'), 'w').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + ''.join(f'  <url><loc>{BASE_URL}/{u}</loc><lastmod>{today}</lastmod></url>\n' for u in sitemap)
         + '</urlset>\n')
     open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n')
-    # the API only accepts comments for lessons that exist
-    json.dump([u[:-5] for u in sitemap if u and not u.endswith('/index.html')],
+    # the API only accepts comments for the home page and lessons that exist
+    json.dump(['home'] + [u[:-5] for u in sitemap if u and not u.endswith('/index.html')],
               open(os.path.join(ROOT, 'api', '_lib', 'pages.json'), 'w'), indent=0)
     # snapshot of every example's output, so --check catches drift
     snap = os.path.join(ROOT, 'outputs.json')
