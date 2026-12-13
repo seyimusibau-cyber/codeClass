@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working Together | Git and GitHub Tutorial | CodeClass</title>
+<meta name="description" content="Pull requests, reviews and forks, the way real teams build software.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/git/working-together.html">
+<meta property="og:title" content="Working Together | Git and GitHub Tutorial | CodeClass">
+<meta property="og:description" content="Pull requests, reviews and forks, the way real teams build software.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Git and GitHub lessons"><p class="side-h">Git and GitHub Tutorial</p><ol><li><a href="introduction.html" data-slug="git/introduction">Git Introduction</a></li><li><a href="saving-your-work.html" data-slug="git/saving-your-work">Saving Your Work</a></li><li><a href="undoing-things.html" data-slug="git/undoing-things">Looking Back and Undoing</a></li><li><a href="branches.html" data-slug="git/branches">Branches</a></li><li><a href="merge-conflicts.html" data-slug="git/merge-conflicts">Merge Conflicts</a></li><li><a href="github.html" data-slug="git/github">GitHub</a></li><li><a href="working-together.html" data-slug="git/working-together">Working Together</a></li><li><a href="gitignore-and-good-habits.html" data-slug="git/gitignore-and-good-habits">Ignoring Files and Good Habits</a></li><li><a href="project-publish-a-website.html" data-slug="git/project-publish-a-website">Project: Publish a Website</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="git/working-together"><p class="crumb"><a href="index.html">Git and GitHub</a> &rsaquo; Lesson 7 of 9</p><h1>Working Together</h1><p class="lede">Pull requests, reviews and forks, the way real teams build software.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="github.html">&lsaquo; GitHub</a><a class="btn" href="gitignore-and-good-habits.html">Ignoring Files and Good Habits &rsaquo;</a></nav><p>In a team, nobody changes <code>main</code> directly. They make a branch and open a <strong>pull request</strong> (PR). It says: "Here is my work. Please look at it, then bring it in."</p>
+<h2>The cycle</h2>
+<figure class="example" id="ex1"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>pull<span class="w">                              </span><span class="c1"># 1. start from the newest version</span>
+git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>add-opening-hours<span class="w">       </span><span class="c1"># 2. make a branch</span>
+<span class="c1"># ... work, then add and commit ...</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>add-opening-hours<span class="w">  </span><span class="c1"># 3. send the branch to GitHub</span>
+</code></pre></figure>
+<ol start="4">
+<li>Open the project on GitHub and click <strong>Compare &amp; pull request</strong>.</li>
+<li>Explain what you changed and why.</li>
+<li>Others read it, ask questions and suggest changes.</li>
+<li>You push more commits to the same branch. The PR updates by itself.</li>
+<li>When it is approved, click <strong>Merge</strong>.</li>
+</ol>
+<p>Then clean up on your computer:</p>
+<figure class="example" id="ex2"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>pull
+git<span class="w"> </span>branch<span class="w"> </span>-d<span class="w"> </span>add-opening-hours
+</code></pre></figure>
+<h2>A good pull request</h2>
+<figure class="example" id="ex3"><div class="code-head"><span>Text</span></div><pre class="code"><code>Add opening hours to the contact page
+
+Why: customers keep calling to ask when we open.
+What: a small table under the phone number.
+How to check: open contact.html on a phone and on a laptop.
+</code></pre></figure>
+<ul>
+<li><strong>Keep it small.</strong> People read 100 lines carefully. Nobody reads 3,000</li>
+<li><strong>Do one thing.</strong> A bug fix and a new design should be two PRs</li>
+<li><strong>Read your own diff first.</strong> You will often find the mistake yourself</li>
+</ul>
+<h2>Review kindly</h2>
+<ul>
+<li>Talk about the <strong>code</strong>, not the person: "this function", not "you"</li>
+<li>Ask: "What happens if the name is empty?"</li>
+<li>Say what is good as well</li>
+<li>Make it clear which comments are important and which are only ideas</li>
+</ul>
+<h2>Help a project you do not own</h2>
+<p>You cannot push to someone else's repo, so:</p>
+<ol>
+<li>Click <strong>Fork</strong>. You get your own copy on GitHub.</li>
+<li>Clone your fork, make a branch, commit and push.</li>
+<li>Open a pull request from your fork to the original.</li>
+</ol>
+<p>Start small: fix a spelling mistake in the instructions. Read the <code>CONTRIBUTING.md</code> file first, if there is one.</p>
+<h2>Issues</h2>
+<p>The <strong>Issues</strong> tab is a list of bugs and ideas. A good bug report says:</p>
+<ol>
+<li>What I did</li>
+<li>What I expected</li>
+<li>What happened instead, with the exact error</li>
+</ol>
+<p>If your PR description says <code>Closes #12</code>, issue 12 is closed when the PR is merged.</p>
+<h2>Let a robot check</h2>
+<p><strong>GitHub Actions</strong> can run your tests on every pull request. Save this as <code>.github/workflows/test.yml</code> in a Node project:</p>
+<figure class="example" id="ex4"><div class="code-head"><span>yaml</span></div><pre class="code"><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Tests</span>
+<span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">pull_request</span><span class="p p-Indicator">]</span>
+<span class="nt">jobs</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">test</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
+<span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/setup-node@v4</span>
+<span class="w">        </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">node-version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">22</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npm ci</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npm test</span>
+</code></pre></figure>
+<p>A green tick means the tests passed. Newer versions of these actions may be out, so check their pages.</p>
+<h2>Practice</h2>
+<p>Ask a friend to make a pull request on one of your projects. Review it, ask for one change, then merge it.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="The team can discuss the change before it goes into main."><p class="q-text"><b>1.</b> What is a pull request?</p><label class="opt"><input type="radio" name="q0" value="0"><span>A way to download a project</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>A request to merge your branch, where others can review it first</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>A complaint about a bug</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="A fork is your own copy on GitHub. You change it, then open a pull request."><p class="q-text"><b>2.</b> You want to improve a project you do not own. What do you do first?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Fork it</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Push to its main branch</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Email the code</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="It says what is wrong, when it happens, and suggests what to do."><p class="q-text"><b>3.</b> Which review comment is most helpful?</p><label class="opt"><input type="radio" name="q2" value="0"><span>This is bad</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Why?</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>This crashes when the list is empty. Could we check for that first?</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="github.html">&lsaquo; GitHub</a><a class="btn" href="gitignore-and-good-habits.html">Ignoring Files and Good Habits &rsaquo;</a></nav></article><section class="comments" data-page="git/working-together" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

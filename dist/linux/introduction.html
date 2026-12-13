@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Command Line | Linux Command Line Tutorial | CodeClass</title>
+<meta name="description" content="What Linux and the terminal are, and how to find your way around.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/linux/introduction.html">
+<meta property="og:title" content="The Command Line | Linux Command Line Tutorial | CodeClass">
+<meta property="og:description" content="What Linux and the terminal are, and how to find your way around.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Linux Command Line lessons"><p class="side-h">Linux Command Line Tutorial</p><ol><li><a href="introduction.html" data-slug="linux/introduction">The Command Line</a></li><li><a href="files-and-folders.html" data-slug="linux/files-and-folders">Files and Folders</a></li><li><a href="reading-and-writing.html" data-slug="linux/reading-and-writing">Reading and Writing Files</a></li><li><a href="searching-and-pipes.html" data-slug="linux/searching-and-pipes">Searching and Pipes</a></li><li><a href="permissions.html" data-slug="linux/permissions">Users and Permissions</a></li><li><a href="programs-and-processes.html" data-slug="linux/programs-and-processes">Installing and Managing Programs</a></li><li><a href="shell-scripts.html" data-slug="linux/shell-scripts">Shell Scripts</a></li><li><a href="networks-and-servers.html" data-slug="linux/networks-and-servers">Networks and Servers</a></li><li><a href="project-backup-script.html" data-slug="linux/project-backup-script">Project: A Backup Script</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="linux/introduction"><p class="crumb"><a href="index.html">Linux Command Line</a> &rsaquo; Lesson 1 of 9</p><h1>The Command Line</h1><p class="lede">What Linux and the terminal are, and how to find your way around.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; Linux Command Line home</a><a class="btn" href="files-and-folders.html">Files and Folders &rsaquo;</a></nav><p><strong>Linux</strong> is a free operating system, like Windows or macOS. It runs most of the world's websites, every Android phone and the fastest supercomputers.</p>
+<p>On servers there is usually no mouse and no pictures. You type commands in a <strong>terminal</strong>. It looks old, but it is fast, exact and easy to repeat.</p>
+<h2>Get a terminal</h2>
+<table>
+<thead>
+<tr>
+<th>Computer</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux</td>
+<td>Open the app called Terminal</td>
+</tr>
+<tr>
+<td>Mac</td>
+<td>Open Terminal. Most commands here work the same</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>Install <strong>WSL</strong>: open PowerShell as administrator and run <code>wsl --install</code></td>
+</tr>
+<tr>
+<td>Android</td>
+<td>Install Termux</td>
+</tr>
+</tbody>
+</table>
+<p class="callout note"><strong>Note:</strong> The sessions in this course are real, recorded ones. You type what comes after the <code>$</code>. You do not type the <code>$</code> itself.</p>
+<h2>Where am I?</h2>
+<figure class="example" id="ex1"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>pwd</span>
+/home/ada
+<span class="cmd"><i>$ </i>ls</span>
+school
+<span class="cmd"><i>$ </i>cd school</span>
+<span class="cmd"><i>$ </i>pwd</span>
+/home/ada/school
+<span class="cmd"><i>$ </i>ls</span>
+notes
+photos
+timetable.txt</code></pre></figure>
+<ul>
+<li><code>pwd</code> shows the folder you are in</li>
+<li><code>ls</code> lists what is inside it</li>
+<li><code>cd</code> changes folder</li>
+</ul>
+<p>Folders are often called <strong>directories</strong> in Linux. It is the same thing.</p>
+<h2>Moving around</h2>
+<figure class="example" id="ex2"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>cd school/photos/2026</span>
+<span class="cmd"><i>$ </i>pwd</span>
+/home/ada/school/photos/2026
+<span class="cmd"><i>$ </i>cd ..</span>
+<span class="cmd"><i>$ </i>pwd</span>
+/home/ada/school/photos
+<span class="cmd"><i>$ </i>cd ~</span>
+<span class="cmd"><i>$ </i>pwd</span>
+/home/ada</code></pre></figure>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>To go to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cd school</code></td>
+<td>a folder inside this one</td>
+</tr>
+<tr>
+<td><code>cd ..</code></td>
+<td>the folder above</td>
+</tr>
+<tr>
+<td><code>cd ~</code> or just <code>cd</code></td>
+<td>your home folder</td>
+</tr>
+<tr>
+<td><code>cd /</code></td>
+<td>the very top</td>
+</tr>
+<tr>
+<td><code>cd -</code></td>
+<td>the folder you were in before</td>
+</tr>
+</tbody>
+</table>
+<h2>Two kinds of address</h2>
+<ul>
+<li><code>/home/ada/school</code> starts with <code>/</code>. It is a full address and works from anywhere</li>
+<li><code>school/photos</code> does not start with <code>/</code>. It begins from where you are <strong>now</strong></li>
+</ul>
+<h2>Options</h2>
+<p>Most commands accept <strong>options</strong> that change what they do. They usually start with a dash:</p>
+<figure class="example" id="ex3"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>ls</span>
+docs
+hello.txt
+<span class="cmd"><i>$ </i>ls -a</span>
+.
+..
+.gitconfig
+.hidden
+docs
+hello.txt
+<span class="cmd"><i>$ </i>ls -l hello.txt</span>
+-rw-r--r-- 1 ada ada  6 Jan 12  2026 hello.txt</code></pre></figure>
+<p><code>-a</code> shows <strong>all</strong> files, even hidden ones whose names start with a dot. <code>-l</code> gives a <strong>long</strong> list with more details.</p>
+<h2>Save yourself typing</h2>
+<ul>
+<li>Press <strong>Tab</strong> to finish a name for you</li>
+<li>Press the <strong>up arrow</strong> to bring back old commands</li>
+<li>Press <strong>Ctrl + C</strong> to stop something</li>
+<li>Type <code>clear</code> to clean the screen</li>
+</ul>
+<p class="callout watch"><strong>Watch out:</strong> Capital letters matter. <code>Photos</code> and <code>photos</code> are two different folders.</p>
+<h2>Get help</h2>
+<p>Type <code>man ls</code> to read the manual for <code>ls</code>. Press <code>q</code> to leave. For a shorter version, try <code>ls --help</code>.</p>
+<h2>Practice</h2>
+<p>Find out which folder you are in, list everything including hidden files, then go to the top folder and back home.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="It stands for print working directory."><p class="q-text"><b>1.</b> What does <code>pwd</code> show?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Your password</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>The folder you are in</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>The power of your computer</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Two dots mean the folder above. cd / goes to the very top."><p class="q-text"><b>2.</b> How do you go up one folder?</p><label class="opt"><input type="radio" name="q1" value="0"><span><code>cd ..</code></span></label><label class="opt"><input type="radio" name="q1" value="1"><span><code>cd up</code></span></label><label class="opt"><input type="radio" name="q1" value="2"><span><code>cd /</code></span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="cd ~ takes you home from anywhere."><p class="q-text"><b>3.</b> What does <code>~</code> mean?</p><label class="opt"><input type="radio" name="q2" value="0"><span>About</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>The last command</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Your home folder</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; Linux Command Line home</a><a class="btn" href="files-and-folders.html">Files and Folders &rsaquo;</a></nav></article><section class="comments" data-page="linux/introduction" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub | Git and GitHub Tutorial | CodeClass</title>
+<meta name="description" content="Put your project online, get it on another computer, and keep both in step.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/git/github.html">
+<meta property="og:title" content="GitHub | Git and GitHub Tutorial | CodeClass">
+<meta property="og:description" content="Put your project online, get it on another computer, and keep both in step.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Git and GitHub lessons"><p class="side-h">Git and GitHub Tutorial</p><ol><li><a href="introduction.html" data-slug="git/introduction">Git Introduction</a></li><li><a href="saving-your-work.html" data-slug="git/saving-your-work">Saving Your Work</a></li><li><a href="undoing-things.html" data-slug="git/undoing-things">Looking Back and Undoing</a></li><li><a href="branches.html" data-slug="git/branches">Branches</a></li><li><a href="merge-conflicts.html" data-slug="git/merge-conflicts">Merge Conflicts</a></li><li><a href="github.html" data-slug="git/github">GitHub</a></li><li><a href="working-together.html" data-slug="git/working-together">Working Together</a></li><li><a href="gitignore-and-good-habits.html" data-slug="git/gitignore-and-good-habits">Ignoring Files and Good Habits</a></li><li><a href="project-publish-a-website.html" data-slug="git/project-publish-a-website">Project: Publish a Website</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="git/github"><p class="crumb"><a href="index.html">Git and GitHub</a> &rsaquo; Lesson 6 of 9</p><h1>GitHub</h1><p class="lede">Put your project online, get it on another computer, and keep both in step.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="merge-conflicts.html">&lsaquo; Merge Conflicts</a><a class="btn" href="working-together.html">Working Together &rsaquo;</a></nav><h2>Put a project online</h2>
+<ol>
+<li>Make a free account at <a href="https://github.com">github.com</a> and switch on two-factor sign-in.</li>
+<li>Click <strong>New repository</strong> and give it a name. Leave every box unticked if you already have a project on your computer.</li>
+<li>GitHub shows you the commands. They look like this:</li>
+</ol>
+<figure class="example" id="ex1"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>origin<span class="w"> </span>https://github.com/ada/my-site.git
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>main
+</code></pre></figure>
+<ul>
+<li><code>origin</code> is a short name for the address on GitHub</li>
+<li><code>-u</code> remembers the link, so next time you only type <code>git push</code></li>
+</ul>
+<p class="callout note"><strong>Note:</strong> GitHub does not accept your account password here. The first time you push, a browser window may open to sign you in. If it does not, install GitHub's own tool and run <code>gh auth login</code>, or use an <a href="../linux/networks-and-servers.html">SSH key</a>.</p>
+<h2>See it work</h2>
+<p>Here we use a folder in place of GitHub. The commands are the same.</p>
+<figure class="example" id="ex2"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>git remote add origin ~/github.git</span>
+<span class="cmd"><i>$ </i>git push -q -u origin main</span>
+<span class="cmd"><i>$ </i>git status</span>
+On branch main
+Your branch is up to date with &#x27;origin/main&#x27;.
+
+nothing to commit, working tree clean</code></pre></figure>
+<h2>Get a project</h2>
+<figure class="example" id="ex3"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ada/my-site.git
+</code></pre></figure>
+<p>You get all the files <strong>and</strong> the full history.</p>
+<h2>Stay in step</h2>
+<p>Bayo copied the project and pushed a change. Ada gets it with <code>git pull</code>:</p>
+<figure class="example" id="ex4"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>ls</span>
+index.html
+<span class="cmd"><i>$ </i>git pull -q</span>
+<span class="cmd"><i>$ </i>ls</span>
+contact.html
+index.html
+<span class="cmd"><i>$ </i>git log --oneline</span>
+adc6279 Add contact page
+543b87d Add home page</code></pre></figure>
+<p>A good daily habit:</p>
+<ol>
+<li><code>git pull</code> before you start</li>
+<li>work, add, commit</li>
+<li><code>git pull</code> again, then <code>git push</code></li>
+</ol>
+<p>If <code>git push</code> is <strong>rejected</strong>, someone pushed before you. Pull first, then push again.</p>
+<p class="callout watch"><strong>Watch out:</strong> Never use <code>git push --force</code> on a shared branch. It can wipe out other people's work.</p>
+<h2>Write a README</h2>
+<p>GitHub shows the file <code>README.md</code> on the front page of your project. Say what it does, how to run it, and who made it. It is the first thing an employer reads.</p>
+<h2>Public or private?</h2>
+<p>A <strong>public</strong> repo can be seen by anyone in the world. <strong>Private</strong> is only for you and the people you invite. Before you make something public, check it for passwords, keys and personal information.</p>
+<p>If a secret gets out, deleting the file is <strong>not</strong> enough, because it is still in the history. Change the password or cancel the key first. Then clean up.</p>
+<h2>Practice</h2>
+<p>Put one of your projects on GitHub with a README. Then clone it into another folder and make sure it works.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Only committed work is sent."><p class="q-text"><b>1.</b> What does <code>git push</code> do?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Saves your files</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Sends your commits to GitHub</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Downloads changes</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="It is a fetch followed by a merge."><p class="q-text"><b>2.</b> What does <code>git pull</code> do?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Gets new commits and merges them into your branch</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Deletes your changes</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Opens GitHub</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="The old version stays in the history, and others may already have it."><p class="q-text"><b>3.</b> You pushed a password by mistake. What must you do first?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Delete the file and push again</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Make the repo private</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Change that password straight away</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="merge-conflicts.html">&lsaquo; Merge Conflicts</a><a class="btn" href="working-together.html">Working Together &rsaquo;</a></nav></article><section class="comments" data-page="git/github" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Branches | Git and GitHub Tutorial | CodeClass</title>
+<meta name="description" content="Try an idea safely, without touching the version that works.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/git/branches.html">
+<meta property="og:title" content="Branches | Git and GitHub Tutorial | CodeClass">
+<meta property="og:description" content="Try an idea safely, without touching the version that works.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Git and GitHub lessons"><p class="side-h">Git and GitHub Tutorial</p><ol><li><a href="introduction.html" data-slug="git/introduction">Git Introduction</a></li><li><a href="saving-your-work.html" data-slug="git/saving-your-work">Saving Your Work</a></li><li><a href="undoing-things.html" data-slug="git/undoing-things">Looking Back and Undoing</a></li><li><a href="branches.html" data-slug="git/branches">Branches</a></li><li><a href="merge-conflicts.html" data-slug="git/merge-conflicts">Merge Conflicts</a></li><li><a href="github.html" data-slug="git/github">GitHub</a></li><li><a href="working-together.html" data-slug="git/working-together">Working Together</a></li><li><a href="gitignore-and-good-habits.html" data-slug="git/gitignore-and-good-habits">Ignoring Files and Good Habits</a></li><li><a href="project-publish-a-website.html" data-slug="git/project-publish-a-website">Project: Publish a Website</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="git/branches"><p class="crumb"><a href="index.html">Git and GitHub</a> &rsaquo; Lesson 4 of 9</p><h1>Branches</h1><p class="lede">Try an idea safely, without touching the version that works.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="undoing-things.html">&lsaquo; Looking Back and Undoing</a><a class="btn" href="merge-conflicts.html">Merge Conflicts &rsaquo;</a></nav><p>Your website works. You want to try a dark design, but it will take days and may not be any good. A <strong>branch</strong> gives you a separate copy to play with, while <code>main</code> stays as it was.</p>
+<h2>Make one</h2>
+<figure class="example" id="ex1"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>git switch -c dark-mode</span>
+Switched to a new branch &#x27;dark-mode&#x27;
+<span class="cmd"><i>$ </i>echo &quot;background: black&quot; &gt; style.css</span>
+<span class="cmd"><i>$ </i>git commit -am &quot;Try a dark background&quot;</span>
+[dark-mode 49cf513] Try a dark background
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+<span class="cmd"><i>$ </i>git branch</span>
+* dark-mode
+  main</code></pre></figure>
+<p>The <code>*</code> shows where you are. (<code>-am</code> adds and commits together, but only for files Git already knows.)</p>
+<p>Older guides use <code>git checkout -b dark-mode</code>. It does the same thing.</p>
+<h2>Move between branches</h2>
+<figure class="example" id="ex2"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>cat style.css</span>
+background: black
+<span class="cmd"><i>$ </i>git switch main</span>
+Switched to branch &#x27;main&#x27;
+<span class="cmd"><i>$ </i>cat style.css</span>
+background: white</code></pre></figure>
+<p>The file on your disk really changed. Git swapped it for the version on <code>main</code>.</p>
+<p class="callout tip"><strong>Tip:</strong> Commit your work before you switch. If you are not ready to commit, <code>git stash</code> puts your changes aside and <code>git stash pop</code> brings them back.</p>
+<h2>Bring it together</h2>
+<p>You like the dark design, so <strong>merge</strong> it into <code>main</code>:</p>
+<figure class="example" id="ex3"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>git merge dark-mode</span>
+Updating 2b66690..7091070
+Fast-forward
+ style.css | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+<span class="cmd"><i>$ </i>cat style.css</span>
+background: black
+<span class="cmd"><i>$ </i>git branch -d dark-mode</span>
+Deleted branch dark-mode (was 7091070).
+<span class="cmd"><i>$ </i>git log --oneline</span>
+7091070 Try a dark background
+2b66690 Add a style</code></pre></figure>
+<p>First go to the branch that will <strong>receive</strong> the work. Then merge the other one into it. Afterwards, delete the branch. Its commits are safe in <code>main</code>.</p>
+<p>"Fast-forward" means nothing new had happened on <code>main</code>, so Git only had to move it forward.</p>
+<h2>When both have changed</h2>
+<figure class="example" id="ex4"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>git merge about --no-edit</span>
+Merge made by the &#x27;ort&#x27; strategy.
+ about.html | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 about.html
+<span class="cmd"><i>$ </i>git log --oneline --graph</span>
+*   3d075e8 Merge branch &#x27;about&#x27;
+|\  
+| * 2a3b3ca Add about page
+* | adc6279 Add contact page
+|/  
+* 543b87d Add home page</code></pre></figure>
+<p>Git made a <strong>merge commit</strong> that joins the two lines. The <code>--graph</code> option draws them for you.</p>
+<h2>Good habits</h2>
+<ul>
+<li>Keep <code>main</code> working at all times</li>
+<li>Make one branch for each job: <code>fix-login</code>, <code>add-search</code></li>
+<li>Merge small branches often. A branch that lives for months is painful to merge</li>
+</ul>
+<h2>Practice</h2>
+<p>Make a branch, change a file in it, go back to <code>main</code>, check that the file is unchanged, then merge.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="If the idea fails, you delete the branch and nothing is harmed."><p class="q-text"><b>1.</b> Why use a branch?</p><label class="opt"><input type="radio" name="q0" value="0"><span>To make the repo smaller</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>To work on something without affecting the main version</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>To back up your files</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="c means create. Without it, you move to a branch that already exists."><p class="q-text"><b>2.</b> What does <code>git switch -c dark-mode</code> do?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Creates a branch called dark-mode and moves to it</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Deletes a branch</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Merges a branch</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="git merge brings another branch into the one you are on."><p class="q-text"><b>3.</b> Where should you be when you bring in finished work?</p><label class="opt"><input type="radio" name="q2" value="0"><span>On the new branch</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Anywhere</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>On the branch that will receive it, usually main</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="undoing-things.html">&lsaquo; Looking Back and Undoing</a><a class="btn" href="merge-conflicts.html">Merge Conflicts &rsaquo;</a></nav></article><section class="comments" data-page="git/branches" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

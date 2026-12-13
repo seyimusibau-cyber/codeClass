@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing and Managing Programs | Linux Command Line Tutorial | CodeClass</title>
+<meta name="description" content="Install software, see what is running, and stop a program that is stuck.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/linux/programs-and-processes.html">
+<meta property="og:title" content="Installing and Managing Programs | Linux Command Line Tutorial | CodeClass">
+<meta property="og:description" content="Install software, see what is running, and stop a program that is stuck.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Linux Command Line lessons"><p class="side-h">Linux Command Line Tutorial</p><ol><li><a href="introduction.html" data-slug="linux/introduction">The Command Line</a></li><li><a href="files-and-folders.html" data-slug="linux/files-and-folders">Files and Folders</a></li><li><a href="reading-and-writing.html" data-slug="linux/reading-and-writing">Reading and Writing Files</a></li><li><a href="searching-and-pipes.html" data-slug="linux/searching-and-pipes">Searching and Pipes</a></li><li><a href="permissions.html" data-slug="linux/permissions">Users and Permissions</a></li><li><a href="programs-and-processes.html" data-slug="linux/programs-and-processes">Installing and Managing Programs</a></li><li><a href="shell-scripts.html" data-slug="linux/shell-scripts">Shell Scripts</a></li><li><a href="networks-and-servers.html" data-slug="linux/networks-and-servers">Networks and Servers</a></li><li><a href="project-backup-script.html" data-slug="linux/project-backup-script">Project: A Backup Script</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="linux/programs-and-processes"><p class="crumb"><a href="index.html">Linux Command Line</a> &rsaquo; Lesson 6 of 9</p><h1>Installing and Managing Programs</h1><p class="lede">Install software, see what is running, and stop a program that is stuck.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="permissions.html">&lsaquo; Users and Permissions</a><a class="btn" href="shell-scripts.html">Shell Scripts &rsaquo;</a></nav><p>Some commands on this page need a real Linux computer and administrator rights, so we show them without output.</p>
+<h2>Install software</h2>
+<p>On Ubuntu and Debian, the tool is <code>apt</code>:</p>
+<figure class="example" id="ex1"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w">              </span><span class="c1"># refresh the list of software</span>
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>git<span class="w">         </span><span class="c1"># install a program</span>
+sudo<span class="w"> </span>apt<span class="w"> </span>upgrade<span class="w">             </span><span class="c1"># install newer versions of everything</span>
+sudo<span class="w"> </span>apt<span class="w"> </span>remove<span class="w"> </span>git<span class="w">          </span><span class="c1"># take it off</span>
+apt<span class="w"> </span>search<span class="w"> </span>music<span class="w"> </span>player<span class="w">      </span><span class="c1"># look for something</span>
+</code></pre></figure>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Tool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ubuntu, Debian, WSL</td>
+<td><code>apt</code></td>
+</tr>
+<tr>
+<td>Fedora, Red Hat</td>
+<td><code>dnf</code></td>
+</tr>
+<tr>
+<td>Arch</td>
+<td><code>pacman</code></td>
+</tr>
+<tr>
+<td>Mac</td>
+<td><code>brew</code> (you install it yourself)</td>
+</tr>
+</tbody>
+</table>
+<p>Software from these tools has been checked and is easy to update. Be careful with instructions that tell you to download a script and run it at once, such as <code>curl ... | sudo bash</code>. Read the script first.</p>
+<h2>What is running?</h2>
+<p>A running program is called a <strong>process</strong>, and each one has a number, the <strong>PID</strong>.</p>
+<figure class="example" id="ex2"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>ps<span class="w"> </span>aux<span class="w">                </span><span class="c1"># every process</span>
+ps<span class="w"> </span>aux<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>python<span class="w">  </span><span class="c1"># only the ones about python</span>
+top<span class="w">                   </span><span class="c1"># live view, busiest first. Press q to leave</span>
+</code></pre></figure>
+<h2>Stop a program</h2>
+<figure class="example" id="ex3"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>sleep<span class="w"> </span><span class="m">300</span><span class="w"> </span><span class="p">&amp;</span><span class="w">           </span><span class="c1"># wait for 300 seconds, in the background</span>
+<span class="nb">jobs</span><span class="w">                  </span><span class="c1"># what did I start?</span>
+<span class="nb">kill</span><span class="w"> </span>%1<span class="w">               </span><span class="c1"># stop job number 1</span>
+</code></pre></figure>
+<p><code>sleep 300</code> does nothing for five minutes, so it is safe to practise on. For any other program, find its PID and use <code>kill 4821</code>.</p>
+<p><code>kill</code> asks politely, so the program can save and close. If it ignores you, <code>kill -9 4821</code> forces it. Use that last, because unsaved work is lost.</p>
+<h2>Work in the background</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>command &amp;</code></td>
+<td>Starts it in the background</td>
+</tr>
+<tr>
+<td><code>Ctrl + C</code></td>
+<td>Stops the one in front</td>
+</tr>
+<tr>
+<td><code>Ctrl + Z</code></td>
+<td>Pauses the one in front</td>
+</tr>
+<tr>
+<td><code>bg</code>, <code>fg</code></td>
+<td>Continues it in the background, or brings it to the front</td>
+</tr>
+</tbody>
+</table>
+<h2>Did it work?</h2>
+<p>Every command leaves a number behind. <code>0</code> means success, and anything else means a problem:</p>
+<figure class="example" id="ex4"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>grep hello file.txt</span>
+hello
+<span class="cmd"><i>$ </i>echo $?</span>
+0
+<span class="cmd"><i>$ </i>grep goodbye file.txt</span>
+<span class="cmd"><i>$ </i>echo $?</span>
+1
+<span class="cmd"><i>$ </i>mkdir new &amp;&amp; echo &quot;Made it&quot;</span>
+Made it
+<span class="cmd"><i>$ </i>mkdir new 2&gt; /dev/null || echo &quot;It is already there&quot;</span>
+It is already there</code></pre></figure>
+<ul>
+<li><code>&amp;&amp;</code> runs the next command only if the first <strong>worked</strong></li>
+<li><code>||</code> runs it only if the first <strong>failed</strong></li>
+<li><code>/dev/null</code> is a black hole. Anything you send there disappears</li>
+</ul>
+<h2>Space and services</h2>
+<figure class="example" id="ex5"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>df<span class="w"> </span>-h<span class="w">                        </span><span class="c1"># free space on each disk</span>
+du<span class="w"> </span>-sh<span class="w"> </span>photos<span class="w">                </span><span class="c1"># the size of one folder</span>
+free<span class="w"> </span>-h<span class="w">                      </span><span class="c1"># memory</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>nginx<span class="w">  </span><span class="c1"># is the web server running?</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>nginx
+journalctl<span class="w"> </span>-u<span class="w"> </span>nginx<span class="w"> </span>-n<span class="w"> </span><span class="m">50</span><span class="w">    </span><span class="c1"># its last 50 log lines</span>
+</code></pre></figure>
+<p>When a server misbehaves, look at three things first: is the disk full, is the service running, and what do the logs say?</p>
+<h2>Practice</h2>
+<p>Start <code>sleep 200 &amp;</code>, find its PID with <code>ps</code>, stop it, and check that it has gone.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="It only updates the list. `apt upgrade` installs the new versions."><p class="q-text"><b>1.</b> What does <code>apt update</code> do?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Upgrades every program</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Refreshes the list of available software</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Restarts the computer</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="A normal kill lets the program save its work and close. Use -9 only if that fails."><p class="q-text"><b>2.</b> What should you try first to stop a stuck program?</p><label class="opt"><input type="radio" name="q1" value="0"><span><code>kill</code> with its process number</span></label><label class="opt"><input type="radio" name="q1" value="1"><span><code>kill -9</code></span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Pulling out the plug</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="The job carries on while you use the terminal."><p class="q-text"><b>3.</b> What does <code>&amp;</code> at the end of a command do?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Runs it twice</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Saves the output</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Runs it in the background so you can keep typing</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="permissions.html">&lsaquo; Users and Permissions</a><a class="btn" href="shell-scripts.html">Shell Scripts &rsaquo;</a></nav></article><section class="comments" data-page="linux/programs-and-processes" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

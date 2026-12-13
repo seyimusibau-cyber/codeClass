@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files and Folders | Linux Command Line Tutorial | CodeClass</title>
+<meta name="description" content="Create, copy, move, rename and delete, safely.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/linux/files-and-folders.html">
+<meta property="og:title" content="Files and Folders | Linux Command Line Tutorial | CodeClass">
+<meta property="og:description" content="Create, copy, move, rename and delete, safely.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Linux Command Line lessons"><p class="side-h">Linux Command Line Tutorial</p><ol><li><a href="introduction.html" data-slug="linux/introduction">The Command Line</a></li><li><a href="files-and-folders.html" data-slug="linux/files-and-folders">Files and Folders</a></li><li><a href="reading-and-writing.html" data-slug="linux/reading-and-writing">Reading and Writing Files</a></li><li><a href="searching-and-pipes.html" data-slug="linux/searching-and-pipes">Searching and Pipes</a></li><li><a href="permissions.html" data-slug="linux/permissions">Users and Permissions</a></li><li><a href="programs-and-processes.html" data-slug="linux/programs-and-processes">Installing and Managing Programs</a></li><li><a href="shell-scripts.html" data-slug="linux/shell-scripts">Shell Scripts</a></li><li><a href="networks-and-servers.html" data-slug="linux/networks-and-servers">Networks and Servers</a></li><li><a href="project-backup-script.html" data-slug="linux/project-backup-script">Project: A Backup Script</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="linux/files-and-folders"><p class="crumb"><a href="index.html">Linux Command Line</a> &rsaquo; Lesson 2 of 9</p><h1>Files and Folders</h1><p class="lede">Create, copy, move, rename and delete, safely.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="introduction.html">&lsaquo; The Command Line</a><a class="btn" href="reading-and-writing.html">Reading and Writing Files &rsaquo;</a></nav><h2>Make things</h2>
+<figure class="example" id="ex1"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>mkdir projects</span>
+<span class="cmd"><i>$ </i>touch notes.txt</span>
+<span class="cmd"><i>$ </i>ls</span>
+notes.txt
+projects
+<span class="cmd"><i>$ </i>mkdir -p projects/website/images</span>
+<span class="cmd"><i>$ </i>ls projects/website</span>
+images</code></pre></figure>
+<ul>
+<li><code>mkdir</code> makes a folder. With <code>-p</code>, it makes all the folders on the way</li>
+<li><code>touch</code> makes an empty file</li>
+</ul>
+<h2>Copy, move and rename</h2>
+<figure class="example" id="ex2"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>cp notes.txt backup/</span>
+<span class="cmd"><i>$ </i>ls backup</span>
+notes.txt
+<span class="cmd"><i>$ </i>mv notes.txt shopping.txt</span>
+<span class="cmd"><i>$ </i>ls</span>
+backup
+shopping.txt
+<span class="cmd"><i>$ </i>mv shopping.txt backup/</span>
+<span class="cmd"><i>$ </i>ls backup</span>
+notes.txt
+shopping.txt</code></pre></figure>
+<p><code>mv</code> does two jobs. Give it a folder and it <strong>moves</strong> the file. Give it a new name and it <strong>renames</strong> the file.</p>
+<p>To copy a whole folder, add <code>-r</code>, which means "and everything inside":</p>
+<figure class="example" id="ex3"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>cp<span class="w"> </span>-r<span class="w"> </span>website<span class="w"> </span>website-backup
+</code></pre></figure>
+<p class="callout watch"><strong>Watch out:</strong> <code>cp</code> and <code>mv</code> replace an existing file without asking. Add <code>-i</code> and they ask first.</p>
+<h2>Delete</h2>
+<figure class="example" id="ex4"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>rm old.txt</span>
+<span class="cmd"><i>$ </i>rmdir empty</span>
+<span class="cmd"><i>$ </i>ls</span>
+keep.txt</code></pre></figure>
+<p><code>rmdir</code> only removes <strong>empty</strong> folders, so it is safe. <code>rm -r folder</code> removes a folder and <strong>everything</strong> in it.</p>
+<p class="callout watch"><strong>Watch out:</strong> There is no recycle bin. Before you use <code>rm</code> with a pattern, run <code>ls</code> with the same pattern to see what would go. Never run an <code>rm -rf</code> command from the internet unless you understand every letter of it.</p>
+<h2>Many files at once</h2>
+<figure class="example" id="ex5"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>ls *.txt</span>
+feb.txt
+jan.txt
+mar.txt
+<span class="cmd"><i>$ </i>ls photo?.jpg</span>
+photo1.jpg
+photo2.jpg
+<span class="cmd"><i>$ </i>ls photo*.jpg</span>
+photo1.jpg
+photo10.jpg
+photo2.jpg
+<span class="cmd"><i>$ </i>echo {jan,feb}.txt</span>
+jan.txt feb.txt</code></pre></figure>
+<ul>
+<li><code>*</code> matches any number of characters</li>
+<li><code>?</code> matches exactly one</li>
+</ul>
+<h2>Names with spaces</h2>
+<figure class="example" id="ex6"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>mkdir &quot;My Photos&quot;</span>
+<span class="cmd"><i>$ </i>ls</span>
+My Photos
+<span class="cmd"><i>$ </i>cd &quot;My Photos&quot;</span>
+<span class="cmd"><i>$ </i>pwd</span>
+/home/ada/My Photos</code></pre></figure>
+<p>A space normally separates two things, so put quotes around names that have one. Most people avoid spaces and write <code>my-photos</code>.</p>
+<h2>The main folders</h2>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>What is in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/home</code></td>
+<td>Each person's files</td>
+</tr>
+<tr>
+<td><code>/etc</code></td>
+<td>Settings</td>
+</tr>
+<tr>
+<td><code>/var/log</code></td>
+<td>Logs: what programs have been doing</td>
+</tr>
+<tr>
+<td><code>/tmp</code></td>
+<td>Temporary files, which may be deleted</td>
+</tr>
+<tr>
+<td><code>/usr/bin</code></td>
+<td>Programs</td>
+</tr>
+</tbody>
+</table>
+<h2>Practice</h2>
+<p>Make a folder called <code>trip</code> with three text files in it. Copy the folder, rename the copy, then delete one file from it.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="In Linux, renaming is moving a file to a new name."><p class="q-text"><b>1.</b> How do you rename <code>old.txt</code> to <code>new.txt</code>?</p><label class="opt"><input type="radio" name="q0" value="0"><span><code>rename old.txt</code></span></label><label class="opt"><input type="radio" name="q0" value="1"><span><code>mv old.txt new.txt</code></span></label><label class="opt"><input type="radio" name="q0" value="2"><span><code>cp old.txt new.txt</code></span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="There is no undo, so check before you press Enter."><p class="q-text"><b>2.</b> Where do files go after <code>rm</code>?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Nowhere, they are gone</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>To the recycle bin</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>To your home folder</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="The star stands for any characters."><p class="q-text"><b>3.</b> What does <code>*.txt</code> match?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Only a file called *.txt</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Every file</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Every name that ends in .txt</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="introduction.html">&lsaquo; The Command Line</a><a class="btn" href="reading-and-writing.html">Reading and Writing Files &rsaquo;</a></nav></article><section class="comments" data-page="linux/files-and-folders" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

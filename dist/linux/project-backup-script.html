@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project: A Backup Script | Linux Command Line Tutorial | CodeClass</title>
+<meta name="description" content="Write a script that backs up a folder, checks itself and deletes old copies.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/linux/project-backup-script.html">
+<meta property="og:title" content="Project: A Backup Script | Linux Command Line Tutorial | CodeClass">
+<meta property="og:description" content="Write a script that backs up a folder, checks itself and deletes old copies.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Linux Command Line lessons"><p class="side-h">Linux Command Line Tutorial</p><ol><li><a href="introduction.html" data-slug="linux/introduction">The Command Line</a></li><li><a href="files-and-folders.html" data-slug="linux/files-and-folders">Files and Folders</a></li><li><a href="reading-and-writing.html" data-slug="linux/reading-and-writing">Reading and Writing Files</a></li><li><a href="searching-and-pipes.html" data-slug="linux/searching-and-pipes">Searching and Pipes</a></li><li><a href="permissions.html" data-slug="linux/permissions">Users and Permissions</a></li><li><a href="programs-and-processes.html" data-slug="linux/programs-and-processes">Installing and Managing Programs</a></li><li><a href="shell-scripts.html" data-slug="linux/shell-scripts">Shell Scripts</a></li><li><a href="networks-and-servers.html" data-slug="linux/networks-and-servers">Networks and Servers</a></li><li><a href="project-backup-script.html" data-slug="linux/project-backup-script">Project: A Backup Script</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="linux/project-backup-script"><p class="crumb"><a href="index.html">Linux Command Line</a> &rsaquo; Lesson 9 of 9</p><h1>Project: A Backup Script</h1><p class="lede">Write a script that backs up a folder, checks itself and deletes old copies.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="networks-and-servers.html">&lsaquo; Networks and Servers</a><a class="btn" href="../index.html">All courses &rsaquo;</a></nav><p>Let's put it all together. The script must:</p>
+<ol>
+<li>Check that it was given a real folder</li>
+<li>Pack the folder into one file with the date in its name</li>
+<li>Make sure the backup can be read</li>
+<li>Keep the three newest backups and delete the rest</li>
+</ol>
+<h2>The script</h2>
+<figure class="example" id="ex1"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>cat &gt; backup.sh &lt;&lt; &#x27;END&#x27;
+<i>&gt; </i>#!/bin/bash
+<i>&gt; </i>set -euo pipefail
+<i>&gt; </i>
+<i>&gt; </i>folder=&quot;${1:-}&quot;
+<i>&gt; </i>store=&quot;$HOME/backups&quot;
+<i>&gt; </i>keep=3
+<i>&gt; </i>
+<i>&gt; </i>if [ ! -d &quot;$folder&quot; ]; then
+<i>&gt; </i>  echo &quot;Usage: backup.sh FOLDER&quot; &gt;&amp;2
+<i>&gt; </i>  exit 1
+<i>&gt; </i>fi
+<i>&gt; </i>
+<i>&gt; </i>mkdir -p &quot;$store&quot;
+<i>&gt; </i>name=&quot;$(basename &quot;$folder&quot;)&quot;
+<i>&gt; </i>file=&quot;$store/$name-$(date +%Y-%m-%d_%H%M).tar.gz&quot;
+<i>&gt; </i>
+<i>&gt; </i>tar -czf &quot;$file&quot; &quot;$folder&quot;
+<i>&gt; </i>
+<i>&gt; </i>if tar -tzf &quot;$file&quot; &gt; /dev/null; then
+<i>&gt; </i>  echo &quot;Saved $(basename &quot;$file&quot;)&quot;
+<i>&gt; </i>else
+<i>&gt; </i>  echo &quot;The backup is damaged!&quot; &gt;&amp;2
+<i>&gt; </i>  exit 1
+<i>&gt; </i>fi
+<i>&gt; </i>
+<i>&gt; </i># The names contain the date, so sorting by name puts the newest first
+<i>&gt; </i>ls &quot;$store/$name&quot;-*.tar.gz | sort -r | tail -n +$((keep + 1)) | while read -r old; do
+<i>&gt; </i>  rm -- &quot;$old&quot;
+<i>&gt; </i>  echo &quot;Deleted $(basename &quot;$old&quot;)&quot;
+<i>&gt; </i>done
+<i>&gt; </i>END</span>
+<span class="cmd"><i>$ </i>bash backup.sh</span>
+Usage: backup.sh FOLDER
+<span class="cmd"><i>$ </i>bash backup.sh school</span>
+Saved school-2026-01-15_1830.tar.gz
+<span class="cmd"><i>$ </i>ls backups</span>
+school-2026-01-15_1830.tar.gz</code></pre></figure>
+<h2>Does the tidy-up work?</h2>
+<p>Let's pretend we already have some older backups:</p>
+<figure class="example" id="ex2"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>ls backups</span>
+school-2026-01-11_1830.tar.gz
+school-2026-01-12_1830.tar.gz
+school-2026-01-13_1830.tar.gz
+school-2026-01-14_1830.tar.gz
+<span class="cmd"><i>$ </i>bash backup.sh school</span>
+Saved school-2026-01-15_1830.tar.gz
+Deleted school-2026-01-12_1830.tar.gz
+Deleted school-2026-01-11_1830.tar.gz
+<span class="cmd"><i>$ </i>ls backups</span>
+school-2026-01-13_1830.tar.gz
+school-2026-01-14_1830.tar.gz
+school-2026-01-15_1830.tar.gz</code></pre></figure>
+<p>The two oldest have gone and the newest three stay.</p>
+<h2>New things in this script</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>${1:-}</code></td>
+<td>The first word, or nothing if it is missing</td>
+</tr>
+<tr>
+<td><code>basename</code></td>
+<td>Only the last part of an address</td>
+</tr>
+<tr>
+<td><code>&gt;&amp;2</code></td>
+<td>Send this message to the error output</td>
+</tr>
+<tr>
+<td><code>date +%Y-%m-%d_%H%M</code></td>
+<td>Today's date and time, such as <code>2026-01-15_1830</code></td>
+</tr>
+<tr>
+<td><code>tail -n +4</code></td>
+<td>Everything from line 4 onwards</td>
+</tr>
+<tr>
+<td><code>rm -- "$old"</code></td>
+<td><code>--</code> means "no more options", which is safer with odd names</td>
+</tr>
+</tbody>
+</table>
+<h2>Restore it</h2>
+<p>A backup only matters if you can get your files back. Practise this before you need it:</p>
+<figure class="example" id="ex3"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>mkdir<span class="w"> </span>restored
+tar<span class="w"> </span>-xzf<span class="w"> </span>backups/school-2026-01-15_1830.tar.gz<span class="w"> </span>-C<span class="w"> </span>restored
+</code></pre></figure>
+<h2>Run it every evening</h2>
+<p>First allow it to run with <code>chmod +x backup.sh</code>. Then type <code>crontab -e</code> and add this line for 6:30 pm every day:</p>
+<figure class="example" id="ex4"><div class="code-head"><span>Text</span></div><pre class="code"><code>30 18 * * *  /home/ada/backup.sh /home/ada/school &gt;&gt; /home/ada/backup.log 2&gt;&amp;1
+</code></pre></figure>
+<h2>Make it your own</h2>
+<ol>
+<li>Let the person choose how many backups to keep.</li>
+<li>Stop with a clear message if the disk is nearly full.</li>
+<li>Copy the newest backup to another computer with <code>rsync</code>.</li>
+</ol>
+<p class="callout remember"><strong>Remember:</strong> Follow the 3-2-1 rule. Keep <strong>three</strong> copies, on <strong>two</strong> kinds of storage, with <strong>one</strong> somewhere else.</p>
+<h2>Where to go next</h2>
+<ul>
+<li><a href="../git/index.html">Git and GitHub</a>, which you use in the same terminal</li>
+<li><strong>Docker</strong>, to pack a program with everything it needs</li>
+<li>A small cloud server, to practise on for real</li>
+</ul>
+<p>Well done for finishing the course!</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="A backup you cannot open is not a backup."><p class="q-text"><b>1.</b> Why does the script list the archive after making it?</p><label class="opt"><input type="radio" name="q0" value="0"><span>To make it smaller</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>To prove that the backup can be read</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>To slow it down</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Without this, a daily backup slowly fills the disk."><p class="q-text"><b>2.</b> Why does the script keep only the newest three?</p><label class="opt"><input type="radio" name="q1" value="0"><span>So the disk does not fill up</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Three is the limit in Linux</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Old files are dangerous</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="A good rule is three copies, on two kinds of storage, with one in another place."><p class="q-text"><b>3.</b> The laptop is stolen. Are backups on the same laptop enough?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Yes</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Yes, if they are compressed</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>No, keep a copy somewhere else</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="networks-and-servers.html">&lsaquo; Networks and Servers</a><a class="btn" href="../index.html">All courses &rsaquo;</a></nav></article><section class="comments" data-page="linux/project-backup-script" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

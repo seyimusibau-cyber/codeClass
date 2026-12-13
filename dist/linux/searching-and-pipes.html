@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Searching and Pipes | Linux Command Line Tutorial | CodeClass</title>
+<meta name="description" content="Find words and files, and join small commands into powerful ones.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/linux/searching-and-pipes.html">
+<meta property="og:title" content="Searching and Pipes | Linux Command Line Tutorial | CodeClass">
+<meta property="og:description" content="Find words and files, and join small commands into powerful ones.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Linux Command Line lessons"><p class="side-h">Linux Command Line Tutorial</p><ol><li><a href="introduction.html" data-slug="linux/introduction">The Command Line</a></li><li><a href="files-and-folders.html" data-slug="linux/files-and-folders">Files and Folders</a></li><li><a href="reading-and-writing.html" data-slug="linux/reading-and-writing">Reading and Writing Files</a></li><li><a href="searching-and-pipes.html" data-slug="linux/searching-and-pipes">Searching and Pipes</a></li><li><a href="permissions.html" data-slug="linux/permissions">Users and Permissions</a></li><li><a href="programs-and-processes.html" data-slug="linux/programs-and-processes">Installing and Managing Programs</a></li><li><a href="shell-scripts.html" data-slug="linux/shell-scripts">Shell Scripts</a></li><li><a href="networks-and-servers.html" data-slug="linux/networks-and-servers">Networks and Servers</a></li><li><a href="project-backup-script.html" data-slug="linux/project-backup-script">Project: A Backup Script</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="linux/searching-and-pipes"><p class="crumb"><a href="index.html">Linux Command Line</a> &rsaquo; Lesson 4 of 9</p><h1>Searching and Pipes</h1><p class="lede">Find words and files, and join small commands into powerful ones.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="reading-and-writing.html">&lsaquo; Reading and Writing Files</a><a class="btn" href="permissions.html">Users and Permissions &rsaquo;</a></nav><h2>Find words in files</h2>
+<figure class="example" id="ex1"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>grep Lagos people.csv</span>
+Ada,Lagos,82
+Dayo,Lagos,63
+<span class="cmd"><i>$ </i>grep -i lagos people.csv | wc -l</span>
+2
+<span class="cmd"><i>$ </i>grep -v Lagos people.csv</span>
+Bayo,Abuja,47
+Chika,Enugu,91
+<span class="cmd"><i>$ </i>grep -n Chika people.csv</span>
+3:Chika,Enugu,91</code></pre></figure>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-i</code></td>
+<td>Ignore capital letters</td>
+</tr>
+<tr>
+<td><code>-v</code></td>
+<td>Show lines that do <strong>not</strong> match</td>
+</tr>
+<tr>
+<td><code>-n</code></td>
+<td>Show line numbers</td>
+</tr>
+<tr>
+<td><code>-r</code></td>
+<td>Search every file in a folder</td>
+</tr>
+<tr>
+<td><code>-c</code></td>
+<td>Count the matching lines</td>
+</tr>
+</tbody>
+</table>
+<p><code>grep -rn "password" .</code> searches everything in this folder. It is a good check before you share a project.</p>
+<h2>Pipes: the best idea in Linux</h2>
+<p>The <code>|</code> sends the output of one command into the next:</p>
+<figure class="example" id="ex2"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>cut -d, -f2 people.csv</span>
+Lagos
+Abuja
+Enugu
+Lagos
+Ibadan
+<span class="cmd"><i>$ </i>cut -d, -f2 people.csv | sort | uniq -c</span>
+      1 Abuja
+      1 Enugu
+      1 Ibadan
+      2 Lagos
+<span class="cmd"><i>$ </i>sort -t, -k3 -nr people.csv | head -n 2</span>
+Chika,Enugu,91
+Ada,Lagos,82</code></pre></figure>
+<p>Read the second one like a factory line:</p>
+<ol>
+<li><code>cut -d, -f2</code> takes the second column (the columns are separated by commas)</li>
+<li><code>sort</code> puts the same cities next to each other</li>
+<li><code>uniq -c</code> joins repeats and counts them</li>
+</ol>
+<p>The third one sorts by column 3, as <strong>n</strong>umbers, in <strong>r</strong>everse, and keeps the top two.</p>
+<h2>Answer a real question</h2>
+<p>Which address visited our website most?</p>
+<figure class="example" id="ex3"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>cut -d&#x27; &#x27; -f1 access.log | sort | uniq -c | sort -nr</span>
+      3 10.0.0.9
+      2 10.0.0.5
+      1 10.0.0.7
+<span class="cmd"><i>$ </i>grep 401 access.log | wc -l</span>
+3</code></pre></figure>
+<p>Someone at <code>10.0.0.9</code> failed to sign in three times. Security teams do this every day.</p>
+<h2>Find files</h2>
+<figure class="example" id="ex4"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>find site -name &quot;*.html&quot; | sort</span>
+site/about.html
+site/index.html
+<span class="cmd"><i>$ </i>find site -type d | sort</span>
+site
+site/css
+site/img</code></pre></figure>
+<p><code>grep</code> looks <strong>inside</strong> files, and <code>find</code> looks for the files themselves. You can also search by size or age: <code>find . -size +100M</code> finds files over 100 MB, and <code>find . -mtime -1</code> finds those changed in the last day.</p>
+<h2>Change text as it passes</h2>
+<figure class="example" id="ex5"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>echo &quot;I like tea and tea&quot; | sed &#x27;s/tea/coffee/&#x27;</span>
+I like coffee and tea
+<span class="cmd"><i>$ </i>echo &quot;I like tea and tea&quot; | sed &#x27;s/tea/coffee/g&#x27;</span>
+I like coffee and coffee
+<span class="cmd"><i>$ </i>echo &quot;lagos&quot; | tr a-z A-Z</span>
+LAGOS</code></pre></figure>
+<p><code>s/old/new/</code> means substitute. The <code>g</code> at the end means every match on the line, not only the first.</p>
+<h2>Practice</h2>
+<p>From <code>people.csv</code>, show only the names of the people from Lagos, in alphabetical order.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Each command does one small job, and the pipe connects them."><p class="q-text"><b>1.</b> What does the pipe <code>|</code> do?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Runs two commands at random</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Sends the output of one command into the next</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Saves to a file</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="i means ignore the difference between capital and small letters."><p class="q-text"><b>2.</b> What does <code>grep -i lagos people.csv</code> do?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Finds lines with lagos, in capitals or not</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Deletes lines with lagos</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Counts every line</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="Sorting puts the same lines together first."><p class="q-text"><b>3.</b> Why use <code>sort</code> before <code>uniq</code>?</p><label class="opt"><input type="radio" name="q2" value="0"><span>It looks nicer</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>uniq needs numbers</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>uniq only removes repeats that are next to each other</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="reading-and-writing.html">&lsaquo; Reading and Writing Files</a><a class="btn" href="permissions.html">Users and Permissions &rsaquo;</a></nav></article><section class="comments" data-page="linux/searching-and-pipes" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

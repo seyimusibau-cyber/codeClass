@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Looking Back and Undoing | Git and GitHub Tutorial | CodeClass</title>
+<meta name="description" content="See old versions and fix mistakes without panic.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/git/undoing-things.html">
+<meta property="og:title" content="Looking Back and Undoing | Git and GitHub Tutorial | CodeClass">
+<meta property="og:description" content="See old versions and fix mistakes without panic.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Git and GitHub lessons"><p class="side-h">Git and GitHub Tutorial</p><ol><li><a href="introduction.html" data-slug="git/introduction">Git Introduction</a></li><li><a href="saving-your-work.html" data-slug="git/saving-your-work">Saving Your Work</a></li><li><a href="undoing-things.html" data-slug="git/undoing-things">Looking Back and Undoing</a></li><li><a href="branches.html" data-slug="git/branches">Branches</a></li><li><a href="merge-conflicts.html" data-slug="git/merge-conflicts">Merge Conflicts</a></li><li><a href="github.html" data-slug="git/github">GitHub</a></li><li><a href="working-together.html" data-slug="git/working-together">Working Together</a></li><li><a href="gitignore-and-good-habits.html" data-slug="git/gitignore-and-good-habits">Ignoring Files and Good Habits</a></li><li><a href="project-publish-a-website.html" data-slug="git/project-publish-a-website">Project: Publish a Website</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="git/undoing-things"><p class="crumb"><a href="index.html">Git and GitHub</a> &rsaquo; Lesson 3 of 9</p><h1>Looking Back and Undoing</h1><p class="lede">See old versions and fix mistakes without panic.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="saving-your-work.html">&lsaquo; Saving Your Work</a><a class="btn" href="branches.html">Branches &rsaquo;</a></nav><h2>See the story</h2>
+<figure class="example" id="ex1"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>git log --oneline</span>
+b42003e Add desk price
+e4fa533 Add bag price
+fb76162 Add pen price
+<span class="cmd"><i>$ </i>git show HEAD</span>
+commit b42003e72b149cbb7e36ab74c865ead69f216050
+Author: Ada Obi &lt;ada@example.com&gt;
+Date:   Thu Jan 1 10:02:00 2026 +0100
+
+    Add desk price
+
+diff --git a/prices.txt b/prices.txt
+index 54149c3..96bc303 100644
+--- a/prices.txt
++++ b/prices.txt
+@@ -1,2 +1,3 @@
+ Pens: 100
+ Bags: 5000
++Desks: 9000
+<span class="cmd"><i>$ </i>git show HEAD~1:prices.txt</span>
+Pens: 100
+Bags: 5000</code></pre></figure>
+<ul>
+<li><code>HEAD</code> means "the commit I am on now"</li>
+<li><code>HEAD~1</code> means one commit before that, and <code>HEAD~2</code> means two before</li>
+<li><code>git show HEAD~1:prices.txt</code> shows a file as it was then</li>
+</ul>
+<h2>I broke a file and have not committed it</h2>
+<figure class="example" id="ex2"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>echo &quot;oops&quot; &gt; prices.txt</span>
+<span class="cmd"><i>$ </i>git status --short</span>
+ M prices.txt
+<span class="cmd"><i>$ </i>git restore prices.txt</span>
+<span class="cmd"><i>$ </i>cat prices.txt</span>
+Pens: 100</code></pre></figure>
+<p class="callout watch"><strong>Watch out:</strong> <code>git restore</code> throws away your unsaved changes for ever. Run <code>git diff</code> first to see what you would lose.</p>
+<h2>I added a file by mistake</h2>
+<figure class="example" id="ex3"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>echo &quot;private&quot; &gt; diary.txt</span>
+<span class="cmd"><i>$ </i>git add .</span>
+<span class="cmd"><i>$ </i>git status --short</span>
+A  diary.txt
+<span class="cmd"><i>$ </i>git restore --staged diary.txt</span>
+<span class="cmd"><i>$ </i>git status --short</span>
+?? diary.txt</code></pre></figure>
+<p>The file is still there. It is just not in the next commit any more.</p>
+<h2>My last message was wrong</h2>
+<figure class="example" id="ex4"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>git<span class="w"> </span>commit<span class="w"> </span>--amend<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Add the price of pens&quot;</span>
+</code></pre></figure>
+<p>Only do this if you have <strong>not</strong> pushed the commit yet, because it replaces the commit with a new one.</p>
+<h2>A commit was a mistake</h2>
+<p><code>git revert</code> makes a <strong>new</strong> commit that does the opposite:</p>
+<figure class="example" id="ex5"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>cat prices.txt</span>
+Pens: 100
+Cars: 5
+<span class="cmd"><i>$ </i>git revert --no-edit HEAD &gt; /dev/null</span>
+<span class="cmd"><i>$ </i>cat prices.txt</span>
+Pens: 100
+<span class="cmd"><i>$ </i>git log --oneline</span>
+588a19e Revert &quot;Add car price&quot;
+5ec9852 Add car price
+fb76162 Add pen price</code></pre></figure>
+<p>The mistake and the fix are both in the history, so nothing is hidden and nobody gets confused. This is the safe way when you work with others.</p>
+<h2>Which one do I need?</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Undo changes I have not added</td>
+<td><code>git restore file</code></td>
+</tr>
+<tr>
+<td>Take a file out of the next commit</td>
+<td><code>git restore --staged file</code></td>
+</tr>
+<tr>
+<td>Fix my last commit, not pushed yet</td>
+<td><code>git commit --amend</code></td>
+</tr>
+<tr>
+<td>Undo a commit that others may have</td>
+<td><code>git revert &lt;id&gt;</code></td>
+</tr>
+<tr>
+<td>I think I lost a commit</td>
+<td><code>git reflog</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>git reflog</code> lists everywhere you have been. If you ever "lose" a commit, it is almost always in there.</p>
+<p class="callout remember"><strong>Remember:</strong> If it was committed, you can nearly always get it back. If it was not, you probably cannot. So commit often.</p>
+<h2>Practice</h2>
+<p>Make three commits, revert the second one, and check that the third is still there.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="It throws away changes you have not committed, so be sure first."><p class="q-text"><b>1.</b> You changed a file and want the last saved version back. Which command?</p><label class="opt"><input type="radio" name="q0" value="0"><span><code>git delete file</code></span></label><label class="opt"><input type="radio" name="q0" value="1"><span><code>git restore file</code></span></label><label class="opt"><input type="radio" name="q0" value="2"><span><code>git commit file</code></span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Nothing is lost, so it is safe even when others have your commits."><p class="q-text"><b>2.</b> What does <code>git revert</code> do?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Makes a new commit that undoes an old one</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Deletes the history</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Goes back to the first commit</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="Work that was never committed cannot be brought back."><p class="q-text"><b>3.</b> Why be careful with <code>git reset --hard</code>?</p><label class="opt"><input type="radio" name="q2" value="0"><span>It is slow</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>It needs the internet</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>It throws away changes you have not saved</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="saving-your-work.html">&lsaquo; Saving Your Work</a><a class="btn" href="branches.html">Branches &rsaquo;</a></nav></article><section class="comments" data-page="git/undoing-things" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

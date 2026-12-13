@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ignoring Files and Good Habits | Git and GitHub Tutorial | CodeClass</title>
+<meta name="description" content="Keep secrets and junk out of your project, and find out when a bug appeared.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/git/gitignore-and-good-habits.html">
+<meta property="og:title" content="Ignoring Files and Good Habits | Git and GitHub Tutorial | CodeClass">
+<meta property="og:description" content="Keep secrets and junk out of your project, and find out when a bug appeared.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Git and GitHub lessons"><p class="side-h">Git and GitHub Tutorial</p><ol><li><a href="introduction.html" data-slug="git/introduction">Git Introduction</a></li><li><a href="saving-your-work.html" data-slug="git/saving-your-work">Saving Your Work</a></li><li><a href="undoing-things.html" data-slug="git/undoing-things">Looking Back and Undoing</a></li><li><a href="branches.html" data-slug="git/branches">Branches</a></li><li><a href="merge-conflicts.html" data-slug="git/merge-conflicts">Merge Conflicts</a></li><li><a href="github.html" data-slug="git/github">GitHub</a></li><li><a href="working-together.html" data-slug="git/working-together">Working Together</a></li><li><a href="gitignore-and-good-habits.html" data-slug="git/gitignore-and-good-habits">Ignoring Files and Good Habits</a></li><li><a href="project-publish-a-website.html" data-slug="git/project-publish-a-website">Project: Publish a Website</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="git/gitignore-and-good-habits"><p class="crumb"><a href="index.html">Git and GitHub</a> &rsaquo; Lesson 8 of 9</p><h1>Ignoring Files and Good Habits</h1><p class="lede">Keep secrets and junk out of your project, and find out when a bug appeared.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="working-together.html">&lsaquo; Working Together</a><a class="btn" href="project-publish-a-website.html">Project: Publish a Website &rsaquo;</a></nav><h2>Tell Git what to ignore</h2>
+<p>Some files should never be saved: secrets, downloaded packages, and files your computer makes by itself. List them in a file called <code>.gitignore</code>:</p>
+<figure class="example" id="ex1"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>git status --short</span>
+?? .env
+?? app.js
+?? debug.log
+?? node_modules/
+<span class="cmd"><i>$ </i>printf &#x27;node_modules/\n.env\n*.log\n&#x27; &gt; .gitignore</span>
+<span class="cmd"><i>$ </i>git status --short</span>
+?? .gitignore
+?? app.js</code></pre></figure>
+<p>Now Git only sees the files that matter. Save the <code>.gitignore</code> too, so your team ignores the same things.</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Ignores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>node_modules/</code></td>
+<td>that folder</td>
+</tr>
+<tr>
+<td><code>.env</code></td>
+<td>that file</td>
+</tr>
+<tr>
+<td><code>*.log</code></td>
+<td>every file ending in <code>.log</code></td>
+</tr>
+<tr>
+<td><code>!keep.log</code></td>
+<td>makes an exception: do save this one</td>
+</tr>
+</tbody>
+</table>
+<p>GitHub has ready-made lists for every language when you create a repo.</p>
+<h2>It was already saved</h2>
+<p><code>.gitignore</code> does not affect files Git is already tracking. Stop tracking them like this:</p>
+<figure class="example" id="ex2"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>echo &quot;.env&quot; &gt; .gitignore</span>
+<span class="cmd"><i>$ </i>git rm --cached .env</span>
+rm &#x27;.env&#x27;
+<span class="cmd"><i>$ </i>git add .gitignore</span>
+<span class="cmd"><i>$ </i>git commit -qm &quot;Stop tracking .env&quot;</span>
+<span class="cmd"><i>$ </i>ls -a | grep env</span>
+.env</code></pre></figure>
+<p>The file is still on your computer, but not in new commits.</p>
+<p class="callout watch"><strong>Watch out:</strong> It <strong>is</strong> still in the old commits. If it held a real key, cancel that key now and make a new one.</p>
+<h2>Mark a version</h2>
+<p>When you release something, give that commit a name:</p>
+<figure class="example" id="ex3"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>git tag -a v1.0.0 -m &quot;First release&quot;</span>
+<span class="cmd"><i>$ </i>git tag</span>
+v1.0.0
+<span class="cmd"><i>$ </i>git log --oneline</span>
+6cb62fd Finish the first version</code></pre></figure>
+<p>Many projects number their versions like <code>2.4.1</code>: the first number changes when something old stops working, the second when there is something new, and the third for a fix.</p>
+<h2>Who wrote this line?</h2>
+<figure class="example" id="ex4"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>git blame --date=short app.py</span>
+^d2d723c (Ada Obi  2026-01-01 1) price = 100
+184c300a (Bayo Ade 2026-01-01 2) tax = 0.075
+<span class="cmd"><i>$ </i>git log --oneline -- app.py</span>
+184c300 Add tax
+d2d723c Set the price</code></pre></figure>
+<p><code>git blame</code> has an unfriendly name, but it is for <strong>understanding</strong>. Find the commit, read its message, and you learn why the line is there.</p>
+<h2>When did it break?</h2>
+<p>It worked last month and now it doesn't. There are 200 commits in between. <code>git bisect</code> finds the bad one in about 8 steps:</p>
+<figure class="example" id="ex5"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>git<span class="w"> </span>bisect<span class="w"> </span>start
+git<span class="w"> </span>bisect<span class="w"> </span>bad<span class="w">              </span><span class="c1"># it is broken now</span>
+git<span class="w"> </span>bisect<span class="w"> </span>good<span class="w"> </span>v1.0.0<span class="w">      </span><span class="c1"># it worked here</span>
+<span class="c1"># Git takes you to the middle. Test it, then type &quot;git bisect good&quot; or &quot;git bisect bad&quot;</span>
+git<span class="w"> </span>bisect<span class="w"> </span>reset<span class="w">            </span><span class="c1"># finish</span>
+</code></pre></figure>
+<p>This is one more reason for small commits. When bisect points at a commit with five changed lines, you have found your bug.</p>
+<h2>Seven good habits</h2>
+<ol>
+<li>Commit small, commit often.</li>
+<li>Write messages your future self will understand.</li>
+<li>Run <code>git status</code> and <code>git diff</code> before every commit.</li>
+<li>Keep <code>main</code> working.</li>
+<li>Pull before you start.</li>
+<li>Never commit secrets.</li>
+<li>Push at least once a day. A laptop can be lost, but GitHub still has your work.</li>
+</ol>
+<h2>Practice</h2>
+<p>Add a <code>.gitignore</code> to one of your projects. Check with <code>git status</code> that it does what you expect.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why=".gitignore only affects files Git is not already tracking."><p class="q-text"><b>1.</b> You add <code>.env</code> to <code>.gitignore</code>, but Git was already tracking it. What happens?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Git removes it from the history</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Git keeps tracking it until you run <code>git rm --cached .env</code></span></label><label class="opt"><input type="radio" name="q0" value="2"><span>The file is deleted</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Anyone with access to the repo, now or later, could use them."><p class="q-text"><b>2.</b> Which of these should NOT be in a repo?</p><label class="opt"><input type="radio" name="q1" value="0"><span>API keys</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>README.md</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Your source code</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="It checks the middle of the history again and again, so it needs very few steps."><p class="q-text"><b>3.</b> What does <code>git bisect</code> help you find?</p><label class="opt"><input type="radio" name="q2" value="0"><span>The biggest file</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Who is online</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>The commit that introduced a bug</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="working-together.html">&lsaquo; Working Together</a><a class="btn" href="project-publish-a-website.html">Project: Publish a Website &rsaquo;</a></nav></article><section class="comments" data-page="git/gitignore-and-good-habits" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

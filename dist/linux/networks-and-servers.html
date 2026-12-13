@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Networks and Servers | Linux Command Line Tutorial | CodeClass</title>
+<meta name="description" content="Download from the web, and control another computer from yours.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/linux/networks-and-servers.html">
+<meta property="og:title" content="Networks and Servers | Linux Command Line Tutorial | CodeClass">
+<meta property="og:description" content="Download from the web, and control another computer from yours.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Linux Command Line lessons"><p class="side-h">Linux Command Line Tutorial</p><ol><li><a href="introduction.html" data-slug="linux/introduction">The Command Line</a></li><li><a href="files-and-folders.html" data-slug="linux/files-and-folders">Files and Folders</a></li><li><a href="reading-and-writing.html" data-slug="linux/reading-and-writing">Reading and Writing Files</a></li><li><a href="searching-and-pipes.html" data-slug="linux/searching-and-pipes">Searching and Pipes</a></li><li><a href="permissions.html" data-slug="linux/permissions">Users and Permissions</a></li><li><a href="programs-and-processes.html" data-slug="linux/programs-and-processes">Installing and Managing Programs</a></li><li><a href="shell-scripts.html" data-slug="linux/shell-scripts">Shell Scripts</a></li><li><a href="networks-and-servers.html" data-slug="linux/networks-and-servers">Networks and Servers</a></li><li><a href="project-backup-script.html" data-slug="linux/project-backup-script">Project: A Backup Script</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="linux/networks-and-servers"><p class="crumb"><a href="index.html">Linux Command Line</a> &rsaquo; Lesson 8 of 9</p><h1>Networks and Servers</h1><p class="lede">Download from the web, and control another computer from yours.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="shell-scripts.html">&lsaquo; Shell Scripts</a><a class="btn" href="project-backup-script.html">Project: A Backup Script &rsaquo;</a></nav><p>These commands talk to other computers, so your results will be different. Try them in your own terminal.</p>
+<h2>Is the network working?</h2>
+<figure class="example" id="ex1"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span>example.com<span class="w">      </span><span class="c1"># can I reach it? (3 tries)</span>
+curl<span class="w"> </span>-I<span class="w"> </span>https://example.com<span class="w">  </span><span class="c1"># what does the website answer?</span>
+ip<span class="w"> </span>addr<span class="w">                    </span><span class="c1"># my own address (on Linux)</span>
+</code></pre></figure>
+<p>A good answer from <code>curl -I</code> starts with something like <code>HTTP/2 200</code>. The 200 means OK.</p>
+<h2>Download things</h2>
+<figure class="example" id="ex2"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>curl<span class="w"> </span>-O<span class="w"> </span>https://example.com/file.zip<span class="w">        </span><span class="c1"># keep the same name</span>
+curl<span class="w"> </span>-o<span class="w"> </span>data.json<span class="w"> </span>https://example.com/api<span class="w">   </span><span class="c1"># choose a name</span>
+curl<span class="w"> </span>-s<span class="w"> </span>https://example.com/api<span class="w"> </span><span class="p">|</span><span class="w"> </span>less<span class="w">      </span><span class="c1"># look at it without saving</span>
+</code></pre></figure>
+<h2>SSH: be there without being there</h2>
+<p>Most servers are in a building you will never visit. You control them with <strong>SSH</strong> (Secure Shell):</p>
+<figure class="example" id="ex3"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>ssh<span class="w"> </span>ada@203.0.113.10
+</code></pre></figure>
+<p>That means: sign in as <code>ada</code> on the computer at that address. Now everything you type happens <strong>there</strong>. Type <code>exit</code> to come back.</p>
+<p class="callout watch"><strong>Watch out:</strong> Look at the start of the line before you type anything risky. It shows which computer you are on. Many disasters began with a command typed in the wrong window.</p>
+<h2>Keys are better than passwords</h2>
+<figure class="example" id="ex4"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519
+ssh-copy-id<span class="w"> </span>ada@203.0.113.10
+</code></pre></figure>
+<p>The first command makes two files:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+<th>Share it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id_ed25519.pub</code></td>
+<td>The public key, like a padlock</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>id_ed25519</code></td>
+<td>The private key, which opens it</td>
+<td><strong>Never</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The second one puts your padlock on the server. After that, your key lets you in. GitHub uses the same kind of keys.</p>
+<h2>Copy files between computers</h2>
+<figure class="example" id="ex5"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>scp<span class="w"> </span>report.pdf<span class="w"> </span>ada@203.0.113.10:/home/ada/
+rsync<span class="w"> </span>-av<span class="w"> </span>--dry-run<span class="w"> </span>website/<span class="w"> </span>ada@203.0.113.10:/var/www/site/
+rsync<span class="w"> </span>-av<span class="w"> </span>website/<span class="w"> </span>ada@203.0.113.10:/var/www/site/
+</code></pre></figure>
+<p><code>rsync</code> only sends what has changed, so it is fast. <code>--dry-run</code> shows what <strong>would</strong> happen. Use it first.</p>
+<h2>Pack files together</h2>
+<figure class="example" id="ex6"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>tar -czf photos.tar.gz photos</span>
+<span class="cmd"><i>$ </i>tar -tzf photos.tar.gz | sort</span>
+photos/
+photos/a.txt
+photos/b.txt
+<span class="cmd"><i>$ </i>mkdir restored</span>
+<span class="cmd"><i>$ </i>tar -xzf photos.tar.gz -C restored</span>
+<span class="cmd"><i>$ </i>ls restored/photos</span>
+a.txt
+b.txt</code></pre></figure>
+<ul>
+<li><code>c</code> creates, <code>t</code> lists and <code>x</code> extracts</li>
+<li><code>z</code> makes it smaller, and <code>f</code> says the file name comes next</li>
+</ul>
+<h2>Look after a server</h2>
+<ol>
+<li>Sign in with keys, and switch off passwords.</li>
+<li>Install updates often.</li>
+<li>Use a firewall that only opens the ports you need.</li>
+<li>Do not work as <code>root</code>. Use <code>sudo</code> when you need it.</li>
+<li>Back up, and test that you can restore.</li>
+</ol>
+<h2>Practice</h2>
+<p>Check the status code of three websites with <code>curl -I</code>. Then pack a folder, list what is inside, and unpack it somewhere else.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Everything you type and see is encrypted."><p class="q-text"><b>1.</b> What is SSH for?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Sending emails</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Safely controlling another computer from your terminal</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Making websites faster</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="The public key is safe to share. The private key must never leave your computer."><p class="q-text"><b>2.</b> Which SSH key file can you share?</p><label class="opt"><input type="radio" name="q1" value="0"><span>The one ending in <code>.pub</code></span></label><label class="opt"><input type="radio" name="q1" value="1"><span>The one without <code>.pub</code></span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Both</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="It is a quick way to check if a site is up."><p class="q-text"><b>3.</b> What does <code>curl -I https://example.com</code> show?</p><label class="opt"><input type="radio" name="q2" value="0"><span>The whole page</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Your internet speed</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Only the headers, such as the status code</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="shell-scripts.html">&lsaquo; Shell Scripts</a><a class="btn" href="project-backup-script.html">Project: A Backup Script &rsaquo;</a></nav></article><section class="comments" data-page="linux/networks-and-servers" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

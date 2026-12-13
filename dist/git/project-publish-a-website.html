@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project: Publish a Website | Git and GitHub Tutorial | CodeClass</title>
+<meta name="description" content="Build a small site with Git from the first commit to a live page on GitHub.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/git/project-publish-a-website.html">
+<meta property="og:title" content="Project: Publish a Website | Git and GitHub Tutorial | CodeClass">
+<meta property="og:description" content="Build a small site with Git from the first commit to a live page on GitHub.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Git and GitHub lessons"><p class="side-h">Git and GitHub Tutorial</p><ol><li><a href="introduction.html" data-slug="git/introduction">Git Introduction</a></li><li><a href="saving-your-work.html" data-slug="git/saving-your-work">Saving Your Work</a></li><li><a href="undoing-things.html" data-slug="git/undoing-things">Looking Back and Undoing</a></li><li><a href="branches.html" data-slug="git/branches">Branches</a></li><li><a href="merge-conflicts.html" data-slug="git/merge-conflicts">Merge Conflicts</a></li><li><a href="github.html" data-slug="git/github">GitHub</a></li><li><a href="working-together.html" data-slug="git/working-together">Working Together</a></li><li><a href="gitignore-and-good-habits.html" data-slug="git/gitignore-and-good-habits">Ignoring Files and Good Habits</a></li><li><a href="project-publish-a-website.html" data-slug="git/project-publish-a-website">Project: Publish a Website</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="git/project-publish-a-website"><p class="crumb"><a href="index.html">Git and GitHub</a> &rsaquo; Lesson 9 of 9</p><h1>Project: Publish a Website</h1><p class="lede">Build a small site with Git from the first commit to a live page on GitHub.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="gitignore-and-good-habits.html">&lsaquo; Ignoring Files and Good Habits</a><a class="btn" href="../index.html">All courses &rsaquo;</a></nav><p>Let's do what developers do every week: start a project, build it in small steps, and put it online.</p>
+<h2>1. Start</h2>
+<figure class="example" id="ex1"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>mkdir ada-site &amp;&amp; cd ada-site</span>
+<span class="cmd"><i>$ </i>git init -q</span>
+<span class="cmd"><i>$ </i>cat &gt; index.html &lt;&lt; &#x27;END&#x27;
+<i>&gt; </i>&lt;!doctype html&gt;
+<i>&gt; </i>&lt;html lang=&quot;en&quot;&gt;
+<i>&gt; </i>&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Ada Obi&lt;/title&gt;&lt;/head&gt;
+<i>&gt; </i>&lt;body&gt;&lt;h1&gt;Ada Obi&lt;/h1&gt;&lt;p&gt;I am learning to build websites.&lt;/p&gt;&lt;/body&gt;
+<i>&gt; </i>&lt;/html&gt;
+<i>&gt; </i>END</span>
+<span class="cmd"><i>$ </i>printf &#x27;# Ada site\n\nMy first website.\n&#x27; &gt; README.md</span>
+<span class="cmd"><i>$ </i>printf &#x27;.DS_Store\n*.log\n&#x27; &gt; .gitignore</span>
+<span class="cmd"><i>$ </i>git add .</span>
+<span class="cmd"><i>$ </i>git status --short</span>
+A  .gitignore
+A  README.md
+A  index.html
+<span class="cmd"><i>$ </i>git commit -qm &quot;Start the site with a home page&quot;</span></code></pre></figure>
+<h2>2. Add a page on a branch</h2>
+<figure class="example" id="ex2"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>git switch -c contact-page</span>
+Switched to a new branch &#x27;contact-page&#x27;
+<span class="cmd"><i>$ </i>echo &#x27;&lt;h1&gt;Contact&lt;/h1&gt;&#x27; &gt; contact.html</span>
+<span class="cmd"><i>$ </i>echo &#x27;&lt;a href=&quot;contact.html&quot;&gt;Contact&lt;/a&gt;&#x27; &gt;&gt; index.html</span>
+<span class="cmd"><i>$ </i>git diff</span>
+diff --git a/index.html b/index.html
+index c004c7e..69c3a73 100644
+--- a/index.html
++++ b/index.html
+@@ -1 +1,2 @@
+ &lt;h1&gt;Ada Obi&lt;/h1&gt;
++&lt;a href=&quot;contact.html&quot;&gt;Contact&lt;/a&gt;
+<span class="cmd"><i>$ </i>git add .</span>
+<span class="cmd"><i>$ </i>git commit -qm &quot;Add a contact page and link to it&quot;</span>
+<span class="cmd"><i>$ </i>git switch main</span>
+Switched to branch &#x27;main&#x27;
+<span class="cmd"><i>$ </i>git merge contact-page</span>
+Updating 6913a89..521cb7b
+Fast-forward
+ contact.html | 1 +
+ index.html   | 1 +
+ 2 files changed, 2 insertions(+)
+ create mode 100644 contact.html
+<span class="cmd"><i>$ </i>git log --oneline</span>
+521cb7b Add a contact page and link to it
+6913a89 Start the site with a home page</code></pre></figure>
+<h2>3. Put it on GitHub</h2>
+<p>Make an empty <strong>public</strong> repository called <code>ada-site</code>, then:</p>
+<figure class="example" id="ex3"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>origin<span class="w"> </span>https://github.com/YOUR-NAME/ada-site.git
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>main
+</code></pre></figure>
+<h2>4. Make it live</h2>
+<ol>
+<li>On GitHub, open your repo and click <strong>Settings</strong>, then <strong>Pages</strong>.</li>
+<li>Under <strong>Source</strong>, choose <strong>Deploy from a branch</strong>.</li>
+<li>Choose <code>main</code> and <code>/ (root)</code>, then <strong>Save</strong>.</li>
+<li>Wait a minute or two. Your site is at <code>https://YOUR-NAME.github.io/ada-site/</code>.</li>
+</ol>
+<p>Now every <code>git push</code> updates the live site.</p>
+<h2>5. Undo a mistake on the live site</h2>
+<figure class="example" id="ex4"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>git log --oneline</span>
+79ed9b0 Add a flashing advert
+1a32bd1 Start the site with a home page
+<span class="cmd"><i>$ </i>git revert --no-edit HEAD &gt; /dev/null</span>
+<span class="cmd"><i>$ </i>cat index.html</span>
+&lt;h1&gt;Ada Obi&lt;/h1&gt;
+<span class="cmd"><i>$ </i>git log --oneline</span>
+1bb9cac Revert &quot;Add a flashing advert&quot;
+79ed9b0 Add a flashing advert
+1a32bd1 Start the site with a home page</code></pre></figure>
+<p>Then <code>git push</code>, and the live site is fixed.</p>
+<h2>Make it your own</h2>
+<ol>
+<li>Use your page from the <a href="../html/index.html">HTML course</a> and your styles from the <a href="../css/index.html">CSS course</a>.</li>
+<li>Write a better README: what it is, a picture, and what you learned.</li>
+<li>Open an issue for each thing you want to add, and close each one with a pull request.</li>
+</ol>
+<h2>A card to keep</h2>
+<table>
+<thead>
+<tr>
+<th>I want to</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>See what is going on</td>
+<td><code>git status</code></td>
+</tr>
+<tr>
+<td>See what I changed</td>
+<td><code>git diff</code></td>
+</tr>
+<tr>
+<td>Save a version</td>
+<td><code>git add .</code> then <code>git commit -m "..."</code></td>
+</tr>
+<tr>
+<td>Start something new</td>
+<td><code>git switch -c name</code></td>
+</tr>
+<tr>
+<td>Send my work</td>
+<td><code>git push</code></td>
+</tr>
+<tr>
+<td>Get others' work</td>
+<td><code>git pull</code></td>
+</tr>
+<tr>
+<td>Throw away unsaved changes</td>
+<td><code>git restore file</code></td>
+</tr>
+<tr>
+<td>Undo an old commit</td>
+<td><code>git revert &lt;id&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p>Well done for finishing the course!</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="If something goes wrong, the live version is not affected."><p class="q-text"><b>1.</b> Why make a branch for the contact page?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Git needs one for every file</span></label><label class="opt"><input type="radio" name="q0" value="1"><span><code>main</code> stays working while you build it</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>It makes the site faster</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="It suits sites made of HTML, CSS and JavaScript."><p class="q-text"><b>2.</b> What does GitHub Pages do?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Puts the files in your repo online as a website, for free</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Prints your code</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Writes your README</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="It adds a new commit that undoes the change, and keeps the history."><p class="q-text"><b>3.</b> You want to undo the last change on the live site. What is safest?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Delete the repo</span></label><label class="opt"><input type="radio" name="q2" value="1"><span><code>git push --force</code></span></label><label class="opt"><input type="radio" name="q2" value="2"><span><code>git revert</code>, then push</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="gitignore-and-good-habits.html">&lsaquo; Ignoring Files and Good Habits</a><a class="btn" href="../index.html">All courses &rsaquo;</a></nav></article><section class="comments" data-page="git/project-publish-a-website" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

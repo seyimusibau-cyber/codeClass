@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading and Writing Files | Linux Command Line Tutorial | CodeClass</title>
+<meta name="description" content="Look inside files, and send output into them.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/linux/reading-and-writing.html">
+<meta property="og:title" content="Reading and Writing Files | Linux Command Line Tutorial | CodeClass">
+<meta property="og:description" content="Look inside files, and send output into them.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Linux Command Line lessons"><p class="side-h">Linux Command Line Tutorial</p><ol><li><a href="introduction.html" data-slug="linux/introduction">The Command Line</a></li><li><a href="files-and-folders.html" data-slug="linux/files-and-folders">Files and Folders</a></li><li><a href="reading-and-writing.html" data-slug="linux/reading-and-writing">Reading and Writing Files</a></li><li><a href="searching-and-pipes.html" data-slug="linux/searching-and-pipes">Searching and Pipes</a></li><li><a href="permissions.html" data-slug="linux/permissions">Users and Permissions</a></li><li><a href="programs-and-processes.html" data-slug="linux/programs-and-processes">Installing and Managing Programs</a></li><li><a href="shell-scripts.html" data-slug="linux/shell-scripts">Shell Scripts</a></li><li><a href="networks-and-servers.html" data-slug="linux/networks-and-servers">Networks and Servers</a></li><li><a href="project-backup-script.html" data-slug="linux/project-backup-script">Project: A Backup Script</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="linux/reading-and-writing"><p class="crumb"><a href="index.html">Linux Command Line</a> &rsaquo; Lesson 3 of 9</p><h1>Reading and Writing Files</h1><p class="lede">Look inside files, and send output into them.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="files-and-folders.html">&lsaquo; Files and Folders</a><a class="btn" href="searching-and-pipes.html">Searching and Pipes &rsaquo;</a></nav><h2>Look inside</h2>
+<figure class="example" id="ex1"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>cat scores.csv</span>
+Ada,82
+Bayo,47
+Chika,91
+Dayo,63
+Efe,55
+Femi,39
+<span class="cmd"><i>$ </i>head -n 2 scores.csv</span>
+Ada,82
+Bayo,47
+<span class="cmd"><i>$ </i>tail -n 1 scores.csv</span>
+Femi,39
+<span class="cmd"><i>$ </i>wc -l scores.csv</span>
+6 scores.csv</code></pre></figure>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cat</code></td>
+<td>Shows the whole file</td>
+</tr>
+<tr>
+<td><code>head -n 2</code></td>
+<td>Shows the first 2 lines</td>
+</tr>
+<tr>
+<td><code>tail -n 1</code></td>
+<td>Shows the last line</td>
+</tr>
+<tr>
+<td><code>wc -l</code></td>
+<td>Counts the lines</td>
+</tr>
+<tr>
+<td><code>less</code></td>
+<td>Opens a long file so you can scroll. Press <code>q</code> to leave</td>
+</tr>
+</tbody>
+</table>
+<p>To watch a log file while a program writes to it, use <code>tail -f app.log</code>. Press Ctrl + C to stop.</p>
+<h2>Put output in a file</h2>
+<figure class="example" id="ex2"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>echo &quot;Buy pens&quot; &gt; list.txt</span>
+<span class="cmd"><i>$ </i>echo &quot;Call Bayo&quot; &gt;&gt; list.txt</span>
+<span class="cmd"><i>$ </i>cat list.txt</span>
+Buy pens
+Call Bayo
+<span class="cmd"><i>$ </i>echo &quot;Start again&quot; &gt; list.txt</span>
+<span class="cmd"><i>$ </i>cat list.txt</span>
+Start again</code></pre></figure>
+<ul>
+<li><code>&gt;</code> writes to a file, and <strong>replaces</strong> what was there</li>
+<li><code>&gt;&gt;</code> <strong>adds</strong> to the end</li>
+</ul>
+<p class="callout watch"><strong>Watch out:</strong> One <code>&gt;</code> empties the file before anything is written. <code>sort names.txt &gt; names.txt</code> leaves you with nothing!</p>
+<h2>Write several lines</h2>
+<figure class="example" id="ex3"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>cat &gt; welcome.txt &lt;&lt; END
+<i>&gt; </i>Welcome to class.
+<i>&gt; </i>Please sit down.
+<i>&gt; </i>END</span>
+<span class="cmd"><i>$ </i>cat welcome.txt</span>
+Welcome to class.
+Please sit down.</code></pre></figure>
+<p>Everything up to the word <code>END</code> goes into the file.</p>
+<h2>Change a file</h2>
+<figure class="example" id="ex4"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>nano<span class="w"> </span>notes.txt
+</code></pre></figure>
+<p><code>nano</code> is a simple editor. Type as normal, press <strong>Ctrl + O</strong> then Enter to save, and <strong>Ctrl + X</strong> to leave.</p>
+<p>Sooner or later you will land in another editor called <code>vim</code> by accident. To get out, press <strong>Esc</strong>, then type <code>:q!</code> and press Enter.</p>
+<h2>Errors are separate</h2>
+<figure class="example" id="ex5"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>cat real.txt missing.txt 2&gt; errors.txt</span>
+I exist
+<span class="cmd"><i>$ </i>wc -l errors.txt</span>
+1 errors.txt</code></pre></figure>
+<p>Programs have two outputs: one for results and one for errors. <code>2&gt;</code> sends only the <strong>errors</strong> to a file. To put both in one file, use <code>&gt; all.txt 2&gt;&amp;1</code>.</p>
+<h2>Compare two files</h2>
+<figure class="example" id="ex6"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>diff monday.txt tuesday.txt</span>
+2c2
+&lt; beans
+---
+&gt; plantain</code></pre></figure>
+<p><code>&lt;</code> lines are only in the first file, and <code>&gt;</code> lines are only in the second.</p>
+<h2>Practice</h2>
+<p>Make a file with five names, one on each line. Show the first two, add a sixth name, and count the lines.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="One arrow empties the file first, so be careful with it."><p class="q-text"><b>1.</b> What is the difference between <code>&gt;</code> and <code>&gt;&gt;</code>?</p><label class="opt"><input type="radio" name="q0" value="0"><span>There is none</span></label><label class="opt"><input type="radio" name="q0" value="1"><span><code>&gt;</code> replaces the file and <code>&gt;&gt;</code> adds to the end</span></label><label class="opt"><input type="radio" name="q0" value="2"><span><code>&gt;&gt;</code> is faster</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="f means follow. New lines appear as they are written."><p class="q-text"><b>2.</b> Which command is best for watching a log grow?</p><label class="opt"><input type="radio" name="q1" value="0"><span><code>tail -f app.log</code></span></label><label class="opt"><input type="radio" name="q1" value="1"><span><code>cat app.log</code></span></label><label class="opt"><input type="radio" name="q1" value="2"><span><code>head app.log</code></span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="The same key works in man pages."><p class="q-text"><b>3.</b> How do you leave <code>less</code>?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Ctrl + S</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Esc</span></label><label class="opt"><input type="radio" name="q2" value="2"><span><code>q</code></span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="files-and-folders.html">&lsaquo; Files and Folders</a><a class="btn" href="searching-and-pipes.html">Searching and Pipes &rsaquo;</a></nav></article><section class="comments" data-page="linux/reading-and-writing" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

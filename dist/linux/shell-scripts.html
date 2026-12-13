@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell Scripts | Linux Command Line Tutorial | CodeClass</title>
+<meta name="description" content="Save your commands in a file and let the computer repeat them for you.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/linux/shell-scripts.html">
+<meta property="og:title" content="Shell Scripts | Linux Command Line Tutorial | CodeClass">
+<meta property="og:description" content="Save your commands in a file and let the computer repeat them for you.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Linux Command Line lessons"><p class="side-h">Linux Command Line Tutorial</p><ol><li><a href="introduction.html" data-slug="linux/introduction">The Command Line</a></li><li><a href="files-and-folders.html" data-slug="linux/files-and-folders">Files and Folders</a></li><li><a href="reading-and-writing.html" data-slug="linux/reading-and-writing">Reading and Writing Files</a></li><li><a href="searching-and-pipes.html" data-slug="linux/searching-and-pipes">Searching and Pipes</a></li><li><a href="permissions.html" data-slug="linux/permissions">Users and Permissions</a></li><li><a href="programs-and-processes.html" data-slug="linux/programs-and-processes">Installing and Managing Programs</a></li><li><a href="shell-scripts.html" data-slug="linux/shell-scripts">Shell Scripts</a></li><li><a href="networks-and-servers.html" data-slug="linux/networks-and-servers">Networks and Servers</a></li><li><a href="project-backup-script.html" data-slug="linux/project-backup-script">Project: A Backup Script</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="linux/shell-scripts"><p class="crumb"><a href="index.html">Linux Command Line</a> &rsaquo; Lesson 7 of 9</p><h1>Shell Scripts</h1><p class="lede">Save your commands in a file and let the computer repeat them for you.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="programs-and-processes.html">&lsaquo; Installing and Managing Programs</a><a class="btn" href="networks-and-servers.html">Networks and Servers &rsaquo;</a></nav><p>If you type the same commands every day, put them in a <strong>script</strong>.</p>
+<figure class="example" id="ex1"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>cat &gt; hello.sh &lt;&lt; &#x27;END&#x27;
+<i>&gt; </i>#!/bin/bash
+<i>&gt; </i># My first script
+<i>&gt; </i>name=&quot;Ada&quot;
+<i>&gt; </i>echo &quot;Hello, $name&quot;
+<i>&gt; </i>echo &quot;There are $(ls | wc -l) things in this folder&quot;
+<i>&gt; </i>END</span>
+<span class="cmd"><i>$ </i>chmod +x hello.sh</span>
+<span class="cmd"><i>$ </i>./hello.sh</span>
+Hello, Ada
+There are 3 things in this folder</code></pre></figure>
+<ul>
+<li><code>#!/bin/bash</code> says which program runs the file</li>
+<li><code>name="Ada"</code> makes a variable. <strong>No spaces</strong> around the <code>=</code></li>
+<li><code>$name</code> uses it</li>
+<li><code>$(...)</code> runs a command and puts its answer there</li>
+</ul>
+<h2>Give it information</h2>
+<figure class="example" id="ex2"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>cat &gt; greet.sh &lt;&lt; &#x27;END&#x27;
+<i>&gt; </i>#!/bin/bash
+<i>&gt; </i>if [ $# -eq 0 ]; then
+<i>&gt; </i>  echo &quot;Please give me a name&quot;
+<i>&gt; </i>  exit 1
+<i>&gt; </i>fi
+<i>&gt; </i>echo &quot;Hello, $1. You gave me $# word(s).&quot;
+<i>&gt; </i>END</span>
+<span class="cmd"><i>$ </i>bash greet.sh</span>
+Please give me a name
+<span class="cmd"><i>$ </i>bash greet.sh Bayo</span>
+Hello, Bayo. You gave me 1 word(s).</code></pre></figure>
+<p><code>$1</code> is the first word after the script's name, <code>$2</code> is the second, and <code>$#</code> is how many there are.</p>
+<h2>Decide</h2>
+<figure class="example" id="ex3"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>cat &gt; check.sh &lt;&lt; &#x27;END&#x27;
+<i>&gt; </i>#!/bin/bash
+<i>&gt; </i>file=&quot;$1&quot;
+<i>&gt; </i>if [ -f &quot;$file&quot; ]; then
+<i>&gt; </i>  echo &quot;$file has $(wc -l &lt; &quot;$file&quot;) lines&quot;
+<i>&gt; </i>elif [ -d &quot;$file&quot; ]; then
+<i>&gt; </i>  echo &quot;$file is a folder&quot;
+<i>&gt; </i>else
+<i>&gt; </i>  echo &quot;I cannot find $file&quot;
+<i>&gt; </i>fi
+<i>&gt; </i>END</span>
+<span class="cmd"><i>$ </i>bash check.sh check.sh</span>
+check.sh has 9 lines
+<span class="cmd"><i>$ </i>bash check.sh nothing.txt</span>
+I cannot find nothing.txt</code></pre></figure>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>True if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[ -f "$x" ]</code></td>
+<td>it is a file</td>
+</tr>
+<tr>
+<td><code>[ -d "$x" ]</code></td>
+<td>it is a folder</td>
+</tr>
+<tr>
+<td><code>[ "$a" = "$b" ]</code></td>
+<td>the text is the same</td>
+</tr>
+<tr>
+<td><code>[ "$n" -gt 5 ]</code></td>
+<td>the number is greater than 5</td>
+</tr>
+</tbody>
+</table>
+<p>The spaces inside the square brackets are needed.</p>
+<h2>Repeat</h2>
+<figure class="example" id="ex4"><div class="code-head"><span>Terminal</span></div><pre class="code term"><code><span class="cmd"><i>$ </i>for photo in *.jpg; do echo &quot;Found: $photo&quot;; done</span>
+Found: class photo.jpg
+Found: trip.jpg
+<span class="cmd"><i>$ </i>for n in 1 2 3; do echo &quot;Copy $n&quot;; done</span>
+Copy 1
+Copy 2
+Copy 3</code></pre></figure>
+<p>Always put quotes around variables: <code>"$photo"</code>. Without them, <code>class photo.jpg</code> would become two words, <code>class</code> and <code>photo.jpg</code>.</p>
+<h2>Make scripts safer</h2>
+<p>Put this line near the top:</p>
+<figure class="example" id="ex5"><div class="code-head"><span>Terminal</span></div><pre class="code"><code><span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
+</code></pre></figure>
+<ul>
+<li><code>-e</code> stops at the first command that fails</li>
+<li><code>-u</code> stops if you use a variable that does not exist</li>
+<li><code>-o pipefail</code> notices a failure in the middle of a pipe</li>
+</ul>
+<p>Without it, a script carries on after an error, which can do real damage.</p>
+<p class="callout tip"><strong>Tip:</strong> Paste your script into <a href="https://www.shellcheck.net">shellcheck.net</a>. It finds common mistakes and explains them.</p>
+<h2>Run it every day</h2>
+<p><code>cron</code> runs commands on a timetable. Type <code>crontab -e</code> and add a line:</p>
+<figure class="example" id="ex6"><div class="code-head"><span>Text</span></div><pre class="code"><code>30 18 * * 1-5  /home/ada/backup.sh
+</code></pre></figure>
+<p>The five parts are minute, hour, day of the month, month and day of the week. This one means 6:30 pm, Monday to Friday.</p>
+<h2>Practice</h2>
+<p>Write a script that takes a folder name and prints how many <code>.txt</code> files are in it.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="The computer reads it to know that this is a Bash script."><p class="q-text"><b>1.</b> What is <code>#!/bin/bash</code> on the first line?</p><label class="opt"><input type="radio" name="q0" value="0"><span>A comment that does nothing</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>It says which program should run the file</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>The author's name</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Bash does not allow spaces around the equals sign."><p class="q-text"><b>2.</b> Which is right?</p><label class="opt"><input type="radio" name="q1" value="0"><span><code>name="Ada"</code></span></label><label class="opt"><input type="radio" name="q1" value="1"><span><code>name = "Ada"</code></span></label><label class="opt"><input type="radio" name="q1" value="2"><span><code>$name = "Ada"</code></span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="Always quote your variables unless you have a good reason not to."><p class="q-text"><b>3.</b> Why write <code>"$file"</code> with quotes?</p><label class="opt"><input type="radio" name="q2" value="0"><span>It looks better</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>It makes it faster</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Without them, a name with a space is split in two</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="programs-and-processes.html">&lsaquo; Installing and Managing Programs</a><a class="btn" href="networks-and-servers.html">Networks and Servers &rsaquo;</a></nav></article><section class="comments" data-page="linux/shell-scripts" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>
