@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node.js Introduction | Node.js Tutorial | CodeClass</title>
+<meta name="description" content="What Node.js is, how to install it, and your first program outside the browser.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/node/introduction.html">
+<meta property="og:title" content="Node.js Introduction | Node.js Tutorial | CodeClass">
+<meta property="og:description" content="What Node.js is, how to install it, and your first program outside the browser.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Node.js lessons"><p class="side-h">Node.js Tutorial</p><ol><li><a href="introduction.html" data-slug="node/introduction">Node.js Introduction</a></li><li><a href="modules-and-npm.html" data-slug="node/modules-and-npm">Modules and npm</a></li><li><a href="files.html" data-slug="node/files">Working with Files</a></li><li><a href="async.html" data-slug="node/async">Waiting Well</a></li><li><a href="http-server.html" data-slug="node/http-server">Your First Web Server</a></li><li><a href="express.html" data-slug="node/express">Express</a></li><li><a href="configuration-and-security.html" data-slug="node/configuration-and-security">Settings and Secrets</a></li><li><a href="testing.html" data-slug="node/testing">Testing Your Code</a></li><li><a href="project-notes-api.html" data-slug="node/project-notes-api">Project: A Notes API</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="node/introduction"><p class="crumb"><a href="index.html">Node.js</a> &rsaquo; Lesson 1 of 9</p><h1>Node.js Introduction</h1><p class="lede">What Node.js is, how to install it, and your first program outside the browser.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; Node.js home</a><a class="btn" href="modules-and-npm.html">Modules and npm &rsaquo;</a></nav><p>JavaScript used to live only in browsers. <strong>Node.js</strong> lets it run anywhere: on your laptop, on servers, even on tiny computers. With it you can build websites' servers, command-line tools and automatic jobs.</p>
+<p>You should know basic <a href="../js/index.html">JavaScript</a> first.</p>
+<h2>Install it</h2>
+<p>Download the <strong>LTS</strong> version from <a href="https://nodejs.org">nodejs.org</a>. LTS means long-term support: it is the steady version. Then check it in your terminal:</p>
+<figure class="example" id="ex1"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>node<span class="w"> </span>--version
+npm<span class="w"> </span>--version
+</code></pre></figure>
+<p><code>npm</code> comes with Node and installs other people's code. You will use it soon.</p>
+<h2>Your first program</h2>
+<p>Save this as <code>app.mjs</code>:</p>
+<figure class="example" id="ex2"><div class="code-head"><span>Node.js</span><span class="run-note">Run it with <code>node app.mjs</code></span></div><pre class="code"><code><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Hello from Node!&quot;</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;2 + 3 =&quot;</span><span class="p">,</span><span class="w"> </span><span class="mf">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">3</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Hello from Node!
+2 + 3 = 5</pre></div></figure>
+<p>Then run it in a terminal, in the same folder:</p>
+<figure class="example" id="ex3"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>node<span class="w"> </span>app.mjs
+</code></pre></figure>
+<p class="callout note"><strong>Note:</strong> Node can read and write files, so it cannot run inside a web page. The outputs in this course are real, but you will need Node on your computer to try the examples.</p>
+<h2>What is different from the browser?</h2>
+<table>
+<thead>
+<tr>
+<th>In the browser</th>
+<th>In Node.js</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>document</code>, <code>window</code></td>
+<td>do not exist</td>
+</tr>
+<tr>
+<td>Cannot touch your files</td>
+<td>Can read and write files</td>
+</tr>
+<tr>
+<td>Someone visits your page</td>
+<td>You run it, or it waits for visitors</td>
+</tr>
+</tbody>
+</table>
+<figure class="example" id="ex4"><div class="code-head"><span>Node.js</span><span class="run-note">Run it with <code>node app.mjs</code></span></div><pre class="code"><code><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nb">document</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">process</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>undefined
+object</pre></div></figure>
+<p><code>process</code> tells you about the running program.</p>
+<h2>Words typed after the command</h2>
+<figure class="example" id="ex5"><div class="code-head"><span>Node.js</span><span class="run-note">Run it with <code>node app.mjs</code></span></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="p">[,</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="nx">words</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">argv</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Extra words:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">words</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Hello,&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">words</span><span class="p">[</span><span class="mf">0</span><span class="p">]</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">&quot;stranger&quot;</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Extra words: []
+Hello, stranger</pre></div></figure>
+<p>Run it as <code>node app.mjs Ada</code> and it says <code>Hello, Ada</code>.</p>
+<h2>.js or .mjs?</h2>
+<p>Node has two ways to share code between files. This course uses the modern one, <code>import</code>. Node uses it for files ending in <code>.mjs</code>, or for <code>.js</code> files when your <code>package.json</code> says <code>"type": "module"</code>. In older code, you will see <code>require()</code>.</p>
+<h2>Practice</h2>
+<p>Write a program that takes a name and a birth year from the command line, and prints the person's age this year.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="It is the same language, but with access to files, networks and servers."><p class="q-text"><b>1.</b> What is Node.js?</p><label class="opt"><input type="radio" name="q0" value="0"><span>A new programming language</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>A program that runs JavaScript outside the browser</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>A website builder</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="There is no web page in Node, so there is no document."><p class="q-text"><b>2.</b> Which of these does NOT exist in Node.js?</p><label class="opt"><input type="radio" name="q1" value="0"><span><code>document</code></span></label><label class="opt"><input type="radio" name="q1" value="1"><span><code>console.log</code></span></label><label class="opt"><input type="radio" name="q1" value="2"><span><code>setTimeout</code></span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="Type node and then the file&#x27;s name in your terminal."><p class="q-text"><b>3.</b> How do you run the file app.mjs?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Double-click it</span></label><label class="opt"><input type="radio" name="q2" value="1"><span><code>open app.mjs</code></span></label><label class="opt"><input type="radio" name="q2" value="2"><span><code>node app.mjs</code></span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; Node.js home</a><a class="btn" href="modules-and-npm.html">Modules and npm &rsaquo;</a></nav></article><section class="comments" data-page="node/introduction" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

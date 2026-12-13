@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Images | HTML Tutorial | CodeClass</title>
+<meta name="description" content="Add pictures that load quickly and make sense to everyone.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/html/images.html">
+<meta property="og:title" content="Images | HTML Tutorial | CodeClass">
+<meta property="og:description" content="Add pictures that load quickly and make sense to everyone.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="HTML lessons"><p class="side-h">HTML Tutorial</p><ol><li><a href="introduction.html" data-slug="html/introduction">HTML Introduction</a></li><li><a href="page-structure.html" data-slug="html/page-structure">The Structure of a Page</a></li><li><a href="text.html" data-slug="html/text">Headings and Text</a></li><li><a href="links.html" data-slug="html/links">Links</a></li><li><a href="images.html" data-slug="html/images">Images</a></li><li><a href="lists.html" data-slug="html/lists">Lists</a></li><li><a href="tables.html" data-slug="html/tables">Tables</a></li><li><a href="forms.html" data-slug="html/forms">Forms</a></li><li><a href="semantic-html.html" data-slug="html/semantic-html">Semantic HTML</a></li><li><a href="project-profile-page.html" data-slug="html/project-profile-page">Project: Your Own Profile Page</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="html/images"><p class="crumb"><a href="index.html">HTML</a> &rsaquo; Lesson 5 of 10</p><h1>Images</h1><p class="lede">Add pictures that load quickly and make sense to everyone.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="links.html">&lsaquo; Links</a><a class="btn" href="lists.html">Lists &rsaquo;</a></nav><figure class="example" id="ex1" data-lang="html" data-code="&quot;&lt;img src=\&quot;/img/lagos.svg\&quot; alt=\&quot;Drawing of tall buildings beside the water at sunrise\&quot; width=\&quot;300\&quot; height=\&quot;180\&quot;&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;/img/lagos.svg&quot;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&quot;Drawing of tall buildings beside the water at sunrise&quot;</span> <span class="na">width</span><span class="o">=</span><span class="s">&quot;300&quot;</span> <span class="na">height</span><span class="o">=</span><span class="s">&quot;180&quot;</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 1" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;img src=&quot;/img/lagos.svg&quot; alt=&quot;Drawing of tall buildings beside the water at sunrise&quot; width=&quot;300&quot; height=&quot;180&quot;&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p><code>&lt;img&gt;</code> has no closing tag. It needs two attributes:</p>
+<ul>
+<li><code>src</code> (source) is where the picture is</li>
+<li><code>alt</code> (alternative text) describes it in words</li>
+</ul>
+<h2>What if the picture is missing?</h2>
+<figure class="example" id="ex2" data-lang="html" data-code="&quot;&lt;img src=\&quot;/img/not-here.png\&quot; alt=\&quot;Students working in the computer lab\&quot; width=\&quot;300\&quot; height=\&quot;60\&quot;&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;/img/not-here.png&quot;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&quot;Students working in the computer lab&quot;</span> <span class="na">width</span><span class="o">=</span><span class="s">&quot;300&quot;</span> <span class="na">height</span><span class="o">=</span><span class="s">&quot;60&quot;</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 2" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;img src=&quot;/img/not-here.png&quot; alt=&quot;Students working in the computer lab&quot; width=&quot;300&quot; height=&quot;60&quot;&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>The <code>alt</code> text appears instead, so people still know what they are missing.</p>
+<p class="callout tip"><strong>Tip:</strong> Write what matters in the picture, as you would say it on the phone. If a picture is only decoration, use <code>alt=""</code> so screen readers skip it.</p>
+<h2>Add a caption</h2>
+<figure class="example" id="ex3" data-lang="html" data-code="&quot;&lt;figure&gt;\n  &lt;img src=\&quot;/img/lagos.svg\&quot; alt=\&quot;Drawing of tall buildings beside the water at sunrise\&quot; width=\&quot;300\&quot; height=\&quot;180\&quot;&gt;\n  &lt;figcaption&gt;Lagos in the morning&lt;/figcaption&gt;\n&lt;/figure&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">figure</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;/img/lagos.svg&quot;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&quot;Drawing of tall buildings beside the water at sunrise&quot;</span> <span class="na">width</span><span class="o">=</span><span class="s">&quot;300&quot;</span> <span class="na">height</span><span class="o">=</span><span class="s">&quot;180&quot;</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">figcaption</span><span class="p">&gt;</span>Lagos in the morning<span class="p">&lt;/</span><span class="nt">figcaption</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">figure</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 3" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;figure&gt;
+  &lt;img src=&quot;/img/lagos.svg&quot; alt=&quot;Drawing of tall buildings beside the water at sunrise&quot; width=&quot;300&quot; height=&quot;180&quot;&gt;
+  &lt;figcaption&gt;Lagos in the morning&lt;/figcaption&gt;
+&lt;/figure&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<h2>A picture as a link</h2>
+<figure class="example" id="ex4" data-lang="html" data-code="&quot;&lt;a href=\&quot;https://en.wikipedia.org/wiki/Lagos\&quot;&gt;\n  &lt;img src=\&quot;/img/lagos.svg\&quot; alt=\&quot;Read about Lagos\&quot; width=\&quot;150\&quot; height=\&quot;90\&quot;&gt;\n&lt;/a&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;https://en.wikipedia.org/wiki/Lagos&quot;</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;/img/lagos.svg&quot;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&quot;Read about Lagos&quot;</span> <span class="na">width</span><span class="o">=</span><span class="s">&quot;150&quot;</span> <span class="na">height</span><span class="o">=</span><span class="s">&quot;90&quot;</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 4" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Lagos&quot;&gt;
+  &lt;img src=&quot;/img/lagos.svg&quot; alt=&quot;Read about Lagos&quot; width=&quot;150&quot; height=&quot;90&quot;&gt;
+&lt;/a&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>When a picture is a link, the <code>alt</code> text should say where the link goes.</p>
+<h2>Choose the right format</h2>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JPG, WebP</td>
+<td>Photos</td>
+</tr>
+<tr>
+<td>PNG</td>
+<td>Screenshots, and pictures with a see-through background</td>
+</tr>
+<tr>
+<td>SVG</td>
+<td>Logos, icons and drawings. Sharp at any size</td>
+</tr>
+</tbody>
+</table>
+<p>A photo straight from a phone can be 5 MB, which is slow and costs visitors data. Make it smaller before you upload it. For most pages, 1,200 pixels wide is plenty.</p>
+<figure class="example" id="ex5"><div class="code-head"><span>HTML</span></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;lab.webp&quot;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&quot;The computer lab&quot;</span> <span class="na">width</span><span class="o">=</span><span class="s">&quot;1200&quot;</span> <span class="na">height</span><span class="o">=</span><span class="s">&quot;800&quot;</span> <span class="na">loading</span><span class="o">=</span><span class="s">&quot;lazy&quot;</span><span class="p">&gt;</span>
+</code></pre></figure>
+<p><code>loading="lazy"</code> waits to download the picture until the reader scrolls near it.</p>
+<p class="callout watch"><strong>Watch out:</strong> Only use pictures you made, or that you have permission to use.</p>
+<h2>Practice</h2>
+<p>Add a picture with a caption to your page. Then change <code>src</code> to a wrong name and check that your <code>alt</code> text still makes sense.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Screen readers say it aloud, and browsers show it if the picture does not load."><p class="q-text"><b>1.</b> What is the <code>alt</code> text for?</p><label class="opt"><input type="radio" name="q0" value="0"><span>A caption under the picture</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Describing the picture for people who cannot see it</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>The size of the picture</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="JPG and WebP keep photos small. SVG is for drawings and logos."><p class="q-text"><b>2.</b> Which format suits a photo?</p><label class="opt"><input type="radio" name="q1" value="0"><span>JPG or WebP</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>SVG</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>TXT</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="The browser can keep the right amount of space ready."><p class="q-text"><b>3.</b> Why give <code>width</code> and <code>height</code>?</p><label class="opt"><input type="radio" name="q2" value="0"><span>The picture will not show without them</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>They change the file size</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>The page does not jump while the picture loads</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="links.html">&lsaquo; Links</a><a class="btn" href="lists.html">Lists &rsaquo;</a></nav></article><section class="comments" data-page="html/images" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

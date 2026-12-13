@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSX | React Tutorial | CodeClass</title>
+<meta name="description" content="The HTML-like code inside JavaScript, and the few rules that make it different.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/react/jsx.html">
+<meta property="og:title" content="JSX | React Tutorial | CodeClass">
+<meta property="og:description" content="The HTML-like code inside JavaScript, and the few rules that make it different.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="React lessons"><p class="side-h">React Tutorial</p><ol><li><a href="introduction.html" data-slug="react/introduction">React Introduction</a></li><li><a href="jsx.html" data-slug="react/jsx">JSX</a></li><li><a href="props.html" data-slug="react/props">Props</a></li><li><a href="state-and-events.html" data-slug="react/state-and-events">State and Events</a></li><li><a href="conditions-and-lists.html" data-slug="react/conditions-and-lists">Conditions and Lists</a></li><li><a href="forms.html" data-slug="react/forms">Forms in React</a></li><li><a href="sharing-state.html" data-slug="react/sharing-state">Sharing State</a></li><li><a href="effects-and-data.html" data-slug="react/effects-and-data">Effects and Loading Data</a></li><li><a href="project-task-list.html" data-slug="react/project-task-list">Project: Task List</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="react/jsx"><p class="crumb"><a href="index.html">React</a> &rsaquo; Lesson 2 of 9</p><h1>JSX</h1><p class="lede">The HTML-like code inside JavaScript, and the few rules that make it different.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="introduction.html">&lsaquo; React Introduction</a><a class="btn" href="props.html">Props &rsaquo;</a></nav><p>The HTML-looking code in React is called <strong>JSX</strong>. It is turned into ordinary JavaScript before it runs.</p>
+<h2>JavaScript inside curly brackets</h2>
+<figure class="example" id="ex1" data-lang="jsx" data-code="&quot;function App() {\n  const name = \&quot;Ada\&quot;;\n  const scores = [82, 74, 91];\n  const best = Math.max(...scores);\n\n  return (\n    &lt;div&gt;\n      &lt;h2&gt;Hello, {name.toUpperCase()}!&lt;/h2&gt;\n      &lt;p&gt;You took {scores.length} tests. Your best score is {best}.&lt;/p&gt;\n      &lt;p&gt;Next year is {new Date(2026, 0, 1).getFullYear() + 1}.&lt;/p&gt;\n    &lt;/div&gt;\n  );\n}&quot;"><div class="code-head"><span>React</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">function</span><span class="w"> </span><span class="nx">App</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Ada&quot;</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">scores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">82</span><span class="p">,</span><span class="w"> </span><span class="mf">74</span><span class="p">,</span><span class="w"> </span><span class="mf">91</span><span class="p">];</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">best</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">max</span><span class="p">(...</span><span class="nx">scores</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span><span class="nx">Hello</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nx">name</span><span class="p">.</span><span class="nx">toUpperCase</span><span class="p">()}</span><span class="o">!</span><span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span><span class="nx">You</span><span class="w"> </span><span class="nx">took</span><span class="w"> </span><span class="p">{</span><span class="nx">scores</span><span class="p">.</span><span class="nx">length</span><span class="p">}</span><span class="w"> </span><span class="nx">tests</span><span class="p">.</span><span class="w"> </span><span class="nx">Your</span><span class="w"> </span><span class="nx">best</span><span class="w"> </span><span class="nx">score</span><span class="w"> </span><span class="nx">is</span><span class="w"> </span><span class="p">{</span><span class="nx">best</span><span class="p">}.&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span><span class="nx">Next</span><span class="w"> </span><span class="nx">year</span><span class="w"> </span><span class="nx">is</span><span class="w"> </span><span class="p">{</span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">(</span><span class="mf">2026</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">).</span><span class="nx">getFullYear</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">}.&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 1" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;div&gt;&lt;h2&gt;Hello, ADA!&lt;/h2&gt;&lt;p&gt;You took 3 tests. Your best score is 91.&lt;/p&gt;&lt;p&gt;Next year is 2027.&lt;/p&gt;&lt;/div&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>Anything that gives a <strong>value</strong> can go between <code>{</code> and <code>}</code>. An <code>if</code> or a <code>for</code> cannot, because they do not give a value. You will learn what to use instead.</p>
+<h2>How JSX differs from HTML</h2>
+<table>
+<thead>
+<tr>
+<th>HTML</th>
+<th>JSX</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>class="note"</code></td>
+<td><code>className="note"</code></td>
+<td><code>class</code> is a JavaScript word</td>
+</tr>
+<tr>
+<td><code>for="email"</code></td>
+<td><code>htmlFor="email"</code></td>
+<td>so is <code>for</code></td>
+</tr>
+<tr>
+<td><code>&lt;br&gt;</code></td>
+<td><code>&lt;br /&gt;</code></td>
+<td>every tag must be closed</td>
+</tr>
+<tr>
+<td><code>onclick="..."</code></td>
+<td><code>onClick={...}</code></td>
+<td>it takes a function, not text</td>
+</tr>
+<tr>
+<td><code>style="color: red"</code></td>
+<td><code>style={{ color: "red" }}</code></td>
+<td>it takes an object</td>
+</tr>
+</tbody>
+</table>
+<figure class="example" id="ex2" data-lang="jsx" data-code="&quot;function App() {\n  const card = { border: \&quot;2px solid #087ea4\&quot;, borderRadius: 12, padding: 16, backgroundColor: \&quot;#eef9fd\&quot; };\n  return (\n    &lt;div style={card}&gt;\n      &lt;label htmlFor=\&quot;city\&quot;&gt;City&lt;/label&gt;&lt;br /&gt;\n      &lt;input id=\&quot;city\&quot; defaultValue=\&quot;Lagos\&quot; /&gt;\n    &lt;/div&gt;\n  );\n}&quot;"><div class="code-head"><span>React</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">function</span><span class="w"> </span><span class="nx">App</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">card</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">border</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;2px solid #087ea4&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">borderRadius</span><span class="o">:</span><span class="w"> </span><span class="mf">12</span><span class="p">,</span><span class="w"> </span><span class="nx">padding</span><span class="o">:</span><span class="w"> </span><span class="mf">16</span><span class="p">,</span><span class="w"> </span><span class="nx">backgroundColor</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;#eef9fd&quot;</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">style</span><span class="o">=</span><span class="p">{</span><span class="nx">card</span><span class="p">}&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">label</span><span class="w"> </span><span class="na">htmlFor</span><span class="o">=</span><span class="s">&quot;city&quot;</span><span class="p">&gt;</span><span class="nx">City</span><span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">input</span><span class="w"> </span><span class="na">id</span><span class="o">=</span><span class="s">&quot;city&quot;</span><span class="w"> </span><span class="na">defaultValue</span><span class="o">=</span><span class="s">&quot;Lagos&quot;</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 2" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;div style=&quot;border:2px solid #087ea4;border-radius:12px;padding:16px;background-color:#eef9fd&quot;&gt;&lt;label for=&quot;city&quot;&gt;City&lt;/label&gt;&lt;br/&gt;&lt;input id=&quot;city&quot; value=&quot;Lagos&quot;/&gt;&lt;/div&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>In <code>style</code>, names such as <code>background-color</code> become <code>backgroundColor</code>, and plain numbers mean pixels. Real projects usually use <code>className</code> with a CSS file.</p>
+<h2>Return one thing</h2>
+<p>A component returns <strong>one</strong> element. To return several, wrap them. If you do not want an extra <code>&lt;div&gt;</code>, use an empty tag called a <strong>fragment</strong>:</p>
+<figure class="example" id="ex3" data-lang="jsx" data-code="&quot;function App() {\n  return (\n    &lt;&gt;\n      &lt;h2&gt;Two things&lt;/h2&gt;\n      &lt;p&gt;Wrapped in a fragment.&lt;/p&gt;\n    &lt;/&gt;\n  );\n}&quot;"><div class="code-head"><span>React</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">function</span><span class="w"> </span><span class="nx">App</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span><span class="nx">Two</span><span class="w"> </span><span class="nx">things</span><span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span><span class="nx">Wrapped</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="nx">fragment</span><span class="p">.&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;/&gt;</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 3" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;h2&gt;Two things&lt;/h2&gt;&lt;p&gt;Wrapped in a fragment.&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<h2>Comments</h2>
+<figure class="example" id="ex4" data-lang="jsx" data-code="&quot;function App() {\n  return (\n    &lt;div&gt;\n      {/* This note does not appear on the page */}\n      &lt;p&gt;Only this does.&lt;/p&gt;\n    &lt;/div&gt;\n  );\n}&quot;"><div class="code-head"><span>React</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">function</span><span class="w"> </span><span class="nx">App</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">{</span><span class="cm">/* This note does not appear on the page */</span><span class="p">}</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span><span class="nx">Only</span><span class="w"> </span><span class="k">this</span><span class="w"> </span><span class="nx">does</span><span class="p">.&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 4" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;div&gt;&lt;p&gt;Only this does.&lt;/p&gt;&lt;/div&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p class="callout tip"><strong>Tip:</strong> When <code>return</code> covers several lines, start with a bracket on the same line: <code>return (</code>. If you put the JSX on the next line without one, JavaScript returns nothing.</p>
+<h2>Safe by default</h2>
+<p>React shows values as plain text, so a comment containing HTML cannot do harm:</p>
+<figure class="example" id="ex5" data-lang="jsx" data-code="&quot;function App() {\n  const comment = \&quot;&lt;b&gt;Hello&lt;/b&gt; &lt;script&gt;steal()&lt;/script&gt;\&quot;;\n  return &lt;p&gt;{comment}&lt;/p&gt;;\n}&quot;"><div class="code-head"><span>React</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">function</span><span class="w"> </span><span class="nx">App</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">comment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;&lt;b&gt;Hello&lt;/b&gt; &lt;script&gt;steal()&lt;/script&gt;&quot;</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;{</span><span class="nx">comment</span><span class="p">}&lt;/</span><span class="nt">p</span><span class="p">&gt;;</span>
+<span class="p">}</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 5" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;p&gt;&amp;lt;b&amp;gt;Hello&amp;lt;/b&amp;gt; &amp;lt;script&amp;gt;steal()&amp;lt;/script&amp;gt;&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<h2>Practice</h2>
+<p>Make a component with your name, your birth year, and your age worked out inside curly brackets.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="You can put any JavaScript expression between them."><p class="q-text"><b>1.</b> What do curly brackets <code>{ }</code> do inside JSX?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Make text bold</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Run JavaScript and show the result</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Start a comment</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="class already means something in JavaScript, so React uses className."><p class="q-text"><b>2.</b> Which is right in JSX?</p><label class="opt"><input type="radio" name="q1" value="0"><span><code>&lt;p className="note"&gt;</code></span></label><label class="opt"><input type="radio" name="q1" value="1"><span><code>&lt;p class="note"&gt;</code></span></label><label class="opt"><input type="radio" name="q1" value="2"><span><code>&lt;p css="note"&gt;</code></span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="A component returns one thing, and a fragment groups items without adding a tag."><p class="q-text"><b>3.</b> A component must return two paragraphs. How?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Return them one after the other</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Return twice</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Wrap them in one parent, such as <code>&lt;&gt;...</code></span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="introduction.html">&lsaquo; React Introduction</a><a class="btn" href="props.html">Props &rsaquo;</a></nav></article><section class="comments" data-page="react/jsx" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

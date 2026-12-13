@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effects and Loading Data | React Tutorial | CodeClass</title>
+<meta name="description" content="Fetch data from a server, and handle waiting and errors properly.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/react/effects-and-data.html">
+<meta property="og:title" content="Effects and Loading Data | React Tutorial | CodeClass">
+<meta property="og:description" content="Fetch data from a server, and handle waiting and errors properly.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="React lessons"><p class="side-h">React Tutorial</p><ol><li><a href="introduction.html" data-slug="react/introduction">React Introduction</a></li><li><a href="jsx.html" data-slug="react/jsx">JSX</a></li><li><a href="props.html" data-slug="react/props">Props</a></li><li><a href="state-and-events.html" data-slug="react/state-and-events">State and Events</a></li><li><a href="conditions-and-lists.html" data-slug="react/conditions-and-lists">Conditions and Lists</a></li><li><a href="forms.html" data-slug="react/forms">Forms in React</a></li><li><a href="sharing-state.html" data-slug="react/sharing-state">Sharing State</a></li><li><a href="effects-and-data.html" data-slug="react/effects-and-data">Effects and Loading Data</a></li><li><a href="project-task-list.html" data-slug="react/project-task-list">Project: Task List</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="react/effects-and-data"><p class="crumb"><a href="index.html">React</a> &rsaquo; Lesson 8 of 9</p><h1>Effects and Loading Data</h1><p class="lede">Fetch data from a server, and handle waiting and errors properly.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="sharing-state.html">&lsaquo; Sharing State</a><a class="btn" href="project-task-list.html">Project: Task List &rsaquo;</a></nav><p>Most of React is working out what to show. Sometimes you must also reach <strong>outside</strong>: ask a server for data, start a timer, or change the tab's title. That is what <code>useEffect</code> is for.</p>
+<h2>A timer</h2>
+<figure class="example" id="ex1" data-lang="jsx" data-code="&quot;import { useEffect, useState } from \&quot;react\&quot;;\n\nfunction App() {\n  const [seconds, setSeconds] = useState(0);\n\n  useEffect(() =&gt; {\n    const id = setInterval(() =&gt; setSeconds((s) =&gt; s + 1), 1000);\n    return () =&gt; clearInterval(id);        // clean up\n  }, []);\n\n  return &lt;p&gt;You have been here for {seconds} seconds.&lt;/p&gt;;\n}&quot;"><div class="code-head"><span>React</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">useEffect</span><span class="p">,</span><span class="w"> </span><span class="nx">useState</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;react&quot;</span><span class="p">;</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">App</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">seconds</span><span class="p">,</span><span class="w"> </span><span class="nx">setSeconds</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="mf">0</span><span class="p">);</span>
+
+<span class="w">  </span><span class="nx">useEffect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">setInterval</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setSeconds</span><span class="p">((</span><span class="nx">s</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">s</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">),</span><span class="w"> </span><span class="mf">1000</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">clearInterval</span><span class="p">(</span><span class="nx">id</span><span class="p">);</span><span class="w">        </span><span class="c1">// clean up</span>
+<span class="w">  </span><span class="p">},</span><span class="w"> </span><span class="p">[]);</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span><span class="nx">You</span><span class="w"> </span><span class="nx">have</span><span class="w"> </span><span class="nx">been</span><span class="w"> </span><span class="nx">here</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="p">{</span><span class="nx">seconds</span><span class="p">}</span><span class="w"> </span><span class="nx">seconds</span><span class="p">.&lt;/</span><span class="nt">p</span><span class="p">&gt;;</span>
+<span class="p">}</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 1" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;p&gt;You have been here for 0 seconds.&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>An effect has three parts:</p>
+<ol>
+<li><strong>What to do</strong>: start the timer.</li>
+<li><strong>How to clean up</strong>: the function you return. Without it, the timer would keep going after the component has gone.</li>
+<li><strong>When to run again</strong>: the list at the end. <code>[]</code> means only once.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Second argument</th>
+<th>The effect runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[]</code></td>
+<td>once, when the component appears</td>
+</tr>
+<tr>
+<td><code>[city]</code></td>
+<td>at the start, and whenever <code>city</code> changes</td>
+</tr>
+<tr>
+<td>nothing</td>
+<td>after every update (rarely what you want)</td>
+</tr>
+</tbody>
+</table>
+<h2>Load data</h2>
+<figure class="example" id="ex2" data-lang="jsx" data-code="&quot;import { useEffect, useState } from \&quot;react\&quot;;\n\nfunction App() {\n  const [courses, setCourses] = useState(null);\n  const [error, setError] = useState(\&quot;\&quot;);\n\n  useEffect(() =&gt; {\n    let ignore = false;\n    fakeFetch()\n      .then((data) =&gt; { if (!ignore) setCourses(data); })\n      .catch(() =&gt; { if (!ignore) setError(\&quot;Could not load the courses.\&quot;); });\n    return () =&gt; { ignore = true; };\n  }, []);\n\n  if (error) return &lt;p&gt;{error}&lt;/p&gt;;\n  if (!courses) return &lt;p&gt;Loading\u2026&lt;/p&gt;;\n  return &lt;ul&gt;{courses.map((c) =&gt; &lt;li key={c}&gt;{c}&lt;/li&gt;)}&lt;/ul&gt;;\n}\n\n// Pretends to be a slow server, so this example works without one\nfunction fakeFetch() {\n  return new Promise((done) =&gt; setTimeout(() =&gt; done([\&quot;Python\&quot;, \&quot;SQL\&quot;, \&quot;React\&quot;]), 1500));\n}&quot;"><div class="code-head"><span>React</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">useEffect</span><span class="p">,</span><span class="w"> </span><span class="nx">useState</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;react&quot;</span><span class="p">;</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">App</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">courses</span><span class="p">,</span><span class="w"> </span><span class="nx">setCourses</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">error</span><span class="p">,</span><span class="w"> </span><span class="nx">setError</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">);</span>
+
+<span class="w">  </span><span class="nx">useEffect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">ignore</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">fakeFetch</span><span class="p">()</span>
+<span class="w">      </span><span class="p">.</span><span class="nx">then</span><span class="p">((</span><span class="nx">data</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">ignore</span><span class="p">)</span><span class="w"> </span><span class="nx">setCourses</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span><span class="w"> </span><span class="p">})</span>
+<span class="w">      </span><span class="p">.</span><span class="k">catch</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">ignore</span><span class="p">)</span><span class="w"> </span><span class="nx">setError</span><span class="p">(</span><span class="s2">&quot;Could not load the courses.&quot;</span><span class="p">);</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ignore</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="p">},</span><span class="w"> </span><span class="p">[]);</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;{</span><span class="nx">error</span><span class="p">}&lt;/</span><span class="nt">p</span><span class="p">&gt;;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">courses</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span><span class="nx">Loading</span><span class="err">…</span><span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;;</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">ul</span><span class="p">&gt;{</span><span class="nx">courses</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">c</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">li</span><span class="w"> </span><span class="na">key</span><span class="o">=</span><span class="p">{</span><span class="nx">c</span><span class="p">}&gt;{</span><span class="nx">c</span><span class="p">}&lt;/</span><span class="nt">li</span><span class="p">&gt;)}&lt;/</span><span class="nt">ul</span><span class="p">&gt;;</span>
+<span class="p">}</span>
+
+<span class="c1">// Pretends to be a slow server, so this example works without one</span>
+<span class="kd">function</span><span class="w"> </span><span class="nx">fakeFetch</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Promise</span><span class="p">((</span><span class="nx">done</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">done</span><span class="p">([</span><span class="s2">&quot;Python&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;SQL&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;React&quot;</span><span class="p">]),</span><span class="w"> </span><span class="mf">1500</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 2" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;p&gt;Loading…&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>Press <strong>Try it yourself</strong> to see "Loading…" and then the list. With a real server, the fetch looks like this:</p>
+<figure class="example" id="ex3"><div class="code-head"><span>JavaScript</span></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s2">&quot;/api/courses&quot;</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">response</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s2">&quot;The server said &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">status</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
+</code></pre></figure>
+<p><strong>Always handle three cases</strong>: loading, error and ready. Beginners often forget the first two, and people see a blank page.</p>
+<h2>Why the "ignore" line?</h2>
+<p>Imagine someone clicks "Lagos" and then quickly "Abuja". If the Lagos answer arrives last, it would replace the Abuja one. The clean-up function tells the old request: "you are too late".</p>
+<h2>You might not need an effect</h2>
+<table>
+<thead>
+<tr>
+<th>You want to</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Work something out from props or state</td>
+<td>A normal variable</td>
+</tr>
+<tr>
+<td>Do something when a button is clicked</td>
+<td>The click function</td>
+</tr>
+<tr>
+<td>Load data when the component appears</td>
+<td>An effect, or your framework's own tool</td>
+</tr>
+</tbody>
+</table>
+<p class="callout tip"><strong>Tip:</strong> In bigger apps, most people use a library such as TanStack Query, or a framework such as Next.js, to load data. They handle repeats, errors and caching for you.</p>
+<p class="callout note"><strong>Note:</strong> While you are developing, React may run effects twice on purpose. This helps you find missing clean-ups. It does not happen on the finished website.</p>
+<h2>Practice</h2>
+<p>Change the timer so it counts down from 10 and then shows "Time's up!".</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Examples are a server, a timer or the page&#x27;s title."><p class="q-text"><b>1.</b> What is <code>useEffect</code> for?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Styling a component</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Connecting your component to something outside React</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Every calculation</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="The list holds the values the effect depends on. Empty means it depends on nothing."><p class="q-text"><b>2.</b> What does an empty list <code>[]</code> as the second argument mean?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Run once, when the component first appears</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Never run</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Run after every change</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="React calls it before the effect runs again and when the component disappears."><p class="q-text"><b>3.</b> Why return a function from an effect?</p><label class="opt"><input type="radio" name="q2" value="0"><span>To show something on the page</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>To make it run twice</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>To clean up, such as stopping a timer</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="sharing-state.html">&lsaquo; Sharing State</a><a class="btn" href="project-task-list.html">Project: Task List &rsaquo;</a></nav></article><section class="comments" data-page="react/effects-and-data" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

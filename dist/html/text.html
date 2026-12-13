@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headings and Text | HTML Tutorial | CodeClass</title>
+<meta name="description" content="Headings, paragraphs, and giving meaning to important words.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/html/text.html">
+<meta property="og:title" content="Headings and Text | HTML Tutorial | CodeClass">
+<meta property="og:description" content="Headings, paragraphs, and giving meaning to important words.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="HTML lessons"><p class="side-h">HTML Tutorial</p><ol><li><a href="introduction.html" data-slug="html/introduction">HTML Introduction</a></li><li><a href="page-structure.html" data-slug="html/page-structure">The Structure of a Page</a></li><li><a href="text.html" data-slug="html/text">Headings and Text</a></li><li><a href="links.html" data-slug="html/links">Links</a></li><li><a href="images.html" data-slug="html/images">Images</a></li><li><a href="lists.html" data-slug="html/lists">Lists</a></li><li><a href="tables.html" data-slug="html/tables">Tables</a></li><li><a href="forms.html" data-slug="html/forms">Forms</a></li><li><a href="semantic-html.html" data-slug="html/semantic-html">Semantic HTML</a></li><li><a href="project-profile-page.html" data-slug="html/project-profile-page">Project: Your Own Profile Page</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="html/text"><p class="crumb"><a href="index.html">HTML</a> &rsaquo; Lesson 3 of 10</p><h1>Headings and Text</h1><p class="lede">Headings, paragraphs, and giving meaning to important words.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="page-structure.html">&lsaquo; The Structure of a Page</a><a class="btn" href="links.html">Links &rsaquo;</a></nav><h2>Six levels of heading</h2>
+<figure class="example" id="ex1" data-lang="html" data-code="&quot;&lt;h1&gt;My School&lt;/h1&gt;\n&lt;h2&gt;Subjects&lt;/h2&gt;\n&lt;h3&gt;Science&lt;/h3&gt;\n&lt;h3&gt;Arts&lt;/h3&gt;\n&lt;h2&gt;Sports&lt;/h2&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>My School<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Subjects<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>Science<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>Arts<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Sports<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 1" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;h1&gt;My School&lt;/h1&gt;
+&lt;h2&gt;Subjects&lt;/h2&gt;
+&lt;h3&gt;Science&lt;/h3&gt;
+&lt;h3&gt;Arts&lt;/h3&gt;
+&lt;h2&gt;Sports&lt;/h2&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>Think of a book: <code>&lt;h1&gt;</code> is the title, <code>&lt;h2&gt;</code> is a chapter and <code>&lt;h3&gt;</code> is a section in that chapter.</p>
+<p class="callout tip"><strong>Tip:</strong> Do not skip levels or choose a heading for its size. People who cannot see the screen use <strong>screen readers</strong> that jump from heading to heading, so the order matters.</p>
+<h2>Paragraphs</h2>
+<figure class="example" id="ex2" data-lang="html" data-code="&quot;&lt;p&gt;The library opens at 8 am.&lt;/p&gt;\n&lt;p&gt;It closes at 4 pm, and at 1 pm on Fridays.&lt;/p&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>The library opens at 8 am.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>It closes at 4 pm, and at 1 pm on Fridays.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 2" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;p&gt;The library opens at 8 am.&lt;/p&gt;
+&lt;p&gt;It closes at 4 pm, and at 1 pm on Fridays.&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>Each <code>&lt;p&gt;</code> starts on a new line with a little space around it.</p>
+<h2>Words with meaning</h2>
+<figure class="example" id="ex3" data-lang="html" data-code="&quot;&lt;p&gt;&lt;strong&gt;Warning:&lt;/strong&gt; the floor is wet.&lt;/p&gt;\n&lt;p&gt;You &lt;em&gt;must&lt;/em&gt; bring your ID card.&lt;/p&gt;\n&lt;p&gt;Press &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;S&lt;/kbd&gt; to save.&lt;/p&gt;\n&lt;p&gt;Type &lt;code&gt;print(\&quot;hi\&quot;)&lt;/code&gt; to say hello.&lt;/p&gt;\n&lt;p&gt;&lt;del&gt;\u20a65,000&lt;/del&gt; now &lt;mark&gt;\u20a63,500&lt;/mark&gt;&lt;/p&gt;\n&lt;p&gt;Water is H&lt;sub&gt;2&lt;/sub&gt;O and 5&lt;sup&gt;2&lt;/sup&gt; is 25.&lt;/p&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>Warning:<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span> the floor is wet.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>You <span class="p">&lt;</span><span class="nt">em</span><span class="p">&gt;</span>must<span class="p">&lt;/</span><span class="nt">em</span><span class="p">&gt;</span> bring your ID card.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Press <span class="p">&lt;</span><span class="nt">kbd</span><span class="p">&gt;</span>Ctrl<span class="p">&lt;/</span><span class="nt">kbd</span><span class="p">&gt;</span> + <span class="p">&lt;</span><span class="nt">kbd</span><span class="p">&gt;</span>S<span class="p">&lt;/</span><span class="nt">kbd</span><span class="p">&gt;</span> to save.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Type <span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>print(&quot;hi&quot;)<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;</span> to say hello.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">del</span><span class="p">&gt;</span>₦5,000<span class="p">&lt;/</span><span class="nt">del</span><span class="p">&gt;</span> now <span class="p">&lt;</span><span class="nt">mark</span><span class="p">&gt;</span>₦3,500<span class="p">&lt;/</span><span class="nt">mark</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Water is H<span class="p">&lt;</span><span class="nt">sub</span><span class="p">&gt;</span>2<span class="p">&lt;/</span><span class="nt">sub</span><span class="p">&gt;</span>O and 5<span class="p">&lt;</span><span class="nt">sup</span><span class="p">&gt;</span>2<span class="p">&lt;/</span><span class="nt">sup</span><span class="p">&gt;</span> is 25.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 3" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;p&gt;&lt;strong&gt;Warning:&lt;/strong&gt; the floor is wet.&lt;/p&gt;
+&lt;p&gt;You &lt;em&gt;must&lt;/em&gt; bring your ID card.&lt;/p&gt;
+&lt;p&gt;Press &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;S&lt;/kbd&gt; to save.&lt;/p&gt;
+&lt;p&gt;Type &lt;code&gt;print(&quot;hi&quot;)&lt;/code&gt; to say hello.&lt;/p&gt;
+&lt;p&gt;&lt;del&gt;₦5,000&lt;/del&gt; now &lt;mark&gt;₦3,500&lt;/mark&gt;&lt;/p&gt;
+&lt;p&gt;Water is H&lt;sub&gt;2&lt;/sub&gt;O and 5&lt;sup&gt;2&lt;/sup&gt; is 25.&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<h2>Quotes and lines</h2>
+<figure class="example" id="ex4" data-lang="html" data-code="&quot;&lt;blockquote&gt;Practice a little every day.&lt;/blockquote&gt;\n&lt;p&gt;Our teacher, Mrs Bello&lt;/p&gt;\n&lt;hr&gt;\n&lt;p&gt;A horizontal rule separates two topics.&lt;/p&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">blockquote</span><span class="p">&gt;</span>Practice a little every day.<span class="p">&lt;/</span><span class="nt">blockquote</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Our teacher, Mrs Bello<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">hr</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>A horizontal rule separates two topics.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 4" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;blockquote&gt;Practice a little every day.&lt;/blockquote&gt;
+&lt;p&gt;Our teacher, Mrs Bello&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;A horizontal rule separates two topics.&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<h2>Characters that need a code</h2>
+<p><code>&lt;</code> and <code>&amp;</code> have a special meaning in HTML. To <strong>show</strong> them, write a code instead:</p>
+<figure class="example" id="ex5" data-lang="html" data-code="&quot;&lt;p&gt;5 &amp;lt; 10 and 10 &amp;gt; 5&lt;/p&gt;\n&lt;p&gt;Fish &amp;amp; chips&lt;/p&gt;\n&lt;p&gt;&amp;copy; 2026 CodeClass&lt;/p&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>5 <span class="ni">&amp;lt;</span> 10 and 10 <span class="ni">&amp;gt;</span> 5<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Fish <span class="ni">&amp;amp;</span> chips<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span><span class="ni">&amp;copy;</span> 2026 CodeClass<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 5" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;p&gt;5 &amp;lt; 10 and 10 &amp;gt; 5&lt;/p&gt;
+&lt;p&gt;Fish &amp;amp; chips&lt;/p&gt;
+&lt;p&gt;&amp;copy; 2026 CodeClass&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<h2>Practice</h2>
+<p>Write a short news story about your school. Use one <code>&lt;h1&gt;</code>, two <code>&lt;h2&gt;</code> headings and at least one important word.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="The h1 is the main title of the page. Use h2 and h3 for the parts under it."><p class="q-text"><b>1.</b> How many <code>&lt;h1&gt;</code> headings should most pages have?</p><label class="opt"><input type="radio" name="q0" value="0"><span>As many as you like</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>One</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Six</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Headings show the order of ideas. Size is a job for CSS."><p class="q-text"><b>2.</b> You want small text. Should you use <code>&lt;h6&gt;</code>?</p><label class="opt"><input type="radio" name="q1" value="0"><span>No, use CSS to change the size</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Yes, that is what it is for</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Only on phones</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="Browsers show it in bold, and it also carries meaning."><p class="q-text"><b>3.</b> What is <code>&lt;strong&gt;</code> for?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Making a link</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Adding a new line</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Marking text as important</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="page-structure.html">&lsaquo; The Structure of a Page</a><a class="btn" href="links.html">Links &rsaquo;</a></nav></article><section class="comments" data-page="html/text" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

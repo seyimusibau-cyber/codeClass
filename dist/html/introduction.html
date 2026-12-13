@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML Introduction | HTML Tutorial | CodeClass</title>
+<meta name="description" content="What HTML is, what a tag is, and your first web page in four lines.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/html/introduction.html">
+<meta property="og:title" content="HTML Introduction | HTML Tutorial | CodeClass">
+<meta property="og:description" content="What HTML is, what a tag is, and your first web page in four lines.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="HTML lessons"><p class="side-h">HTML Tutorial</p><ol><li><a href="introduction.html" data-slug="html/introduction">HTML Introduction</a></li><li><a href="page-structure.html" data-slug="html/page-structure">The Structure of a Page</a></li><li><a href="text.html" data-slug="html/text">Headings and Text</a></li><li><a href="links.html" data-slug="html/links">Links</a></li><li><a href="images.html" data-slug="html/images">Images</a></li><li><a href="lists.html" data-slug="html/lists">Lists</a></li><li><a href="tables.html" data-slug="html/tables">Tables</a></li><li><a href="forms.html" data-slug="html/forms">Forms</a></li><li><a href="semantic-html.html" data-slug="html/semantic-html">Semantic HTML</a></li><li><a href="project-profile-page.html" data-slug="html/project-profile-page">Project: Your Own Profile Page</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="html/introduction"><p class="crumb"><a href="index.html">HTML</a> &rsaquo; Lesson 1 of 10</p><h1>HTML Introduction</h1><p class="lede">What HTML is, what a tag is, and your first web page in four lines.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; HTML home</a><a class="btn" href="page-structure.html">The Structure of a Page &rsaquo;</a></nav><p><strong>HTML</strong> (HyperText Markup Language) is how every web page is built. Open any website and, underneath the colours and pictures, there is HTML.</p>
+<p>HTML tells the browser what each piece of the page <strong>is</strong>: this is a heading, this is a paragraph, this is a link.</p>
+<h2>Your first HTML</h2>
+<p>Press <strong>Try it yourself</strong>, change the words, and press <strong>Run</strong>.</p>
+<figure class="example" id="ex1" data-lang="html" data-code="&quot;&lt;h1&gt;Hello, world!&lt;/h1&gt;\n&lt;p&gt;My name is Ada and this is my first web page.&lt;/p&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Hello, world!<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>My name is Ada and this is my first web page.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 1" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;h1&gt;Hello, world!&lt;/h1&gt;
+&lt;p&gt;My name is Ada and this is my first web page.&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<h2>Tags and elements</h2>
+<p>HTML is made of <strong>tags</strong>. Most come in pairs:</p>
+<figure class="example" id="ex2"><div class="code-head"><span>HTML</span></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Some text<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre></figure>
+<ul>
+<li><code>&lt;p&gt;</code> is the <strong>opening tag</strong></li>
+<li><code>&lt;/p&gt;</code> is the <strong>closing tag</strong> (notice the <code>/</code>)</li>
+<li>the whole thing, with the text inside, is called an <strong>element</strong></li>
+</ul>
+<p>A few elements have nothing inside, so they need no closing tag. <code>&lt;br&gt;</code>, which starts a new line, is one.</p>
+<figure class="example" id="ex3" data-lang="html" data-code="&quot;&lt;p&gt;Roses are red,&lt;br&gt;violets are blue.&lt;/p&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Roses are red,<span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;</span>violets are blue.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 3" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;p&gt;Roses are red,&lt;br&gt;violets are blue.&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<h2>Tags can go inside tags</h2>
+<figure class="example" id="ex4" data-lang="html" data-code="&quot;&lt;p&gt;HTML is &lt;strong&gt;easy&lt;/strong&gt; to start and &lt;em&gt;fun&lt;/em&gt; to learn.&lt;/p&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>HTML is <span class="p">&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>easy<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span> to start and <span class="p">&lt;</span><span class="nt">em</span><span class="p">&gt;</span>fun<span class="p">&lt;/</span><span class="nt">em</span><span class="p">&gt;</span> to learn.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 4" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;p&gt;HTML is &lt;strong&gt;easy&lt;/strong&gt; to start and &lt;em&gt;fun&lt;/em&gt; to learn.&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>Close them in the reverse order: the last tag you opened is the first one you close.</p>
+<figure class="example" id="ex5"><div class="code-head"><span>HTML</span></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>This is <span class="p">&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>right<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>This is <span class="p">&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>wrong<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span>
+</code></pre></figure>
+<h2>Three languages, three jobs</h2>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Its job</th>
+<th>Think of a house</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTML</td>
+<td>Structure</td>
+<td>The walls and rooms</td>
+</tr>
+<tr>
+<td>CSS</td>
+<td>Looks</td>
+<td>The paint and furniture</td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td>Behaviour</td>
+<td>The lights and doors that work</td>
+</tr>
+</tbody>
+</table>
+<h2>On your own computer</h2>
+<ol>
+<li>Open a text editor such as VS Code or Notepad.</li>
+<li>Type some HTML and save the file as <code>index.html</code>.</li>
+<li>Double-click the file. It opens in your browser.</li>
+</ol>
+<h2>Practice</h2>
+<p>Write a page with your name as the heading and two paragraphs: one about your town and one about what you want to build.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="HTML says what each part is, such as a heading or a list. CSS handles the looks."><p class="q-text"><b>1.</b> What does HTML describe?</p><label class="opt"><input type="radio" name="q0" value="0"><span>The colours of a page</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>The structure and content of a page</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>The speed of a website</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="A closing tag has a forward slash before the name."><p class="q-text"><b>2.</b> How do you write a closing tag?</p><label class="opt"><input type="radio" name="q1" value="0"><span><code>&lt;p/&gt;</code></span></label><label class="opt"><input type="radio" name="q1" value="1"><span><code>&lt;!p&gt;</code></span></label><label class="opt"><input type="radio" name="q1" value="2"><span><code>&lt;/p&gt;</code></span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="p is short for paragraph."><p class="q-text"><b>3.</b> Which tag makes a paragraph?</p><label class="opt"><input type="radio" name="q2" value="0"><span><code>&lt;p&gt;</code></span></label><label class="opt"><input type="radio" name="q2" value="1"><span><code>&lt;h1&gt;</code></span></label><label class="opt"><input type="radio" name="q2" value="2"><span><code>&lt;body&gt;</code></span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; HTML home</a><a class="btn" href="page-structure.html">The Structure of a Page &rsaquo;</a></nav></article><section class="comments" data-page="html/introduction" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

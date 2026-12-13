@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waiting Well | Node.js Tutorial | CodeClass</title>
+<meta name="description" content="Promises, async and await, and doing several slow things at the same time.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/node/async.html">
+<meta property="og:title" content="Waiting Well | Node.js Tutorial | CodeClass">
+<meta property="og:description" content="Promises, async and await, and doing several slow things at the same time.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Node.js lessons"><p class="side-h">Node.js Tutorial</p><ol><li><a href="introduction.html" data-slug="node/introduction">Node.js Introduction</a></li><li><a href="modules-and-npm.html" data-slug="node/modules-and-npm">Modules and npm</a></li><li><a href="files.html" data-slug="node/files">Working with Files</a></li><li><a href="async.html" data-slug="node/async">Waiting Well</a></li><li><a href="http-server.html" data-slug="node/http-server">Your First Web Server</a></li><li><a href="express.html" data-slug="node/express">Express</a></li><li><a href="configuration-and-security.html" data-slug="node/configuration-and-security">Settings and Secrets</a></li><li><a href="testing.html" data-slug="node/testing">Testing Your Code</a></li><li><a href="project-notes-api.html" data-slug="node/project-notes-api">Project: A Notes API</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="node/async"><p class="crumb"><a href="index.html">Node.js</a> &rsaquo; Lesson 4 of 9</p><h1>Waiting Well</h1><p class="lede">Promises, async and await, and doing several slow things at the same time.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="files.html">&lsaquo; Working with Files</a><a class="btn" href="http-server.html">Your First Web Server &rsaquo;</a></nav><p>Servers spend most of their time <strong>waiting</strong>: for a disk, a database or another server. Node is good at this because it can wait for thousands of things at once.</p>
+<h2>What order does this print in?</h2>
+<figure class="example" id="ex1"><div class="code-head"><span>Node.js</span><span class="run-note">Run it with <code>node app.mjs</code></span></div><pre class="code"><code><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;1. Order the rice&quot;</span><span class="p">);</span>
+
+<span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;3. The rice is ready&quot;</span><span class="p">),</span><span class="w"> </span><span class="mf">100</span><span class="p">);</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;2. Lay the table&quot;</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>1. Order the rice
+2. Lay the table
+3. The rice is ready</pre></div></figure>
+<p>Node does not stand at the cooker. It starts the timer, carries on, and comes back when it rings.</p>
+<h2>async and await</h2>
+<figure class="example" id="ex2"><div class="code-head"><span>Node.js</span><span class="run-note">Run it with <code>node app.mjs</code></span></div><pre class="code"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">setTimeout</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">wait</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;node:timers/promises&quot;</span><span class="p">;</span>
+
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">cook</span><span class="p">(</span><span class="nx">dish</span><span class="p">,</span><span class="w"> </span><span class="nx">ms</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">wait</span><span class="p">(</span><span class="nx">ms</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">dish</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">&quot; is ready&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">cook</span><span class="p">(</span><span class="s2">&quot;Rice&quot;</span><span class="p">,</span><span class="w"> </span><span class="mf">50</span><span class="p">));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">cook</span><span class="p">(</span><span class="s2">&quot;Beans&quot;</span><span class="p">,</span><span class="w"> </span><span class="mf">20</span><span class="p">));</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Rice is ready
+Beans is ready</pre></div></figure>
+<ul>
+<li>An <code>async</code> function always gives back a <strong>promise</strong>: "the answer will come later"</li>
+<li><code>await</code> waits for the promise and gives you the answer</li>
+</ul>
+<h2>One by one, or all together?</h2>
+<figure class="example" id="ex3"><div class="code-head"><span>Node.js</span><span class="run-note">Run it with <code>node app.mjs</code></span></div><pre class="code"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">setTimeout</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">wait</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;node:timers/promises&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">cook</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">dish</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">wait</span><span class="p">(</span><span class="mf">200</span><span class="p">);</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">dish</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">();</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">cook</span><span class="p">(</span><span class="s2">&quot;Rice&quot;</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">cook</span><span class="p">(</span><span class="s2">&quot;Beans&quot;</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">cook</span><span class="p">(</span><span class="s2">&quot;Plantain&quot;</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;One by one: about&quot;</span><span class="p">,</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">round</span><span class="p">((</span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">start</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">200</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">200</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;ms&quot;</span><span class="p">);</span>
+
+<span class="nx">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">();</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">meal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">([</span><span class="nx">cook</span><span class="p">(</span><span class="s2">&quot;Rice&quot;</span><span class="p">),</span><span class="w"> </span><span class="nx">cook</span><span class="p">(</span><span class="s2">&quot;Beans&quot;</span><span class="p">),</span><span class="w"> </span><span class="nx">cook</span><span class="p">(</span><span class="s2">&quot;Plantain&quot;</span><span class="p">)]);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Together: about&quot;</span><span class="p">,</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">round</span><span class="p">((</span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">start</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">200</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">200</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;ms&quot;</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">meal</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>One by one: about 600 ms
+Together: about 200 ms
+[ &#x27;Rice&#x27;, &#x27;Beans&#x27;, &#x27;Plantain&#x27; ]</pre></div></figure>
+<p>If the jobs do not depend on each other, start them together with <code>Promise.all</code>.</p>
+<h2>Handle errors</h2>
+<figure class="example" id="ex4"><div class="code-head"><span>Node.js</span><span class="run-note">Run it with <code>node app.mjs</code></span></div><pre class="code"><code><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">pay</span><span class="p">(</span><span class="nx">amount</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">amount</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s2">&quot;The amount must be more than zero&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="s2">&quot;Paid ₦&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">amount</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">pay</span><span class="p">(</span><span class="mf">500</span><span class="p">));</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">pay</span><span class="p">(</span><span class="o">-</span><span class="mf">5</span><span class="p">));</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Payment failed:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Done&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Paid ₦500
+Payment failed: The amount must be more than zero
+Done</pre></div></figure>
+<p>If one job in <code>Promise.all</code> fails, the whole thing fails. To get every result, good and bad, use <code>Promise.allSettled</code>:</p>
+<figure class="example" id="ex5"><div class="code-head"><span>Node.js</span><span class="run-note">Run it with <code>node app.mjs</code></span></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">allSettled</span><span class="p">([</span>
+<span class="w">  </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">resolve</span><span class="p">(</span><span class="s2">&quot;Lagos: 31°C&quot;</span><span class="p">),</span>
+<span class="w">  </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">reject</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s2">&quot;Abuja: no answer&quot;</span><span class="p">)),</span>
+<span class="p">]);</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">r</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">results</span><span class="p">)</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">r</span><span class="p">.</span><span class="nx">status</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;-&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">value</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">reason</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>fulfilled - Lagos: 31°C
+rejected - Abuja: no answer</pre></div></figure>
+<h2>The classic mistake</h2>
+<figure class="example" id="ex6"><div class="code-head"><span>Node.js</span><span class="run-note">Run it with <code>node app.mjs</code></span></div><pre class="code"><code><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">getScore</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mf">82</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">wrong</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">getScore</span><span class="p">();</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">getScore</span><span class="p">();</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">wrong</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">right</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Promise { 82 }
+82</pre></div></figure>
+<p>If you see <code>Promise { ... }</code> where you expected a value, you forgot <code>await</code>.</p>
+<h2>Do not wait for ever</h2>
+<figure class="example" id="ex7"><div class="code-head"><span>Node.js</span><span class="run-note">Run it with <code>node app.mjs</code></span></div><pre class="code"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">setTimeout</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">wait</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;node:timers/promises&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">slow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">wait</span><span class="p">(</span><span class="mf">5000</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Finally!&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">signal</span><span class="o">:</span><span class="w"> </span><span class="nx">AbortSignal</span><span class="p">.</span><span class="nx">timeout</span><span class="p">(</span><span class="mf">100</span><span class="p">)</span><span class="w"> </span><span class="p">});</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">slow</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Gave up:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">.</span><span class="nx">name</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Gave up: AbortError</pre></div></figure>
+<p><code>fetch</code> accepts the same <code>signal</code>: <code>fetch(url, { signal: AbortSignal.timeout(5000) })</code>.</p>
+<h2>Practice</h2>
+<p>Write an async function that waits a random time and returns a number. Run five at once and print the total.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Other work can go on while this function waits."><p class="q-text"><b>1.</b> What does <code>await</code> do?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Stops the whole computer</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Pauses this function until the promise is finished</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Makes code run faster</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="They all run at the same time, so you wait only for the slowest."><p class="q-text"><b>2.</b> Three requests take 1 second each. How long does <code>Promise.all</code> take?</p><label class="opt"><input type="radio" name="q1" value="0"><span>About 1 second</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>3 seconds</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>9 seconds</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="The answer is not ready yet. This is a very common mistake."><p class="q-text"><b>3.</b> You call an async function without <code>await</code>. What do you get?</p><label class="opt"><input type="radio" name="q2" value="0"><span>The answer</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>An error</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>A promise</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="files.html">&lsaquo; Working with Files</a><a class="btn" href="http-server.html">Your First Web Server &rsaquo;</a></nav></article><section class="comments" data-page="node/async" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

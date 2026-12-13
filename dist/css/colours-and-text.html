@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colours and Text | CSS Tutorial | CodeClass</title>
+<meta name="description" content="Pick colours people can read, and make your text comfortable for the eyes.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/css/colours-and-text.html">
+<meta property="og:title" content="Colours and Text | CSS Tutorial | CodeClass">
+<meta property="og:description" content="Pick colours people can read, and make your text comfortable for the eyes.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="CSS lessons"><p class="side-h">CSS Tutorial</p><ol><li><a href="introduction.html" data-slug="css/introduction">CSS Introduction</a></li><li><a href="selectors.html" data-slug="css/selectors">Selectors</a></li><li><a href="colours-and-text.html" data-slug="css/colours-and-text">Colours and Text</a></li><li><a href="the-box-model.html" data-slug="css/the-box-model">The Box Model</a></li><li><a href="display-and-position.html" data-slug="css/display-and-position">Display and Position</a></li><li><a href="flexbox.html" data-slug="css/flexbox">Flexbox</a></li><li><a href="grid.html" data-slug="css/grid">CSS Grid</a></li><li><a href="responsive-design.html" data-slug="css/responsive-design">Responsive Design</a></li><li><a href="transitions-and-variables.html" data-slug="css/transitions-and-variables">Variables and Movement</a></li><li><a href="project-school-website.html" data-slug="css/project-school-website">Project: A School Website</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="css/colours-and-text"><p class="crumb"><a href="index.html">CSS</a> &rsaquo; Lesson 3 of 10</p><h1>Colours and Text</h1><p class="lede">Pick colours people can read, and make your text comfortable for the eyes.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="selectors.html">&lsaquo; Selectors</a><a class="btn" href="the-box-model.html">The Box Model &rsaquo;</a></nav><h2>Writing a colour</h2>
+<figure class="example" id="ex1" data-lang="html" data-code="&quot;&lt;style&gt;\n  .a { color: tomato; }\n  .b { color: #0f7f82; }\n  .c { color: rgb(122 63 209); }\n  .d { background: rgb(232 163 23 / 30%); }\n&lt;/style&gt;\n&lt;p class=\&quot;a\&quot;&gt;A name&lt;/p&gt;\n&lt;p class=\&quot;b\&quot;&gt;A hex code&lt;/p&gt;\n&lt;p class=\&quot;c\&quot;&gt;Red, green and blue, each from 0 to 255&lt;/p&gt;\n&lt;p class=\&quot;d\&quot;&gt;The same, but 30% solid&lt;/p&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">a</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">tomato</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">b</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#0f7f82</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">c</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nb">rgb</span><span class="p">(</span><span class="mi">122</span><span class="w"> </span><span class="mi">63</span><span class="w"> </span><span class="mi">209</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">d</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nb">rgb</span><span class="p">(</span><span class="mi">232</span><span class="w"> </span><span class="mi">163</span><span class="w"> </span><span class="mi">23</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">30</span><span class="kt">%</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;a&quot;</span><span class="p">&gt;</span>A name<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;b&quot;</span><span class="p">&gt;</span>A hex code<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;c&quot;</span><span class="p">&gt;</span>Red, green and blue, each from 0 to 255<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;d&quot;</span><span class="p">&gt;</span>The same, but 30% solid<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 1" srcdoc="&lt;!doctype html&gt;&lt;style&gt;
+  .a { color: tomato; }
+  .b { color: #0f7f82; }
+  .c { color: rgb(122 63 209); }
+  .d { background: rgb(232 163 23 / 30%); }
+&lt;/style&gt;
+&lt;p class=&quot;a&quot;&gt;A name&lt;/p&gt;
+&lt;p class=&quot;b&quot;&gt;A hex code&lt;/p&gt;
+&lt;p class=&quot;c&quot;&gt;Red, green and blue, each from 0 to 255&lt;/p&gt;
+&lt;p class=&quot;d&quot;&gt;The same, but 30% solid&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>Most designers use hex codes. You do not need to work them out: search for "colour picker" and copy the code.</p>
+<h2>Keep it readable</h2>
+<figure class="example" id="ex2" data-lang="html" data-code="&quot;&lt;style&gt;\n  p { padding: 10px; }\n  .bad { color: #c9c9c9; background: white; }\n  .good { color: #14213d; background: white; }\n&lt;/style&gt;\n&lt;p class=\&quot;bad\&quot;&gt;Can you read this easily?&lt;/p&gt;\n&lt;p class=\&quot;good\&quot;&gt;This is much better.&lt;/p&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="nt">p</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">bad</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#c9c9c9</span><span class="p">;</span><span class="w"> </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="kc">white</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">good</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#14213d</span><span class="p">;</span><span class="w"> </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="kc">white</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;bad&quot;</span><span class="p">&gt;</span>Can you read this easily?<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;good&quot;</span><span class="p">&gt;</span>This is much better.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 2" srcdoc="&lt;!doctype html&gt;&lt;style&gt;
+  p { padding: 10px; }
+  .bad { color: #c9c9c9; background: white; }
+  .good { color: #14213d; background: white; }
+&lt;/style&gt;
+&lt;p class=&quot;bad&quot;&gt;Can you read this easily?&lt;/p&gt;
+&lt;p class=&quot;good&quot;&gt;This is much better.&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>Aim for a <strong>contrast ratio</strong> of at least 4.5 to 1 for normal text. Your browser's Inspect tool shows the number when you click a colour. Also, never use colour <strong>alone</strong> to say something, because some people cannot tell red from green. Add a word or an icon.</p>
+<h2>Fonts</h2>
+<figure class="example" id="ex3" data-lang="html" data-code="&quot;&lt;style&gt;\n  .sans { font-family: system-ui, Arial, sans-serif; }\n  .serif { font-family: Georgia, \&quot;Times New Roman\&quot;, serif; }\n  .mono { font-family: Consolas, Menlo, monospace; }\n&lt;/style&gt;\n&lt;p class=\&quot;sans\&quot;&gt;Sans-serif: clean, good for screens.&lt;/p&gt;\n&lt;p class=\&quot;serif\&quot;&gt;Serif: small feet on the letters.&lt;/p&gt;\n&lt;p class=\&quot;mono\&quot;&gt;Monospace: every letter has the same width.&lt;/p&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">sans</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="n">system-ui</span><span class="p">,</span><span class="w"> </span><span class="n">Arial</span><span class="p">,</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">serif</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="n">Georgia</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Times New Roman&quot;</span><span class="p">,</span><span class="w"> </span><span class="kc">serif</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">mono</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="n">Consolas</span><span class="p">,</span><span class="w"> </span><span class="n">Menlo</span><span class="p">,</span><span class="w"> </span><span class="kc">monospace</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;sans&quot;</span><span class="p">&gt;</span>Sans-serif: clean, good for screens.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;serif&quot;</span><span class="p">&gt;</span>Serif: small feet on the letters.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;mono&quot;</span><span class="p">&gt;</span>Monospace: every letter has the same width.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 3" srcdoc="&lt;!doctype html&gt;&lt;style&gt;
+  .sans { font-family: system-ui, Arial, sans-serif; }
+  .serif { font-family: Georgia, &quot;Times New Roman&quot;, serif; }
+  .mono { font-family: Consolas, Menlo, monospace; }
+&lt;/style&gt;
+&lt;p class=&quot;sans&quot;&gt;Sans-serif: clean, good for screens.&lt;/p&gt;
+&lt;p class=&quot;serif&quot;&gt;Serif: small feet on the letters.&lt;/p&gt;
+&lt;p class=&quot;mono&quot;&gt;Monospace: every letter has the same width.&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>The list is in order of choice. If the first font is missing, the browser tries the next, so always end with <code>sans-serif</code>, <code>serif</code> or <code>monospace</code>.</p>
+<h2>Size, weight and space</h2>
+<figure class="example" id="ex4" data-lang="html" data-code="&quot;&lt;style&gt;\n  body { font-family: system-ui, sans-serif; }\n  h1 { font-size: 2rem; font-weight: 800; line-height: 1.1; }\n  p { font-size: 1.1rem; line-height: 1.6; max-width: 45ch; }\n  .label { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; }\n&lt;/style&gt;\n&lt;p class=\&quot;label\&quot;&gt;News&lt;/p&gt;\n&lt;h1&gt;Our students won the maths prize&lt;/h1&gt;\n&lt;p&gt;Four students from our school won first place on Saturday. They practised every evening for two months, and the whole school is proud of them.&lt;/p&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="nt">body</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="n">system-ui</span><span class="p">,</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">h1</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">rem</span><span class="p">;</span><span class="w"> </span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">800</span><span class="p">;</span><span class="w"> </span><span class="k">line-height</span><span class="p">:</span><span class="w"> </span><span class="mf">1.1</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">p</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mf">1.1</span><span class="kt">rem</span><span class="p">;</span><span class="w"> </span><span class="k">line-height</span><span class="p">:</span><span class="w"> </span><span class="mf">1.6</span><span class="p">;</span><span class="w"> </span><span class="k">max-width</span><span class="p">:</span><span class="w"> </span><span class="mi">45</span><span class="kt">ch</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">label</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">text-transform</span><span class="p">:</span><span class="w"> </span><span class="kc">uppercase</span><span class="p">;</span><span class="w"> </span><span class="k">letter-spacing</span><span class="p">:</span><span class="w"> </span><span class="mf">0.08</span><span class="kt">em</span><span class="p">;</span><span class="w"> </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mf">0.8</span><span class="kt">rem</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;label&quot;</span><span class="p">&gt;</span>News<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Our students won the maths prize<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Four students from our school won first place on Saturday. They practised every evening for two months, and the whole school is proud of them.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 4" srcdoc="&lt;!doctype html&gt;&lt;style&gt;
+  body { font-family: system-ui, sans-serif; }
+  h1 { font-size: 2rem; font-weight: 800; line-height: 1.1; }
+  p { font-size: 1.1rem; line-height: 1.6; max-width: 45ch; }
+  .label { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; }
+&lt;/style&gt;
+&lt;p class=&quot;label&quot;&gt;News&lt;/p&gt;
+&lt;h1&gt;Our students won the maths prize&lt;/h1&gt;
+&lt;p&gt;Four students from our school won first place on Saturday. They practised every evening for two months, and the whole school is proud of them.&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>A good start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>font-size</code></td>
+<td><code>1rem</code> or more for reading (usually 16px)</td>
+</tr>
+<tr>
+<td><code>line-height</code></td>
+<td>about <code>1.6</code> for paragraphs, less for headings</td>
+</tr>
+<tr>
+<td><code>max-width</code></td>
+<td><code>60ch</code> to <code>75ch</code>, so lines are not too long</td>
+</tr>
+</tbody>
+</table>
+<p><code>1rem</code> is the reader's own normal text size. <code>1ch</code> is about the width of one character.</p>
+<h2>Practice</h2>
+<p>Style a short article with a heading, a small label above it and two paragraphs. Check the contrast of your text.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="0" data-why="The six digits are red, green and blue, with two digits each."><p class="q-text"><b>1.</b> What does <code>#ff0000</code> mean?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Full red, no green, no blue</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Black</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>A link to part of the page</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="1rem is the reader&#x27;s normal text size, so people who need bigger text get it."><p class="q-text"><b>2.</b> Why use <code>rem</code> for text sizes?</p><label class="opt"><input type="radio" name="q1" value="0"><span>It is always 10 pixels</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>It follows the size the reader chose in their browser</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>It only works on phones</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="Text needs strong contrast with its background."><p class="q-text"><b>3.</b> Light grey text on white is a problem because...</p><label class="opt"><input type="radio" name="q2" value="0"><span>it uses more battery</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>grey is not a web colour</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>many people cannot read it</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="selectors.html">&lsaquo; Selectors</a><a class="btn" href="the-box-model.html">The Box Model &rsaquo;</a></nav></article><section class="comments" data-page="css/colours-and-text" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

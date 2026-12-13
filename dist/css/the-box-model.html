@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Box Model | CSS Tutorial | CodeClass</title>
+<meta name="description" content="Every element is a box. Learn padding, border and margin, and most layout puzzles disappear.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/css/the-box-model.html">
+<meta property="og:title" content="The Box Model | CSS Tutorial | CodeClass">
+<meta property="og:description" content="Every element is a box. Learn padding, border and margin, and most layout puzzles disappear.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="CSS lessons"><p class="side-h">CSS Tutorial</p><ol><li><a href="introduction.html" data-slug="css/introduction">CSS Introduction</a></li><li><a href="selectors.html" data-slug="css/selectors">Selectors</a></li><li><a href="colours-and-text.html" data-slug="css/colours-and-text">Colours and Text</a></li><li><a href="the-box-model.html" data-slug="css/the-box-model">The Box Model</a></li><li><a href="display-and-position.html" data-slug="css/display-and-position">Display and Position</a></li><li><a href="flexbox.html" data-slug="css/flexbox">Flexbox</a></li><li><a href="grid.html" data-slug="css/grid">CSS Grid</a></li><li><a href="responsive-design.html" data-slug="css/responsive-design">Responsive Design</a></li><li><a href="transitions-and-variables.html" data-slug="css/transitions-and-variables">Variables and Movement</a></li><li><a href="project-school-website.html" data-slug="css/project-school-website">Project: A School Website</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="css/the-box-model"><p class="crumb"><a href="index.html">CSS</a> &rsaquo; Lesson 4 of 10</p><h1>The Box Model</h1><p class="lede">Every element is a box. Learn padding, border and margin, and most layout puzzles disappear.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="colours-and-text.html">&lsaquo; Colours and Text</a><a class="btn" href="display-and-position.html">Display and Position &rsaquo;</a></nav><p>Every element on a page is a rectangle, even a round button. From the inside out, each box has four layers:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What it is</th>
+<th>Think of a framed photo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Content</td>
+<td>The text or picture</td>
+<td>The photo</td>
+</tr>
+<tr>
+<td>Padding</td>
+<td>Space inside the border</td>
+<td>The white card around the photo</td>
+</tr>
+<tr>
+<td>Border</td>
+<td>The edge</td>
+<td>The frame</td>
+</tr>
+<tr>
+<td>Margin</td>
+<td>Space outside the border</td>
+<td>The gap to the next frame</td>
+</tr>
+</tbody>
+</table>
+<figure class="example" id="ex1" data-lang="html" data-code="&quot;&lt;style&gt;\n  .box {\n    background: #e7f5f5;\n    padding: 20px;\n    border: 4px solid #0f7f82;\n    margin: 30px;\n  }\n&lt;/style&gt;\n&lt;div class=\&quot;box\&quot;&gt;I have padding, a border and a margin.&lt;/div&gt;\n&lt;div class=\&quot;box\&quot;&gt;So do I.&lt;/div&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">box</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="mh">#e7f5f5</span><span class="p">;</span>
+<span class="w">    </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">    </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#0f7f82</span><span class="p">;</span>
+<span class="w">    </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;box&quot;</span><span class="p">&gt;</span>I have padding, a border and a margin.<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;box&quot;</span><span class="p">&gt;</span>So do I.<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 1" srcdoc="&lt;!doctype html&gt;&lt;style&gt;
+  .box {
+    background: #e7f5f5;
+    padding: 20px;
+    border: 4px solid #0f7f82;
+    margin: 30px;
+  }
+&lt;/style&gt;
+&lt;div class=&quot;box&quot;&gt;I have padding, a border and a margin.&lt;/div&gt;
+&lt;div class=&quot;box&quot;&gt;So do I.&lt;/div&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>Change each number and see what moves.</p>
+<h2>One side at a time</h2>
+<figure class="example" id="ex2"><div class="code-head"><span>CSS</span></div><pre class="code"><code><span class="nt">padding</span><span class="o">:</span><span class="w"> </span><span class="nt">10px</span><span class="o">;</span><span class="w">                  </span><span class="c">/* all four sides */</span>
+<span class="nt">padding</span><span class="o">:</span><span class="w"> </span><span class="nt">10px</span><span class="w"> </span><span class="nt">20px</span><span class="o">;</span><span class="w">             </span><span class="c">/* top and bottom, then left and right */</span>
+<span class="nt">padding</span><span class="o">:</span><span class="w"> </span><span class="nt">10px</span><span class="w"> </span><span class="nt">20px</span><span class="w"> </span><span class="nt">30px</span><span class="w"> </span><span class="nt">40px</span><span class="o">;</span><span class="w">   </span><span class="c">/* top, right, bottom, left (clockwise) */</span>
+<span class="nt">margin-top</span><span class="o">:</span><span class="w"> </span><span class="nt">16px</span><span class="o">;</span><span class="w">               </span><span class="c">/* only the top */</span>
+</code></pre></figure>
+<h2>The width surprise</h2>
+<figure class="example" id="ex3" data-lang="html" data-code="&quot;&lt;style&gt;\n  div { width: 200px; padding: 20px; border: 5px solid #14213d; margin-bottom: 10px; background: #fff6e0; }\n  .new { box-sizing: border-box; }\n&lt;/style&gt;\n&lt;div&gt;Normal: really 250px wide&lt;/div&gt;\n&lt;div class=\&quot;new\&quot;&gt;border-box: exactly 200px wide&lt;/div&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="nt">div</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#14213d</span><span class="p">;</span><span class="w"> </span><span class="k">margin-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="mh">#fff6e0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">new</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">box-sizing</span><span class="p">:</span><span class="w"> </span><span class="kc">border-box</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>Normal: really 250px wide<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;new&quot;</span><span class="p">&gt;</span>border-box: exactly 200px wide<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 3" srcdoc="&lt;!doctype html&gt;&lt;style&gt;
+  div { width: 200px; padding: 20px; border: 5px solid #14213d; margin-bottom: 10px; background: #fff6e0; }
+  .new { box-sizing: border-box; }
+&lt;/style&gt;
+&lt;div&gt;Normal: really 250px wide&lt;/div&gt;
+&lt;div class=&quot;new&quot;&gt;border-box: exactly 200px wide&lt;/div&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>By default, <code>width</code> is only the <strong>content</strong>, so padding and border are added on top: 200 + 20 + 20 + 5 + 5 = 250. Most developers put this at the top of every CSS file, so that the width means the whole box:</p>
+<figure class="example" id="ex4"><div class="code-head"><span>CSS</span></div><pre class="code"><code><span class="o">*</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">box-sizing</span><span class="p">:</span><span class="w"> </span><span class="kc">border-box</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></figure>
+<h2>Centre a box</h2>
+<figure class="example" id="ex5" data-lang="html" data-code="&quot;&lt;style&gt;\n  .page { max-width: 300px; margin: 0 auto; background: #eef1f6; padding: 16px; }\n&lt;/style&gt;\n&lt;div class=\&quot;page\&quot;&gt;I stay in the middle.&lt;/div&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">page</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">max-width</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span><span class="w"> </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="mh">#eef1f6</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;page&quot;</span><span class="p">&gt;</span>I stay in the middle.<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 5" srcdoc="&lt;!doctype html&gt;&lt;style&gt;
+  .page { max-width: 300px; margin: 0 auto; background: #eef1f6; padding: 16px; }
+&lt;/style&gt;
+&lt;div class=&quot;page&quot;&gt;I stay in the middle.&lt;/div&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>Use <code>max-width</code>, not <code>width</code>. On a small phone the box can still shrink.</p>
+<h2>Margins can overlap</h2>
+<p>When two blocks are stacked, their top and bottom margins <strong>overlap</strong> instead of adding up. With margins of 30px and 20px, the gap is 30px, not 50px. This often surprises beginners, but it keeps paragraphs evenly spaced.</p>
+<h2>Round corners and shadows</h2>
+<figure class="example" id="ex6" data-lang="html" data-code="&quot;&lt;style&gt;\n  .card { max-width: 260px; margin: 16px auto; padding: 20px; background: white;\n          border-radius: 12px; box-shadow: 0 8px 24px rgb(20 33 61 / 18%); font-family: sans-serif; }\n&lt;/style&gt;\n&lt;div class=\&quot;card\&quot;&gt;&lt;strong&gt;Backpack&lt;/strong&gt;&lt;br&gt;\u20a614,500&lt;/div&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">card</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">max-width</span><span class="p">:</span><span class="w"> </span><span class="mi">260</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="kc">white</span><span class="p">;</span>
+<span class="w">          </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">box-shadow</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="w"> </span><span class="mi">24</span><span class="kt">px</span><span class="w"> </span><span class="nb">rgb</span><span class="p">(</span><span class="mi">20</span><span class="w"> </span><span class="mi">33</span><span class="w"> </span><span class="mi">61</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">18</span><span class="kt">%</span><span class="p">);</span><span class="w"> </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;card&quot;</span><span class="p">&gt;&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>Backpack<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>₦14,500<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 6" srcdoc="&lt;!doctype html&gt;&lt;style&gt;
+  .card { max-width: 260px; margin: 16px auto; padding: 20px; background: white;
+          border-radius: 12px; box-shadow: 0 8px 24px rgb(20 33 61 / 18%); font-family: sans-serif; }
+&lt;/style&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;strong&gt;Backpack&lt;/strong&gt;&lt;br&gt;₦14,500&lt;/div&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<h2>Practice</h2>
+<p>Build a card for a book: title, author and price, with padding, round corners and a soft shadow. Centre it on the page.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Padding is inside the box. Margin is outside it."><p class="q-text"><b>1.</b> Where is padding?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Outside the border</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Between the content and the border</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Between two boxes</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="border-box makes the width mean the whole box, which is easier to plan."><p class="q-text"><b>2.</b> With <code>box-sizing: border-box</code> and <code>width: 200px</code>, how wide is the box?</p><label class="opt"><input type="radio" name="q1" value="0"><span>200px, with the padding and border inside</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>200px plus the padding and border</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>It depends on the text</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="The browser shares the spare space equally between the left and right."><p class="q-text"><b>3.</b> What does <code>margin: 0 auto</code> do to a block with a width?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Removes it</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Moves it to the right</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Centres it from left to right</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="colours-and-text.html">&lsaquo; Colours and Text</a><a class="btn" href="display-and-position.html">Display and Position &rsaquo;</a></nav></article><section class="comments" data-page="css/the-box-model" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

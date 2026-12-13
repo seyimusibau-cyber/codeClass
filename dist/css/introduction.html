@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS Introduction | CSS Tutorial | CodeClass</title>
+<meta name="description" content="What CSS does, how a rule is built, and the three places you can write it.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/css/introduction.html">
+<meta property="og:title" content="CSS Introduction | CSS Tutorial | CodeClass">
+<meta property="og:description" content="What CSS does, how a rule is built, and the three places you can write it.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="CSS lessons"><p class="side-h">CSS Tutorial</p><ol><li><a href="introduction.html" data-slug="css/introduction">CSS Introduction</a></li><li><a href="selectors.html" data-slug="css/selectors">Selectors</a></li><li><a href="colours-and-text.html" data-slug="css/colours-and-text">Colours and Text</a></li><li><a href="the-box-model.html" data-slug="css/the-box-model">The Box Model</a></li><li><a href="display-and-position.html" data-slug="css/display-and-position">Display and Position</a></li><li><a href="flexbox.html" data-slug="css/flexbox">Flexbox</a></li><li><a href="grid.html" data-slug="css/grid">CSS Grid</a></li><li><a href="responsive-design.html" data-slug="css/responsive-design">Responsive Design</a></li><li><a href="transitions-and-variables.html" data-slug="css/transitions-and-variables">Variables and Movement</a></li><li><a href="project-school-website.html" data-slug="css/project-school-website">Project: A School Website</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="css/introduction"><p class="crumb"><a href="index.html">CSS</a> &rsaquo; Lesson 1 of 10</p><h1>CSS Introduction</h1><p class="lede">What CSS does, how a rule is built, and the three places you can write it.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; CSS home</a><a class="btn" href="selectors.html">Selectors &rsaquo;</a></nav><p><strong>CSS</strong> (Cascading Style Sheets) controls how a web page <strong>looks</strong>: colours, sizes, spacing and layout. You should know basic HTML first. If you don't, start with our <a href="../html/index.html">HTML course</a>.</p>
+<figure class="example" id="ex1" data-lang="html" data-code="&quot;&lt;style&gt;\n  body { font-family: sans-serif; }\n  h1 { color: #0f7f82; }\n  p { font-size: 18px; }\n&lt;/style&gt;\n&lt;h1&gt;Hello, CSS!&lt;/h1&gt;\n&lt;p&gt;I have colour now.&lt;/p&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="nt">body</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">h1</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#0f7f82</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">p</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">18</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Hello, CSS!<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>I have colour now.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 1" srcdoc="&lt;!doctype html&gt;&lt;style&gt;
+  body { font-family: sans-serif; }
+  h1 { color: #0f7f82; }
+  p { font-size: 18px; }
+&lt;/style&gt;
+&lt;h1&gt;Hello, CSS!&lt;/h1&gt;
+&lt;p&gt;I have colour now.&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>Press <strong>Try it yourself</strong> and change <code>#0f7f82</code> to <code>tomato</code>.</p>
+<h2>The parts of a rule</h2>
+<figure class="example" id="ex2"><div class="code-head"><span>CSS</span></div><pre class="code"><code><span class="nt">h1</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">green</span><span class="p">;</span>
+<span class="w">  </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">40</span><span class="kt">px</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></figure>
+<ul>
+<li><code>h1</code> is the <strong>selector</strong>: which elements to change</li>
+<li><code>color</code> is a <strong>property</strong>: what to change</li>
+<li><code>green</code> is the <strong>value</strong>: what to change it to</li>
+<li>each line ends with a <strong>semicolon</strong> <code>;</code></li>
+</ul>
+<p>Read it aloud: "For every h1, make the colour green and the font size 40 pixels."</p>
+<p class="callout watch"><strong>Watch out:</strong> CSS uses American spelling, so it is <code>color</code>, not <code>colour</code>. If you make a spelling mistake, CSS shows no error. It just ignores that line.</p>
+<h2>Three places to write CSS</h2>
+<p><strong>1. In its own file</strong> (best for real websites). One file can style every page:</p>
+<figure class="example" id="ex3"><div class="code-head"><span>HTML</span></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">&quot;stylesheet&quot;</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;style.css&quot;</span><span class="p">&gt;</span>
+</code></pre></figure>
+<p><strong>2. In a <code>&lt;style&gt;</code> tag.</strong> Good for small tests, and what we use in these lessons.</p>
+<p><strong>3. On one element.</strong> Quick, but hard to look after:</p>
+<figure class="example" id="ex4" data-lang="html" data-code="&quot;&lt;p style=\&quot;color: crimson;\&quot;&gt;Only this paragraph is red.&lt;/p&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">p</span> <span class="na">style</span><span class="o">=</span><span class="s">&quot;color: crimson;&quot;</span><span class="p">&gt;</span>Only this paragraph is red.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 4" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;p style=&quot;color: crimson;&quot;&gt;Only this paragraph is red.&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<h2>Comments</h2>
+<figure class="example" id="ex5"><div class="code-head"><span>CSS</span></div><pre class="code"><code><span class="c">/* Notes for yourself go here */</span>
+<span class="nt">p</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">line-height</span><span class="p">:</span><span class="w"> </span><span class="mf">1.6</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></figure>
+<h2>See the CSS on any website</h2>
+<p>Right-click something on a page and choose <strong>Inspect</strong>. Your browser shows every rule that touches it, and you can change the values to experiment. Nothing is saved, so you cannot break anything.</p>
+<h2>Practice</h2>
+<p>Make a page with a heading and two paragraphs. Give the heading one colour and the paragraphs another, then change the size of the heading.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="The selector chooses which elements the rule changes."><p class="q-text"><b>1.</b> In <code>h1 { color: green; }</code>, what is <code>h1</code>?</p><label class="opt"><input type="radio" name="q0" value="0"><span>The property</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>The selector</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>The value</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Without the semicolon, the browser joins it to the next line and ignores both."><p class="q-text"><b>2.</b> What ends each line inside a rule?</p><label class="opt"><input type="radio" name="q1" value="0"><span>A semicolon</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>A comma</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>A full stop</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="Change the file once and every page that uses it changes."><p class="q-text"><b>3.</b> Why is a separate CSS file usually best?</p><label class="opt"><input type="radio" name="q2" value="0"><span>It is the only way that works</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>It makes the HTML longer</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>One file can style every page of the site</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; CSS home</a><a class="btn" href="selectors.html">Selectors &rsaquo;</a></nav></article><section class="comments" data-page="css/introduction" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

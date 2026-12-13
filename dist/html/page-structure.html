@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Structure of a Page | HTML Tutorial | CodeClass</title>
+<meta name="description" content="The parts every complete HTML page needs, and what goes in the head and the body.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/html/page-structure.html">
+<meta property="og:title" content="The Structure of a Page | HTML Tutorial | CodeClass">
+<meta property="og:description" content="The parts every complete HTML page needs, and what goes in the head and the body.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="HTML lessons"><p class="side-h">HTML Tutorial</p><ol><li><a href="introduction.html" data-slug="html/introduction">HTML Introduction</a></li><li><a href="page-structure.html" data-slug="html/page-structure">The Structure of a Page</a></li><li><a href="text.html" data-slug="html/text">Headings and Text</a></li><li><a href="links.html" data-slug="html/links">Links</a></li><li><a href="images.html" data-slug="html/images">Images</a></li><li><a href="lists.html" data-slug="html/lists">Lists</a></li><li><a href="tables.html" data-slug="html/tables">Tables</a></li><li><a href="forms.html" data-slug="html/forms">Forms</a></li><li><a href="semantic-html.html" data-slug="html/semantic-html">Semantic HTML</a></li><li><a href="project-profile-page.html" data-slug="html/project-profile-page">Project: Your Own Profile Page</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="html/page-structure"><p class="crumb"><a href="index.html">HTML</a> &rsaquo; Lesson 2 of 10</p><h1>The Structure of a Page</h1><p class="lede">The parts every complete HTML page needs, and what goes in the head and the body.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="introduction.html">&lsaquo; HTML Introduction</a><a class="btn" href="text.html">Headings and Text &rsaquo;</a></nav><p>Browsers are forgiving, so small pieces of HTML work on their own. But a real page should have the full structure.</p>
+<figure class="example" id="ex1" data-lang="html" data-code="&quot;&lt;!doctype html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n  &lt;head&gt;\n    &lt;meta charset=\&quot;utf-8\&quot;&gt;\n    &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n    &lt;title&gt;Ada&#x27;s Page&lt;/title&gt;\n  &lt;/head&gt;\n  &lt;body&gt;\n    &lt;h1&gt;Welcome&lt;/h1&gt;\n    &lt;p&gt;This is the part people see.&lt;/p&gt;\n  &lt;/body&gt;\n&lt;/html&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;!doctype html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">&quot;en&quot;</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&quot;utf-8&quot;</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;viewport&quot;</span> <span class="na">content</span><span class="o">=</span><span class="s">&quot;width=device-width, initial-scale=1&quot;</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Ada&#39;s Page<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Welcome<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>This is the part people see.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 1" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;Ada&#x27;s Page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Welcome&lt;/h1&gt;
+    &lt;p&gt;This is the part people see.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<h2>Line by line</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;!doctype html&gt;</code></td>
+<td>Tells the browser this is a modern HTML page</td>
+</tr>
+<tr>
+<td><code>&lt;html lang="en"&gt;</code></td>
+<td>Wraps everything, and says the page is in English</td>
+</tr>
+<tr>
+<td><code>&lt;head&gt;</code></td>
+<td>Information <strong>about</strong> the page, not shown on it</td>
+</tr>
+<tr>
+<td><code>&lt;meta charset="utf-8"&gt;</code></td>
+<td>Lets you use any letter or symbol, such as ₦, é or ẹ</td>
+</tr>
+<tr>
+<td><code>&lt;meta name="viewport" ...&gt;</code></td>
+<td>Makes the page fit phone screens</td>
+</tr>
+<tr>
+<td><code>&lt;title&gt;</code></td>
+<td>The name on the browser tab and in search results</td>
+</tr>
+<tr>
+<td><code>&lt;body&gt;</code></td>
+<td>Everything people can see</td>
+</tr>
+</tbody>
+</table>
+<p>You do not need to memorise this. Most developers copy it into every new page. In VS Code, type <code>!</code> and press Tab to get it.</p>
+<h2>Spaces do not matter much</h2>
+<p>The browser turns any number of spaces and new lines into <strong>one</strong> space:</p>
+<figure class="example" id="ex2" data-lang="html" data-code="&quot;&lt;p&gt;These    words\nhave      strange\nspacing.&lt;/p&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>These    words
+have      strange
+spacing.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 2" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;p&gt;These    words
+have      strange
+spacing.&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>So use new lines and indentation to make your code easy to read.</p>
+<h2>Comments</h2>
+<p>Notes for yourself go between <code>&lt;!--</code> and <code>--&gt;</code>. The browser does not show them.</p>
+<figure class="example" id="ex3" data-lang="html" data-code="&quot;&lt;!-- Remember to update this every term --&gt;\n&lt;p&gt;Term starts on 11 January.&lt;/p&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cm">&lt;!-- Remember to update this every term --&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Term starts on 11 January.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 3" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;!-- Remember to update this every term --&gt;
+&lt;p&gt;Term starts on 11 January.&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p class="callout watch"><strong>Watch out:</strong> Visitors can still read your comments with "View page source". Never put passwords in them.</p>
+<h2>Practice</h2>
+<p>Copy the full page above. Change the title and the heading, then add a comment saying when you wrote it.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="The body holds everything shown on the page. The head holds information about the page."><p class="q-text"><b>1.</b> Where does the content people can see go?</p><label class="opt"><input type="radio" name="q0" value="0"><span>In <code>&lt;head&gt;</code></span></label><label class="opt"><input type="radio" name="q0" value="1"><span>In <code>&lt;body&gt;</code></span></label><label class="opt"><input type="radio" name="q0" value="2"><span>In <code>&lt;title&gt;</code></span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="The title shows on the tab and in search results."><p class="q-text"><b>2.</b> What does <code>&lt;title&gt;</code> change?</p><label class="opt"><input type="radio" name="q1" value="0"><span>The name on the browser tab</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>The biggest heading on the page</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>The file name</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="Without it, phones show the page as if it were on a wide desktop screen, with tiny text."><p class="q-text"><b>3.</b> Why add the viewport line?</p><label class="opt"><input type="radio" name="q2" value="0"><span>It makes the page load faster</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>It is needed for images</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>It makes the page fit phone screens properly</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="introduction.html">&lsaquo; HTML Introduction</a><a class="btn" href="text.html">Headings and Text &rsaquo;</a></nav></article><section class="comments" data-page="html/page-structure" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

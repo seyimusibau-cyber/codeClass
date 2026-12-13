@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State and Events | React Tutorial | CodeClass</title>
+<meta name="description" content="Let a component remember things and react when people click and type.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/react/state-and-events.html">
+<meta property="og:title" content="State and Events | React Tutorial | CodeClass">
+<meta property="og:description" content="Let a component remember things and react when people click and type.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="React lessons"><p class="side-h">React Tutorial</p><ol><li><a href="introduction.html" data-slug="react/introduction">React Introduction</a></li><li><a href="jsx.html" data-slug="react/jsx">JSX</a></li><li><a href="props.html" data-slug="react/props">Props</a></li><li><a href="state-and-events.html" data-slug="react/state-and-events">State and Events</a></li><li><a href="conditions-and-lists.html" data-slug="react/conditions-and-lists">Conditions and Lists</a></li><li><a href="forms.html" data-slug="react/forms">Forms in React</a></li><li><a href="sharing-state.html" data-slug="react/sharing-state">Sharing State</a></li><li><a href="effects-and-data.html" data-slug="react/effects-and-data">Effects and Loading Data</a></li><li><a href="project-task-list.html" data-slug="react/project-task-list">Project: Task List</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="react/state-and-events"><p class="crumb"><a href="index.html">React</a> &rsaquo; Lesson 4 of 9</p><h1>State and Events</h1><p class="lede">Let a component remember things and react when people click and type.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="props.html">&lsaquo; Props</a><a class="btn" href="conditions-and-lists.html">Conditions and Lists &rsaquo;</a></nav><p>Props come from outside. <strong>State</strong> is a component's own memory.</p>
+<figure class="example" id="ex1" data-lang="jsx" data-code="&quot;import { useState } from \&quot;react\&quot;;\n\nfunction App() {\n  const [count, setCount] = useState(0);\n\n  return (\n    &lt;div&gt;\n      &lt;p&gt;You clicked {count} times.&lt;/p&gt;\n      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;Add one&lt;/button&gt;\n      &lt;button onClick={() =&gt; setCount(0)}&gt;Start again&lt;/button&gt;\n    &lt;/div&gt;\n  );\n}&quot;"><div class="code-head"><span>React</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">useState</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;react&quot;</span><span class="p">;</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">App</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">count</span><span class="p">,</span><span class="w"> </span><span class="nx">setCount</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="mf">0</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span><span class="nx">You</span><span class="w"> </span><span class="nx">clicked</span><span class="w"> </span><span class="p">{</span><span class="nx">count</span><span class="p">}</span><span class="w"> </span><span class="nx">times</span><span class="p">.&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setCount</span><span class="p">(</span><span class="nx">count</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">)}&gt;</span><span class="nx">Add</span><span class="w"> </span><span class="nx">one</span><span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setCount</span><span class="p">(</span><span class="mf">0</span><span class="p">)}&gt;</span><span class="nx">Start</span><span class="w"> </span><span class="nx">again</span><span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 1" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;div&gt;&lt;p&gt;You clicked 0 times.&lt;/p&gt;&lt;button&gt;Add one&lt;/button&gt;&lt;button&gt;Start again&lt;/button&gt;&lt;/div&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p><code>useState(0)</code> gives you two things:</p>
+<ul>
+<li><code>count</code>: the value now (it starts at 0)</li>
+<li><code>setCount</code>: a function that changes it</li>
+</ul>
+<p>When you call <code>setCount</code>, React runs <code>App</code> again and updates the page. Functions whose names start with <code>use</code> are called <strong>hooks</strong>.</p>
+<h2>Give the function, do not call it</h2>
+<figure class="example" id="ex2"><div class="code-head"><span>React</span></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{</span><span class="nx">save</span><span class="p">}&gt;</span><span class="nx">Right</span><span class="o">:</span><span class="w"> </span><span class="nx">React</span><span class="w"> </span><span class="nx">calls</span><span class="w"> </span><span class="nx">it</span><span class="w"> </span><span class="nx">on</span><span class="w"> </span><span class="nx">click</span><span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{</span><span class="nx">save</span><span class="p">()}&gt;</span><span class="nx">Wrong</span><span class="o">:</span><span class="w"> </span><span class="nx">it</span><span class="w"> </span><span class="nx">runs</span><span class="w"> </span><span class="nx">straight</span><span class="w"> </span><span class="nx">away</span><span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">save</span><span class="p">(</span><span class="mf">5</span><span class="p">)}&gt;</span><span class="nx">Right</span><span class="o">:</span><span class="w"> </span><span class="nx">use</span><span class="w"> </span><span class="k">this</span><span class="w"> </span><span class="nx">to</span><span class="w"> </span><span class="nx">pass</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="nx">value</span><span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+</code></pre></figure>
+<h2>Each copy has its own state</h2>
+<figure class="example" id="ex3" data-lang="jsx" data-code="&quot;import { useState } from \&quot;react\&quot;;\n\nfunction Likes({ name }) {\n  const [likes, setLikes] = useState(0);\n  return &lt;p&gt;{name} &lt;button onClick={() =&gt; setLikes(likes + 1)}&gt;\u2764\ufe0f {likes}&lt;/button&gt;&lt;/p&gt;;\n}\n\nfunction App() {\n  return (\n    &lt;&gt;\n      &lt;Likes name=\&quot;Ada\&quot; /&gt;\n      &lt;Likes name=\&quot;Bayo\&quot; /&gt;\n    &lt;/&gt;\n  );\n}&quot;"><div class="code-head"><span>React</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">useState</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;react&quot;</span><span class="p">;</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">Likes</span><span class="p">({</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">likes</span><span class="p">,</span><span class="w"> </span><span class="nx">setLikes</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="mf">0</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;{</span><span class="nx">name</span><span class="p">}</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setLikes</span><span class="p">(</span><span class="nx">likes</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">)}&gt;</span><span class="err">❤️</span><span class="w"> </span><span class="p">{</span><span class="nx">likes</span><span class="p">}&lt;/</span><span class="nt">button</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;;</span>
+<span class="p">}</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">App</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">Likes</span><span class="w"> </span><span class="na">name</span><span class="o">=</span><span class="s">&quot;Ada&quot;</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">Likes</span><span class="w"> </span><span class="na">name</span><span class="o">=</span><span class="s">&quot;Bayo&quot;</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">    </span><span class="p">&lt;/&gt;</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 3" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;p&gt;Ada &lt;button&gt;❤️ 0&lt;/button&gt;&lt;/p&gt;&lt;p&gt;Bayo &lt;button&gt;❤️ 0&lt;/button&gt;&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>Click one heart. The other does not change.</p>
+<h2>When the new value depends on the old one</h2>
+<p>Calling <code>setCount(count + 1)</code> three times adds only <strong>one</strong>, because <code>count</code> stays the same until React runs the component again. Pass a function instead:</p>
+<figure class="example" id="ex4" data-lang="jsx" data-code="&quot;import { useState } from \&quot;react\&quot;;\n\nfunction App() {\n  const [count, setCount] = useState(0);\n\n  function addThree() {\n    setCount((c) =&gt; c + 1);\n    setCount((c) =&gt; c + 1);\n    setCount((c) =&gt; c + 1);\n  }\n\n  return &lt;button onClick={addThree}&gt;Total: {count} (add 3)&lt;/button&gt;;\n}&quot;"><div class="code-head"><span>React</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">useState</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;react&quot;</span><span class="p">;</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">App</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">count</span><span class="p">,</span><span class="w"> </span><span class="nx">setCount</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="mf">0</span><span class="p">);</span>
+
+<span class="w">  </span><span class="kd">function</span><span class="w"> </span><span class="nx">addThree</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">setCount</span><span class="p">((</span><span class="nx">c</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">c</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">setCount</span><span class="p">((</span><span class="nx">c</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">c</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">setCount</span><span class="p">((</span><span class="nx">c</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">c</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{</span><span class="nx">addThree</span><span class="p">}&gt;</span><span class="nx">Total</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="nx">count</span><span class="p">}</span><span class="w"> </span><span class="p">(</span><span class="nx">add</span><span class="w"> </span><span class="mf">3</span><span class="p">)&lt;/</span><span class="nt">button</span><span class="p">&gt;;</span>
+<span class="p">}</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 4" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;button&gt;Total: 0 (add 3)&lt;/button&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<h2>Objects and arrays: make a new one</h2>
+<figure class="example" id="ex5" data-lang="jsx" data-code="&quot;import { useState } from \&quot;react\&quot;;\n\nfunction App() {\n  const [user, setUser] = useState({ name: \&quot;Ada\&quot;, points: 10 });\n\n  return (\n    &lt;div&gt;\n      &lt;p&gt;{user.name} has {user.points} points.&lt;/p&gt;\n      &lt;button onClick={() =&gt; setUser({ ...user, points: user.points + 5 })}&gt;Add 5 points&lt;/button&gt;\n    &lt;/div&gt;\n  );\n}&quot;"><div class="code-head"><span>React</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">useState</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;react&quot;</span><span class="p">;</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">App</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">user</span><span class="p">,</span><span class="w"> </span><span class="nx">setUser</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">({</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Ada&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">points</span><span class="o">:</span><span class="w"> </span><span class="mf">10</span><span class="w"> </span><span class="p">});</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;{</span><span class="nx">user</span><span class="p">.</span><span class="nx">name</span><span class="p">}</span><span class="w"> </span><span class="nx">has</span><span class="w"> </span><span class="p">{</span><span class="nx">user</span><span class="p">.</span><span class="nx">points</span><span class="p">}</span><span class="w"> </span><span class="nx">points</span><span class="p">.&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setUser</span><span class="p">({</span><span class="w"> </span><span class="p">...</span><span class="nx">user</span><span class="p">,</span><span class="w"> </span><span class="nx">points</span><span class="o">:</span><span class="w"> </span><span class="nx">user</span><span class="p">.</span><span class="nx">points</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">5</span><span class="w"> </span><span class="p">})}&gt;</span><span class="nx">Add</span><span class="w"> </span><span class="mf">5</span><span class="w"> </span><span class="nx">points</span><span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 5" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;div&gt;&lt;p&gt;Ada has 10 points.&lt;/p&gt;&lt;button&gt;Add 5 points&lt;/button&gt;&lt;/div&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p><code>{ ...user, points: 15 }</code> copies everything, then changes one part. If you change the old object directly, React sees the same object and may not update the page.</p>
+<table>
+<thead>
+<tr>
+<th>To do this to an array</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add an item</td>
+<td><code>setItems([...items, newItem])</code></td>
+</tr>
+<tr>
+<td>Remove an item</td>
+<td><code>setItems(items.filter((i) =&gt; i.id !== id))</code></td>
+</tr>
+<tr>
+<td>Change an item</td>
+<td><code>setItems(items.map((i) =&gt; i.id === id ? { ...i, done: true } : i))</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Two rules for hooks</h2>
+<ol>
+<li>Call them at the <strong>top</strong> of a component, never inside an <code>if</code> or a loop.</li>
+<li>Call them only from components or from other hooks.</li>
+</ol>
+<h2>Practice</h2>
+<p>Make a counter that cannot go below zero, with buttons for plus one and minus one.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Calling the function tells React to show the component again with the new value."><p class="q-text"><b>1.</b> What does <code>useState(0)</code> give you?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Only the number 0</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>The current value and a function to change it</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>A new component</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="You must use the set function, so that React updates the page."><p class="q-text"><b>2.</b> Why does <code>count = count + 1</code> not work?</p><label class="opt"><input type="radio" name="q1" value="0"><span>React does not know that it changed</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Numbers cannot change</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>It needs a semicolon</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="Give React the function itself. With brackets, it would run at once, not on click."><p class="q-text"><b>3.</b> Which is right?</p><label class="opt"><input type="radio" name="q2" value="0"><span><code>onClick={save()}</code></span></label><label class="opt"><input type="radio" name="q2" value="1"><span><code>onclick="save"</code></span></label><label class="opt"><input type="radio" name="q2" value="2"><span><code>onClick={save}</code></span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="props.html">&lsaquo; Props</a><a class="btn" href="conditions-and-lists.html">Conditions and Lists &rsaquo;</a></nav></article><section class="comments" data-page="react/state-and-events" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Links | HTML Tutorial | CodeClass</title>
+<meta name="description" content="Connect pages together with links that tell people where they are going.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/html/links.html">
+<meta property="og:title" content="Links | HTML Tutorial | CodeClass">
+<meta property="og:description" content="Connect pages together with links that tell people where they are going.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="HTML lessons"><p class="side-h">HTML Tutorial</p><ol><li><a href="introduction.html" data-slug="html/introduction">HTML Introduction</a></li><li><a href="page-structure.html" data-slug="html/page-structure">The Structure of a Page</a></li><li><a href="text.html" data-slug="html/text">Headings and Text</a></li><li><a href="links.html" data-slug="html/links">Links</a></li><li><a href="images.html" data-slug="html/images">Images</a></li><li><a href="lists.html" data-slug="html/lists">Lists</a></li><li><a href="tables.html" data-slug="html/tables">Tables</a></li><li><a href="forms.html" data-slug="html/forms">Forms</a></li><li><a href="semantic-html.html" data-slug="html/semantic-html">Semantic HTML</a></li><li><a href="project-profile-page.html" data-slug="html/project-profile-page">Project: Your Own Profile Page</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="html/links"><p class="crumb"><a href="index.html">HTML</a> &rsaquo; Lesson 4 of 10</p><h1>Links</h1><p class="lede">Connect pages together with links that tell people where they are going.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="text.html">&lsaquo; Headings and Text</a><a class="btn" href="images.html">Images &rsaquo;</a></nav><p>Links are what make the web a <em>web</em>. The tag is <code>&lt;a&gt;</code>, short for anchor.</p>
+<figure class="example" id="ex1" data-lang="html" data-code="&quot;&lt;p&gt;Read about &lt;a href=\&quot;https://en.wikipedia.org/wiki/HTML\&quot;&gt;HTML on Wikipedia&lt;/a&gt;.&lt;/p&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Read about <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;https://en.wikipedia.org/wiki/HTML&quot;</span><span class="p">&gt;</span>HTML on Wikipedia<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 1" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;p&gt;Read about &lt;a href=&quot;https://en.wikipedia.org/wiki/HTML&quot;&gt;HTML on Wikipedia&lt;/a&gt;.&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p><code>href</code> is an <strong>attribute</strong>: extra information inside the opening tag. Attributes look like <code>name="value"</code>.</p>
+<h2>Links to your own pages</h2>
+<p>For a page in the same folder, just write the file name:</p>
+<figure class="example" id="ex2"><div class="code-head"><span>HTML</span></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;about.html&quot;</span><span class="p">&gt;</span>About us<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;lessons/python.html&quot;</span><span class="p">&gt;</span>Python lessons<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;../index.html&quot;</span><span class="p">&gt;</span>Back to the home page<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+</code></pre></figure>
+<ul>
+<li><code>about.html</code> is in the <strong>same</strong> folder</li>
+<li><code>lessons/python.html</code> is <strong>inside</strong> a folder called lessons</li>
+<li><code>../</code> means go <strong>up</strong> one folder</li>
+</ul>
+<h2>Jump to a part of the page</h2>
+<p>Give an element an <code>id</code>, then link to it with <code>#</code>:</p>
+<figure class="example" id="ex3" data-lang="html" data-code="&quot;&lt;p&gt;&lt;a href=\&quot;#fees\&quot;&gt;Jump to fees&lt;/a&gt;&lt;/p&gt;\n&lt;h2&gt;Courses&lt;/h2&gt;\n&lt;p&gt;Python, web design and databases.&lt;/p&gt;\n&lt;h2 id=\&quot;fees\&quot;&gt;Fees&lt;/h2&gt;\n&lt;p&gt;From \u20a612,000 a term.&lt;/p&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#fees&quot;</span><span class="p">&gt;</span>Jump to fees<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Courses<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Python, web design and databases.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">h2</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;fees&quot;</span><span class="p">&gt;</span>Fees<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>From ₦12,000 a term.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 3" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;p&gt;&lt;a href=&quot;#fees&quot;&gt;Jump to fees&lt;/a&gt;&lt;/p&gt;
+&lt;h2&gt;Courses&lt;/h2&gt;
+&lt;p&gt;Python, web design and databases.&lt;/p&gt;
+&lt;h2 id=&quot;fees&quot;&gt;Fees&lt;/h2&gt;
+&lt;p&gt;From ₦12,000 a term.&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<h2>Email and phone links</h2>
+<figure class="example" id="ex4" data-lang="html" data-code="&quot;&lt;p&gt;&lt;a href=\&quot;mailto:hello@example.com\&quot;&gt;Email the school&lt;/a&gt;&lt;/p&gt;\n&lt;p&gt;&lt;a href=\&quot;tel:+2340000000000\&quot;&gt;Call the office&lt;/a&gt;&lt;/p&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;mailto:hello@example.com&quot;</span><span class="p">&gt;</span>Email the school<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;tel:+2340000000000&quot;</span><span class="p">&gt;</span>Call the office<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 4" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;p&gt;&lt;a href=&quot;mailto:hello@example.com&quot;&gt;Email the school&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;tel:+2340000000000&quot;&gt;Call the office&lt;/a&gt;&lt;/p&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>On a phone, the second one opens the dialler.</p>
+<h2>Open in a new tab</h2>
+<figure class="example" id="ex5"><div class="code-head"><span>HTML</span></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;https://example.com&quot;</span> <span class="na">target</span><span class="o">=</span><span class="s">&quot;_blank&quot;</span> <span class="na">rel</span><span class="o">=</span><span class="s">&quot;noopener&quot;</span><span class="p">&gt;</span>Our partner school (opens in a new tab)<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+</code></pre></figure>
+<p>Use this rarely, and say so in the words. People like to choose for themselves.</p>
+<h2>Write good link text</h2>
+<p>Someone looking quickly, or listening with a screen reader, may only get the link words.</p>
+<table>
+<thead>
+<tr>
+<th>Poor</th>
+<th>Better</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Click here</td>
+<td>See the exam timetable</td>
+</tr>
+<tr>
+<td>More</td>
+<td>More about our teachers</td>
+</tr>
+</tbody>
+</table>
+<h2>Practice</h2>
+<p>Make a list of your three favourite websites. Write link text that tells people what they will find there.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="0" data-why="href is the address. The words go between the tags."><p class="q-text"><b>1.</b> What does <code>href</code> hold?</p><label class="opt"><input type="radio" name="q0" value="0"><span>The address the link goes to</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>The colour of the link</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>The words people click</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="Good link text makes sense on its own."><p class="q-text"><b>2.</b> Which link text is best?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Click here</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Read more</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Download the 2026 timetable</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="A hash means &quot;the element with this id&quot;."><p class="q-text"><b>3.</b> How do you link to the part of this page with <code>id="fees"</code>?</p><label class="opt"><input type="radio" name="q2" value="0"><span><code>href="fees"</code></span></label><label class="opt"><input type="radio" name="q2" value="1"><span><code>href="#fees"</code></span></label><label class="opt"><input type="radio" name="q2" value="2"><span><code>href="id=fees"</code></span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="text.html">&lsaquo; Headings and Text</a><a class="btn" href="images.html">Images &rsaquo;</a></nav></article><section class="comments" data-page="html/links" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

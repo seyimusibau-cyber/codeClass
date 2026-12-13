@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules and npm | Node.js Tutorial | CodeClass</title>
+<meta name="description" content="Split your code into files, and use packages written by other people.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/node/modules-and-npm.html">
+<meta property="og:title" content="Modules and npm | Node.js Tutorial | CodeClass">
+<meta property="og:description" content="Split your code into files, and use packages written by other people.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Node.js lessons"><p class="side-h">Node.js Tutorial</p><ol><li><a href="introduction.html" data-slug="node/introduction">Node.js Introduction</a></li><li><a href="modules-and-npm.html" data-slug="node/modules-and-npm">Modules and npm</a></li><li><a href="files.html" data-slug="node/files">Working with Files</a></li><li><a href="async.html" data-slug="node/async">Waiting Well</a></li><li><a href="http-server.html" data-slug="node/http-server">Your First Web Server</a></li><li><a href="express.html" data-slug="node/express">Express</a></li><li><a href="configuration-and-security.html" data-slug="node/configuration-and-security">Settings and Secrets</a></li><li><a href="testing.html" data-slug="node/testing">Testing Your Code</a></li><li><a href="project-notes-api.html" data-slug="node/project-notes-api">Project: A Notes API</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="node/modules-and-npm"><p class="crumb"><a href="index.html">Node.js</a> &rsaquo; Lesson 2 of 9</p><h1>Modules and npm</h1><p class="lede">Split your code into files, and use packages written by other people.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="introduction.html">&lsaquo; Node.js Introduction</a><a class="btn" href="files.html">Working with Files &rsaquo;</a></nav><h2>Your own modules</h2>
+<p>Put a function in one file and <strong>export</strong> it:</p>
+<figure class="example" id="ex1"><div class="code-head"><span>JavaScript</span></div><pre class="code"><code><span class="c1">// money.mjs</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">naira</span><span class="p">(</span><span class="nx">amount</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="s2">&quot;₦&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">amount</span><span class="p">.</span><span class="nx">toLocaleString</span><span class="p">(</span><span class="s2">&quot;en&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">VAT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.075</span><span class="p">;</span>
+</code></pre></figure>
+<p>Then <strong>import</strong> it in another:</p>
+<figure class="example" id="ex2"><div class="code-head"><span>JavaScript</span></div><pre class="code"><code><span class="c1">// app.mjs</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">naira</span><span class="p">,</span><span class="w"> </span><span class="nx">VAT</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;./money.mjs&quot;</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">naira</span><span class="p">(</span><span class="mf">14500</span><span class="p">));</span>
+</code></pre></figure>
+<p>The <code>./</code> means "in this folder". You need it, and the file ending, for your own files.</p>
+<h2>Modules that come with Node</h2>
+<p>Their names start with <code>node:</code>.</p>
+<figure class="example" id="ex3"><div class="code-head"><span>Node.js</span><span class="run-note">Run it with <code>node app.mjs</code></span></div><pre class="code"><code><span class="k">import</span><span class="w"> </span><span class="nx">os</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;node:os&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">path</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;node:path&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">randomInt</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;node:crypto&quot;</span><span class="p">;</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">path</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s2">&quot;photos&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;2026&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;lagos.jpg&quot;</span><span class="p">));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">path</span><span class="p">.</span><span class="nx">extname</span><span class="p">(</span><span class="s2">&quot;report.pdf&quot;</span><span class="p">));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Dice roll is from 1 to 6:&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">2</span><span class="p">,</span><span class="w"> </span><span class="mf">3</span><span class="p">,</span><span class="w"> </span><span class="mf">4</span><span class="p">,</span><span class="w"> </span><span class="mf">5</span><span class="p">,</span><span class="w"> </span><span class="mf">6</span><span class="p">].</span><span class="nx">includes</span><span class="p">(</span><span class="nx">randomInt</span><span class="p">(</span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">7</span><span class="p">)));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;This computer has processors:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">os</span><span class="p">.</span><span class="nx">cpus</span><span class="p">().</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>photos/2026/lagos.jpg
+.pdf
+Dice roll is from 1 to 6: true
+This computer has processors: true</pre></div></figure>
+<h2>Start a project</h2>
+<figure class="example" id="ex4"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>mkdir<span class="w"> </span>shop
+<span class="nb">cd</span><span class="w"> </span>shop
+npm<span class="w"> </span>init<span class="w"> </span>-y
+</code></pre></figure>
+<p>This makes <code>package.json</code>, which describes your project:</p>
+<figure class="example" id="ex5"><div class="code-head"><span>JSON</span></div><pre class="code"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;shop&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;module&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;scripts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;start&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;node app.js&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;dev&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;node --watch app.js&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;dependencies&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;express&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;^5.3.0&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></figure>
+<ul>
+<li><code>"type": "module"</code> lets you use <code>import</code> in <code>.js</code> files</li>
+<li><code>scripts</code> are short names: <code>npm run dev</code> runs the command beside <code>dev</code></li>
+<li><code>--watch</code> restarts your program each time you save</li>
+</ul>
+<h2>Install a package</h2>
+<figure class="example" id="ex6"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>npm<span class="w"> </span>install<span class="w"> </span>express
+npm<span class="w"> </span>install<span class="w"> </span>--save-dev<span class="w"> </span>prettier
+npm<span class="w"> </span>uninstall<span class="w"> </span>express
+</code></pre></figure>
+<p><code>--save-dev</code> is for tools only <strong>you</strong> need, not the finished program.</p>
+<p>Someone else can download your project and run <code>npm install</code> to get everything in the list.</p>
+<h2>Keep node_modules out of Git</h2>
+<p>Packages go in a folder called <code>node_modules</code>, which can be huge. Make a file called <code>.gitignore</code> with this line:</p>
+<figure class="example" id="ex7"><div class="code-head"><span>Text</span></div><pre class="code"><code>node_modules
+</code></pre></figure>
+<p>Do save <code>package-lock.json</code>. It records the exact versions.</p>
+<h2>Choose packages carefully</h2>
+<p>A package can do anything your program can do. Before installing one:</p>
+<ul>
+<li>Is the name spelled <strong>exactly</strong> right? Fake packages use names that are nearly the same.</li>
+<li>Do many people use it? Was it updated this year?</li>
+<li>Do you really need it, or are three lines of your own enough?</li>
+</ul>
+<p>Run <code>npm audit</code> now and then. It lists known security problems.</p>
+<h2>Practice</h2>
+<p>Make a module with two functions, <code>add</code> and <code>average</code>. Import both into another file and use them.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Anything without export stays private to its file."><p class="q-text"><b>1.</b> What does <code>export</code> do?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Deletes a function</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Lets other files import it</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Sends it to npm</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="It can hold thousands of files. package.json and package-lock.json are enough."><p class="q-text"><b>2.</b> Should you put <code>node_modules</code> on GitHub?</p><label class="opt"><input type="radio" name="q1" value="0"><span>No, <code>npm install</code> can make it again</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Yes, always</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Only the big files</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="Then everyone on the team gets the same versions."><p class="q-text"><b>3.</b> What is <code>package-lock.json</code> for?</p><label class="opt"><input type="radio" name="q2" value="0"><span>It stores passwords</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>It locks the folder</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>It records the exact version of every package</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="introduction.html">&lsaquo; Node.js Introduction</a><a class="btn" href="files.html">Working with Files &rsaquo;</a></nav></article><section class="comments" data-page="node/modules-and-npm" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

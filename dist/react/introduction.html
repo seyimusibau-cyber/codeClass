@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React Introduction | React Tutorial | CodeClass</title>
+<meta name="description" content="What React is, why people use it, and your first component.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/react/introduction.html">
+<meta property="og:title" content="React Introduction | React Tutorial | CodeClass">
+<meta property="og:description" content="What React is, why people use it, and your first component.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="React lessons"><p class="side-h">React Tutorial</p><ol><li><a href="introduction.html" data-slug="react/introduction">React Introduction</a></li><li><a href="jsx.html" data-slug="react/jsx">JSX</a></li><li><a href="props.html" data-slug="react/props">Props</a></li><li><a href="state-and-events.html" data-slug="react/state-and-events">State and Events</a></li><li><a href="conditions-and-lists.html" data-slug="react/conditions-and-lists">Conditions and Lists</a></li><li><a href="forms.html" data-slug="react/forms">Forms in React</a></li><li><a href="sharing-state.html" data-slug="react/sharing-state">Sharing State</a></li><li><a href="effects-and-data.html" data-slug="react/effects-and-data">Effects and Loading Data</a></li><li><a href="project-task-list.html" data-slug="react/project-task-list">Project: Task List</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="react/introduction"><p class="crumb"><a href="index.html">React</a> &rsaquo; Lesson 1 of 9</p><h1>React Introduction</h1><p class="lede">What React is, why people use it, and your first component.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; React home</a><a class="btn" href="jsx.html">JSX &rsaquo;</a></nav><p><strong>React</strong> is a JavaScript library for building websites from small pieces called <strong>components</strong>. A button is a component. So is a menu, a comment or a whole page. Facebook made it, and many well-known websites use it.</p>
+<p>You should know <a href="../html/index.html">HTML</a>, <a href="../css/index.html">CSS</a> and <a href="../js/index.html">JavaScript</a> first, especially functions, arrays and objects.</p>
+<h2>Your first component</h2>
+<figure class="example" id="ex1" data-lang="jsx" data-code="&quot;function App() {\n  return &lt;h1&gt;Hello, React!&lt;/h1&gt;;\n}&quot;"><div class="code-head"><span>React</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">function</span><span class="w"> </span><span class="nx">App</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span><span class="nx">Hello</span><span class="p">,</span><span class="w"> </span><span class="nx">React</span><span class="o">!</span><span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;;</span>
+<span class="p">}</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 1" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;h1&gt;Hello, React!&lt;/h1&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>A component is just a <strong>function that returns what to show</strong>. Its name starts with a capital letter. In these lessons, the page always shows the component called <code>App</code>.</p>
+<h2>Why not plain HTML?</h2>
+<p>Think of a page with twenty product cards. In HTML you would copy the same code twenty times. In React you write one card and use it twenty times:</p>
+<figure class="example" id="ex2" data-lang="jsx" data-code="&quot;function Card() {\n  return &lt;p&gt;\ud83c\udf92 Backpack, \u20a614,500&lt;/p&gt;;\n}\n\nfunction App() {\n  return (\n    &lt;div&gt;\n      &lt;h2&gt;Our shop&lt;/h2&gt;\n      &lt;Card /&gt;\n      &lt;Card /&gt;\n      &lt;Card /&gt;\n    &lt;/div&gt;\n  );\n}&quot;"><div class="code-head"><span>React</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kd">function</span><span class="w"> </span><span class="nx">Card</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span><span class="err">🎒</span><span class="w"> </span><span class="nx">Backpack</span><span class="p">,</span><span class="w"> </span><span class="err">₦</span><span class="mf">14</span><span class="p">,</span><span class="mf">500</span><span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;;</span>
+<span class="p">}</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">App</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span><span class="nx">Our</span><span class="w"> </span><span class="nx">shop</span><span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">Card</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">Card</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">Card</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 2" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;div&gt;&lt;h2&gt;Our shop&lt;/h2&gt;&lt;p&gt;🎒 Backpack, ₦14,500&lt;/p&gt;&lt;p&gt;🎒 Backpack, ₦14,500&lt;/p&gt;&lt;p&gt;🎒 Backpack, ₦14,500&lt;/p&gt;&lt;/div&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p><code>&lt;Card /&gt;</code> means "put a Card here". Change <code>Card</code> once and all three change. Try it!</p>
+<h2>The big idea</h2>
+<p>With plain JavaScript you give orders: find this element, change its text, add this class. With React, you describe <strong>what the page should look like</strong> for the data you have. When the data changes, React updates the page for you.</p>
+<figure class="example" id="ex3" data-lang="jsx" data-code="&quot;import { useState } from \&quot;react\&quot;;\n\nfunction App() {\n  const [likes, setLikes] = useState(0);\n  return &lt;button onClick={() =&gt; setLikes(likes + 1)}&gt;\u2764\ufe0f {likes}&lt;/button&gt;;\n}&quot;"><div class="code-head"><span>React</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">useState</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;react&quot;</span><span class="p">;</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">App</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">likes</span><span class="p">,</span><span class="w"> </span><span class="nx">setLikes</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="mf">0</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setLikes</span><span class="p">(</span><span class="nx">likes</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">)}&gt;</span><span class="err">❤️</span><span class="w"> </span><span class="p">{</span><span class="nx">likes</span><span class="p">}&lt;/</span><span class="nt">button</span><span class="p">&gt;;</span>
+<span class="p">}</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 3" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;button&gt;❤️ 0&lt;/button&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>Press <strong>Try it yourself</strong>, then click the heart. You will learn how this works in the lesson on state.</p>
+<p class="callout note"><strong>Note:</strong> The results you see before pressing <strong>Try it yourself</strong> are pictures of the first moment, so their buttons do nothing.</p>
+<h2>React on your own computer</h2>
+<p>You need <a href="../node/index.html">Node.js</a>. Then, in a terminal:</p>
+<figure class="example" id="ex4"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>npm<span class="w"> </span>create<span class="w"> </span>vite@latest<span class="w"> </span>my-app<span class="w"> </span>--<span class="w"> </span>--template<span class="w"> </span>react
+<span class="nb">cd</span><span class="w"> </span>my-app
+npm<span class="w"> </span>install
+npm<span class="w"> </span>run<span class="w"> </span>dev
+</code></pre></figure>
+<p>Open the address it shows, then edit <code>src/App.jsx</code>. The page updates every time you save.</p>
+<h2>Practice</h2>
+<p>Add a second component called <code>Footer</code> that shows your name, and use it at the bottom of <code>App</code>.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="You build small pieces and put them together to make the page."><p class="q-text"><b>1.</b> What is a component?</p><label class="opt"><input type="radio" name="q0" value="0"><span>A type of database</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>A function that returns a piece of the page</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>A CSS file</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="React treats lower-case names as ordinary HTML tags."><p class="q-text"><b>2.</b> How must a component's name start?</p><label class="opt"><input type="radio" name="q1" value="0"><span>With a capital letter</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>With an underscore</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>With the word React</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="React is JavaScript, so functions, arrays and objects come up all the time."><p class="q-text"><b>3.</b> What should you know before React?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Nothing</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>SQL and Linux</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>HTML, CSS and basic JavaScript</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; React home</a><a class="btn" href="jsx.html">JSX &rsaquo;</a></nav></article><section class="comments" data-page="react/introduction" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

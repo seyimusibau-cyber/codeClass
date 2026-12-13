@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tables | HTML Tutorial | CodeClass</title>
+<meta name="description" content="Show rows and columns of information, such as a timetable or exam results.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/html/tables.html">
+<meta property="og:title" content="Tables | HTML Tutorial | CodeClass">
+<meta property="og:description" content="Show rows and columns of information, such as a timetable or exam results.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="HTML lessons"><p class="side-h">HTML Tutorial</p><ol><li><a href="introduction.html" data-slug="html/introduction">HTML Introduction</a></li><li><a href="page-structure.html" data-slug="html/page-structure">The Structure of a Page</a></li><li><a href="text.html" data-slug="html/text">Headings and Text</a></li><li><a href="links.html" data-slug="html/links">Links</a></li><li><a href="images.html" data-slug="html/images">Images</a></li><li><a href="lists.html" data-slug="html/lists">Lists</a></li><li><a href="tables.html" data-slug="html/tables">Tables</a></li><li><a href="forms.html" data-slug="html/forms">Forms</a></li><li><a href="semantic-html.html" data-slug="html/semantic-html">Semantic HTML</a></li><li><a href="project-profile-page.html" data-slug="html/project-profile-page">Project: Your Own Profile Page</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="html/tables"><p class="crumb"><a href="index.html">HTML</a> &rsaquo; Lesson 7 of 10</p><h1>Tables</h1><p class="lede">Show rows and columns of information, such as a timetable or exam results.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="lists.html">&lsaquo; Lists</a><a class="btn" href="forms.html">Forms &rsaquo;</a></nav><h2>A simple table</h2>
+<figure class="example" id="ex1" data-lang="html" data-code="&quot;&lt;table&gt;\n  &lt;tr&gt;\n    &lt;th&gt;Student&lt;/th&gt;\n    &lt;th&gt;Score&lt;/th&gt;\n  &lt;/tr&gt;\n  &lt;tr&gt;\n    &lt;td&gt;Ada&lt;/td&gt;\n    &lt;td&gt;82&lt;/td&gt;\n  &lt;/tr&gt;\n  &lt;tr&gt;\n    &lt;td&gt;Bayo&lt;/td&gt;\n    &lt;td&gt;47&lt;/td&gt;\n  &lt;/tr&gt;\n&lt;/table&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">table</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Student<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Score<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Ada<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>82<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Bayo<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>47<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 1" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Student&lt;/th&gt;
+    &lt;th&gt;Score&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Ada&lt;/td&gt;
+    &lt;td&gt;82&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Bayo&lt;/td&gt;
+    &lt;td&gt;47&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<ul>
+<li><code>&lt;tr&gt;</code> is a table <strong>row</strong></li>
+<li><code>&lt;th&gt;</code> is a <strong>heading</strong> cell</li>
+<li><code>&lt;td&gt;</code> is a <strong>data</strong> cell</li>
+</ul>
+<h2>Add lines with a little CSS</h2>
+<p>Tables have no lines until you ask for them. You will learn CSS in the next course, but here is a taste:</p>
+<figure class="example" id="ex2" data-lang="html" data-code="&quot;&lt;style&gt;\n  table { border-collapse: collapse; font-family: sans-serif; }\n  th, td { border: 1px solid #999; padding: 8px 12px; text-align: left; }\n  th { background: #f2f4f8; }\n&lt;/style&gt;\n&lt;table&gt;\n  &lt;caption&gt;Test results, January 2026&lt;/caption&gt;\n  &lt;thead&gt;\n    &lt;tr&gt;&lt;th scope=\&quot;col\&quot;&gt;Student&lt;/th&gt;&lt;th scope=\&quot;col\&quot;&gt;Maths&lt;/th&gt;&lt;th scope=\&quot;col\&quot;&gt;English&lt;/th&gt;&lt;/tr&gt;\n  &lt;/thead&gt;\n  &lt;tbody&gt;\n    &lt;tr&gt;&lt;th scope=\&quot;row\&quot;&gt;Ada&lt;/th&gt;&lt;td&gt;82&lt;/td&gt;&lt;td&gt;75&lt;/td&gt;&lt;/tr&gt;\n    &lt;tr&gt;&lt;th scope=\&quot;row\&quot;&gt;Bayo&lt;/th&gt;&lt;td&gt;47&lt;/td&gt;&lt;td&gt;68&lt;/td&gt;&lt;/tr&gt;\n  &lt;/tbody&gt;\n&lt;/table&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="nt">table</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">border-collapse</span><span class="p">:</span><span class="w"> </span><span class="kc">collapse</span><span class="p">;</span><span class="w"> </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">th</span><span class="o">,</span><span class="w"> </span><span class="nt">td</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#999</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">left</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">th</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="mh">#f2f4f8</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">table</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">caption</span><span class="p">&gt;</span>Test results, January 2026<span class="p">&lt;/</span><span class="nt">caption</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">thead</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;col&quot;</span><span class="p">&gt;</span>Student<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;col&quot;</span><span class="p">&gt;</span>Maths<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;col&quot;</span><span class="p">&gt;</span>English<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">thead</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;row&quot;</span><span class="p">&gt;</span>Ada<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;</span>82<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;</span>75<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;row&quot;</span><span class="p">&gt;</span>Bayo<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;</span>47<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;</span>68<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 2" srcdoc="&lt;!doctype html&gt;&lt;style&gt;
+  table { border-collapse: collapse; font-family: sans-serif; }
+  th, td { border: 1px solid #999; padding: 8px 12px; text-align: left; }
+  th { background: #f2f4f8; }
+&lt;/style&gt;
+&lt;table&gt;
+  &lt;caption&gt;Test results, January 2026&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Student&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Maths&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;English&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Ada&lt;/th&gt;&lt;td&gt;82&lt;/td&gt;&lt;td&gt;75&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Bayo&lt;/th&gt;&lt;td&gt;47&lt;/td&gt;&lt;td&gt;68&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>This one is more complete:</p>
+<ul>
+<li><code>&lt;caption&gt;</code> gives the table a title</li>
+<li><code>&lt;thead&gt;</code> and <code>&lt;tbody&gt;</code> separate the headings from the data</li>
+<li><code>scope</code> says whether a heading belongs to a column (<code>col</code>) or a row (<code>row</code>), which helps screen readers</li>
+</ul>
+<h2>Cells that stretch</h2>
+<figure class="example" id="ex3" data-lang="html" data-code="&quot;&lt;style&gt;\n  table { border-collapse: collapse; font-family: sans-serif; }\n  th, td { border: 1px solid #999; padding: 8px 12px; text-align: center; }\n&lt;/style&gt;\n&lt;table&gt;\n  &lt;tr&gt;&lt;th&gt;Day&lt;/th&gt;&lt;th&gt;Morning&lt;/th&gt;&lt;th&gt;Afternoon&lt;/th&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;th&gt;Monday&lt;/th&gt;&lt;td&gt;Maths&lt;/td&gt;&lt;td&gt;English&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;th&gt;Tuesday&lt;/th&gt;&lt;td colspan=\&quot;2\&quot;&gt;School trip&lt;/td&gt;&lt;/tr&gt;\n&lt;/table&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="nt">table</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">border-collapse</span><span class="p">:</span><span class="w"> </span><span class="kc">collapse</span><span class="p">;</span><span class="w"> </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">th</span><span class="o">,</span><span class="w"> </span><span class="nt">td</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#999</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">table</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Day<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Morning<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Afternoon<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Monday<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Maths<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;</span>English<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Tuesday<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span> <span class="na">colspan</span><span class="o">=</span><span class="s">&quot;2&quot;</span><span class="p">&gt;</span>School trip<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 3" srcdoc="&lt;!doctype html&gt;&lt;style&gt;
+  table { border-collapse: collapse; font-family: sans-serif; }
+  th, td { border: 1px solid #999; padding: 8px 12px; text-align: center; }
+&lt;/style&gt;
+&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Day&lt;/th&gt;&lt;th&gt;Morning&lt;/th&gt;&lt;th&gt;Afternoon&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;th&gt;Monday&lt;/th&gt;&lt;td&gt;Maths&lt;/td&gt;&lt;td&gt;English&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;th&gt;Tuesday&lt;/th&gt;&lt;td colspan=&quot;2&quot;&gt;School trip&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p><code>colspan="2"</code> makes a cell as wide as two columns. <code>rowspan</code> does the same downwards.</p>
+<p class="callout watch"><strong>Watch out:</strong> Do not use tables to arrange a whole page. People did that in the 1990s. It is hard to read on phones and confusing for screen readers. CSS does it better.</p>
+<h2>Practice</h2>
+<p>Build your class timetable for two days, with at least one cell that stretches over two columns.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="tr means table row. The cells go inside it."><p class="q-text"><b>1.</b> What does <code>&lt;tr&gt;</code> make?</p><label class="opt"><input type="radio" name="q0" value="0"><span>A column</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>A row</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>A heading</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="th tells the browser the cell is a heading for its row or column."><p class="q-text"><b>2.</b> What is the difference between <code>&lt;th&gt;</code> and <code>&lt;td&gt;</code>?</p><label class="opt"><input type="radio" name="q1" value="0"><span><code>&lt;th&gt;</code> is a heading cell and <code>&lt;td&gt;</code> is a normal cell</span></label><label class="opt"><input type="radio" name="q1" value="1"><span><code>&lt;th&gt;</code> is wider</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>There is no difference</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="Tables are for data. Use CSS for layout."><p class="q-text"><b>3.</b> When should you use a table?</p><label class="opt"><input type="radio" name="q2" value="0"><span>To place a menu beside the text</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>To add space around a picture</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>To show information that belongs in rows and columns</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="lists.html">&lsaquo; Lists</a><a class="btn" href="forms.html">Forms &rsaquo;</a></nav></article><section class="comments" data-page="html/tables" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

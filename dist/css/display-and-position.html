@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Display and Position | CSS Tutorial | CodeClass</title>
+<meta name="description" content="Why some elements share a line and others don&#x27;t, and how to pin things in place.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/css/display-and-position.html">
+<meta property="og:title" content="Display and Position | CSS Tutorial | CodeClass">
+<meta property="og:description" content="Why some elements share a line and others don&#x27;t, and how to pin things in place.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="CSS lessons"><p class="side-h">CSS Tutorial</p><ol><li><a href="introduction.html" data-slug="css/introduction">CSS Introduction</a></li><li><a href="selectors.html" data-slug="css/selectors">Selectors</a></li><li><a href="colours-and-text.html" data-slug="css/colours-and-text">Colours and Text</a></li><li><a href="the-box-model.html" data-slug="css/the-box-model">The Box Model</a></li><li><a href="display-and-position.html" data-slug="css/display-and-position">Display and Position</a></li><li><a href="flexbox.html" data-slug="css/flexbox">Flexbox</a></li><li><a href="grid.html" data-slug="css/grid">CSS Grid</a></li><li><a href="responsive-design.html" data-slug="css/responsive-design">Responsive Design</a></li><li><a href="transitions-and-variables.html" data-slug="css/transitions-and-variables">Variables and Movement</a></li><li><a href="project-school-website.html" data-slug="css/project-school-website">Project: A School Website</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="css/display-and-position"><p class="crumb"><a href="index.html">CSS</a> &rsaquo; Lesson 5 of 10</p><h1>Display and Position</h1><p class="lede">Why some elements share a line and others don&#x27;t, and how to pin things in place.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="the-box-model.html">&lsaquo; The Box Model</a><a class="btn" href="flexbox.html">Flexbox &rsaquo;</a></nav><h2>Block and inline</h2>
+<ul>
+<li><strong>Block</strong> elements start on a new line and fill the width: <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;div&gt;</code>, <code>&lt;ul&gt;</code></li>
+<li><strong>Inline</strong> elements sit inside a line of text: <code>&lt;a&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;span&gt;</code></li>
+</ul>
+<figure class="example" id="ex1" data-lang="html" data-code="&quot;&lt;style&gt;\n  div, span { background: #e7f5f5; border: 1px solid #0f7f82; padding: 4px; }\n&lt;/style&gt;\n&lt;div&gt;I am a block.&lt;/div&gt;\n&lt;div&gt;Me too.&lt;/div&gt;\n&lt;span&gt;I am inline.&lt;/span&gt; &lt;span&gt;So am I.&lt;/span&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="nt">div</span><span class="o">,</span><span class="w"> </span><span class="nt">span</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="mh">#e7f5f5</span><span class="p">;</span><span class="w"> </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#0f7f82</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>I am a block.<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>Me too.<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;</span>I am inline.<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;</span>So am I.<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 1" srcdoc="&lt;!doctype html&gt;&lt;style&gt;
+  div, span { background: #e7f5f5; border: 1px solid #0f7f82; padding: 4px; }
+&lt;/style&gt;
+&lt;div&gt;I am a block.&lt;/div&gt;
+&lt;div&gt;Me too.&lt;/div&gt;
+&lt;span&gt;I am inline.&lt;/span&gt; &lt;span&gt;So am I.&lt;/span&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>You can change it with <code>display</code>:</p>
+<figure class="example" id="ex2" data-lang="html" data-code="&quot;&lt;style&gt;\n  .tag { display: inline-block; width: 110px; padding: 8px; background: #14213d; color: white; text-align: center; border-radius: 99px; }\n  .gone { display: none; }\n&lt;/style&gt;\n&lt;span class=\&quot;tag\&quot;&gt;Python&lt;/span&gt; &lt;span class=\&quot;tag\&quot;&gt;SQL&lt;/span&gt; &lt;span class=\&quot;tag gone\&quot;&gt;Secret&lt;/span&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">tag</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">inline-block</span><span class="p">;</span><span class="w"> </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">110</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="mh">#14213d</span><span class="p">;</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">white</span><span class="p">;</span><span class="w"> </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span><span class="w"> </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">99</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">gone</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tag&quot;</span><span class="p">&gt;</span>Python<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tag&quot;</span><span class="p">&gt;</span>SQL<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tag gone&quot;</span><span class="p">&gt;</span>Secret<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 2" srcdoc="&lt;!doctype html&gt;&lt;style&gt;
+  .tag { display: inline-block; width: 110px; padding: 8px; background: #14213d; color: white; text-align: center; border-radius: 99px; }
+  .gone { display: none; }
+&lt;/style&gt;
+&lt;span class=&quot;tag&quot;&gt;Python&lt;/span&gt; &lt;span class=&quot;tag&quot;&gt;SQL&lt;/span&gt; &lt;span class=&quot;tag gone&quot;&gt;Secret&lt;/span&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p><code>inline-block</code> sits in the line <strong>and</strong> accepts a width. <code>none</code> removes the element completely.</p>
+<p class="callout watch"><strong>Watch out:</strong> <code>display: none</code> hides things from the eye, but anyone can still see them in the page source. It is not a way to keep secrets.</p>
+<h2>Position</h2>
+<figure class="example" id="ex3" data-lang="html" data-code="&quot;&lt;style&gt;\n  .card { position: relative; width: 220px; padding: 24px; background: #eef1f6; font-family: sans-serif; }\n  .badge { position: absolute; top: 8px; right: 8px; background: crimson; color: white; padding: 2px 8px; border-radius: 6px; font-size: 13px; }\n&lt;/style&gt;\n&lt;div class=\&quot;card\&quot;&gt;Calculator&lt;span class=\&quot;badge\&quot;&gt;New&lt;/span&gt;&lt;/div&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">card</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">position</span><span class="p">:</span><span class="w"> </span><span class="kc">relative</span><span class="p">;</span><span class="w"> </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">220</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="mh">#eef1f6</span><span class="p">;</span><span class="w"> </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">badge</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">position</span><span class="p">:</span><span class="w"> </span><span class="kc">absolute</span><span class="p">;</span><span class="w"> </span><span class="k">top</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">right</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="kc">crimson</span><span class="p">;</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">white</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">13</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;card&quot;</span><span class="p">&gt;</span>Calculator<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;badge&quot;</span><span class="p">&gt;</span>New<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 3" srcdoc="&lt;!doctype html&gt;&lt;style&gt;
+  .card { position: relative; width: 220px; padding: 24px; background: #eef1f6; font-family: sans-serif; }
+  .badge { position: absolute; top: 8px; right: 8px; background: crimson; color: white; padding: 2px 8px; border-radius: 6px; font-size: 13px; }
+&lt;/style&gt;
+&lt;div class=&quot;card&quot;&gt;Calculator&lt;span class=&quot;badge&quot;&gt;New&lt;/span&gt;&lt;/div&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p><code>absolute</code> lifts the badge out of the normal flow and puts it 8px from the top and right of the <strong>nearest parent with a position</strong>. That is why the card has <code>position: relative</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>static</code></td>
+<td>Normal. The default</td>
+</tr>
+<tr>
+<td><code>relative</code></td>
+<td>Normal, and a starting point for things inside it</td>
+</tr>
+<tr>
+<td><code>absolute</code></td>
+<td>Placed inside the nearest positioned parent</td>
+</tr>
+<tr>
+<td><code>fixed</code></td>
+<td>Stays in one place on the screen, even when you scroll</td>
+</tr>
+<tr>
+<td><code>sticky</code></td>
+<td>Scrolls, then sticks when it reaches the edge</td>
+</tr>
+</tbody>
+</table>
+<h2>A menu that sticks</h2>
+<figure class="example" id="ex4" data-lang="html" data-code="&quot;&lt;style&gt;\n  .scroll { height: 150px; overflow: auto; border: 1px solid #ccc; font-family: sans-serif; }\n  .menu { position: sticky; top: 0; background: #14213d; color: white; padding: 10px; }\n  .scroll p { padding: 0 10px; }\n&lt;/style&gt;\n&lt;div class=\&quot;scroll\&quot;&gt;\n  &lt;div class=\&quot;menu\&quot;&gt;Menu&lt;/div&gt;\n  &lt;p&gt;Scroll inside this box.&lt;/p&gt;&lt;p&gt;The menu stays at the top.&lt;/p&gt;\n  &lt;p&gt;Keep going.&lt;/p&gt;&lt;p&gt;Still there.&lt;/p&gt;&lt;p&gt;That is sticky.&lt;/p&gt;\n&lt;/div&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">scroll</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">height</span><span class="p">:</span><span class="w"> </span><span class="mi">150</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">overflow</span><span class="p">:</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span><span class="w"> </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#ccc</span><span class="p">;</span><span class="w"> </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">menu</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">position</span><span class="p">:</span><span class="w"> </span><span class="kc">sticky</span><span class="p">;</span><span class="w"> </span><span class="k">top</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="mh">#14213d</span><span class="p">;</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">white</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">scroll</span><span class="w"> </span><span class="nt">p</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;scroll&quot;</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;menu&quot;</span><span class="p">&gt;</span>Menu<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Scroll inside this box.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">p</span><span class="p">&gt;</span>The menu stays at the top.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Keep going.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Still there.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">p</span><span class="p">&gt;</span>That is sticky.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 4" srcdoc="&lt;!doctype html&gt;&lt;style&gt;
+  .scroll { height: 150px; overflow: auto; border: 1px solid #ccc; font-family: sans-serif; }
+  .menu { position: sticky; top: 0; background: #14213d; color: white; padding: 10px; }
+  .scroll p { padding: 0 10px; }
+&lt;/style&gt;
+&lt;div class=&quot;scroll&quot;&gt;
+  &lt;div class=&quot;menu&quot;&gt;Menu&lt;/div&gt;
+  &lt;p&gt;Scroll inside this box.&lt;/p&gt;&lt;p&gt;The menu stays at the top.&lt;/p&gt;
+  &lt;p&gt;Keep going.&lt;/p&gt;&lt;p&gt;Still there.&lt;/p&gt;&lt;p&gt;That is sticky.&lt;/p&gt;
+&lt;/div&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<h2>What is on top?</h2>
+<p>When positioned elements overlap, the one with the higher <code>z-index</code> is in front. Keep the numbers small, such as 1, 2 and 3.</p>
+<p class="callout tip"><strong>Tip:</strong> Do not build whole pages with <code>absolute</code>. It breaks on other screen sizes. Use flexbox and grid, which come next.</p>
+<h2>Practice</h2>
+<p>Make a product card with a "Sale" label in the top <strong>left</strong> corner.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Give it display inline-block, and it can have a width."><p class="q-text"><b>1.</b> Why does changing the <code>width</code> of a <code>&lt;span&gt;</code> do nothing?</p><label class="opt"><input type="radio" name="q0" value="0"><span>span is an old tag</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Inline elements ignore width</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>You must use pixels</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="That is why we put position: relative on the parent."><p class="q-text"><b>2.</b> An element has <code>position: absolute</code>. What is it placed against?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Its nearest parent that has a position</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Always the top of the screen</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>The element before it</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="Sticky elements scroll normally until they reach the top, then stay."><p class="q-text"><b>3.</b> Which keeps a menu at the top while you scroll?</p><label class="opt"><input type="radio" name="q2" value="0"><span><code>position: static</code></span></label><label class="opt"><input type="radio" name="q2" value="1"><span><code>display: block</code></span></label><label class="opt"><input type="radio" name="q2" value="2"><span><code>position: sticky; top: 0</code></span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="the-box-model.html">&lsaquo; The Box Model</a><a class="btn" href="flexbox.html">Flexbox &rsaquo;</a></nav></article><section class="comments" data-page="css/display-and-position" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

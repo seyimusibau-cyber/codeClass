@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forms | HTML Tutorial | CodeClass</title>
+<meta name="description" content="Ask people for information with text boxes, choices and buttons.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/html/forms.html">
+<meta property="og:title" content="Forms | HTML Tutorial | CodeClass">
+<meta property="og:description" content="Ask people for information with text boxes, choices and buttons.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="HTML lessons"><p class="side-h">HTML Tutorial</p><ol><li><a href="introduction.html" data-slug="html/introduction">HTML Introduction</a></li><li><a href="page-structure.html" data-slug="html/page-structure">The Structure of a Page</a></li><li><a href="text.html" data-slug="html/text">Headings and Text</a></li><li><a href="links.html" data-slug="html/links">Links</a></li><li><a href="images.html" data-slug="html/images">Images</a></li><li><a href="lists.html" data-slug="html/lists">Lists</a></li><li><a href="tables.html" data-slug="html/tables">Tables</a></li><li><a href="forms.html" data-slug="html/forms">Forms</a></li><li><a href="semantic-html.html" data-slug="html/semantic-html">Semantic HTML</a></li><li><a href="project-profile-page.html" data-slug="html/project-profile-page">Project: Your Own Profile Page</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="html/forms"><p class="crumb"><a href="index.html">HTML</a> &rsaquo; Lesson 8 of 10</p><h1>Forms</h1><p class="lede">Ask people for information with text boxes, choices and buttons.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="tables.html">&lsaquo; Tables</a><a class="btn" href="semantic-html.html">Semantic HTML &rsaquo;</a></nav><h2>Labels and boxes</h2>
+<figure class="example" id="ex1" data-lang="html" data-code="&quot;&lt;form&gt;\n  &lt;p&gt;\n    &lt;label for=\&quot;name\&quot;&gt;Your name&lt;/label&gt;&lt;br&gt;\n    &lt;input id=\&quot;name\&quot; name=\&quot;name\&quot; autocomplete=\&quot;name\&quot;&gt;\n  &lt;/p&gt;\n  &lt;p&gt;\n    &lt;label for=\&quot;email\&quot;&gt;Email&lt;/label&gt;&lt;br&gt;\n    &lt;input id=\&quot;email\&quot; name=\&quot;email\&quot; type=\&quot;email\&quot; autocomplete=\&quot;email\&quot;&gt;\n  &lt;/p&gt;\n  &lt;button&gt;Send&lt;/button&gt;\n&lt;/form&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">form</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;name&quot;</span><span class="p">&gt;</span>Your name<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;name&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;name&quot;</span> <span class="na">autocomplete</span><span class="o">=</span><span class="s">&quot;name&quot;</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;email&quot;</span><span class="p">&gt;</span>Email<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;email&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;email&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;email&quot;</span> <span class="na">autocomplete</span><span class="o">=</span><span class="s">&quot;email&quot;</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">button</span><span class="p">&gt;</span>Send<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 1" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;form&gt;
+  &lt;p&gt;
+    &lt;label for=&quot;name&quot;&gt;Your name&lt;/label&gt;&lt;br&gt;
+    &lt;input id=&quot;name&quot; name=&quot;name&quot; autocomplete=&quot;name&quot;&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;&lt;br&gt;
+    &lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;email&quot;&gt;
+  &lt;/p&gt;
+  &lt;button&gt;Send&lt;/button&gt;
+&lt;/form&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>The <code>for</code> on the label matches the <code>id</code> on the box. Try clicking the words "Your name": the cursor jumps into the box.</p>
+<p class="callout remember"><strong>Remember:</strong> Every box needs a label. A <code>placeholder</code> is not enough, because it disappears when you start typing.</p>
+<h2>The type matters</h2>
+<figure class="example" id="ex2" data-lang="html" data-code="&quot;&lt;form&gt;\n  &lt;p&gt;&lt;label&gt;Age &lt;input type=\&quot;number\&quot; name=\&quot;age\&quot; min=\&quot;5\&quot; max=\&quot;100\&quot;&gt;&lt;/label&gt;&lt;/p&gt;\n  &lt;p&gt;&lt;label&gt;Date of birth &lt;input type=\&quot;date\&quot; name=\&quot;dob\&quot;&gt;&lt;/label&gt;&lt;/p&gt;\n  &lt;p&gt;&lt;label&gt;Phone &lt;input type=\&quot;tel\&quot; name=\&quot;phone\&quot;&gt;&lt;/label&gt;&lt;/p&gt;\n  &lt;p&gt;&lt;label&gt;Password &lt;input type=\&quot;password\&quot; name=\&quot;pw\&quot;&gt;&lt;/label&gt;&lt;/p&gt;\n&lt;/form&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">form</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">label</span><span class="p">&gt;</span>Age <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;number&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;age&quot;</span> <span class="na">min</span><span class="o">=</span><span class="s">&quot;5&quot;</span> <span class="na">max</span><span class="o">=</span><span class="s">&quot;100&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">label</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">label</span><span class="p">&gt;</span>Date of birth <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;date&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;dob&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">label</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">label</span><span class="p">&gt;</span>Phone <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;tel&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;phone&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">label</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">label</span><span class="p">&gt;</span>Password <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;password&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;pw&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">label</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 2" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;form&gt;
+  &lt;p&gt;&lt;label&gt;Age &lt;input type=&quot;number&quot; name=&quot;age&quot; min=&quot;5&quot; max=&quot;100&quot;&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;Date of birth &lt;input type=&quot;date&quot; name=&quot;dob&quot;&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;Phone &lt;input type=&quot;tel&quot; name=&quot;phone&quot;&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;Password &lt;input type=&quot;password&quot; name=&quot;pw&quot;&gt;&lt;/label&gt;&lt;/p&gt;
+&lt;/form&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>On a phone, the right type brings up the right keyboard. Here the box is <strong>inside</strong> the label, which is another way to connect them.</p>
+<h2>Choices</h2>
+<figure class="example" id="ex3" data-lang="html" data-code="&quot;&lt;form&gt;\n  &lt;fieldset&gt;\n    &lt;legend&gt;Which class? (choose one)&lt;/legend&gt;\n    &lt;label&gt;&lt;input type=\&quot;radio\&quot; name=\&quot;class\&quot; value=\&quot;morning\&quot;&gt; Morning&lt;/label&gt;\n    &lt;label&gt;&lt;input type=\&quot;radio\&quot; name=\&quot;class\&quot; value=\&quot;evening\&quot;&gt; Evening&lt;/label&gt;\n  &lt;/fieldset&gt;\n  &lt;p&gt;&lt;label&gt;&lt;input type=\&quot;checkbox\&quot; name=\&quot;news\&quot; value=\&quot;yes\&quot;&gt; Send me news&lt;/label&gt;&lt;/p&gt;\n  &lt;p&gt;\n    &lt;label for=\&quot;course\&quot;&gt;Course&lt;/label&gt;\n    &lt;select id=\&quot;course\&quot; name=\&quot;course\&quot;&gt;\n      &lt;option value=\&quot;\&quot;&gt;Choose one&lt;/option&gt;\n      &lt;option value=\&quot;py\&quot;&gt;Python&lt;/option&gt;\n      &lt;option value=\&quot;web\&quot;&gt;Web design&lt;/option&gt;\n    &lt;/select&gt;\n  &lt;/p&gt;\n  &lt;p&gt;&lt;label for=\&quot;msg\&quot;&gt;Message&lt;/label&gt;&lt;br&gt;&lt;textarea id=\&quot;msg\&quot; name=\&quot;msg\&quot; rows=\&quot;3\&quot;&gt;&lt;/textarea&gt;&lt;/p&gt;\n&lt;/form&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">form</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">fieldset</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">legend</span><span class="p">&gt;</span>Which class? (choose one)<span class="p">&lt;/</span><span class="nt">legend</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;radio&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;class&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;morning&quot;</span><span class="p">&gt;</span> Morning<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;radio&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;class&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;evening&quot;</span><span class="p">&gt;</span> Evening<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">fieldset</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;checkbox&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;news&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;yes&quot;</span><span class="p">&gt;</span> Send me news<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;course&quot;</span><span class="p">&gt;</span>Course<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;course&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;course&quot;</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="p">&gt;</span>Choose one<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;py&quot;</span><span class="p">&gt;</span>Python<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;web&quot;</span><span class="p">&gt;</span>Web design<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;msg&quot;</span><span class="p">&gt;</span>Message<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">textarea</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;msg&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;msg&quot;</span> <span class="na">rows</span><span class="o">=</span><span class="s">&quot;3&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">textarea</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 3" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;form&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Which class? (choose one)&lt;/legend&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;class&quot; value=&quot;morning&quot;&gt; Morning&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;class&quot; value=&quot;evening&quot;&gt; Evening&lt;/label&gt;
+  &lt;/fieldset&gt;
+  &lt;p&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;news&quot; value=&quot;yes&quot;&gt; Send me news&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for=&quot;course&quot;&gt;Course&lt;/label&gt;
+    &lt;select id=&quot;course&quot; name=&quot;course&quot;&gt;
+      &lt;option value=&quot;&quot;&gt;Choose one&lt;/option&gt;
+      &lt;option value=&quot;py&quot;&gt;Python&lt;/option&gt;
+      &lt;option value=&quot;web&quot;&gt;Web design&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/p&gt;
+  &lt;p&gt;&lt;label for=&quot;msg&quot;&gt;Message&lt;/label&gt;&lt;br&gt;&lt;textarea id=&quot;msg&quot; name=&quot;msg&quot; rows=&quot;3&quot;&gt;&lt;/textarea&gt;&lt;/p&gt;
+&lt;/form&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>Radio buttons with the <strong>same <code>name</code></strong> are one group, so only one can be chosen.</p>
+<h2>Let the browser check</h2>
+<figure class="example" id="ex4" data-lang="html" data-code="&quot;&lt;form&gt;\n  &lt;p&gt;&lt;label&gt;Name (required) &lt;input name=\&quot;name\&quot; required minlength=\&quot;2\&quot;&gt;&lt;/label&gt;&lt;/p&gt;\n  &lt;p&gt;&lt;label&gt;Email (required) &lt;input name=\&quot;email\&quot; type=\&quot;email\&quot; required&gt;&lt;/label&gt;&lt;/p&gt;\n  &lt;button&gt;Join&lt;/button&gt;\n&lt;/form&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">form</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">label</span><span class="p">&gt;</span>Name (required) <span class="p">&lt;</span><span class="nt">input</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;name&quot;</span> <span class="na">required</span> <span class="na">minlength</span><span class="o">=</span><span class="s">&quot;2&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">label</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">label</span><span class="p">&gt;</span>Email (required) <span class="p">&lt;</span><span class="nt">input</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;email&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;email&quot;</span> <span class="na">required</span><span class="p">&gt;&lt;/</span><span class="nt">label</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">button</span><span class="p">&gt;</span>Join<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 4" srcdoc="&lt;!doctype html&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;line-height:1.5;margin:14px;color:#14213d}&lt;/style&gt;&lt;form&gt;
+  &lt;p&gt;&lt;label&gt;Name (required) &lt;input name=&quot;name&quot; required minlength=&quot;2&quot;&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;Email (required) &lt;input name=&quot;email&quot; type=&quot;email&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;button&gt;Join&lt;/button&gt;
+&lt;/form&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<p>Press <strong>Join</strong> with empty boxes and the browser explains what is missing.</p>
+<h2>Where does it go?</h2>
+<figure class="example" id="ex5"><div class="code-head"><span>HTML</span></div><pre class="code"><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;/join&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;post&quot;</span><span class="p">&gt;</span>
+</code></pre></figure>
+<ul>
+<li><code>action</code> is the address that receives the answers</li>
+<li><code>method="post"</code> sends them in the body of the request. <code>get</code> puts them in the address, so never use it for private information</li>
+</ul>
+<p>HTML can only <strong>send</strong> the answers. A server, written in something like <a href="../node/index.html">Node.js</a> or <a href="../php/index.html">PHP</a>, has to receive them.</p>
+<p class="callout watch"><strong>Watch out:</strong> The browser's checks help honest people. They do not stop anyone who means harm, so the server must check everything again.</p>
+<h2>Practice</h2>
+<p>Make a form to join a football team: name, age, position (choose one) and a message.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Then clicking the label puts the cursor in the box, and screen readers read the label aloud."><p class="q-text"><b>1.</b> How do you connect a label to its box?</p><label class="opt"><input type="radio" name="q0" value="0"><span>They only need to be near each other</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>The label's <code>for</code> matches the box's <code>id</code></span></label><label class="opt"><input type="radio" name="q0" value="2"><span>They need the same <code>name</code></span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="The server receives pairs such as email=ada@example.com."><p class="q-text"><b>2.</b> What does <code>name</code> do on an input?</p><label class="opt"><input type="radio" name="q1" value="0"><span>It names the answer when the form is sent</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>It shows text in the box</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>It makes the box required</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="Anyone can send data without using your form."><p class="q-text"><b>3.</b> Can a server trust data because the form checked it?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Yes, always</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Yes, if every box is required</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>No, the server must check it again</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="tables.html">&lsaquo; Tables</a><a class="btn" href="semantic-html.html">Semantic HTML &rsaquo;</a></nav></article><section class="comments" data-page="html/forms" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

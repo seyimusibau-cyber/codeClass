@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing Your Code | Node.js Tutorial | CodeClass</title>
+<meta name="description" content="Use Node&#x27;s built-in test tool to check your code every time you change it.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/node/testing.html">
+<meta property="og:title" content="Testing Your Code | Node.js Tutorial | CodeClass">
+<meta property="og:description" content="Use Node&#x27;s built-in test tool to check your code every time you change it.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Node.js lessons"><p class="side-h">Node.js Tutorial</p><ol><li><a href="introduction.html" data-slug="node/introduction">Node.js Introduction</a></li><li><a href="modules-and-npm.html" data-slug="node/modules-and-npm">Modules and npm</a></li><li><a href="files.html" data-slug="node/files">Working with Files</a></li><li><a href="async.html" data-slug="node/async">Waiting Well</a></li><li><a href="http-server.html" data-slug="node/http-server">Your First Web Server</a></li><li><a href="express.html" data-slug="node/express">Express</a></li><li><a href="configuration-and-security.html" data-slug="node/configuration-and-security">Settings and Secrets</a></li><li><a href="testing.html" data-slug="node/testing">Testing Your Code</a></li><li><a href="project-notes-api.html" data-slug="node/project-notes-api">Project: A Notes API</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="node/testing"><p class="crumb"><a href="index.html">Node.js</a> &rsaquo; Lesson 8 of 9</p><h1>Testing Your Code</h1><p class="lede">Use Node&#x27;s built-in test tool to check your code every time you change it.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="configuration-and-security.html">&lsaquo; Settings and Secrets</a><a class="btn" href="project-notes-api.html">Project: A Notes API &rsaquo;</a></nav><p>You change one line, and something far away breaks. <strong>Tests</strong> are small programs that check your code for you. Node has a test tool built in.</p>
+<h2>Your first test</h2>
+<figure class="example" id="ex1"><div class="code-head"><span>Node.js</span></div><pre class="code"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">test</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;node:test&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">assert</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;node:assert/strict&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">grade</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;./grade.mjs&quot;</span><span class="p">;</span>
+
+<span class="nx">test</span><span class="p">(</span><span class="s2">&quot;80 is an A&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">assert</span><span class="p">.</span><span class="nx">equal</span><span class="p">(</span><span class="nx">grade</span><span class="p">(</span><span class="mf">80</span><span class="p">),</span><span class="w"> </span><span class="s2">&quot;A&quot;</span><span class="p">);</span>
+<span class="p">});</span>
+</code></pre></figure>
+<p>Save it as <code>grade.test.mjs</code>, then run:</p>
+<figure class="example" id="ex2"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>node<span class="w"> </span>--test
+</code></pre></figure>
+<p>Node finds every file with <code>test</code> in its name and tells you what passed.</p>
+<h2>What does assert do?</h2>
+<p>It stays quiet when things are right, and complains when they are not:</p>
+<figure class="example" id="ex3"><div class="code-head"><span>Node.js</span><span class="run-note">Run it with <code>node app.mjs</code></span></div><pre class="code"><code><span class="k">import</span><span class="w"> </span><span class="nx">assert</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;node:assert/strict&quot;</span><span class="p">;</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">grade</span><span class="p">(</span><span class="nx">score</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">score</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">70</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s2">&quot;A&quot;</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">score</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">50</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s2">&quot;B&quot;</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="s2">&quot;C&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nx">assert</span><span class="p">.</span><span class="nx">equal</span><span class="p">(</span><span class="nx">grade</span><span class="p">(</span><span class="mf">80</span><span class="p">),</span><span class="w"> </span><span class="s2">&quot;A&quot;</span><span class="p">);</span>
+<span class="nx">assert</span><span class="p">.</span><span class="nx">equal</span><span class="p">(</span><span class="nx">grade</span><span class="p">(</span><span class="mf">70</span><span class="p">),</span><span class="w"> </span><span class="s2">&quot;A&quot;</span><span class="p">);</span><span class="w">         </span><span class="c1">// exactly on the line</span>
+<span class="nx">assert</span><span class="p">.</span><span class="nx">equal</span><span class="p">(</span><span class="nx">grade</span><span class="p">(</span><span class="mf">69</span><span class="p">),</span><span class="w"> </span><span class="s2">&quot;B&quot;</span><span class="p">);</span>
+<span class="nx">assert</span><span class="p">.</span><span class="nx">deepEqual</span><span class="p">([</span><span class="mf">80</span><span class="p">,</span><span class="w"> </span><span class="mf">55</span><span class="p">,</span><span class="w"> </span><span class="mf">20</span><span class="p">].</span><span class="nx">map</span><span class="p">(</span><span class="nx">grade</span><span class="p">),</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;A&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;B&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;C&quot;</span><span class="p">]);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;All correct&quot;</span><span class="p">);</span>
+
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">assert</span><span class="p">.</span><span class="nx">equal</span><span class="p">(</span><span class="nx">grade</span><span class="p">(</span><span class="mf">50</span><span class="p">),</span><span class="w"> </span><span class="s2">&quot;C&quot;</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Expected&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">.</span><span class="nx">expected</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;but got&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">.</span><span class="nx">actual</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>All correct
+Expected C but got B</pre></div></figure>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>assert.equal(a, b)</code></td>
+<td>numbers, text, true or false</td>
+</tr>
+<tr>
+<td><code>assert.deepEqual(a, b)</code></td>
+<td>arrays and objects</td>
+</tr>
+<tr>
+<td><code>assert.throws(fn)</code></td>
+<td>code that should stop with an error</td>
+</tr>
+<tr>
+<td><code>assert.rejects(promise)</code></td>
+<td>async code that should fail</td>
+</tr>
+</tbody>
+</table>
+<h2>Think about the edges</h2>
+<p>Suppose a function works out an average. The normal case is easy. What about an empty list?</p>
+<figure class="example" id="ex4"><div class="code-head"><span>Node.js</span><span class="run-note">Run it with <code>node app.mjs</code></span></div><pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">average</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">numbers</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">numbers</span><span class="p">.</span><span class="nx">reduce</span><span class="p">((</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">b</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nx">numbers</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">average</span><span class="p">([</span><span class="mf">10</span><span class="p">,</span><span class="w"> </span><span class="mf">20</span><span class="p">]));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">average</span><span class="p">([]));</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>15
+NaN</pre></div></figure>
+<p><code>NaN</code> means "not a number". On a web page that looks terrible. Decide what <strong>should</strong> happen, write a test for it, then fix the code:</p>
+<figure class="example" id="ex5"><div class="code-head"><span>Node.js</span><span class="run-note">Run it with <code>node app.mjs</code></span></div><pre class="code"><code><span class="k">import</span><span class="w"> </span><span class="nx">assert</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;node:assert/strict&quot;</span><span class="p">;</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">average</span><span class="p">(</span><span class="nx">numbers</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">numbers</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">numbers</span><span class="p">.</span><span class="nx">reduce</span><span class="p">((</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">b</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nx">numbers</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nx">assert</span><span class="p">.</span><span class="nx">equal</span><span class="p">(</span><span class="nx">average</span><span class="p">([</span><span class="mf">10</span><span class="p">,</span><span class="w"> </span><span class="mf">20</span><span class="p">]),</span><span class="w"> </span><span class="mf">15</span><span class="p">);</span>
+<span class="nx">assert</span><span class="p">.</span><span class="nx">equal</span><span class="p">(</span><span class="nx">average</span><span class="p">([]),</span><span class="w"> </span><span class="kc">null</span><span class="p">);</span>
+<span class="nx">assert</span><span class="p">.</span><span class="nx">equal</span><span class="p">(</span><span class="nx">average</span><span class="p">([</span><span class="mf">7</span><span class="p">]),</span><span class="w"> </span><span class="mf">7</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;All correct&quot;</span><span class="p">);</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>All correct</pre></div></figure>
+<p>Good edges to try: empty, one item, zero, negative, very large, the wrong type.</p>
+<h2>Test before you share</h2>
+<p>Add this to <code>package.json</code>, and <code>npm test</code> runs everything:</p>
+<figure class="example" id="ex6"><div class="code-head"><span>JSON</span></div><pre class="code"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;scripts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;test&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;node --test&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></figure>
+<p>Services such as GitHub Actions can run your tests each time someone pushes code. Then a mistake is found before it reaches your users.</p>
+<h2>Practice</h2>
+<p>Write a function that gives a 10% discount on orders over ₦20,000. Test ₦19,999, ₦20,000, ₦20,001 and zero.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="You can change code with confidence, because the tests check the old behaviour still works."><p class="q-text"><b>1.</b> Why write tests?</p><label class="opt"><input type="radio" name="q0" value="0"><span>They make code run faster</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>They tell you when a change breaks something</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Node will not start without them</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Most bugs hide at the edges."><p class="q-text"><b>2.</b> Which is the most useful thing to test?</p><label class="opt"><input type="radio" name="q1" value="0"><span>The edges, such as empty, zero and very large</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Only the normal case</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>The colour of the output</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="The test proves the bug is fixed, and stops it coming back."><p class="q-text"><b>3.</b> You find a bug. What is a good first step?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Delete the tests</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Ignore it</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Write a test that fails because of it, then fix the code</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="configuration-and-security.html">&lsaquo; Settings and Secrets</a><a class="btn" href="project-notes-api.html">Project: A Notes API &rsaquo;</a></nav></article><section class="comments" data-page="node/testing" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

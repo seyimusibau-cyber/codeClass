@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project: Your Own Profile Page | HTML Tutorial | CodeClass</title>
+<meta name="description" content="Build a complete page about yourself with everything you have learned, then put it online.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/html/project-profile-page.html">
+<meta property="og:title" content="Project: Your Own Profile Page | HTML Tutorial | CodeClass">
+<meta property="og:description" content="Build a complete page about yourself with everything you have learned, then put it online.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="HTML lessons"><p class="side-h">HTML Tutorial</p><ol><li><a href="introduction.html" data-slug="html/introduction">HTML Introduction</a></li><li><a href="page-structure.html" data-slug="html/page-structure">The Structure of a Page</a></li><li><a href="text.html" data-slug="html/text">Headings and Text</a></li><li><a href="links.html" data-slug="html/links">Links</a></li><li><a href="images.html" data-slug="html/images">Images</a></li><li><a href="lists.html" data-slug="html/lists">Lists</a></li><li><a href="tables.html" data-slug="html/tables">Tables</a></li><li><a href="forms.html" data-slug="html/forms">Forms</a></li><li><a href="semantic-html.html" data-slug="html/semantic-html">Semantic HTML</a></li><li><a href="project-profile-page.html" data-slug="html/project-profile-page">Project: Your Own Profile Page</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="html/project-profile-page"><p class="crumb"><a href="index.html">HTML</a> &rsaquo; Lesson 10 of 10</p><h1>Project: Your Own Profile Page</h1><p class="lede">Build a complete page about yourself with everything you have learned, then put it online.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="semantic-html.html">&lsaquo; Semantic HTML</a><a class="btn" href="../index.html">All courses &rsaquo;</a></nav><p>You know enough to build a real page. Read this one, then make it yours.</p>
+<figure class="example" id="ex1" data-lang="html" data-code="&quot;&lt;!doctype html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Ada Obi | Student developer&lt;/title&gt;\n  &lt;style&gt;\n    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 640px; margin: 0 auto; padding: 16px; color: #14213d; }\n    img { max-width: 100%; height: auto; border-radius: 12px; }\n    table { border-collapse: collapse; }\n    th, td { border: 1px solid #ccc; padding: 6px 12px; text-align: left; }\n  &lt;/style&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;header&gt;\n    &lt;h1&gt;Ada Obi&lt;/h1&gt;\n    &lt;p&gt;Student and future web developer&lt;/p&gt;\n    &lt;nav&gt;&lt;a href=\&quot;#about\&quot;&gt;About&lt;/a&gt; | &lt;a href=\&quot;#skills\&quot;&gt;Skills&lt;/a&gt; | &lt;a href=\&quot;#contact\&quot;&gt;Contact&lt;/a&gt;&lt;/nav&gt;\n  &lt;/header&gt;\n  &lt;main&gt;\n    &lt;section id=\&quot;about\&quot;&gt;\n      &lt;h2&gt;About me&lt;/h2&gt;\n      &lt;img src=\&quot;/img/lagos.svg\&quot; alt=\&quot;Drawing of the Lagos skyline\&quot; width=\&quot;300\&quot; height=\&quot;180\&quot;&gt;\n      &lt;p&gt;I live in Lagos. I am learning to code because I want to &lt;strong&gt;build apps that help small shops&lt;/strong&gt;.&lt;/p&gt;\n    &lt;/section&gt;\n    &lt;section id=\&quot;skills\&quot;&gt;\n      &lt;h2&gt;What I am learning&lt;/h2&gt;\n      &lt;table&gt;\n        &lt;tr&gt;&lt;th scope=\&quot;col\&quot;&gt;Skill&lt;/th&gt;&lt;th scope=\&quot;col\&quot;&gt;Progress&lt;/th&gt;&lt;/tr&gt;\n        &lt;tr&gt;&lt;td&gt;HTML&lt;/td&gt;&lt;td&gt;Finished&lt;/td&gt;&lt;/tr&gt;\n        &lt;tr&gt;&lt;td&gt;CSS&lt;/td&gt;&lt;td&gt;Starting next&lt;/td&gt;&lt;/tr&gt;\n      &lt;/table&gt;\n      &lt;h3&gt;My goals this year&lt;/h3&gt;\n      &lt;ol&gt;\n        &lt;li&gt;Finish the CSS course&lt;/li&gt;\n        &lt;li&gt;Build a page for my uncle&#x27;s shop&lt;/li&gt;\n      &lt;/ol&gt;\n    &lt;/section&gt;\n    &lt;section id=\&quot;contact\&quot;&gt;\n      &lt;h2&gt;Say hello&lt;/h2&gt;\n      &lt;form&gt;\n        &lt;p&gt;&lt;label for=\&quot;n\&quot;&gt;Your name&lt;/label&gt;&lt;br&gt;&lt;input id=\&quot;n\&quot; name=\&quot;name\&quot; required&gt;&lt;/p&gt;\n        &lt;p&gt;&lt;label for=\&quot;m\&quot;&gt;Message&lt;/label&gt;&lt;br&gt;&lt;textarea id=\&quot;m\&quot; name=\&quot;message\&quot; rows=\&quot;3\&quot; required&gt;&lt;/textarea&gt;&lt;/p&gt;\n        &lt;button&gt;Send&lt;/button&gt;\n      &lt;/form&gt;\n    &lt;/section&gt;\n  &lt;/main&gt;\n  &lt;footer&gt;&lt;p&gt;&amp;copy; 2026 Ada Obi&lt;/p&gt;&lt;/footer&gt;\n&lt;/body&gt;\n&lt;/html&gt;&quot;"><div class="code-head"><span>HTML</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="cp">&lt;!doctype html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">&quot;en&quot;</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&quot;utf-8&quot;</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;viewport&quot;</span> <span class="na">content</span><span class="o">=</span><span class="s">&quot;width=device-width, initial-scale=1&quot;</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Ada Obi | Student developer<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="nt">body</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="n">system-ui</span><span class="p">,</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span><span class="w"> </span><span class="k">line-height</span><span class="p">:</span><span class="w"> </span><span class="mf">1.6</span><span class="p">;</span><span class="w"> </span><span class="k">max-width</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#14213d</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="nt">img</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">max-width</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">%</span><span class="p">;</span><span class="w"> </span><span class="k">height</span><span class="p">:</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span><span class="w"> </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="nt">table</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">border-collapse</span><span class="p">:</span><span class="w"> </span><span class="kc">collapse</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="nt">th</span><span class="o">,</span><span class="w"> </span><span class="nt">td</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#ccc</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">left</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">header</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Ada Obi<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Student and future web developer<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">nav</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#about&quot;</span><span class="p">&gt;</span>About<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span> | <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#skills&quot;</span><span class="p">&gt;</span>Skills<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span> | <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#contact&quot;</span><span class="p">&gt;</span>Contact<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">header</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">main</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">section</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;about&quot;</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>About me<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;/img/lagos.svg&quot;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&quot;Drawing of the Lagos skyline&quot;</span> <span class="na">width</span><span class="o">=</span><span class="s">&quot;300&quot;</span> <span class="na">height</span><span class="o">=</span><span class="s">&quot;180&quot;</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>I live in Lagos. I am learning to code because I want to <span class="p">&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>build apps that help small shops<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span>.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">section</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;skills&quot;</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>What I am learning<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">table</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;col&quot;</span><span class="p">&gt;</span>Skill<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;col&quot;</span><span class="p">&gt;</span>Progress<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;</span>HTML<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Finished<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;</span>CSS<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Starting next<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+      <span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>My goals this year<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">ol</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;</span>Finish the CSS course<span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;</span>Build a page for my uncle&#39;s shop<span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+      <span class="p">&lt;/</span><span class="nt">ol</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">section</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;contact&quot;</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Say hello<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">form</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;n&quot;</span><span class="p">&gt;</span>Your name<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;n&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;name&quot;</span> <span class="na">required</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;m&quot;</span><span class="p">&gt;</span>Message<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">textarea</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;m&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;message&quot;</span> <span class="na">rows</span><span class="o">=</span><span class="s">&quot;3&quot;</span> <span class="na">required</span><span class="p">&gt;&lt;/</span><span class="nt">textarea</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">button</span><span class="p">&gt;</span>Send<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+      <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">main</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">footer</span><span class="p">&gt;&lt;</span><span class="nt">p</span><span class="p">&gt;</span><span class="ni">&amp;copy;</span> 2026 Ada Obi<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;&lt;/</span><span class="nt">footer</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre><div class="output preview"><div class="out-label">Result</div><iframe class="pv" sandbox="allow-scripts" loading="lazy" title="Result of example 1" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Ada Obi | Student developer&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 640px; margin: 0 auto; padding: 16px; color: #14213d; }
+    img { max-width: 100%; height: auto; border-radius: 12px; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 6px 12px; text-align: left; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Ada Obi&lt;/h1&gt;
+    &lt;p&gt;Student and future web developer&lt;/p&gt;
+    &lt;nav&gt;&lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt; | &lt;a href=&quot;#skills&quot;&gt;Skills&lt;/a&gt; | &lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt;&lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;section id=&quot;about&quot;&gt;
+      &lt;h2&gt;About me&lt;/h2&gt;
+      &lt;img src=&quot;/img/lagos.svg&quot; alt=&quot;Drawing of the Lagos skyline&quot; width=&quot;300&quot; height=&quot;180&quot;&gt;
+      &lt;p&gt;I live in Lagos. I am learning to code because I want to &lt;strong&gt;build apps that help small shops&lt;/strong&gt;.&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section id=&quot;skills&quot;&gt;
+      &lt;h2&gt;What I am learning&lt;/h2&gt;
+      &lt;table&gt;
+        &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Skill&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Progress&lt;/th&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;HTML&lt;/td&gt;&lt;td&gt;Finished&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;CSS&lt;/td&gt;&lt;td&gt;Starting next&lt;/td&gt;&lt;/tr&gt;
+      &lt;/table&gt;
+      &lt;h3&gt;My goals this year&lt;/h3&gt;
+      &lt;ol&gt;
+        &lt;li&gt;Finish the CSS course&lt;/li&gt;
+        &lt;li&gt;Build a page for my uncle&#x27;s shop&lt;/li&gt;
+      &lt;/ol&gt;
+    &lt;/section&gt;
+    &lt;section id=&quot;contact&quot;&gt;
+      &lt;h2&gt;Say hello&lt;/h2&gt;
+      &lt;form&gt;
+        &lt;p&gt;&lt;label for=&quot;n&quot;&gt;Your name&lt;/label&gt;&lt;br&gt;&lt;input id=&quot;n&quot; name=&quot;name&quot; required&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;label for=&quot;m&quot;&gt;Message&lt;/label&gt;&lt;br&gt;&lt;textarea id=&quot;m&quot; name=&quot;message&quot; rows=&quot;3&quot; required&gt;&lt;/textarea&gt;&lt;/p&gt;
+        &lt;button&gt;Send&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;&lt;p&gt;&amp;copy; 2026 Ada Obi&lt;/p&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;&lt;script&gt;(()=&gt;{const s=()=&gt;parent.postMessage({__cch:Math.ceil(document.documentElement.getBoundingClientRect().height)},&quot;*&quot;);addEventListener(&quot;load&quot;,s);new ResizeObserver(s).observe(document.documentElement);})()&lt;/script&gt;"></iframe></div></figure>
+<h2>Make it yours</h2>
+<ol>
+<li>Change the name, the words and the goals.</li>
+<li>Add a section for a hobby, with a list.</li>
+<li>Add your own picture with good <code>alt</code> text.</li>
+<li>Link to three pages you like.</li>
+</ol>
+<p class="callout watch"><strong>Watch out:</strong> This page is for everyone to see. Leave out your home address, phone number, school timetable and passwords.</p>
+<h2>Check your work</h2>
+<ul>
+<li>Does every picture have <code>alt</code> text?</li>
+<li>Does every box in the form have a label?</li>
+<li>Is there one <code>&lt;h1&gt;</code>, and are the headings in order?</li>
+<li>Can you use every link and button with only the Tab and Enter keys?</li>
+<li>Paste your code into the free checker at <a href="https://validator.w3.org/#validate_by_input">validator.w3.org</a>. It finds tags you forgot to close.</li>
+</ul>
+<h2>Put it online</h2>
+<p><strong>GitHub Pages</strong> is free. Save your page as <code>index.html</code>, put it in a GitHub repository, then switch on Pages in the repository's settings. Our <a href="../git/index.html">Git and GitHub course</a> shows you how.</p>
+<h2>Where to go next</h2>
+<p>Your page works, but it is plain. The <a href="../css/index.html">CSS course</a> will change that.</p>
+<p>Well done for finishing the course!</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="A good page works for everyone. It does not need every tag."><p class="q-text"><b>1.</b> What should you check before sharing the page?</p><label class="opt"><input type="radio" name="q0" value="0"><span>That it has at least ten images</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>That links work, images have alt text and it reads well on a phone</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>That it uses every tag</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Anyone in the world can read a public page."><p class="q-text"><b>2.</b> What should you leave out of a public page?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Your home address and phone number</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Your hobbies</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>A heading</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="index.html is the usual name for the first page in a folder."><p class="q-text"><b>3.</b> What file name do most web servers open first?</p><label class="opt"><input type="radio" name="q2" value="0"><span>home.txt</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>page1.html</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>index.html</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="semantic-html.html">&lsaquo; Semantic HTML</a><a class="btn" href="../index.html">All courses &rsaquo;</a></nav></article><section class="comments" data-page="html/project-profile-page" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>
