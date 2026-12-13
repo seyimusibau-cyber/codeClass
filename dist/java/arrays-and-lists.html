@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrays, Lists and Maps | Java Tutorial | CodeClass</title>
+<meta name="description" content="Keep many values together, and look things up by name.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/java/arrays-and-lists.html">
+<meta property="og:title" content="Arrays, Lists and Maps | Java Tutorial | CodeClass">
+<meta property="og:description" content="Keep many values together, and look things up by name.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Java lessons"><p class="side-h">Java Tutorial</p><ol><li><a href="introduction.html" data-slug="java/introduction">Java Introduction</a></li><li><a href="variables-and-types.html" data-slug="java/variables-and-types">Variables and Types</a></li><li><a href="decisions-and-loops.html" data-slug="java/decisions-and-loops">Decisions and Loops</a></li><li><a href="methods.html" data-slug="java/methods">Methods</a></li><li><a href="arrays-and-lists.html" data-slug="java/arrays-and-lists">Arrays, Lists and Maps</a></li><li><a href="classes-and-objects.html" data-slug="java/classes-and-objects">Classes and Objects</a></li><li><a href="inheritance-and-interfaces.html" data-slug="java/inheritance-and-interfaces">Inheritance and Interfaces</a></li><li><a href="exceptions-and-files.html" data-slug="java/exceptions-and-files">Exceptions and Files</a></li><li><a href="lambdas-and-streams.html" data-slug="java/lambdas-and-streams">Lambdas and Streams</a></li><li><a href="project-library.html" data-slug="java/project-library">Project: A Small Library</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="java/arrays-and-lists"><p class="crumb"><a href="index.html">Java</a> &rsaquo; Lesson 5 of 10</p><h1>Arrays, Lists and Maps</h1><p class="lede">Keep many values together, and look things up by name.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="methods.html">&lsaquo; Methods</a><a class="btn" href="classes-and-objects.html">Classes and Objects &rsaquo;</a></nav><h2>Arrays: a fixed number of things</h2>
+<figure class="example" id="ex1"><div class="code-head"><span>Java</span><span class="run-note">Run it with <code>java Main.java</code></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Arrays</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">scores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">82</span><span class="p">,</span><span class="w"> </span><span class="mi">47</span><span class="p">,</span><span class="w"> </span><span class="mi">91</span><span class="p">,</span><span class="w"> </span><span class="mi">63</span><span class="p">};</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">scores</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">scores</span><span class="p">.</span><span class="na">length</span><span class="p">);</span>
+
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">score</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">scores</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">score</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Average: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">)</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">scores</span><span class="p">.</span><span class="na">length</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">Arrays</span><span class="p">.</span><span class="na">sort</span><span class="p">(</span><span class="n">scores</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">Arrays</span><span class="p">.</span><span class="na">toString</span><span class="p">(</span><span class="n">scores</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>82
+4
+Average: 70.75
+[47, 63, 82, 91]</pre></div></figure>
+<p>Positions start at <strong>0</strong>. Read <code>for (int score : scores)</code> as "for each score in scores".</p>
+<h2>Past the end</h2>
+<figure class="example" id="ex2"><div class="code-head"><span>Java</span></div><pre class="code"><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">scores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">82</span><span class="p">,</span><span class="w"> </span><span class="mi">47</span><span class="p">,</span><span class="w"> </span><span class="mi">91</span><span class="p">};</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">scores</span><span class="o">[</span><span class="mi">3</span><span class="o">]</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><div class="output error"><div class="out-label">Java says</div><pre>Exception in thread &quot;main&quot; java.lang.ArrayIndexOutOfBoundsException: Index 3 out of bounds for length 3
+    at line 4</pre></div></figure>
+<p>There are three items, at positions 0, 1 and 2. Java stops the program and tells you the line.</p>
+<h2>Lists: they can grow</h2>
+<figure class="example" id="ex3"><div class="code-head"><span>Java</span><span class="run-note">Run it with <code>java Main.java</code></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayList</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="n">names</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">&quot;Chika&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">names</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">&quot;Ada&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">names</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">&quot;Bayo&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">names</span><span class="p">.</span><span class="na">remove</span><span class="p">(</span><span class="s">&quot;Chika&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">names</span><span class="p">.</span><span class="na">sort</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span><span class="w">              </span><span class="c1">// null means the normal order</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">names</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">names</span><span class="p">.</span><span class="na">size</span><span class="p">());</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">names</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="mi">0</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">names</span><span class="p">.</span><span class="na">contains</span><span class="p">(</span><span class="s">&quot;Efe&quot;</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>[Ada, Bayo]
+2
+Ada
+false</pre></div></figure>
+<p><code>List&lt;String&gt;</code> means "a list of Strings". For numbers, write <code>List&lt;Integer&gt;</code>, because lists hold objects and not simple types such as <code>int</code>.</p>
+<p><code>List.of("a", "b")</code> makes a list that can never change. That is useful for fixed choices.</p>
+<h2>Maps: look it up by name</h2>
+<figure class="example" id="ex4"><div class="code-head"><span>Java</span><span class="run-note">Run it with <code>java Main.java</code></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Map</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.TreeMap</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Integer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">prices</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeMap</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="n">prices</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="s">&quot;Backpack&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">14500</span><span class="p">);</span>
+<span class="w">        </span><span class="n">prices</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="s">&quot;Pen pack&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1200</span><span class="p">);</span>
+<span class="w">        </span><span class="n">prices</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="s">&quot;Pen pack&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1300</span><span class="p">);</span><span class="w">          </span><span class="c1">// replaces the old price</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">prices</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="s">&quot;Pen pack&quot;</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">prices</span><span class="p">.</span><span class="na">getOrDefault</span><span class="p">(</span><span class="s">&quot;Desk&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">));</span>
+
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">prices</span><span class="p">.</span><span class="na">entrySet</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">entry</span><span class="p">.</span><span class="na">getKey</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; = &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">entry</span><span class="p">.</span><span class="na">getValue</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>1300
+0
+Backpack = 14500
+Pen pack = 1300</pre></div></figure>
+<p>A <code>TreeMap</code> keeps the keys in order. A <code>HashMap</code> is faster but has no order.</p>
+<h2>Count things</h2>
+<figure class="example" id="ex5"><div class="code-head"><span>Java</span><span class="run-note">Run it with <code>java Main.java</code></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Map</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.TreeMap</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;rice beans rice yam rice beans&quot;</span><span class="p">;</span>
+<span class="w">        </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Integer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">counts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeMap</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">word</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">text</span><span class="p">.</span><span class="na">split</span><span class="p">(</span><span class="s">&quot; &quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">counts</span><span class="p">.</span><span class="na">merge</span><span class="p">(</span><span class="n">word</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Integer</span><span class="p">::</span><span class="n">sum</span><span class="p">);</span><span class="w">    </span><span class="c1">// add 1, or start at 1</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">counts</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>{beans=2, rice=3, yam=1}</pre></div></figure>
+<h2>Which one?</h2>
+<table>
+<thead>
+<tr>
+<th>You need</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A fixed number of values</td>
+<td>array</td>
+</tr>
+<tr>
+<td>A list that changes</td>
+<td><code>ArrayList</code></td>
+</tr>
+<tr>
+<td>No repeats</td>
+<td><code>HashSet</code></td>
+</tr>
+<tr>
+<td>Find a value by its name or id</td>
+<td><code>HashMap</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Practice</h2>
+<p>Store five students and their scores in a map. Print everyone who scored 50 or more.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="An array&#x27;s length is fixed when you make it."><p class="q-text"><b>1.</b> What can an <code>ArrayList</code> do that an array cannot?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Hold text</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Grow and shrink</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Be used in a loop</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Lists hold objects, so use Integer, the object version of int."><p class="q-text"><b>2.</b> Which is right?</p><label class="opt"><input type="radio" name="q1" value="0"><span><code>List&lt;Integer&gt;</code></span></label><label class="opt"><input type="radio" name="q1" value="1"><span><code>List&lt;int&gt;</code></span></label><label class="opt"><input type="radio" name="q1" value="2"><span><code>List(int)</code></span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="The second value is used when the key is not there."><p class="q-text"><b>3.</b> What does <code>map.getOrDefault("Ada", 0)</code> return if Ada is missing?</p><label class="opt"><input type="radio" name="q2" value="0"><span>An error</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>null</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>0</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="methods.html">&lsaquo; Methods</a><a class="btn" href="classes-and-objects.html">Classes and Objects &rsaquo;</a></nav></article><section class="comments" data-page="java/arrays-and-lists" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

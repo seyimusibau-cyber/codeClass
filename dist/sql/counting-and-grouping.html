@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counting and Grouping | SQL Tutorial | CodeClass</title>
+<meta name="description" content="Add up, average and count, then compare groups with GROUP BY and HAVING.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/sql/counting-and-grouping.html">
+<meta property="og:title" content="Counting and Grouping | SQL Tutorial | CodeClass">
+<meta property="og:description" content="Add up, average and count, then compare groups with GROUP BY and HAVING.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="SQL lessons"><p class="side-h">SQL Tutorial</p><ol><li><a href="introduction.html" data-slug="sql/introduction">SQL Introduction</a></li><li><a href="filtering.html" data-slug="sql/filtering">Filtering with WHERE</a></li><li><a href="sorting-and-limits.html" data-slug="sql/sorting-and-limits">Sorting and Limits</a></li><li><a href="counting-and-grouping.html" data-slug="sql/counting-and-grouping">Counting and Grouping</a></li><li><a href="joins.html" data-slug="sql/joins">Joining Tables</a></li><li><a href="subqueries.html" data-slug="sql/subqueries">Queries Inside Queries</a></li><li><a href="changing-data.html" data-slug="sql/changing-data">Adding, Changing and Deleting</a></li><li><a href="creating-tables.html" data-slug="sql/creating-tables">Creating Tables</a></li><li><a href="safe-sql.html" data-slug="sql/safe-sql">SQL in Your Programs</a></li><li><a href="project-school-report.html" data-slug="sql/project-school-report">Project: A School Report</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="sql/counting-and-grouping"><p class="crumb"><a href="index.html">SQL</a> &rsaquo; Lesson 4 of 10</p><h1>Counting and Grouping</h1><p class="lede">Add up, average and count, then compare groups with GROUP BY and HAVING.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="sorting-and-limits.html">&lsaquo; Sorting and Limits</a><a class="btn" href="joins.html">Joining Tables &rsaquo;</a></nav><h2>One answer from many rows</h2>
+<figure class="example" id="ex1" data-lang="sql" data-code="&quot;SELECT COUNT(*) AS students,\n       MIN(age) AS youngest,\n       MAX(age) AS oldest,\n       AVG(age) AS average\nFROM students;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">students</span><span class="p">,</span>
+<span class="w">       </span><span class="k">MIN</span><span class="p">(</span><span class="n">age</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">youngest</span><span class="p">,</span>
+<span class="w">       </span><span class="k">MAX</span><span class="p">(</span><span class="n">age</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">oldest</span><span class="p">,</span>
+<span class="w">       </span><span class="k">AVG</span><span class="p">(</span><span class="n">age</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">average</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">students</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>students  youngest  oldest  average
+--------  --------  ------  -------
+       8        17      21   18.625</pre></div></figure>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>COUNT</code></td>
+<td>how many</td>
+</tr>
+<tr>
+<td><code>SUM</code></td>
+<td>the total</td>
+</tr>
+<tr>
+<td><code>AVG</code></td>
+<td>the average</td>
+</tr>
+<tr>
+<td><code>MIN</code>, <code>MAX</code></td>
+<td>the smallest and largest</td>
+</tr>
+</tbody>
+</table>
+<h2>NULL is left out</h2>
+<figure class="example" id="ex2" data-lang="sql" data-code="&quot;SELECT COUNT(*) AS enrolments,\n       COUNT(score) AS with_a_score,\n       ROUND(AVG(score), 1) AS average\nFROM enrolments;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">enrolments</span><span class="p">,</span>
+<span class="w">       </span><span class="k">COUNT</span><span class="p">(</span><span class="n">score</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">with_a_score</span><span class="p">,</span>
+<span class="w">       </span><span class="n">ROUND</span><span class="p">(</span><span class="k">AVG</span><span class="p">(</span><span class="n">score</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">average</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">enrolments</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>enrolments  with_a_score  average
+----------  ------------  -------
+        11            10     67.5</pre></div></figure>
+<p>Grace has not taken her test, so her score is <code>NULL</code>. <code>COUNT(score)</code> and <code>AVG(score)</code> ignore it. That is fairer than counting it as zero.</p>
+<h2>One answer for each group</h2>
+<figure class="example" id="ex3" data-lang="sql" data-code="&quot;SELECT city, COUNT(*) AS students\nFROM students\nGROUP BY city\nORDER BY students DESC, city;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">SELECT</span><span class="w"> </span><span class="n">city</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">students</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">students</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">city</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">city</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>city    students
+------  --------
+Lagos          3
+Abuja          2
+NULL           1
+Enugu          1
+Ibadan         1</pre></div></figure>
+<p>Read it as: "Put students with the same city together, then count each group."</p>
+<p>You can ask for several answers at once:</p>
+<figure class="example" id="ex4" data-lang="sql" data-code="&quot;SELECT course_id,\n       COUNT(*) AS students,\n       MAX(score) AS best,\n       ROUND(AVG(score), 1) AS average\nFROM enrolments\nGROUP BY course_id;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">SELECT</span><span class="w"> </span><span class="n">course_id</span><span class="p">,</span>
+<span class="w">       </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">students</span><span class="p">,</span>
+<span class="w">       </span><span class="k">MAX</span><span class="p">(</span><span class="n">score</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">best</span><span class="p">,</span>
+<span class="w">       </span><span class="n">ROUND</span><span class="p">(</span><span class="k">AVG</span><span class="p">(</span><span class="n">score</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">average</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">enrolments</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">course_id</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>course_id  students  best  average
+---------  --------  ----  -------
+        1         4    88       68
+        2         3    91     74.7
+        3         4    74     59.7</pre></div></figure>
+<p class="callout watch"><strong>Watch out:</strong> Every column in the <code>SELECT</code> should either be in the <code>GROUP BY</code> or be inside a function such as <code>COUNT</code>. Most databases stop you with an error. SQLite does not: it picks a value from any row, which can mislead you.</p>
+<h2>Filter the groups</h2>
+<figure class="example" id="ex5" data-lang="sql" data-code="&quot;SELECT city, COUNT(*) AS students\nFROM students\nWHERE city IS NOT NULL\nGROUP BY city\nHAVING COUNT(*) &gt;= 2\nORDER BY city;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">SELECT</span><span class="w"> </span><span class="n">city</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">students</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">students</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">city</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">city</span>
+<span class="k">HAVING</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">2</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">city</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>city   students
+-----  --------
+Abuja         2
+Lagos         3</pre></div></figure>
+<ul>
+<li><code>WHERE</code> removes <strong>rows</strong> before they are grouped</li>
+<li><code>HAVING</code> removes <strong>groups</strong> afterwards</li>
+</ul>
+<h2>Put rows into your own groups</h2>
+<p><code>CASE</code> is SQL's if and else:</p>
+<figure class="example" id="ex6" data-lang="sql" data-code="&quot;SELECT CASE\n         WHEN score &gt;= 70 THEN &#x27;Distinction&#x27;\n         WHEN score &gt;= 50 THEN &#x27;Pass&#x27;\n         WHEN score IS NULL THEN &#x27;Not taken&#x27;\n         ELSE &#x27;Try again&#x27;\n       END AS result,\n       COUNT(*) AS students\nFROM enrolments\nGROUP BY result\nORDER BY students DESC, result;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">SELECT</span><span class="w"> </span><span class="k">CASE</span>
+<span class="w">         </span><span class="k">WHEN</span><span class="w"> </span><span class="n">score</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">70</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="s1">&#39;Distinction&#39;</span>
+<span class="w">         </span><span class="k">WHEN</span><span class="w"> </span><span class="n">score</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">50</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="s1">&#39;Pass&#39;</span>
+<span class="w">         </span><span class="k">WHEN</span><span class="w"> </span><span class="n">score</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="s1">&#39;Not taken&#39;</span>
+<span class="w">         </span><span class="k">ELSE</span><span class="w"> </span><span class="s1">&#39;Try again&#39;</span>
+<span class="w">       </span><span class="k">END</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">result</span><span class="p">,</span>
+<span class="w">       </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">students</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">enrolments</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">result</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="k">result</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>result       students
+-----------  --------
+Distinction         5
+Pass                3
+Try again           2
+Not taken           1</pre></div></figure>
+<h2>Practice</h2>
+<p>For each teacher, find how many courses they teach and the total of their fees.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="COUNT of a column counts only the rows that have a value."><p class="q-text"><b>1.</b> What is the difference between <code>COUNT(*)</code> and <code>COUNT(score)</code>?</p><label class="opt"><input type="radio" name="q0" value="0"><span>There is none</span></label><label class="opt"><input type="radio" name="q0" value="1"><span><code>COUNT(score)</code> leaves out rows where the score is NULL</span></label><label class="opt"><input type="radio" name="q0" value="2"><span><code>COUNT(*)</code> is slower and wrong</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Rows with the same city are put together, and each group gives one row."><p class="q-text"><b>2.</b> What does <code>GROUP BY city</code> do?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Makes one result row for each city</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Sorts by city</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Deletes repeated cities</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="WHERE filters rows before grouping. HAVING filters the groups afterwards."><p class="q-text"><b>3.</b> How do you keep only the groups with more than one student?</p><label class="opt"><input type="radio" name="q2" value="0"><span><code>WHERE COUNT(*) &gt; 1</code></span></label><label class="opt"><input type="radio" name="q2" value="1"><span><code>LIMIT 1</code></span></label><label class="opt"><input type="radio" name="q2" value="2"><span><code>HAVING COUNT(*) &gt; 1</code></span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="sorting-and-limits.html">&lsaquo; Sorting and Limits</a><a class="btn" href="joins.html">Joining Tables &rsaquo;</a></nav></article><section class="comments" data-page="sql/counting-and-grouping" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

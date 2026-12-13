@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creating Tables | SQL Tutorial | CodeClass</title>
+<meta name="description" content="Design tables with the right types, keys and rules, so bad data cannot get in.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/sql/creating-tables.html">
+<meta property="og:title" content="Creating Tables | SQL Tutorial | CodeClass">
+<meta property="og:description" content="Design tables with the right types, keys and rules, so bad data cannot get in.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="SQL lessons"><p class="side-h">SQL Tutorial</p><ol><li><a href="introduction.html" data-slug="sql/introduction">SQL Introduction</a></li><li><a href="filtering.html" data-slug="sql/filtering">Filtering with WHERE</a></li><li><a href="sorting-and-limits.html" data-slug="sql/sorting-and-limits">Sorting and Limits</a></li><li><a href="counting-and-grouping.html" data-slug="sql/counting-and-grouping">Counting and Grouping</a></li><li><a href="joins.html" data-slug="sql/joins">Joining Tables</a></li><li><a href="subqueries.html" data-slug="sql/subqueries">Queries Inside Queries</a></li><li><a href="changing-data.html" data-slug="sql/changing-data">Adding, Changing and Deleting</a></li><li><a href="creating-tables.html" data-slug="sql/creating-tables">Creating Tables</a></li><li><a href="safe-sql.html" data-slug="sql/safe-sql">SQL in Your Programs</a></li><li><a href="project-school-report.html" data-slug="sql/project-school-report">Project: A School Report</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="sql/creating-tables"><p class="crumb"><a href="index.html">SQL</a> &rsaquo; Lesson 8 of 10</p><h1>Creating Tables</h1><p class="lede">Design tables with the right types, keys and rules, so bad data cannot get in.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="changing-data.html">&lsaquo; Adding, Changing and Deleting</a><a class="btn" href="safe-sql.html">SQL in Your Programs &rsaquo;</a></nav><h2>Make a table</h2>
+<figure class="example" id="ex1" data-lang="sql" data-code="&quot;CREATE TABLE books (\n  id        INTEGER PRIMARY KEY,\n  title     TEXT NOT NULL,\n  price     INTEGER NOT NULL CHECK (price &gt;= 0),\n  in_stock  INTEGER NOT NULL DEFAULT 1\n);\n\nINSERT INTO books (title, price) VALUES (&#x27;Learn SQL&#x27;, 4500);\n\nSELECT * FROM books;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">books</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="n">id</span><span class="w">        </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">  </span><span class="n">title</span><span class="w">     </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="n">price</span><span class="w">     </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">price</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span>
+<span class="w">  </span><span class="n">in_stock</span><span class="w">  </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="mi">1</span>
+<span class="p">);</span>
+
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">books</span><span class="w"> </span><span class="p">(</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;Learn SQL&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">4500</span><span class="p">);</span>
+
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">books</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Done
+
+1 row changed
+
+id  title      price  in_stock
+--  ---------  -----  --------
+ 1  Learn SQL   4500         1</pre></div></figure>
+<p>Each column has a <strong>name</strong>, a <strong>type</strong> and, if you like, some <strong>rules</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PRIMARY KEY</code></td>
+<td>Identifies the row. No repeats</td>
+</tr>
+<tr>
+<td><code>NOT NULL</code></td>
+<td>Must have a value</td>
+</tr>
+<tr>
+<td><code>UNIQUE</code></td>
+<td>No two rows can have the same value</td>
+</tr>
+<tr>
+<td><code>DEFAULT 1</code></td>
+<td>Used when you do not give a value</td>
+</tr>
+<tr>
+<td><code>CHECK (...)</code></td>
+<td>Must pass this test</td>
+</tr>
+</tbody>
+</table>
+<p>Common types are <code>INTEGER</code>, <code>TEXT</code>, <code>REAL</code> (decimals) and, in most databases, <code>DATE</code> and <code>BOOLEAN</code>.</p>
+<p class="callout tip"><strong>Tip:</strong> Store money as a whole number of the smallest unit, such as kobo, or use a type made for money like <code>NUMERIC</code>. Decimal types such as <code>REAL</code> can make tiny rounding mistakes.</p>
+<h2>Rules protect you</h2>
+<figure class="example" id="ex2"><div class="code-head"><span>SQL</span></div><pre class="code"><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">books</span><span class="w"> </span><span class="p">(</span><span class="n">title</span><span class="w"> </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">price</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">));</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">books</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;Free money&#39;</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">500</span><span class="p">);</span>
+</code></pre><div class="output error"><div class="out-label">SQLite says</div><pre>Error: CHECK constraint failed: price &gt;= 0</pre></div></figure>
+<p>The database refused. That is good news: a mistake in someone's program cannot fill your table with nonsense.</p>
+<h2>Keys that point to other tables</h2>
+<p>In our school, <code>enrolments.student_id</code> is a <strong>foreign key</strong>. It must match a real student:</p>
+<figure class="example" id="ex3"><div class="code-head"><span>SQL</span></div><pre class="code"><code><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">enrolments</span><span class="w"> </span><span class="p">(</span><span class="n">student_id</span><span class="p">,</span><span class="w"> </span><span class="n">course_id</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">99</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</code></pre><div class="output error"><div class="out-label">SQLite says</div><pre>Error: FOREIGN KEY constraint failed</pre></div></figure>
+<p>There is no student 99, so the database says no.</p>
+<p class="callout note"><strong>Note:</strong> SQLite only checks foreign keys after <code>PRAGMA foreign_keys = ON;</code>. Our practice database does this for you. PostgreSQL always checks.</p>
+<h2>Three simple design rules</h2>
+<ol>
+<li><strong>One table for each kind of thing</strong>: students, courses, teachers.</li>
+<li><strong>Store each fact once.</strong> If a phone number is in two places, one day they will disagree.</li>
+<li><strong>One value in each box.</strong> Not <code>'Python, SQL'</code> in a single column.</li>
+</ol>
+<p>When two things can each have many of the other, put a table between them. A student takes many courses and a course has many students, so <code>enrolments</code> sits in the middle.</p>
+<h2>Change or remove a table</h2>
+<figure class="example" id="ex4" data-lang="sql" data-code="&quot;ALTER TABLE students ADD COLUMN email TEXT;\nUPDATE students SET email = &#x27;ada@example.com&#x27; WHERE id = 1;\nSELECT id, name, email FROM students WHERE id &lt;= 2;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">email</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;ada@example.com&#39;</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">email</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Done
+
+1 row changed
+
+id  name  email
+--  ----  ---------------
+ 1  Ada   ada@example.com
+ 2  Bayo  NULL</pre></div></figure>
+<p><code>DROP TABLE books;</code> removes a table and everything in it. There is no recycle bin.</p>
+<h2>Make searching faster</h2>
+<p>On a big table, finding a name means reading every row. An <strong>index</strong> works like the index at the back of a book:</p>
+<figure class="example" id="ex5" data-lang="sql" data-code="&quot;CREATE INDEX students_by_city ON students (city);\nEXPLAIN QUERY PLAN SELECT name FROM students WHERE city = &#x27;Lagos&#x27;;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">students_by_city</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="p">(</span><span class="n">city</span><span class="p">);</span>
+<span class="k">EXPLAIN</span><span class="w"> </span><span class="n">QUERY</span><span class="w"> </span><span class="n">PLAN</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">city</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Lagos&#39;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Done
+
+id  parent  notused  detail
+--  ------  -------  -----------------------------------------------------
+ 3       0       62  SEARCH students USING INDEX students_by_city (city=?)</pre></div></figure>
+<p>The plan says it will <em>search</em> using the index, not <em>scan</em> the whole table. Indexes take space and make adding rows a little slower, so add them for columns you often search.</p>
+<h2>Practice</h2>
+<p>Create a <code>teachers</code> table with an id, a name that is required, and a phone number that must be unique. Add two teachers.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="No two rows can share it, so you can always point to exactly one row."><p class="q-text"><b>1.</b> What is a primary key?</p><label class="opt"><input type="radio" name="q0" value="0"><span>The password of the database</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>The column that identifies each row</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>The first column, always</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="You cannot enrol a student who does not exist."><p class="q-text"><b>2.</b> What does a foreign key do?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Makes sure a value exists in another table</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Translates text</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Makes a table faster to read</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="Then a person can have any number of phones, and each one is easy to search."><p class="q-text"><b>3.</b> How should you store several phone numbers for one person?</p><label class="opt"><input type="radio" name="q2" value="0"><span>In one column, with commas between them</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>In columns phone1, phone2 and phone3</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>In a second table, with one row for each number</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="changing-data.html">&lsaquo; Adding, Changing and Deleting</a><a class="btn" href="safe-sql.html">SQL in Your Programs &rsaquo;</a></nav></article><section class="comments" data-page="sql/creating-tables" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

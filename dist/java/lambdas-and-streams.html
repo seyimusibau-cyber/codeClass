@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lambdas and Streams | Java Tutorial | CodeClass</title>
+<meta name="description" content="Filter, change and summarise lists in a few clear lines.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/java/lambdas-and-streams.html">
+<meta property="og:title" content="Lambdas and Streams | Java Tutorial | CodeClass">
+<meta property="og:description" content="Filter, change and summarise lists in a few clear lines.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Java lessons"><p class="side-h">Java Tutorial</p><ol><li><a href="introduction.html" data-slug="java/introduction">Java Introduction</a></li><li><a href="variables-and-types.html" data-slug="java/variables-and-types">Variables and Types</a></li><li><a href="decisions-and-loops.html" data-slug="java/decisions-and-loops">Decisions and Loops</a></li><li><a href="methods.html" data-slug="java/methods">Methods</a></li><li><a href="arrays-and-lists.html" data-slug="java/arrays-and-lists">Arrays, Lists and Maps</a></li><li><a href="classes-and-objects.html" data-slug="java/classes-and-objects">Classes and Objects</a></li><li><a href="inheritance-and-interfaces.html" data-slug="java/inheritance-and-interfaces">Inheritance and Interfaces</a></li><li><a href="exceptions-and-files.html" data-slug="java/exceptions-and-files">Exceptions and Files</a></li><li><a href="lambdas-and-streams.html" data-slug="java/lambdas-and-streams">Lambdas and Streams</a></li><li><a href="project-library.html" data-slug="java/project-library">Project: A Small Library</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="java/lambdas-and-streams"><p class="crumb"><a href="index.html">Java</a> &rsaquo; Lesson 9 of 10</p><h1>Lambdas and Streams</h1><p class="lede">Filter, change and summarise lists in a few clear lines.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="exceptions-and-files.html">&lsaquo; Exceptions and Files</a><a class="btn" href="project-library.html">Project: A Small Library &rsaquo;</a></nav><p>A <strong>lambda</strong> is a tiny function with no name. Put it where a method needs to know <strong>what to do</strong>.</p>
+<figure class="example" id="ex1"><div class="code-head"><span>Java</span><span class="run-note">Run it with <code>java Main.java</code></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayList</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">(</span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">&quot;Chika&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Ada&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Bayo&quot;</span><span class="p">));</span>
+
+<span class="w">        </span><span class="n">names</span><span class="p">.</span><span class="na">forEach</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Hello, &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="p">));</span>
+<span class="w">        </span><span class="n">names</span><span class="p">.</span><span class="na">sort</span><span class="p">((</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="na">length</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="na">length</span><span class="p">());</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">names</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Hello, Chika
+Hello, Ada
+Hello, Bayo
+[Ada, Bayo, Chika]</pre></div></figure>
+<p><code>name -&gt; ...</code> means: take a name, and do this with it.</p>
+<h2>Streams</h2>
+<p>A <strong>stream</strong> passes a list through a line of steps, like a factory:</p>
+<figure class="example" id="ex2"><div class="code-head"><span>Java</span><span class="run-note">Run it with <code>java Main.java</code></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">record</span> <span class="nc">Student</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">city</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">score</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Student</span><span class="p">(</span><span class="s">&quot;Ada&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Lagos&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">82</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Student</span><span class="p">(</span><span class="s">&quot;Bayo&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Abuja&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">47</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Student</span><span class="p">(</span><span class="s">&quot;Chika&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Enugu&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">91</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Student</span><span class="p">(</span><span class="s">&quot;Dayo&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Lagos&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">63</span><span class="p">));</span>
+
+<span class="w">        </span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">passed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">students</span><span class="p">.</span><span class="na">stream</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">filter</span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">score</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">50</span><span class="p">)</span><span class="w">      </span><span class="c1">// keep some</span>
+<span class="w">            </span><span class="p">.</span><span class="na">map</span><span class="p">(</span><span class="n">Student</span><span class="p">::</span><span class="n">name</span><span class="p">)</span><span class="w">                </span><span class="c1">// change each one</span>
+<span class="w">            </span><span class="p">.</span><span class="na">sorted</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">toList</span><span class="p">();</span><span class="w">                         </span><span class="c1">// collect the result</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">passed</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>[Ada, Chika, Dayo]</pre></div></figure>
+<p>Read it from top to bottom: keep those with 50 or more, take the names, sort them, make a list. <code>Student::name</code> is a short way to write <code>s -&gt; s.name()</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>filter</code></td>
+<td>keeps items that pass a test</td>
+</tr>
+<tr>
+<td><code>map</code></td>
+<td>changes each item into something else</td>
+</tr>
+<tr>
+<td><code>sorted</code></td>
+<td>puts them in order</td>
+</tr>
+<tr>
+<td><code>limit(3)</code></td>
+<td>keeps the first three</td>
+</tr>
+<tr>
+<td><code>toList</code></td>
+<td>gives you a list</td>
+</tr>
+</tbody>
+</table>
+<p>The original list never changes.</p>
+<h2>Work out numbers</h2>
+<figure class="example" id="ex3"><div class="code-head"><span>Java</span><span class="run-note">Run it with <code>java Main.java</code></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="n">scores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">82</span><span class="p">,</span><span class="w"> </span><span class="mi">47</span><span class="p">,</span><span class="w"> </span><span class="mi">91</span><span class="p">,</span><span class="w"> </span><span class="mi">63</span><span class="p">);</span>
+
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scores</span><span class="p">.</span><span class="na">stream</span><span class="p">().</span><span class="na">mapToInt</span><span class="p">(</span><span class="n">Integer</span><span class="p">::</span><span class="n">intValue</span><span class="p">).</span><span class="na">sum</span><span class="p">();</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">average</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scores</span><span class="p">.</span><span class="na">stream</span><span class="p">().</span><span class="na">mapToInt</span><span class="p">(</span><span class="n">Integer</span><span class="p">::</span><span class="n">intValue</span><span class="p">).</span><span class="na">average</span><span class="p">().</span><span class="na">orElse</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="n">passed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scores</span><span class="p">.</span><span class="na">stream</span><span class="p">().</span><span class="na">filter</span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">50</span><span class="p">).</span><span class="na">count</span><span class="p">();</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">total</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">average</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">passed</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>283 70.75 3</pre></div></figure>
+<h2>There may be no answer</h2>
+<p>What is the largest number in an empty list? There isn't one. Java uses <code>Optional</code> to say so:</p>
+<figure class="example" id="ex4"><div class="code-head"><span>Java</span><span class="run-note">Run it with <code>java Main.java</code></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Comparator</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Optional</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">showBest</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Integer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">scores</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Optional</span><span class="o">&lt;</span><span class="n">Integer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">best</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scores</span><span class="p">.</span><span class="na">stream</span><span class="p">().</span><span class="na">max</span><span class="p">(</span><span class="n">Comparator</span><span class="p">.</span><span class="na">naturalOrder</span><span class="p">());</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">best</span><span class="p">.</span><span class="na">map</span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">&quot;Best: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">).</span><span class="na">orElse</span><span class="p">(</span><span class="s">&quot;No scores yet&quot;</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">showBest</span><span class="p">(</span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">82</span><span class="p">,</span><span class="w"> </span><span class="mi">91</span><span class="p">,</span><span class="w"> </span><span class="mi">63</span><span class="p">));</span>
+<span class="w">        </span><span class="n">showBest</span><span class="p">(</span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Best: 91
+No scores yet</pre></div></figure>
+<h2>Put into groups</h2>
+<figure class="example" id="ex5"><div class="code-head"><span>Java</span><span class="run-note">Run it with <code>java Main.java</code></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Map</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.TreeMap</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.stream.Collectors</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">record</span> <span class="nc">Student</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">city</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Student</span><span class="p">(</span><span class="s">&quot;Ada&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Lagos&quot;</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Student</span><span class="p">(</span><span class="s">&quot;Bayo&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Abuja&quot;</span><span class="p">),</span>
+<span class="w">                               </span><span class="k">new</span><span class="w"> </span><span class="n">Student</span><span class="p">(</span><span class="s">&quot;Dayo&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Lagos&quot;</span><span class="p">));</span>
+
+<span class="w">        </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">byCity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">students</span><span class="p">.</span><span class="na">stream</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">collect</span><span class="p">(</span><span class="n">Collectors</span><span class="p">.</span><span class="na">groupingBy</span><span class="p">(</span><span class="n">Student</span><span class="p">::</span><span class="n">city</span><span class="p">,</span><span class="w"> </span><span class="n">TreeMap</span><span class="p">::</span><span class="k">new</span><span class="p">,</span>
+<span class="w">                     </span><span class="n">Collectors</span><span class="p">.</span><span class="na">mapping</span><span class="p">(</span><span class="n">Student</span><span class="p">::</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">Collectors</span><span class="p">.</span><span class="na">toList</span><span class="p">())));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">byCity</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>{Abuja=[Bayo], Lagos=[Ada, Dayo]}</pre></div></figure>
+<p>This is like <code>GROUP BY</code> in <a href="../sql/counting-and-grouping.html">SQL</a>.</p>
+<p class="callout tip"><strong>Tip:</strong> A stream is not always better. If a simple <code>for</code> loop is easier to read, use the loop.</p>
+<h2>Practice</h2>
+<p>From a list of words, make a new list of the words longer than four letters, in capitals and in alphabetical order.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="The value goes in on the left of the arrow, and the answer comes out on the right."><p class="q-text"><b>1.</b> What is <code>s -&gt; s.length()</code>?</p><label class="opt"><input type="radio" name="q0" value="0"><span>A comment</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>A small function that takes s and gives its length</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>A type of loop</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="map changes items, and filter chooses them."><p class="q-text"><b>2.</b> What does <code>filter</code> do?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Keeps the items that pass a test</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Changes every item</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Sorts the list</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="An empty list has no largest item. Optional makes you think about that."><p class="q-text"><b>3.</b> Why does <code>Optional</code> exist?</p><label class="opt"><input type="radio" name="q2" value="0"><span>To make code longer</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>To store many values</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>To show clearly that there may be no answer</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="exceptions-and-files.html">&lsaquo; Exceptions and Files</a><a class="btn" href="project-library.html">Project: A Small Library &rsaquo;</a></nav></article><section class="comments" data-page="java/lambdas-and-streams" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variables and Types | C Tutorial | CodeClass</title>
+<meta name="description" content="Store numbers and letters, print them properly, and avoid the division surprise.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/c/variables-and-types.html">
+<meta property="og:title" content="Variables and Types | C Tutorial | CodeClass">
+<meta property="og:description" content="Store numbers and letters, print them properly, and avoid the division surprise.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="C lessons"><p class="side-h">C Tutorial</p><ol><li><a href="introduction.html" data-slug="c/introduction">C Introduction</a></li><li><a href="variables-and-types.html" data-slug="c/variables-and-types">Variables and Types</a></li><li><a href="input-and-decisions.html" data-slug="c/input-and-decisions">Input and Decisions</a></li><li><a href="loops.html" data-slug="c/loops">Loops</a></li><li><a href="functions.html" data-slug="c/functions">Functions</a></li><li><a href="arrays-and-strings.html" data-slug="c/arrays-and-strings">Arrays and Strings</a></li><li><a href="pointers.html" data-slug="c/pointers">Pointers</a></li><li><a href="structs.html" data-slug="c/structs">Structs</a></li><li><a href="memory.html" data-slug="c/memory">Memory</a></li><li><a href="project-student-records.html" data-slug="c/project-student-records">Project: Student Records</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="c/variables-and-types"><p class="crumb"><a href="index.html">C</a> &rsaquo; Lesson 2 of 10</p><h1>Variables and Types</h1><p class="lede">Store numbers and letters, print them properly, and avoid the division surprise.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="introduction.html">&lsaquo; C Introduction</a><a class="btn" href="input-and-decisions.html">Input and Decisions &rsaquo;</a></nav><p>In C you must say what <strong>type</strong> each variable is.</p>
+<figure class="example" id="ex1"><div class="code-head"><span>C</span><span class="run-note">Run it with <code>gcc main.c -o main && ./main</code></span></div><pre class="code"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">17</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">price</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1250.50</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">grade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;A&#39;</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Age: %d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Price: %.2f</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Grade: %c</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">grade</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Age: 17
+Price: 1250.50
+Grade: A</pre></div></figure>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Holds</th>
+<th>Print with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code></td>
+<td>whole numbers, up to about 2 billion</td>
+<td><code>%d</code></td>
+</tr>
+<tr>
+<td><code>long long</code></td>
+<td>very large whole numbers</td>
+<td><code>%lld</code></td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>decimals</td>
+<td><code>%f</code>, or <code>%.2f</code> for 2 places</td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td>one character, in single quotes</td>
+<td><code>%c</code></td>
+</tr>
+<tr>
+<td><code>char[]</code></td>
+<td>text, in double quotes</td>
+<td><code>%s</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>printf</code> replaces each <code>%</code> code with the next value. If the code and the type do not match, you get rubbish, so keep warnings on.</p>
+<h2>Sums</h2>
+<figure class="example" id="ex2"><div class="code-head"><span>C</span><span class="run-note">Run it with <code>gcc main.c -o main && ./main</code></span></div><pre class="code"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">      </span><span class="c1">// whole numbers: the rest is thrown away</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">      </span><span class="c1">// the remainder</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%.1f</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2.0</span><span class="p">);</span><span class="w">  </span><span class="c1">// one decimal is enough to get a decimal answer</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>9
+3
+1
+3.5</pre></div></figure>
+<p class="callout watch"><strong>Watch out:</strong> <code>7 / 2</code> is <code>3</code>, not <code>3.5</code>. This causes many bugs, especially in averages. Turn one side into a <code>double</code> first:</p>
+<figure class="example" id="ex3"><div class="code-head"><span>C</span><span class="run-note">Run it with <code>gcc main.c -o main && ./main</code></span></div><pre class="code"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">250</span><span class="p">,</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Wrong: %d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">students</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Right: %.2f</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">)</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">students</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Wrong: 62
+Right: 62.50</pre></div></figure>
+<p><code>(double) total</code> is a <strong>cast</strong>. It treats the value as another type.</p>
+<h2>Change a variable</h2>
+<figure class="example" id="ex4"><div class="code-head"><span>C</span><span class="run-note">Run it with <code>gcc main.c -o main && ./main</code></span></div><pre class="code"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">    </span><span class="n">score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">score</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="w">    </span><span class="n">score</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w">         </span><span class="c1">// the same thing, shorter</span>
+<span class="w">    </span><span class="n">score</span><span class="o">++</span><span class="p">;</span><span class="w">            </span><span class="c1">// add one</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">score</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">VAT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.075</span><span class="p">;</span><span class="w">   </span><span class="c1">// const means it can never change</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%.2f</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">VAT</span><span class="p">));</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>21
+1075.00</pre></div></figure>
+<h2>Give it a value first</h2>
+<figure class="example" id="ex5"><div class="code-head"><span>C</span></div><pre class="code"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">total</span><span class="p">;</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre><div class="output error"><div class="out-label">The C compiler says</div><pre>Line 5: error: variable &#x27;total&#x27; is uninitialized when used here</pre></div></figure>
+<p>C does not set variables to zero for you. An unset variable holds whatever was in that piece of memory before. With warnings on, the compiler catches many of these.</p>
+<h2>How big is a type?</h2>
+<figure class="example" id="ex6"><div class="code-head"><span>C</span><span class="run-note">Run it with <code>gcc main.c -o main && ./main</code></span></div><pre class="code"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;limits.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;int uses %zu bytes</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">int</span><span class="p">));</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;The largest int is %d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">INT_MAX</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>int uses 4 bytes
+The largest int is 2147483647</pre></div></figure>
+<p>Going past the largest value is called <strong>overflow</strong>, and C does not promise what happens next. For big numbers, use <code>long long</code>.</p>
+<h2>Practice</h2>
+<p>Store the prices of three items. Print the total and the average with two decimal places.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Both are whole numbers, so the answer is a whole number and the rest is thrown away."><p class="q-text"><b>1.</b> What is <code>7 / 2</code> in C?</p><label class="opt"><input type="radio" name="q0" value="0"><span>3.5</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>3</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>4</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="d is for int, f is for decimals and s is for text."><p class="q-text"><b>2.</b> Which code prints a <code>double</code>?</p><label class="opt"><input type="radio" name="q1" value="0"><span><code>%f</code></span></label><label class="opt"><input type="radio" name="q1" value="1"><span><code>%d</code></span></label><label class="opt"><input type="radio" name="q1" value="2"><span><code>%s</code></span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="C does not clean the memory for you. Always give a starting value."><p class="q-text"><b>3.</b> What is in a local variable you never gave a value?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Always 0</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>An empty string</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Anything at all, so you must not use it</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="introduction.html">&lsaquo; C Introduction</a><a class="btn" href="input-and-decisions.html">Input and Decisions &rsaquo;</a></nav></article><section class="comments" data-page="c/variables-and-types" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

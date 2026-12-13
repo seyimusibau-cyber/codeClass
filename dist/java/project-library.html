@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project: A Small Library | Java Tutorial | CodeClass</title>
+<meta name="description" content="Build a library system with classes, lists, exceptions and streams working together.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/java/project-library.html">
+<meta property="og:title" content="Project: A Small Library | Java Tutorial | CodeClass">
+<meta property="og:description" content="Build a library system with classes, lists, exceptions and streams working together.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Java lessons"><p class="side-h">Java Tutorial</p><ol><li><a href="introduction.html" data-slug="java/introduction">Java Introduction</a></li><li><a href="variables-and-types.html" data-slug="java/variables-and-types">Variables and Types</a></li><li><a href="decisions-and-loops.html" data-slug="java/decisions-and-loops">Decisions and Loops</a></li><li><a href="methods.html" data-slug="java/methods">Methods</a></li><li><a href="arrays-and-lists.html" data-slug="java/arrays-and-lists">Arrays, Lists and Maps</a></li><li><a href="classes-and-objects.html" data-slug="java/classes-and-objects">Classes and Objects</a></li><li><a href="inheritance-and-interfaces.html" data-slug="java/inheritance-and-interfaces">Inheritance and Interfaces</a></li><li><a href="exceptions-and-files.html" data-slug="java/exceptions-and-files">Exceptions and Files</a></li><li><a href="lambdas-and-streams.html" data-slug="java/lambdas-and-streams">Lambdas and Streams</a></li><li><a href="project-library.html" data-slug="java/project-library">Project: A Small Library</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="java/project-library"><p class="crumb"><a href="index.html">Java</a> &rsaquo; Lesson 10 of 10</p><h1>Project: A Small Library</h1><p class="lede">Build a library system with classes, lists, exceptions and streams working together.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="lambdas-and-streams.html">&lsaquo; Lambdas and Streams</a><a class="btn" href="../index.html">All courses &rsaquo;</a></nav><p>A library must know which books it has, who borrowed them, and never lend the same book twice.</p>
+<figure class="example" id="ex1"><div class="code-head"><span>Java</span><span class="run-note">Run it with <code>java Main.java</code></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Comparator</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Map</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.TreeMap</span><span class="p">;</span>
+
+<span class="kd">class</span> <span class="nc">LibraryException</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">RuntimeException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">LibraryException</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">message</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">super</span><span class="p">(</span><span class="n">message</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Book</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">code</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">title</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">borrower</span><span class="p">;</span><span class="w">               </span><span class="c1">// null means it is on the shelf</span>
+
+<span class="w">    </span><span class="n">Book</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">title</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">code</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">title</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="nf">code</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">code</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="nf">title</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">title</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">isOut</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">borrower</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">lendTo</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">person</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isOut</span><span class="p">())</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">LibraryException</span><span class="p">(</span><span class="n">title</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; is already with &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">borrower</span><span class="p">);</span>
+<span class="w">        </span><span class="n">borrower</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">person</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">giveBack</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">isOut</span><span class="p">())</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">LibraryException</span><span class="p">(</span><span class="n">title</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; was not borrowed&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">borrower</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">toString</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">title</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">isOut</span><span class="p">()</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot; (with &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">borrower</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;)&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Library</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="n">books</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeMap</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="n">Book</span><span class="w"> </span><span class="n">book</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">books</span><span class="p">.</span><span class="na">putIfAbsent</span><span class="p">(</span><span class="n">book</span><span class="p">.</span><span class="na">code</span><span class="p">(),</span><span class="w"> </span><span class="n">book</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">LibraryException</span><span class="p">(</span><span class="s">&quot;Code &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">code</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; is already used&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Book</span><span class="w"> </span><span class="nf">find</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">code</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Book</span><span class="w"> </span><span class="n">book</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">books</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">code</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">book</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">LibraryException</span><span class="p">(</span><span class="s">&quot;No book with code &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">code</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">book</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">onTheShelf</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">books</span><span class="p">.</span><span class="na">values</span><span class="p">().</span><span class="na">stream</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">filter</span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="o">!</span><span class="n">b</span><span class="p">.</span><span class="na">isOut</span><span class="p">())</span>
+<span class="w">            </span><span class="p">.</span><span class="na">sorted</span><span class="p">(</span><span class="n">Comparator</span><span class="p">.</span><span class="na">comparing</span><span class="p">(</span><span class="n">Book</span><span class="p">::</span><span class="n">title</span><span class="p">))</span>
+<span class="w">            </span><span class="p">.</span><span class="na">toList</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">search</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">words</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">wanted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">words</span><span class="p">.</span><span class="na">toLowerCase</span><span class="p">();</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">books</span><span class="p">.</span><span class="na">values</span><span class="p">().</span><span class="na">stream</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">filter</span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="na">title</span><span class="p">().</span><span class="na">toLowerCase</span><span class="p">().</span><span class="na">contains</span><span class="p">(</span><span class="n">wanted</span><span class="p">))</span>
+<span class="w">            </span><span class="p">.</span><span class="na">toList</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">attempt</span><span class="p">(</span><span class="n">Runnable</span><span class="w"> </span><span class="n">action</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">action</span><span class="p">.</span><span class="na">run</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">LibraryException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Sorry: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Library</span><span class="w"> </span><span class="n">library</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Library</span><span class="p">();</span>
+<span class="w">        </span><span class="n">library</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Book</span><span class="p">(</span><span class="s">&quot;J1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Learn Java&quot;</span><span class="p">));</span>
+<span class="w">        </span><span class="n">library</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Book</span><span class="p">(</span><span class="s">&quot;P1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Learn Python&quot;</span><span class="p">));</span>
+<span class="w">        </span><span class="n">library</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Book</span><span class="p">(</span><span class="s">&quot;M1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Maths for Everyone&quot;</span><span class="p">));</span>
+
+<span class="w">        </span><span class="n">attempt</span><span class="p">(()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">library</span><span class="p">.</span><span class="na">find</span><span class="p">(</span><span class="s">&quot;J1&quot;</span><span class="p">).</span><span class="na">lendTo</span><span class="p">(</span><span class="s">&quot;Ada&quot;</span><span class="p">));</span>
+<span class="w">        </span><span class="n">attempt</span><span class="p">(()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">library</span><span class="p">.</span><span class="na">find</span><span class="p">(</span><span class="s">&quot;J1&quot;</span><span class="p">).</span><span class="na">lendTo</span><span class="p">(</span><span class="s">&quot;Bayo&quot;</span><span class="p">));</span>
+<span class="w">        </span><span class="n">attempt</span><span class="p">(()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">library</span><span class="p">.</span><span class="na">find</span><span class="p">(</span><span class="s">&quot;X9&quot;</span><span class="p">).</span><span class="na">lendTo</span><span class="p">(</span><span class="s">&quot;Bayo&quot;</span><span class="p">));</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Search: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">library</span><span class="p">.</span><span class="na">search</span><span class="p">(</span><span class="s">&quot;learn&quot;</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;On the shelf: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">library</span><span class="p">.</span><span class="na">onTheShelf</span><span class="p">());</span>
+
+<span class="w">        </span><span class="n">attempt</span><span class="p">(()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">library</span><span class="p">.</span><span class="na">find</span><span class="p">(</span><span class="s">&quot;J1&quot;</span><span class="p">).</span><span class="na">giveBack</span><span class="p">());</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;On the shelf: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">library</span><span class="p">.</span><span class="na">onTheShelf</span><span class="p">().</span><span class="na">size</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; books&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Sorry: Learn Java is already with Ada
+Sorry: No book with code X9
+Search: [J1 Learn Java (with Ada), P1 Learn Python]
+On the shelf: [P1 Learn Python, M1 Maths for Everyone]
+On the shelf: 3 books</pre></div></figure>
+<h2>Read it in pieces</h2>
+<ol>
+<li><strong><code>Book</code></strong> knows its own rules. You cannot lend it twice, because <code>lendTo</code> checks.</li>
+<li><strong><code>Library</code></strong> looks after many books and finds them quickly by code.</li>
+<li><strong><code>LibraryException</code></strong> carries a clear message about what went wrong.</li>
+<li><strong><code>attempt</code></strong> shows the message and carries on, so one mistake does not stop the program.</li>
+</ol>
+<p>In a real project, each class goes in its own file.</p>
+<h2>Make it your own</h2>
+<ol>
+<li>Add the date a book is due back with <code>LocalDate</code>, and list the late ones.</li>
+<li>Limit each person to three books.</li>
+<li>Save the books to a file and load them when the program starts.</li>
+<li>Add a menu with <code>Scanner</code>.</li>
+</ol>
+<h2>Where to go next</h2>
+<ul>
+<li><strong>JUnit</strong>, to test your classes</li>
+<li><strong>Maven</strong> or <strong>Gradle</strong>, to manage bigger projects</li>
+<li><strong>Spring Boot</strong>, to build web servers and APIs</li>
+<li><strong>Kotlin</strong>, for modern Android apps. It works together with Java</li>
+<li><a href="../sql/index.html">SQL</a>, to keep the data in a database</li>
+</ul>
+<p>Well done for finishing the course!</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Nobody can lend the same book twice by going around the checks."><p class="q-text"><b>1.</b> Why does <code>Library</code> keep its map private?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Maps must be private</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>So books can only change through methods that check the rules</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>To use less memory</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="A phone app and a website would show the problem in different ways."><p class="q-text"><b>2.</b> Why use an <code>enum</code> or exception, and not just print an error inside <code>Library</code>?</p><label class="opt"><input type="radio" name="q1" value="0"><span>The caller can decide what to do about the problem</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Printing is not allowed</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>It is shorter</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="At the moment everything is lost when the program stops."><p class="q-text"><b>3.</b> What should you add first before real people use it?</p><label class="opt"><input type="radio" name="q2" value="0"><span>More colours</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>A longer name</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>A way to save the data, such as a database</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="lambdas-and-streams.html">&lsaquo; Lambdas and Streams</a><a class="btn" href="../index.html">All courses &rsaquo;</a></nav></article><section class="comments" data-page="java/project-library" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

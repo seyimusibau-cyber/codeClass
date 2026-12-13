@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joining Tables | SQL Tutorial | CodeClass</title>
+<meta name="description" content="Bring facts from two or three tables together in one answer.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/sql/joins.html">
+<meta property="og:title" content="Joining Tables | SQL Tutorial | CodeClass">
+<meta property="og:description" content="Bring facts from two or three tables together in one answer.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="SQL lessons"><p class="side-h">SQL Tutorial</p><ol><li><a href="introduction.html" data-slug="sql/introduction">SQL Introduction</a></li><li><a href="filtering.html" data-slug="sql/filtering">Filtering with WHERE</a></li><li><a href="sorting-and-limits.html" data-slug="sql/sorting-and-limits">Sorting and Limits</a></li><li><a href="counting-and-grouping.html" data-slug="sql/counting-and-grouping">Counting and Grouping</a></li><li><a href="joins.html" data-slug="sql/joins">Joining Tables</a></li><li><a href="subqueries.html" data-slug="sql/subqueries">Queries Inside Queries</a></li><li><a href="changing-data.html" data-slug="sql/changing-data">Adding, Changing and Deleting</a></li><li><a href="creating-tables.html" data-slug="sql/creating-tables">Creating Tables</a></li><li><a href="safe-sql.html" data-slug="sql/safe-sql">SQL in Your Programs</a></li><li><a href="project-school-report.html" data-slug="sql/project-school-report">Project: A School Report</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="sql/joins"><p class="crumb"><a href="index.html">SQL</a> &rsaquo; Lesson 5 of 10</p><h1>Joining Tables</h1><p class="lede">Bring facts from two or three tables together in one answer.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="counting-and-grouping.html">&lsaquo; Counting and Grouping</a><a class="btn" href="subqueries.html">Queries Inside Queries &rsaquo;</a></nav><p>The <code>enrolments</code> table only has numbers. Who is student 3? The name is in another table, so we <strong>join</strong> them.</p>
+<figure class="example" id="ex1" data-lang="sql" data-code="&quot;SELECT students.name, enrolments.course_id, enrolments.score\nFROM students\nJOIN enrolments ON enrolments.student_id = students.id\nORDER BY students.name, enrolments.course_id;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">SELECT</span><span class="w"> </span><span class="n">students</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">enrolments</span><span class="p">.</span><span class="n">course_id</span><span class="p">,</span><span class="w"> </span><span class="n">enrolments</span><span class="p">.</span><span class="n">score</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">students</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">enrolments</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">enrolments</span><span class="p">.</span><span class="n">student_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">students</span><span class="p">.</span><span class="n">id</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">students</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">enrolments</span><span class="p">.</span><span class="n">course_id</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>name   course_id  score
+-----  ---------  -----
+Ada            1     82
+Ada            3     74
+Bayo           1     47
+Bayo           3     66
+Chika          1     88
+Chika          2     91
+Dayo           2     63
+Efe            1     55
+Efe            2     70
+Femi           3     39
+Grace          3   NULL</pre></div></figure>
+<p><code>ON</code> explains how rows match: the <code>student_id</code> in one table is the <code>id</code> in the other.</p>
+<h2>Short names</h2>
+<p>Nobody wants to type full table names all day. Give them a short name:</p>
+<figure class="example" id="ex2" data-lang="sql" data-code="&quot;SELECT s.name, c.title, e.score\nFROM enrolments AS e\nJOIN students AS s ON s.id = e.student_id\nJOIN courses  AS c ON c.id = e.course_id\nORDER BY c.title, e.score DESC;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">SELECT</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">score</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">enrolments</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">e</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">student_id</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">courses</span><span class="w">  </span><span class="k">AS</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">course_id</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">score</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>name   title       score
+-----  ----------  -----
+Ada    Databases      74
+Bayo   Databases      66
+Femi   Databases      39
+Grace  Databases    NULL
+Chika  Python         88
+Ada    Python         82
+Efe    Python         55
+Bayo   Python         47
+Chika  Web Design     91
+Efe    Web Design     70
+Dayo   Web Design     63</pre></div></figure>
+<p>That is three tables in one answer, and now a person can read it.</p>
+<h2>Who is missing?</h2>
+<p>Count the names above. Hauwa is not there, and neither is the Robotics course. A normal <code>JOIN</code> (also called an <strong>inner join</strong>) only shows rows that match on both sides.</p>
+<p><code>LEFT JOIN</code> keeps <strong>every</strong> row from the first table:</p>
+<figure class="example" id="ex3" data-lang="sql" data-code="&quot;SELECT s.name, e.course_id\nFROM students AS s\nLEFT JOIN enrolments AS e ON e.student_id = s.id\nWHERE s.id &gt;= 6\nORDER BY s.name;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">SELECT</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">course_id</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">s</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">enrolments</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">student_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">id</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">6</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">name</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>name   course_id
+-----  ---------
+Femi           3
+Grace          3
+Hauwa       NULL</pre></div></figure>
+<p>Hauwa is back, with <code>NULL</code> because there was nothing to match.</p>
+<h2>Find what has no match</h2>
+<p>This is one of the most useful tricks in SQL: keep everything, then look for the <code>NULL</code>s.</p>
+<figure class="example" id="ex4" data-lang="sql" data-code="&quot;SELECT c.title AS course_with_no_students\nFROM courses AS c\nLEFT JOIN enrolments AS e ON e.course_id = c.id\nWHERE e.student_id IS NULL;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">SELECT</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">title</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">course_with_no_students</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">courses</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">c</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">enrolments</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">course_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">student_id</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>course_with_no_students
+-----------------------
+Robotics</pre></div></figure>
+<p>Shops use the same idea to find products nobody bought.</p>
+<h2>Join, then group</h2>
+<figure class="example" id="ex5" data-lang="sql" data-code="&quot;SELECT c.title,\n       COUNT(e.student_id) AS students,\n       COUNT(e.student_id) * c.fee AS income\nFROM courses AS c\nLEFT JOIN enrolments AS e ON e.course_id = c.id\nGROUP BY c.id, c.title, c.fee\nORDER BY income DESC;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">SELECT</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">title</span><span class="p">,</span>
+<span class="w">       </span><span class="k">COUNT</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">student_id</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">students</span><span class="p">,</span>
+<span class="w">       </span><span class="k">COUNT</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">student_id</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">fee</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">income</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">courses</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">c</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">enrolments</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">course_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">fee</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">income</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>title       students  income
+----------  --------  ------
+Databases          4   72000
+Python             4   60000
+Web Design         3   36000
+Robotics           0       0</pre></div></figure>
+<p>We count <code>e.student_id</code>, not <code>*</code>. Robotics still has one row in the joined table, full of <code>NULL</code>s, so <code>COUNT(*)</code> would wrongly say 1.</p>
+<p class="callout watch"><strong>Watch out:</strong> If you forget the <code>ON</code>, some databases match every row with every other row. With 8 students and 4 courses you would get 32 rows. If a result is far too big, check your <code>ON</code>.</p>
+<h2>Practice</h2>
+<p>Show the name and score of every student who takes a course taught by Mrs Bello.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="For example, students.id = enrolments.student_id."><p class="q-text"><b>1.</b> What does the <code>ON</code> part of a join say?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Which table is bigger</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>How the rows of the two tables match</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Which columns to show</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="A left join keeps all rows from the first table and fills the gaps with NULL."><p class="q-text"><b>2.</b> You want every student, even those with no course. Which join?</p><label class="opt"><input type="radio" name="q1" value="0"><span><code>LEFT JOIN</code> starting from students</span></label><label class="opt"><input type="radio" name="q1" value="1"><span><code>JOIN</code></span></label><label class="opt"><input type="radio" name="q1" value="2"><span>No join can do that</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="It is clear for readers, and needed when both tables have a column with that name."><p class="q-text"><b>3.</b> Why write <code>s.name</code> and not just <code>name</code>?</p><label class="opt"><input type="radio" name="q2" value="0"><span>It is faster</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>SQL needs a dot</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>To show which table the column comes from</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="counting-and-grouping.html">&lsaquo; Counting and Grouping</a><a class="btn" href="subqueries.html">Queries Inside Queries &rsaquo;</a></nav></article><section class="comments" data-page="sql/joins" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

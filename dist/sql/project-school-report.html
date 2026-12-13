@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project: A School Report | SQL Tutorial | CodeClass</title>
+<meta name="description" content="Answer a head teacher&#x27;s questions with everything you know about SQL.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/sql/project-school-report.html">
+<meta property="og:title" content="Project: A School Report | SQL Tutorial | CodeClass">
+<meta property="og:description" content="Answer a head teacher&#x27;s questions with everything you know about SQL.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="SQL lessons"><p class="side-h">SQL Tutorial</p><ol><li><a href="introduction.html" data-slug="sql/introduction">SQL Introduction</a></li><li><a href="filtering.html" data-slug="sql/filtering">Filtering with WHERE</a></li><li><a href="sorting-and-limits.html" data-slug="sql/sorting-and-limits">Sorting and Limits</a></li><li><a href="counting-and-grouping.html" data-slug="sql/counting-and-grouping">Counting and Grouping</a></li><li><a href="joins.html" data-slug="sql/joins">Joining Tables</a></li><li><a href="subqueries.html" data-slug="sql/subqueries">Queries Inside Queries</a></li><li><a href="changing-data.html" data-slug="sql/changing-data">Adding, Changing and Deleting</a></li><li><a href="creating-tables.html" data-slug="sql/creating-tables">Creating Tables</a></li><li><a href="safe-sql.html" data-slug="sql/safe-sql">SQL in Your Programs</a></li><li><a href="project-school-report.html" data-slug="sql/project-school-report">Project: A School Report</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="sql/project-school-report"><p class="crumb"><a href="index.html">SQL</a> &rsaquo; Lesson 10 of 10</p><h1>Project: A School Report</h1><p class="lede">Answer a head teacher&#x27;s questions with everything you know about SQL.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="safe-sql.html">&lsaquo; SQL in Your Programs</a><a class="btn" href="../index.html">All courses &rsaquo;</a></nav><p>The head teacher wants a short report. Let's write it one question at a time.</p>
+<h2>1. How big is the school?</h2>
+<figure class="example" id="ex1" data-lang="sql" data-code="&quot;SELECT (SELECT COUNT(*) FROM students) AS students,\n       (SELECT COUNT(*) FROM courses) AS courses,\n       (SELECT COUNT(*) FROM enrolments) AS enrolments;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">SELECT</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">students</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">students</span><span class="p">,</span>
+<span class="w">       </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">courses</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">courses</span><span class="p">,</span>
+<span class="w">       </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">enrolments</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">enrolments</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>students  courses  enrolments
+--------  -------  ----------
+       8        4          11</pre></div></figure>
+<h2>2. How is each course doing?</h2>
+<figure class="example" id="ex2" data-lang="sql" data-code="&quot;SELECT c.title,\n       c.teacher,\n       COUNT(e.student_id) AS students,\n       ROUND(AVG(e.score), 1) AS average,\n       COUNT(e.student_id) * c.fee AS income\nFROM courses AS c\nLEFT JOIN enrolments AS e ON e.course_id = c.id\nGROUP BY c.id, c.title, c.teacher, c.fee\nORDER BY students DESC, c.title;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">SELECT</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">title</span><span class="p">,</span>
+<span class="w">       </span><span class="k">c</span><span class="p">.</span><span class="n">teacher</span><span class="p">,</span>
+<span class="w">       </span><span class="k">COUNT</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">student_id</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">students</span><span class="p">,</span>
+<span class="w">       </span><span class="n">ROUND</span><span class="p">(</span><span class="k">AVG</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">score</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">average</span><span class="p">,</span>
+<span class="w">       </span><span class="k">COUNT</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">student_id</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">fee</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">income</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">courses</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">c</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">enrolments</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">course_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">teacher</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">fee</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">title</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>title       teacher    students  average  income
+----------  ---------  --------  -------  ------
+Databases   Mrs Bello         4     59.7   72000
+Python      Mrs Bello         4       68   60000
+Web Design  Mr Okoro          3     74.7   36000
+Robotics    Dr Sani           0     NULL       0</pre></div></figure>
+<p>Nobody has chosen Robotics. It is also the most expensive course. That is worth a conversation, but the data does not <strong>prove</strong> that the price is the reason.</p>
+<h2>3. Who needs help?</h2>
+<figure class="example" id="ex3" data-lang="sql" data-code="&quot;SELECT s.name, c.title, e.score\nFROM enrolments AS e\nJOIN students AS s ON s.id = e.student_id\nJOIN courses AS c ON c.id = e.course_id\nWHERE e.score &lt; 50\nORDER BY e.score;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">SELECT</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">score</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">enrolments</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">e</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">student_id</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">courses</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">course_id</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">score</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">50</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">score</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>name  title      score
+----  ---------  -----
+Femi  Databases     39
+Bayo  Python        47</pre></div></figure>
+<h2>4. Who deserves a prize?</h2>
+<p>The best average, for students who took at least two tests:</p>
+<figure class="example" id="ex4" data-lang="sql" data-code="&quot;SELECT s.name,\n       COUNT(e.score) AS tests,\n       AVG(e.score) AS average\nFROM students AS s\nJOIN enrolments AS e ON e.student_id = s.id\nGROUP BY s.id, s.name\nHAVING COUNT(e.score) &gt;= 2\nORDER BY average DESC\nLIMIT 3;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">SELECT</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">name</span><span class="p">,</span>
+<span class="w">       </span><span class="k">COUNT</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">score</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">tests</span><span class="p">,</span>
+<span class="w">       </span><span class="k">AVG</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">score</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">average</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">s</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">enrolments</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">student_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">id</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">name</span>
+<span class="k">HAVING</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">score</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">2</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">average</span><span class="w"> </span><span class="k">DESC</span>
+<span class="k">LIMIT</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>name   tests  average
+-----  -----  -------
+Chika      2     89.5
+Ada        2       78
+Efe        2     62.5</pre></div></figure>
+<h2>5. What is still to do?</h2>
+<figure class="example" id="ex5" data-lang="sql" data-code="&quot;SELECT s.name, &#x27;Has not chosen a course&#x27; AS to_do\nFROM students AS s\nLEFT JOIN enrolments AS e ON e.student_id = s.id\nWHERE e.student_id IS NULL\nUNION ALL\nSELECT s.name, &#x27;Has not taken the &#x27; || c.title || &#x27; test&#x27;\nFROM enrolments AS e\nJOIN students AS s ON s.id = e.student_id\nJOIN courses AS c ON c.id = e.course_id\nWHERE e.score IS NULL\nORDER BY name;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">SELECT</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Has not chosen a course&#39;</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">to_do</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">s</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">enrolments</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">student_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">id</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">student_id</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span>
+<span class="k">UNION</span><span class="w"> </span><span class="k">ALL</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Has not taken the &#39;</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">title</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">&#39; test&#39;</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">enrolments</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">e</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">student_id</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">courses</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">course_id</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">score</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>name   to_do
+-----  --------------------------------
+Grace  Has not taken the Databases test
+Hauwa  Has not chosen a course</pre></div></figure>
+<p><code>UNION ALL</code> puts the rows of two queries in one list. Both must have the same number of columns.</p>
+<h2>Save it for next month</h2>
+<p>A <strong>view</strong> is a saved query that you can use like a table:</p>
+<figure class="example" id="ex6" data-lang="sql" data-code="&quot;CREATE VIEW results AS\n  SELECT s.name, c.title, e.score\n  FROM enrolments AS e\n  JOIN students AS s ON s.id = e.student_id\n  JOIN courses AS c ON c.id = e.course_id;\n\nSELECT * FROM results WHERE title = &#x27;Python&#x27; ORDER BY score DESC;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">CREATE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">results</span><span class="w"> </span><span class="k">AS</span>
+<span class="w">  </span><span class="k">SELECT</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">score</span>
+<span class="w">  </span><span class="k">FROM</span><span class="w"> </span><span class="n">enrolments</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">e</span>
+<span class="w">  </span><span class="k">JOIN</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">student_id</span>
+<span class="w">  </span><span class="k">JOIN</span><span class="w"> </span><span class="n">courses</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">course_id</span><span class="p">;</span>
+
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">results</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Python&#39;</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">score</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Done
+
+name   title   score
+-----  ------  -----
+Chika  Python     88
+Ada    Python     82
+Efe    Python     55
+Bayo   Python     47</pre></div></figure>
+<p>A view stores the question, not the answer. When new scores arrive, it shows them.</p>
+<h2>Make it your own</h2>
+<ul>
+<li>Which city has the best average score?</li>
+<li>Which teacher brings in the most money?</li>
+<li>Add five students of your own, enrol them, and run the report again.</li>
+</ul>
+<h2>Where to go next</h2>
+<ul>
+<li><a href="../data/index.html">Data Analysis</a> turns your query results into charts.</li>
+<li>Install <strong>PostgreSQL</strong>, which many companies use, and try these queries there.</li>
+<li>Use a database from your own program in <a href="../node/index.html">Node.js</a> or <a href="../php/index.html">PHP</a>.</li>
+</ul>
+<p>Well done for finishing the course!</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="If a later answer has more students than the table does, something is wrong."><p class="q-text"><b>1.</b> Why start by counting the rows in each table?</p><label class="opt"><input type="radio" name="q0" value="0"><span>It makes later queries faster</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>To know the size of the data and spot anything odd</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>SQL needs it</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="The head teacher needs to know that nobody chose Robotics."><p class="q-text"><b>2.</b> Why use LEFT JOIN in the course report?</p><label class="opt"><input type="radio" name="q1" value="0"><span>So courses with no students still appear</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>It is faster</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>To remove NULL scores</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="It stores the question, not the answer, so it is always up to date."><p class="q-text"><b>3.</b> What is a view?</p><label class="opt"><input type="radio" name="q2" value="0"><span>A picture of the table</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>A copy of the database</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>A saved query you can use like a table</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="safe-sql.html">&lsaquo; SQL in Your Programs</a><a class="btn" href="../index.html">All courses &rsaquo;</a></nav></article><section class="comments" data-page="sql/project-school-report" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

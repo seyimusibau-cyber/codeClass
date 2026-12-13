@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Introduction | Java Tutorial | CodeClass</title>
+<meta name="description" content="What Java is used for, how to run your first program, and what each word means.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/java/introduction.html">
+<meta property="og:title" content="Java Introduction | Java Tutorial | CodeClass">
+<meta property="og:description" content="What Java is used for, how to run your first program, and what each word means.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Java lessons"><p class="side-h">Java Tutorial</p><ol><li><a href="introduction.html" data-slug="java/introduction">Java Introduction</a></li><li><a href="variables-and-types.html" data-slug="java/variables-and-types">Variables and Types</a></li><li><a href="decisions-and-loops.html" data-slug="java/decisions-and-loops">Decisions and Loops</a></li><li><a href="methods.html" data-slug="java/methods">Methods</a></li><li><a href="arrays-and-lists.html" data-slug="java/arrays-and-lists">Arrays, Lists and Maps</a></li><li><a href="classes-and-objects.html" data-slug="java/classes-and-objects">Classes and Objects</a></li><li><a href="inheritance-and-interfaces.html" data-slug="java/inheritance-and-interfaces">Inheritance and Interfaces</a></li><li><a href="exceptions-and-files.html" data-slug="java/exceptions-and-files">Exceptions and Files</a></li><li><a href="lambdas-and-streams.html" data-slug="java/lambdas-and-streams">Lambdas and Streams</a></li><li><a href="project-library.html" data-slug="java/project-library">Project: A Small Library</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="java/introduction"><p class="crumb"><a href="index.html">Java</a> &rsaquo; Lesson 1 of 10</p><h1>Java Introduction</h1><p class="lede">What Java is used for, how to run your first program, and what each word means.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; Java home</a><a class="btn" href="variables-and-types.html">Variables and Types &rsaquo;</a></nav><p><strong>Java</strong> is used in banks, Android phones, big company systems and games such as Minecraft. It came out in 1995 with a promise: write your program once and run it on any computer.</p>
+<h2>Your first program</h2>
+<figure class="example" id="ex1"><div class="code-head"><span>Java</span><span class="run-note">Run it with <code>java Main.java</code></span></div><pre class="code"><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Hello, world!&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Hello, world!</pre></div></figure>
+<p>That is a lot of words for one line of output! Here is what they mean:</p>
+<ul>
+<li><code>public class Main</code> is a box that holds your code. The file must be called <code>Main.java</code></li>
+<li><code>public static void main(String[] args)</code> is where every program starts. Copy it for now; each word will make sense by the end of the course</li>
+<li><code>System.out.println(...)</code> prints a line</li>
+<li>every statement ends with a semicolon <code>;</code></li>
+</ul>
+<h2>A shorter way</h2>
+<p>In Java 25 and later, beginners can leave most of that out:</p>
+<figure class="example" id="ex2"><div class="code-head"><span>Java</span><span class="run-note">Run it with <code>java Main.java</code></span></div><pre class="code"><code><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">IO</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Hello, world!&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Hello, world!</pre></div></figure>
+<p>We use the longer form in this course, because it works in every version and you will see it at school and at work.</p>
+<h2>Install Java</h2>
+<p>Download the <strong>JDK</strong> (Java Development Kit) from <a href="https://adoptium.net">adoptium.net</a>. Choose the newest LTS version. Then, in a terminal:</p>
+<figure class="example" id="ex3"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>java<span class="w"> </span>--version
+java<span class="w"> </span>Main.java
+</code></pre></figure>
+<p>Many people use a free editor such as IntelliJ IDEA Community or VS Code.</p>
+<p class="callout note"><strong>Note:</strong> Java cannot run inside these pages. The outputs are real, but to try the examples you need Java on your computer or a website such as <a href="https://dev.java/playground/">dev.java/playground</a>.</p>
+<h2>When you make a mistake</h2>
+<figure class="example" id="ex4"><div class="code-head"><span>Java</span></div><pre class="code"><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Hello&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><div class="output error"><div class="out-label">Java says</div><pre>Line 3: error: &#x27;;&#x27; expected</pre></div></figure>
+<p>Java checks your whole program <strong>before</strong> it runs, and tells you the line. Here the semicolon is missing.</p>
+<p class="callout watch"><strong>Watch out:</strong> Capital letters matter. <code>System</code> is right and <code>system</code> is an error.</p>
+<h2>Comments</h2>
+<figure class="example" id="ex5"><div class="code-head"><span>Java</span></div><pre class="code"><code><span class="c1">// A note on one line</span>
+<span class="cm">/* A note that can</span>
+<span class="cm">   cover several lines */</span>
+</code></pre></figure>
+<h2>Practice</h2>
+<p>Print your name, your town and your favourite food on three lines.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="The file name must match the public class, with the same capital letters."><p class="q-text"><b>1.</b> What must the file be called if it contains <code>public class Main</code>?</p><label class="opt"><input type="radio" name="q0" value="0"><span>main.txt</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Main.java</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Any name</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Java looks for a method called main."><p class="q-text"><b>2.</b> Where does a Java program start?</p><label class="opt"><input type="radio" name="q1" value="0"><span>In the <code>main</code> method</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>At the first class</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>At the bottom of the file</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="JDK stands for Java Development Kit. It includes the compiler."><p class="q-text"><b>3.</b> What is the JDK?</p><label class="opt"><input type="radio" name="q2" value="0"><span>A website</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>A type of variable</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>The tools you need to write and run Java</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; Java home</a><a class="btn" href="variables-and-types.html">Variables and Types &rsaquo;</a></nav></article><section class="comments" data-page="java/introduction" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

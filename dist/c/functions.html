@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions | C Tutorial | CodeClass</title>
+<meta name="description" content="Give a name to a piece of work, pass it values, and get an answer back.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/c/functions.html">
+<meta property="og:title" content="Functions | C Tutorial | CodeClass">
+<meta property="og:description" content="Give a name to a piece of work, pass it values, and get an answer back.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="C lessons"><p class="side-h">C Tutorial</p><ol><li><a href="introduction.html" data-slug="c/introduction">C Introduction</a></li><li><a href="variables-and-types.html" data-slug="c/variables-and-types">Variables and Types</a></li><li><a href="input-and-decisions.html" data-slug="c/input-and-decisions">Input and Decisions</a></li><li><a href="loops.html" data-slug="c/loops">Loops</a></li><li><a href="functions.html" data-slug="c/functions">Functions</a></li><li><a href="arrays-and-strings.html" data-slug="c/arrays-and-strings">Arrays and Strings</a></li><li><a href="pointers.html" data-slug="c/pointers">Pointers</a></li><li><a href="structs.html" data-slug="c/structs">Structs</a></li><li><a href="memory.html" data-slug="c/memory">Memory</a></li><li><a href="project-student-records.html" data-slug="c/project-student-records">Project: Student Records</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="c/functions"><p class="crumb"><a href="index.html">C</a> &rsaquo; Lesson 5 of 10</p><h1>Functions</h1><p class="lede">Give a name to a piece of work, pass it values, and get an answer back.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="loops.html">&lsaquo; Loops</a><a class="btn" href="arrays-and-strings.html">Arrays and Strings &rsaquo;</a></nav><figure class="example" id="ex1"><div class="code-head"><span>C</span><span class="run-note">Run it with <code>gcc main.c -o main && ./main</code></span></div><pre class="code"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">double</span><span class="w"> </span><span class="nf">add_vat</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">price</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">price</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1.075</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%.2f</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">add_vat</span><span class="p">(</span><span class="mi">1000</span><span class="p">));</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%.2f</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">add_vat</span><span class="p">(</span><span class="mi">4200</span><span class="p">));</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>1075.00
+4515.00</pre></div></figure>
+<ul>
+<li><code>double</code> at the start is the type of the <strong>answer</strong></li>
+<li><code>(double price)</code> is the value the function <strong>needs</strong></li>
+<li><code>return</code> sends the answer back</li>
+</ul>
+<h2>Functions that only do something</h2>
+<figure class="example" id="ex2"><div class="code-head"><span>C</span><span class="run-note">Run it with <code>gcc main.c -o main && ./main</code></span></div><pre class="code"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">line</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">length</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">length</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;-&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">line</span><span class="p">(</span><span class="mi">12</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  RECEIPT</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">line</span><span class="p">(</span><span class="mi">12</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>------------
+  RECEIPT
+------------</pre></div></figure>
+<p><code>void</code> means it gives nothing back.</p>
+<h2>Tell the compiler first</h2>
+<p>The compiler reads from top to bottom. If you want <code>main</code> at the top, add a <strong>prototype</strong>: the first line of the function with a semicolon.</p>
+<figure class="example" id="ex3"><div class="code-head"><span>C</span><span class="run-note">Run it with <code>gcc main.c -o main && ./main</code></span></div><pre class="code"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">largest</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">);</span><span class="w">      </span><span class="c1">// prototype: &quot;this function exists below&quot;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">largest</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">));</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">largest</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>30</pre></div></figure>
+<p>In bigger projects, prototypes go in <strong>header files</strong> that end in <code>.h</code>. That is what <code>stdio.h</code> is.</p>
+<h2>C passes copies</h2>
+<figure class="example" id="ex4"><div class="code-head"><span>C</span><span class="run-note">Run it with <code>gcc main.c -o main && ./main</code></span></div><pre class="code"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">try_to_change</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">999</span><span class="p">;</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Inside:  %d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="w">    </span><span class="n">try_to_change</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Outside: %d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Inside:  999
+Outside: 5</pre></div></figure>
+<p>The function got a <strong>copy</strong> of 5, so the original did not change. To change it, you need a pointer. That is two lessons away.</p>
+<h2>A function can call itself</h2>
+<figure class="example" id="ex5"><div class="code-head"><span>C</span><span class="run-note">Run it with <code>gcc main.c -o main && ./main</code></span></div><pre class="code"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">factorial</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">            </span><span class="c1">// the stopping point</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">factorial</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">factorial</span><span class="p">(</span><span class="mi">5</span><span class="p">));</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>120</pre></div></figure>
+<p>This is <strong>recursion</strong>. Without a stopping point, it would go on until the program ran out of memory.</p>
+<h2>Practice</h2>
+<p>Write a function <code>is_even</code> that returns a <code>bool</code>, and use it to print the even numbers from 1 to 20.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="The first void is the return type, and the second says there are no arguments."><p class="q-text"><b>1.</b> What does <code>void</code> mean in <code>void greet(void)</code>?</p><label class="opt"><input type="radio" name="q0" value="0"><span>The function is broken</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>It returns nothing and takes nothing</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>It is private</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="C passes copies. To change the original, you pass its address."><p class="q-text"><b>2.</b> A function changes its <code>int</code> argument. What happens to the caller's variable?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Nothing, the function has a copy</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>It changes too</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>It becomes zero</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="The compiler reads from top to bottom, so it must hear about a function first."><p class="q-text"><b>3.</b> What is a function prototype?</p><label class="opt"><input type="radio" name="q2" value="0"><span>A test</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>A slow function</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>A line that tells the compiler about a function before it is used</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="loops.html">&lsaquo; Loops</a><a class="btn" href="arrays-and-strings.html">Arrays and Strings &rsaquo;</a></nav></article><section class="comments" data-page="c/functions" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

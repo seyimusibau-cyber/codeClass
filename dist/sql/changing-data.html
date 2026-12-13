@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adding, Changing and Deleting | SQL Tutorial | CodeClass</title>
+<meta name="description" content="INSERT, UPDATE and DELETE, and the habits that stop a disaster.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/sql/changing-data.html">
+<meta property="og:title" content="Adding, Changing and Deleting | SQL Tutorial | CodeClass">
+<meta property="og:description" content="INSERT, UPDATE and DELETE, and the habits that stop a disaster.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../html/index.html">HTML</a><a href="../css/index.html">CSS</a><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../react/index.html">React</a><a href="../node/index.html">Node.js</a><a href="../php/index.html">PHP</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../java/index.html">Java</a><a href="../c/index.html">C</a><a href="../sql/index.html">SQL</a><a href="../data/index.html">Data Analysis</a><a href="../git/index.html">Git and GitHub</a><a href="../linux/index.html">Linux Command Line</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="SQL lessons"><p class="side-h">SQL Tutorial</p><ol><li><a href="introduction.html" data-slug="sql/introduction">SQL Introduction</a></li><li><a href="filtering.html" data-slug="sql/filtering">Filtering with WHERE</a></li><li><a href="sorting-and-limits.html" data-slug="sql/sorting-and-limits">Sorting and Limits</a></li><li><a href="counting-and-grouping.html" data-slug="sql/counting-and-grouping">Counting and Grouping</a></li><li><a href="joins.html" data-slug="sql/joins">Joining Tables</a></li><li><a href="subqueries.html" data-slug="sql/subqueries">Queries Inside Queries</a></li><li><a href="changing-data.html" data-slug="sql/changing-data">Adding, Changing and Deleting</a></li><li><a href="creating-tables.html" data-slug="sql/creating-tables">Creating Tables</a></li><li><a href="safe-sql.html" data-slug="sql/safe-sql">SQL in Your Programs</a></li><li><a href="project-school-report.html" data-slug="sql/project-school-report">Project: A School Report</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="sql/changing-data"><p class="crumb"><a href="index.html">SQL</a> &rsaquo; Lesson 7 of 10</p><h1>Adding, Changing and Deleting</h1><p class="lede">INSERT, UPDATE and DELETE, and the habits that stop a disaster.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="subqueries.html">&lsaquo; Queries Inside Queries</a><a class="btn" href="creating-tables.html">Creating Tables &rsaquo;</a></nav><h2>Add rows</h2>
+<figure class="example" id="ex1" data-lang="sql" data-code="&quot;INSERT INTO students (name, city, age)\nVALUES (&#x27;Ife&#x27;, &#x27;Ibadan&#x27;, 18),\n       (&#x27;John&#x27;, &#x27;Jos&#x27;, 20);\n\nSELECT * FROM students WHERE id &gt; 7;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">city</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">)</span>
+<span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;Ife&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Ibadan&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">18</span><span class="p">),</span>
+<span class="w">       </span><span class="p">(</span><span class="s1">&#39;John&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Jos&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">);</span>
+
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>2 rows changed
+
+id  name   city    age
+--  -----  ------  ---
+ 8  Hauwa  Abuja    18
+ 9  Ife    Ibadan   18
+10  John   Jos      20</pre></div></figure>
+<p>We did not give an <code>id</code>. The database chose the next numbers for us.</p>
+<h2>Change rows</h2>
+<figure class="example" id="ex2" data-lang="sql" data-code="&quot;UPDATE students\nSET city = &#x27;Kano&#x27;\nWHERE name = &#x27;Grace&#x27;;\n\nSELECT * FROM students WHERE name = &#x27;Grace&#x27;;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">students</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">city</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Kano&#39;</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Grace&#39;</span><span class="p">;</span>
+
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Grace&#39;</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>1 row changed
+
+id  name   city  age
+--  -----  ----  ---
+ 7  Grace  Kano   19</pre></div></figure>
+<p>You can use the old value to work out the new one:</p>
+<figure class="example" id="ex3" data-lang="sql" data-code="&quot;UPDATE courses SET fee = fee + 1000 WHERE teacher = &#x27;Mrs Bello&#x27;;\n\nSELECT title, fee FROM courses;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">courses</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">fee</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fee</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1000</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">teacher</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Mrs Bello&#39;</span><span class="p">;</span>
+
+<span class="k">SELECT</span><span class="w"> </span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">fee</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">courses</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>2 rows changed
+
+title         fee
+----------  -----
+Python      16000
+Web Design  12000
+Databases   19000
+Robotics    30000</pre></div></figure>
+<h2>Delete rows</h2>
+<figure class="example" id="ex4" data-lang="sql" data-code="&quot;DELETE FROM enrolments WHERE score &lt; 40;\n\nSELECT COUNT(*) AS left_over FROM enrolments;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">enrolments</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">score</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">40</span><span class="p">;</span>
+
+<span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">left_over</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">enrolments</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>1 row changed
+
+left_over
+---------
+       10</pre></div></figure>
+<h2>The mistake everyone fears</h2>
+<figure class="example" id="ex5" data-lang="sql" data-code="&quot;UPDATE students SET city = &#x27;Lagos&#x27;;\n\nSELECT name, city FROM students;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">students</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">city</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Lagos&#39;</span><span class="p">;</span>
+
+<span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">city</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">students</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>8 rows changed
+
+name   city
+-----  -----
+Ada    Lagos
+Bayo   Lagos
+Chika  Lagos
+Dayo   Lagos
+Efe    Lagos
+Femi   Lagos
+Grace  Lagos
+Hauwa  Lagos</pre></div></figure>
+<p>No <code>WHERE</code>, so <strong>every</strong> student moved to Lagos. Here you can just press Run again. At work, you could not.</p>
+<p>Three habits keep you safe:</p>
+<ol>
+<li>Write it as a <code>SELECT</code> first, and check the rows.</li>
+<li>Then change <code>SELECT *</code> to <code>DELETE</code>, or write the <code>UPDATE</code> with the same <code>WHERE</code>.</li>
+<li>Look at the number of rows changed. Is it what you expected?</li>
+</ol>
+<h2>Transactions: all or nothing</h2>
+<p>A bank transfer has two steps: take money from one account and add it to another. If the power fails between them, money disappears. A <strong>transaction</strong> makes both happen, or neither.</p>
+<figure class="example" id="ex6" data-lang="sql" data-code="&quot;BEGIN;\nUPDATE courses SET fee = 0;\nSELECT title, fee FROM courses;\nROLLBACK;\nSELECT title, fee FROM courses;&quot;"><div class="code-head"><span>SQL</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="k">BEGIN</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">courses</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">fee</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">fee</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">courses</span><span class="p">;</span>
+<span class="k">ROLLBACK</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">fee</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">courses</span><span class="p">;</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Done
+
+4 rows changed
+
+title       fee
+----------  ---
+Python        0
+Web Design    0
+Databases     0
+Robotics      0
+
+Done
+
+title         fee
+----------  -----
+Python      15000
+Web Design  12000
+Databases   18000
+Robotics    30000</pre></div></figure>
+<ul>
+<li><code>BEGIN</code> starts the transaction</li>
+<li><code>COMMIT</code> keeps the changes</li>
+<li><code>ROLLBACK</code> cancels them, as if nothing happened</li>
+</ul>
+<p class="callout tip"><strong>Tip:</strong> When you change important data by hand, type <code>BEGIN</code> first. Check the result, then choose <code>COMMIT</code> or <code>ROLLBACK</code>.</p>
+<h2>Practice</h2>
+<p>Enrol Hauwa (student 8) in Robotics (course 4) with no score yet. Then show all her enrolments.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Without WHERE, it changes every row in the table."><p class="q-text"><b>1.</b> What happens with <code>UPDATE students SET city = 'Lagos';</code>?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Only the first student changes</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Every student's city becomes Lagos</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Nothing, it needs a WHERE to run</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="You see exactly what would be removed before it is gone."><p class="q-text"><b>2.</b> What should you do before a DELETE?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Run a SELECT with the same WHERE and check the rows</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Turn off the computer</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Delete the table first</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="COMMIT keeps the changes, and ROLLBACK throws them away."><p class="q-text"><b>3.</b> What does <code>ROLLBACK</code> do?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Saves the changes</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Deletes the database</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Cancels the changes made since BEGIN</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="subqueries.html">&lsaquo; Queries Inside Queries</a><a class="btn" href="creating-tables.html">Creating Tables &rsaquo;</a></nav></article><section class="comments" data-page="sql/changing-data" data-author="Seyi Musibau" data-empty="No comments yet. Ask the first question!" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>
