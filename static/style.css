@@ -45,11 +45,12 @@ main{padding:40px 0 64px;min-width:0}
 .hero h1{font-size:clamp(34px,5vw,52px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
 .lede{font-size:19px;color:var(--ink2);margin:0 0 20px}
 .track-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin:24px 0 56px}
-.track-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;text-decoration:none;color:inherit;border-top:6px solid var(--js);transition:transform .2s,box-shadow .2s}
+.track-card{display:flex;flex-direction:column;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;text-decoration:none;color:inherit;border-top:6px solid var(--js);transition:transform .2s,box-shadow .2s}
 .track-card.ts{border-top-color:var(--ts)}
 .track-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(20,33,61,.4)}
 .track-card h2{margin:10px 0 8px;font-size:28px}
 .track-card p{color:var(--ink2);margin:0 0 10px}
+.track-card .btn{margin-top:auto}
 .track-card .meta{font-size:14px;color:var(--muted)}
 .badge{display:inline-block;font-family:var(--mono);font-weight:800;font-size:13px;padding:3px 8px;border-radius:6px;background:var(--js);color:#3b2f00}
 .track-card.ts .badge{background:var(--ts);color:#fff}
@@ -76,6 +77,7 @@ main{padding:40px 0 64px;min-width:0}
 .lesson h2{font-size:26px;margin:44px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
 .lesson h3{font-size:20px;margin:28px 0 8px}
 .lesson p,.lesson li{max-width:72ch}
+.lesson :not(pre)>code{overflow-wrap:anywhere}
 .lesson code{font-family:var(--mono);font-size:.9em;background:#eef1f6;padding:1px 6px;border-radius:5px}
 .lesson table{border-collapse:collapse;margin:16px 0;font-size:15px;width:100%;max-width:640px}
 .lesson th,.lesson td{border:1px solid var(--line);padding:8px 12px;text-align:left}
@@ -195,3 +197,24 @@ pre.code code{background:none;padding:0;font-size:inherit}
 .chart{display:block;max-width:100%;height:auto;padding:12px 18px 16px;background:#fff}
 .output pre:has(+.chart){padding-bottom:4px}
 .live-out pre .chart{padding:8px 0}
+
+/* more courses */
+:root{--html:#e34f26;--css:#2965f1;--react:#087ea4;--node:#3c873a;--java:#b07219;--c:#5c6bc0;--sql:#c2410c;--git:#d9480f;--linux:#374151}
+.track-card.html{border-top-color:var(--html)} .track-card.css{border-top-color:var(--css)} .track-card.react{border-top-color:var(--react)}
+.track-card.node{border-top-color:var(--node)} .track-card.java{border-top-color:var(--java)} .track-card.c{border-top-color:var(--c)}
+.track-card.sql{border-top-color:var(--sql)} .track-card.git{border-top-color:var(--git)} .track-card.linux{border-top-color:var(--linux)}
+.track-card:is(.html,.css,.react,.node,.java,.c,.sql,.git,.linux) .badge{color:#fff}
+.track-card.html .badge{background:#c73a14} .track-card.css .badge{background:var(--css)} .track-card.react .badge{background:var(--react)}
+.track-card.node .badge{background:#2f6e2d} .track-card.java .badge{background:#8a5810} .track-card.c .badge{background:#4a58a8}
+.track-card.sql .badge{background:var(--sql)} .track-card.git .badge{background:#b93a08} .track-card.linux .badge{background:var(--linux)}
+.track-card h3{margin:10px 0 8px;font-size:24px}
+.group-h{font-size:26px;margin:40px 0 0}
+.group-h+.track-grid{margin:16px 0 0}
+.how{margin-top:56px}
+.preview{background:#fff}
+.preview iframe{display:block;width:100%;height:120px;border:0}
+.live-out .live-log[data-empty]{display:none}
+.live-out .live-log{border-top:1px solid var(--line)}
+.term .cmd{color:#fff;font-weight:600} .term .cmd i{color:#2fbf71;font-style:normal}
+.term{color:#b9c6dd}
+@media (max-width:600px){.courses nav{position:fixed;top:60px;left:8px;right:8px;grid-template-columns:1fr 1fr;max-height:calc(100vh - 80px);overflow:auto}}

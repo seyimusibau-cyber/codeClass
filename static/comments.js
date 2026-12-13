@@ -1,4 +1,4 @@
-/* CodeClass: questions and comments under each lesson. Text is always added as plain text, never as HTML. */
+/* CodeClass: questions and comments on the home page and under each lesson. Text is always added as plain text, never as HTML. */
 (() => {
   const box = document.querySelector('.comments');
   if (!box) return;
@@ -15,7 +15,7 @@
       const d = await r.json();
       if (!r.ok) throw new Error(d.error);
       list.textContent = '';
-      if (!d.comments.length) list.append(el('p', 'c-empty', 'No comments yet. Ask the first question!'));
+      if (!d.comments.length) list.append(el('p', 'c-empty', box.dataset.empty));
       for (const c of d.comments) {
         const item = el('article', 'c-item');
         const head = el('p', 'c-head'); head.append(el('b', '', c.name), el('span', '', when(c.created_at)));
