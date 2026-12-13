@@ -1,5 +1,28 @@
 {
+  "regions": [
+    "lhr1"
+  ],
   "buildCommand": "",
   "outputDirectory": "dist",
-  "cleanUrls": false
+  "cleanUrls": false,
+  "functions": {
+    "api/*.js": {
+      "includeFiles": "api/_lib/pages.json"
+    }
+  },
+  "headers": [
+    {
+      "source": "/admin.html",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ]
 }
