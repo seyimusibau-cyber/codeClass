@@ -6,7 +6,7 @@
 <title>Loops | JavaScript Tutorial | CodeClass</title>
 <meta name="description" content="Repeat code with for, while and for...of loops, and control them with break and continue.">
 <meta name="author" content="Seyi Musibau">
-<link rel="canonical" href="https://codeclass.vercel.app/js/loops.html">
+<link rel="canonical" href="https://codeclass-five.vercel.app/js/loops.html">
 <meta property="og:title" content="Loops | JavaScript Tutorial | CodeClass">
 <meta property="og:description" content="Repeat code with for, while and for...of loops, and control them with break and continue.">
 <meta property="og:type" content="article">
@@ -17,7 +17,7 @@
 <body>
 <header class="top">
   <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
-  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
   <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
 </header>
 <div class="layout with-nav">
@@ -109,10 +109,21 @@ Revising Biology...</pre></div></figure>
 8
 10</pre></div></figure>
 <h2>Practice</h2>
-<p>Use a loop to print every number from 1 to 20. For multiples of 3 print "Fizz" instead of the number, for multiples of 5 print "Buzz", and for multiples of both print "FizzBuzz". This is a classic interview question!</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="i takes the values 0, 1 and 2, then stops when i &lt; 3 becomes false."><p class="q-text"><b>1.</b> How many times does <code>for (let i = 0; i &lt; 3; i++)</code> run?</p><label class="opt"><input type="radio" name="q0" value="0"><span>2</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>3</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>4</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="for...of gives you each item of the array in turn."><p class="q-text"><b>2.</b> Which loop is best for going through every item in an array?</p><label class="opt"><input type="radio" name="q1" value="0"><span>for...of</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>switch</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>if</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="continue skips the rest of this round and moves on to the next one."><p class="q-text"><b>3.</b> What does <code>continue</code> do inside a loop?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Ends the loop completely</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Skips to the next round of the loop</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Repeats the current round</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="conditions.html">&lsaquo; If and Else</a><a class="btn" href="functions.html">Functions &rsaquo;</a></nav></article></main>
+<p>Use a loop to print every number from 1 to 20. For multiples of 3 print "Fizz" instead of the number, for multiples of 5 print "Buzz", and for multiples of both print "FizzBuzz". This is a classic interview question!</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="i takes the values 0, 1 and 2, then stops when i &lt; 3 becomes false."><p class="q-text"><b>1.</b> How many times does <code>for (let i = 0; i &lt; 3; i++)</code> run?</p><label class="opt"><input type="radio" name="q0" value="0"><span>2</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>3</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>4</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="for...of gives you each item of the array in turn."><p class="q-text"><b>2.</b> Which loop is best for going through every item in an array?</p><label class="opt"><input type="radio" name="q1" value="0"><span>for...of</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>switch</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>if</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="continue skips the rest of this round and moves on to the next one."><p class="q-text"><b>3.</b> What does <code>continue</code> do inside a loop?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Ends the loop completely</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Skips to the next round of the loop</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Repeats the current round</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="conditions.html">&lsaquo; If and Else</a><a class="btn" href="functions.html">Functions &rsaquo;</a></nav></article><section class="comments" data-page="js/loops" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
 </div>
 <footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
-<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
 <script src="../app.js"></script>
+<script src="../comments.js"></script>
 </body>
 </html>

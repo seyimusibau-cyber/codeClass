@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to Data Analysis | Data Analysis Tutorial | CodeClass</title>
+<meta name="description" content="What data analysis is, the five steps every analyst follows, and your first answer from real rows of data.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/data/introduction.html">
+<meta property="og:title" content="Introduction to Data Analysis | Data Analysis Tutorial | CodeClass">
+<meta property="og:description" content="What data analysis is, the five steps every analyst follows, and your first answer from real rows of data.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Data Analysis lessons"><p class="side-h">Data Analysis Tutorial</p><ol><li><a href="introduction.html" data-slug="data/introduction">Introduction to Data Analysis</a></li><li><a href="tables-with-pandas.html" data-slug="data/tables-with-pandas">Tables with pandas</a></li><li><a href="selecting-and-filtering.html" data-slug="data/selecting-and-filtering">Selecting and Filtering</a></li><li><a href="sorting-and-new-columns.html" data-slug="data/sorting-and-new-columns">Sorting and New Columns</a></li><li><a href="cleaning-messy-data.html" data-slug="data/cleaning-messy-data">Cleaning Messy Data</a></li><li><a href="averages-and-spread.html" data-slug="data/averages-and-spread">Averages and Spread</a></li><li><a href="grouping.html" data-slug="data/grouping">Grouping Data</a></li><li><a href="dates-and-trends.html" data-slug="data/dates-and-trends">Dates and Trends</a></li><li><a href="joining-tables.html" data-slug="data/joining-tables">Joining Tables</a></li><li><a href="charts.html" data-slug="data/charts">Charts with Matplotlib</a></li><li><a href="honest-conclusions.html" data-slug="data/honest-conclusions">Links, Causes and Honest Conclusions</a></li><li><a href="project-shop-report.html" data-slug="data/project-shop-report">Project: Shop Sales Report</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="data/introduction"><p class="crumb"><a href="index.html">Data Analysis</a> &rsaquo; Lesson 1 of 12</p><h1>Introduction to Data Analysis</h1><p class="lede">What data analysis is, the five steps every analyst follows, and your first answer from real rows of data.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; Data Analysis home</a><a class="btn" href="tables-with-pandas.html">Tables with pandas &rsaquo;</a></nav><p><strong>Data analysis</strong> means turning rows of raw facts into answers that help someone decide what to do. Which product sells best? Which month was slow? Do students who study more score higher?</p>
+<p>Shops, hospitals, banks, schools and football clubs all need people who can answer questions like these.</p>
+<h2>The five steps</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you do</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Ask</td>
+<td>Write a clear question</td>
+<td>Which city brings in the most money?</td>
+</tr>
+<tr>
+<td>2. Collect</td>
+<td>Get the data</td>
+<td>Download the shop's orders</td>
+</tr>
+<tr>
+<td>3. Clean</td>
+<td>Fix mistakes and gaps</td>
+<td>Change "lagos " to "Lagos"</td>
+</tr>
+<tr>
+<td>4. Analyse</td>
+<td>Count, group and compare</td>
+<td>Add up the sales for each city</td>
+</tr>
+<tr>
+<td>5. Share</td>
+<td>Explain it simply</td>
+<td>One chart and two sentences</td>
+</tr>
+</tbody>
+</table>
+<p>Beginners often jump straight to step 4. Good analysts spend plenty of time on steps 1 and 3.</p>
+<h2>What you need to know first</h2>
+<p>You should know basic Python: variables, lists, dictionaries and functions. If you don't yet, take our <a href="../py/index.html">Python course</a> first, then come back.</p>
+<p>We will use three popular tools:</p>
+<ul>
+<li><strong>pandas</strong> for tables of data</li>
+<li><strong>matplotlib</strong> for charts</li>
+<li><strong>CSV files</strong>, the simplest way to store a table</li>
+</ul>
+<h2>Meet the data</h2>
+<p>Most lessons use <code>shop_sales.csv</code>, the orders of a small school-supplies shop from January to June 2026. Prices are in naira. <strong>The shop is invented</strong>, so you can practise safely.</p>
+<figure class="example" id="ex1" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nprint(sales[[\&quot;order_id\&quot;, \&quot;date\&quot;, \&quot;city\&quot;, \&quot;product\&quot;, \&quot;quantity\&quot;]].head())&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="p">[[</span><span class="s2">&quot;order_id&quot;</span><span class="p">,</span> <span class="s2">&quot;date&quot;</span><span class="p">,</span> <span class="s2">&quot;city&quot;</span><span class="p">,</span> <span class="s2">&quot;product&quot;</span><span class="p">,</span> <span class="s2">&quot;quantity&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>   order_id        date    city        product  quantity
+0      1001  2026-01-01   Lagos     Calculator         2
+1      1002  2026-01-02   Abuja      Lunch box         1
+2      1003  2026-01-02  Ibadan  Exercise book        22
+3      1004  2026-01-02   Lagos       Pen pack         3
+4      1005  2026-01-03   Abuja  Exercise book        18</pre></div></figure>
+<p>Each <strong>row</strong> is one order. Each <strong>column</strong> is one fact about that order.</p>
+<p class="callout note"><strong>Note:</strong> The first time you press <strong>Try it yourself</strong> in this course, your browser downloads Python and the data tools. That can take a minute. After that it is quick.</p>
+<h2>Your first answer</h2>
+<p>How many orders are there, and how many came from each city?</p>
+<figure class="example" id="ex2" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nprint(\&quot;Orders:\&quot;, len(sales))\nprint(sales[\&quot;city\&quot;].value_counts())&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Orders:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sales</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="p">[</span><span class="s2">&quot;city&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Orders: 300
+city
+Lagos     119
+Abuja      77
+Ibadan     69
+Enugu      35
+Name: count, dtype: int64</pre></div></figure>
+<p>Two lines of work, and you already know where the customers are. Doing that by hand would mean counting hundreds of rows.</p>
+<h2>Working on your own computer</h2>
+<p>You can do this whole course in the browser. To work on your own computer, install the tools:</p>
+<figure class="example" id="ex3"><div class="code-head"><span>Terminal</span></div><pre class="code"><code>pip<span class="w"> </span>install<span class="w"> </span>pandas<span class="w"> </span>matplotlib
+</code></pre></figure>
+<p>Then download the practice files into the same folder as your code: <a href="../data/shop_sales.csv">shop_sales.csv</a>, <a href="../data/products.csv">products.csv</a>, <a href="../data/messy_orders.csv">messy_orders.csv</a> and <a href="../data/study.csv">study.csv</a>.</p>
+<h2>Practice</h2>
+<p>Open the last example and change <code>"city"</code> to <code>"payment"</code>. Which way of paying do customers use most?</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Without a clear question you cannot know which data, sums or charts you need."><p class="q-text"><b>1.</b> What is the first step of a good analysis?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Draw a chart</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Ask a clear question</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Delete the empty rows</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="pandas gives Python tables, with tools to clean, filter and summarise them."><p class="q-text"><b>2.</b> What is pandas?</p><label class="opt"><input type="radio" name="q1" value="0"><span>A Python library for working with tables of data</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>A type of chart</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>A spreadsheet program</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="Each row is one record (here, one order) and each column is one fact about it."><p class="q-text"><b>3.</b> In a table of shop orders, what does one row usually stand for?</p><label class="opt"><input type="radio" name="q2" value="0"><span>One column</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>One whole month</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>One order</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="index.html">&lsaquo; Data Analysis home</a><a class="btn" href="tables-with-pandas.html">Tables with pandas &rsaquo;</a></nav></article><section class="comments" data-page="data/introduction" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

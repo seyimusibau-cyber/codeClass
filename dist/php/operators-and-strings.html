@@ -6,7 +6,7 @@
 <title>Operators and Strings | PHP Tutorial | CodeClass</title>
 <meta name="description" content="Do maths, compare values safely with ===, and work with text using PHP&#x27;s string functions.">
 <meta name="author" content="Seyi Musibau">
-<link rel="canonical" href="https://codeclass.vercel.app/php/operators-and-strings.html">
+<link rel="canonical" href="https://codeclass-five.vercel.app/php/operators-and-strings.html">
 <meta property="og:title" content="Operators and Strings | PHP Tutorial | CodeClass">
 <meta property="og:description" content="Do maths, compare values safely with ===, and work with text using PHP&#x27;s string functions.">
 <meta property="og:type" content="article">
@@ -17,7 +17,7 @@
 <body>
 <header class="top">
   <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
-  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
   <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
 </header>
 <div class="layout with-nav">
@@ -107,10 +107,21 @@ Average: 67.5%
 </code></pre><div class="output"><div class="out-label">Output</div><pre>3
 Maths | English | Biology</pre></div></figure>
 <h2>Practice</h2>
-<p>Store a full name in lower case. Print it with each word capitalised, print its length, and print just the first name using <code>explode()</code>.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="=== is strict. &quot;1&quot; === 1 is false, which avoids surprises."><p class="q-text"><b>1.</b> Why use <code>===</code> instead of <code>==</code>?</p><label class="opt"><input type="radio" name="q0" value="0"><span>It is shorter</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>It checks the type as well as the value</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>It assigns a value</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="In PHP the dot joins strings. + is only for numbers."><p class="q-text"><b>2.</b> Which operator joins two strings?</p><label class="opt"><input type="radio" name="q1" value="0"><span>+</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>.</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>&amp;</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="strtoupper returns the string in capitals."><p class="q-text"><b>3.</b> What does <code>strtoupper("lagos")</code> return?</p><label class="opt"><input type="radio" name="q2" value="0"><span>"Lagos"</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>"LAGOS"</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>"lagos"</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="variables-and-types.html">&lsaquo; Variables and Data Types</a><a class="btn" href="conditions.html">If, Else and Match &rsaquo;</a></nav></article></main>
+<p>Store a full name in lower case. Print it with each word capitalised, print its length, and print just the first name using <code>explode()</code>.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="=== is strict. &quot;1&quot; === 1 is false, which avoids surprises."><p class="q-text"><b>1.</b> Why use <code>===</code> instead of <code>==</code>?</p><label class="opt"><input type="radio" name="q0" value="0"><span>It is shorter</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>It checks the type as well as the value</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>It assigns a value</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="In PHP the dot joins strings. + is only for numbers."><p class="q-text"><b>2.</b> Which operator joins two strings?</p><label class="opt"><input type="radio" name="q1" value="0"><span>+</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>.</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>&amp;</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="strtoupper returns the string in capitals."><p class="q-text"><b>3.</b> What does <code>strtoupper("lagos")</code> return?</p><label class="opt"><input type="radio" name="q2" value="0"><span>"Lagos"</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>"LAGOS"</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>"lagos"</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="variables-and-types.html">&lsaquo; Variables and Data Types</a><a class="btn" href="conditions.html">If, Else and Match &rsaquo;</a></nav></article><section class="comments" data-page="php/operators-and-strings" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
 </div>
 <footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
-<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
 <script src="../app.js"></script>
+<script src="../comments.js"></script>
 </body>
 </html>

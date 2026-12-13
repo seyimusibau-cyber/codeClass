@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joining Tables | Data Analysis Tutorial | CodeClass</title>
+<meta name="description" content="Bring two tables together with merge, and check that no rows were lost or repeated.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/data/joining-tables.html">
+<meta property="og:title" content="Joining Tables | Data Analysis Tutorial | CodeClass">
+<meta property="og:description" content="Bring two tables together with merge, and check that no rows were lost or repeated.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Data Analysis lessons"><p class="side-h">Data Analysis Tutorial</p><ol><li><a href="introduction.html" data-slug="data/introduction">Introduction to Data Analysis</a></li><li><a href="tables-with-pandas.html" data-slug="data/tables-with-pandas">Tables with pandas</a></li><li><a href="selecting-and-filtering.html" data-slug="data/selecting-and-filtering">Selecting and Filtering</a></li><li><a href="sorting-and-new-columns.html" data-slug="data/sorting-and-new-columns">Sorting and New Columns</a></li><li><a href="cleaning-messy-data.html" data-slug="data/cleaning-messy-data">Cleaning Messy Data</a></li><li><a href="averages-and-spread.html" data-slug="data/averages-and-spread">Averages and Spread</a></li><li><a href="grouping.html" data-slug="data/grouping">Grouping Data</a></li><li><a href="dates-and-trends.html" data-slug="data/dates-and-trends">Dates and Trends</a></li><li><a href="joining-tables.html" data-slug="data/joining-tables">Joining Tables</a></li><li><a href="charts.html" data-slug="data/charts">Charts with Matplotlib</a></li><li><a href="honest-conclusions.html" data-slug="data/honest-conclusions">Links, Causes and Honest Conclusions</a></li><li><a href="project-shop-report.html" data-slug="data/project-shop-report">Project: Shop Sales Report</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="data/joining-tables"><p class="crumb"><a href="index.html">Data Analysis</a> &rsaquo; Lesson 9 of 12</p><h1>Joining Tables</h1><p class="lede">Bring two tables together with merge, and check that no rows were lost or repeated.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="dates-and-trends.html">&lsaquo; Dates and Trends</a><a class="btn" href="charts.html">Charts with Matplotlib &rsaquo;</a></nav><p>The information you need is often in two places. Our sales file has prices, but the <strong>cost</strong> of each product is in another file.</p>
+<figure class="example" id="ex1" data-lang="py" data-code="&quot;import pandas as pd\n\nproducts = pd.read_csv(\&quot;products.csv\&quot;)\nprint(products)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">products</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;products.csv&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">products</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>         product    supplier  cost_price
+0  Exercise book  PaperWorks         260
+1       Pen pack  PaperWorks         750
+2     Calculator  TechSource        6100
+3       Backpack     CarryCo        9800
+4      Lunch box     CarryCo        2900
+5      Desk lamp  TechSource        5200</pre></div></figure>
+<p>Both tables have a <code>product</code> column. That shared column is called the <strong>key</strong>.</p>
+<h2>Join with merge</h2>
+<figure class="example" id="ex2" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nproducts = pd.read_csv(\&quot;products.csv\&quot;)\njoined = sales.merge(products, on=\&quot;product\&quot;, how=\&quot;left\&quot;)\nprint(joined[[\&quot;order_id\&quot;, \&quot;product\&quot;, \&quot;unit_price\&quot;, \&quot;cost_price\&quot;]].head(4))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="n">products</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;products.csv&quot;</span><span class="p">)</span>
+<span class="n">joined</span> <span class="o">=</span> <span class="n">sales</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">products</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">&quot;product&quot;</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">joined</span><span class="p">[[</span><span class="s2">&quot;order_id&quot;</span><span class="p">,</span> <span class="s2">&quot;product&quot;</span><span class="p">,</span> <span class="s2">&quot;unit_price&quot;</span><span class="p">,</span> <span class="s2">&quot;cost_price&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>   order_id        product  unit_price  cost_price
+0      1001     Calculator        8500      6100.0
+1      1002      Lunch box        4200      2900.0
+2      1003  Exercise book         400       260.0
+3      1004       Pen pack        1200       750.0</pre></div></figure>
+<p>For each order, pandas looked up the product in the second table and added its cost.</p>
+<h2>Left or inner?</h2>
+<figure class="example" id="ex3" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nproducts = pd.read_csv(\&quot;products.csv\&quot;)\nprint(\&quot;Sales:\&quot;, len(sales))\nprint(\&quot;Left: \&quot;, len(sales.merge(products, on=\&quot;product\&quot;, how=\&quot;left\&quot;)))\nprint(\&quot;Inner:\&quot;, len(sales.merge(products, on=\&quot;product\&quot;, how=\&quot;inner\&quot;)))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="n">products</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;products.csv&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Sales:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sales</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Left: &quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sales</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">products</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">&quot;product&quot;</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Inner:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sales</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">products</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">&quot;product&quot;</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;inner&quot;</span><span class="p">)))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Sales: 300
+Left:  300
+Inner: 256</pre></div></figure>
+<ul>
+<li>A <strong>left</strong> join keeps every order, even if the product is missing from the second table.</li>
+<li>An <strong>inner</strong> join keeps only the rows that match in both.</li>
+</ul>
+<p>The inner join quietly lost some orders. If you had not checked, all your totals would be too low.</p>
+<h2>Find what did not match</h2>
+<figure class="example" id="ex4" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nproducts = pd.read_csv(\&quot;products.csv\&quot;)\njoined = sales.merge(products, on=\&quot;product\&quot;, how=\&quot;left\&quot;)\nmissing = joined[joined[\&quot;cost_price\&quot;].isna()]\nprint(missing[\&quot;product\&quot;].value_counts())&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="n">products</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;products.csv&quot;</span><span class="p">)</span>
+<span class="n">joined</span> <span class="o">=</span> <span class="n">sales</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">products</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">&quot;product&quot;</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">)</span>
+<span class="n">missing</span> <span class="o">=</span> <span class="n">joined</span><span class="p">[</span><span class="n">joined</span><span class="p">[</span><span class="s2">&quot;cost_price&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">missing</span><span class="p">[</span><span class="s2">&quot;product&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>product
+Water bottle    44
+Name: count, dtype: int64</pre></div></figure>
+<p>Nobody wrote down the cost of water bottles. That is a question for the shop owner, not something to guess.</p>
+<h2>Protect yourself from repeats</h2>
+<p>Add <code>validate="many_to_one"</code>. It says: many orders can share a product, but each product may appear only <strong>once</strong> in the second table. If that is not true, pandas stops with an error instead of giving you wrong totals.</p>
+<figure class="example" id="ex5" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nproducts = pd.read_csv(\&quot;products.csv\&quot;)\njoined = sales.merge(products, on=\&quot;product\&quot;, how=\&quot;left\&quot;, validate=\&quot;many_to_one\&quot;)\njoined[\&quot;profit\&quot;] = joined[\&quot;quantity\&quot;] * (joined[\&quot;unit_price\&quot;] - joined[\&quot;cost_price\&quot;])\n\nknown = joined.dropna(subset=[\&quot;profit\&quot;])\nprint(known.groupby(\&quot;product\&quot;)[\&quot;profit\&quot;].sum().sort_values(ascending=False).round())&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="n">products</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;products.csv&quot;</span><span class="p">)</span>
+<span class="n">joined</span> <span class="o">=</span> <span class="n">sales</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">products</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">&quot;product&quot;</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="s2">&quot;many_to_one&quot;</span><span class="p">)</span>
+<span class="n">joined</span><span class="p">[</span><span class="s2">&quot;profit&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">joined</span><span class="p">[</span><span class="s2">&quot;quantity&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">joined</span><span class="p">[</span><span class="s2">&quot;unit_price&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="n">joined</span><span class="p">[</span><span class="s2">&quot;cost_price&quot;</span><span class="p">])</span>
+
+<span class="n">known</span> <span class="o">=</span> <span class="n">joined</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;profit&quot;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">known</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;product&quot;</span><span class="p">)[</span><span class="s2">&quot;profit&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">())</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>product
+Backpack         202100.0
+Exercise book    190960.0
+Pen pack         146250.0
+Calculator       129600.0
+Lunch box         91000.0
+Name: profit, dtype: float64</pre></div></figure>
+<p class="callout remember"><strong>Remember:</strong> This is profit before rent, transport and salaries, and it leaves out water bottles. Say both things when you share the number.</p>
+<h2>Stack tables with concat</h2>
+<p>If you have the same columns in two files, such as one file per month, put one under the other:</p>
+<figure class="example" id="ex6" data-lang="py" data-code="&quot;import pandas as pd\n\njanuary = pd.DataFrame({\&quot;product\&quot;: [\&quot;Pen pack\&quot;], \&quot;quantity\&quot;: [40]})\nfebruary = pd.DataFrame({\&quot;product\&quot;: [\&quot;Pen pack\&quot;], \&quot;quantity\&quot;: [25]})\nboth = pd.concat([january, february], ignore_index=True)\nprint(both)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">january</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">&quot;product&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;Pen pack&quot;</span><span class="p">],</span> <span class="s2">&quot;quantity&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">40</span><span class="p">]})</span>
+<span class="n">february</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">&quot;product&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;Pen pack&quot;</span><span class="p">],</span> <span class="s2">&quot;quantity&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">25</span><span class="p">]})</span>
+<span class="n">both</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">january</span><span class="p">,</span> <span class="n">february</span><span class="p">],</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">both</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>    product  quantity
+0  Pen pack        40
+1  Pen pack        25</pre></div></figure>
+<h2>Practice</h2>
+<p>Group the joined table by <code>supplier</code>. Which supplier's products bring in the most profit?</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="The shared column (the key) tells pandas which rows belong together."><p class="q-text"><b>1.</b> What does a join need?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Two tables with the same number of rows</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>A column whose values match in both tables</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Two files with the same name</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="how=&quot;left&quot; keeps all the rows on the left, and fills the gaps with NaN."><p class="q-text"><b>2.</b> Which join keeps every row of the first table, even without a match?</p><label class="opt"><input type="radio" name="q1" value="0"><span>A left join</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>An inner join</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>No join does that</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="If a product appears twice in the second table, each of its orders is copied. Your totals would be too big."><p class="q-text"><b>3.</b> Your table had 300 rows before a join and 450 after it. What probably happened?</p><label class="opt"><input type="radio" name="q2" value="0"><span>pandas added random rows</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Nothing, this is normal</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>The key is repeated in the second table</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="dates-and-trends.html">&lsaquo; Dates and Trends</a><a class="btn" href="charts.html">Charts with Matplotlib &rsaquo;</a></nav></article><section class="comments" data-page="data/joining-tables" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

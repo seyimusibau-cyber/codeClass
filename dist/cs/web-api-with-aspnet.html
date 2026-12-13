@@ -6,7 +6,7 @@
 <title>Your First Web API with ASP.NET Core | C# and .NET Tutorial | CodeClass</title>
 <meta name="description" content="Create a real .NET project, understand its files, and build a small JSON API with ASP.NET Core minimal APIs.">
 <meta name="author" content="Seyi Musibau">
-<link rel="canonical" href="https://codeclass.vercel.app/cs/web-api-with-aspnet.html">
+<link rel="canonical" href="https://codeclass-five.vercel.app/cs/web-api-with-aspnet.html">
 <meta property="og:title" content="Your First Web API with ASP.NET Core | C# and .NET Tutorial | CodeClass">
 <meta property="og:description" content="Create a real .NET project, understand its files, and build a small JSON API with ASP.NET Core minimal APIs.">
 <meta property="og:type" content="article">
@@ -17,7 +17,7 @@
 <body>
 <header class="top">
   <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
-  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
   <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
 </header>
 <div class="layout with-nav">
@@ -108,10 +108,21 @@ dotnet<span class="w"> </span>run
 <li><strong>Blazor</strong> to build the quiz's web front end in C# too</li>
 <li>Deploying to <strong>Azure</strong> or any Linux server</li>
 </ul>
-<p>You now know how real .NET applications are structured. The final lesson pulls the course together in one program.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="0" data-why="dotnet new web creates an ASP.NET Core project from the empty web template."><p class="q-text"><b>1.</b> Which command creates a new empty web project?</p><label class="opt"><input type="radio" name="q0" value="0"><span>dotnet new web</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>dotnet run web</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>npm init</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="MapGet connects a URL path to the code that answers it."><p class="q-text"><b>2.</b> What does <code>app.MapGet("/questions", ...)</code> do?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Downloads questions</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Answers GET requests to /questions</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Deletes questions</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="dotnet add package installs a NuGet package into the project."><p class="q-text"><b>3.</b> Where do you add packages from NuGet?</p><label class="opt"><input type="radio" name="q2" value="0"><span>dotnet add package</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>pip install</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>apt-get</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="exceptions-and-null.html">&lsaquo; Exceptions and Null Safety</a><a class="btn" href="project-exam-quiz.html">Project: Exam Practice Quiz &rsaquo;</a></nav></article></main>
+<p>You now know how real .NET applications are structured. The final lesson pulls the course together in one program.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="0" data-why="dotnet new web creates an ASP.NET Core project from the empty web template."><p class="q-text"><b>1.</b> Which command creates a new empty web project?</p><label class="opt"><input type="radio" name="q0" value="0"><span>dotnet new web</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>dotnet run web</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>npm init</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="MapGet connects a URL path to the code that answers it."><p class="q-text"><b>2.</b> What does <code>app.MapGet("/questions", ...)</code> do?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Downloads questions</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Answers GET requests to /questions</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Deletes questions</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="dotnet add package installs a NuGet package into the project."><p class="q-text"><b>3.</b> Where do you add packages from NuGet?</p><label class="opt"><input type="radio" name="q2" value="0"><span>dotnet add package</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>pip install</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>apt-get</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="exceptions-and-null.html">&lsaquo; Exceptions and Null Safety</a><a class="btn" href="project-exam-quiz.html">Project: Exam Practice Quiz &rsaquo;</a></nav></article><section class="comments" data-page="cs/web-api-with-aspnet" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
 </div>
 <footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
-<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
 <script src="../app.js"></script>
+<script src="../comments.js"></script>
 </body>
 </html>

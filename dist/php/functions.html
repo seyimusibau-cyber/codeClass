@@ -6,7 +6,7 @@
 <title>Functions | PHP Tutorial | CodeClass</title>
 <meta name="description" content="Write reusable functions with type declarations, default values, named arguments and strict types.">
 <meta name="author" content="Seyi Musibau">
-<link rel="canonical" href="https://codeclass.vercel.app/php/functions.html">
+<link rel="canonical" href="https://codeclass-five.vercel.app/php/functions.html">
 <meta property="og:title" content="Functions | PHP Tutorial | CodeClass">
 <meta property="og:description" content="Write reusable functions with type declarations, default values, named arguments and strict types.">
 <meta property="og:type" content="article">
@@ -17,7 +17,7 @@
 <body>
 <header class="top">
   <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
-  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
   <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
 </header>
 <div class="layout with-nav">
@@ -112,10 +112,21 @@ unknown</pre></div></figure>
 <span class="k">echo</span> <span class="nx">toNaira</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="nv">$rate</span><span class="p">),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
 </code></pre><div class="output"><div class="out-label">Output</div><pre>30000</pre></div></figure>
 <h2>Practice</h2>
-<p>Write <code>isEven(int $n): bool</code> and <code>describe(string $name, int $score): string</code> that returns a sentence with the grade from <code>getGrade</code>.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="With strict types, passing &quot;5&quot; to an int parameter is an error instead of a silent conversion."><p class="q-text"><b>1.</b> What does <code>declare(strict_types=1);</code> do?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Makes PHP faster</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Stops PHP silently converting argument types</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Turns off errors</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="The return type comes after the parameter list."><p class="q-text"><b>2.</b> What does <code>: string</code> after the brackets mean?</p><label class="opt"><input type="radio" name="q1" value="0"><span>The function returns a string</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>The function takes a string</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>The function is named string</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Parameters with a default are optional."><p class="q-text"><b>3.</b> In <code>function order(int $gb = 1)</code>, what is <code>= 1</code>?</p><label class="opt"><input type="radio" name="q2" value="0"><span>A default value</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>The return value</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>A constant</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="arrays.html">&lsaquo; Arrays</a><a class="btn" href="classes-and-objects.html">Classes and Objects &rsaquo;</a></nav></article></main>
+<p>Write <code>isEven(int $n): bool</code> and <code>describe(string $name, int $score): string</code> that returns a sentence with the grade from <code>getGrade</code>.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="With strict types, passing &quot;5&quot; to an int parameter is an error instead of a silent conversion."><p class="q-text"><b>1.</b> What does <code>declare(strict_types=1);</code> do?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Makes PHP faster</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Stops PHP silently converting argument types</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Turns off errors</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="The return type comes after the parameter list."><p class="q-text"><b>2.</b> What does <code>: string</code> after the brackets mean?</p><label class="opt"><input type="radio" name="q1" value="0"><span>The function returns a string</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>The function takes a string</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>The function is named string</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Parameters with a default are optional."><p class="q-text"><b>3.</b> In <code>function order(int $gb = 1)</code>, what is <code>= 1</code>?</p><label class="opt"><input type="radio" name="q2" value="0"><span>A default value</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>The return value</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>A constant</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="arrays.html">&lsaquo; Arrays</a><a class="btn" href="classes-and-objects.html">Classes and Objects &rsaquo;</a></nav></article><section class="comments" data-page="php/functions" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
 </div>
 <footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
-<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
 <script src="../app.js"></script>
+<script src="../comments.js"></script>
 </body>
 </html>

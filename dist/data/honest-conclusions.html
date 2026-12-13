@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Links, Causes and Honest Conclusions | Data Analysis Tutorial | CodeClass</title>
+<meta name="description" content="Measure how strongly two numbers are linked, and avoid the traps that make true data mislead.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/data/honest-conclusions.html">
+<meta property="og:title" content="Links, Causes and Honest Conclusions | Data Analysis Tutorial | CodeClass">
+<meta property="og:description" content="Measure how strongly two numbers are linked, and avoid the traps that make true data mislead.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Data Analysis lessons"><p class="side-h">Data Analysis Tutorial</p><ol><li><a href="introduction.html" data-slug="data/introduction">Introduction to Data Analysis</a></li><li><a href="tables-with-pandas.html" data-slug="data/tables-with-pandas">Tables with pandas</a></li><li><a href="selecting-and-filtering.html" data-slug="data/selecting-and-filtering">Selecting and Filtering</a></li><li><a href="sorting-and-new-columns.html" data-slug="data/sorting-and-new-columns">Sorting and New Columns</a></li><li><a href="cleaning-messy-data.html" data-slug="data/cleaning-messy-data">Cleaning Messy Data</a></li><li><a href="averages-and-spread.html" data-slug="data/averages-and-spread">Averages and Spread</a></li><li><a href="grouping.html" data-slug="data/grouping">Grouping Data</a></li><li><a href="dates-and-trends.html" data-slug="data/dates-and-trends">Dates and Trends</a></li><li><a href="joining-tables.html" data-slug="data/joining-tables">Joining Tables</a></li><li><a href="charts.html" data-slug="data/charts">Charts with Matplotlib</a></li><li><a href="honest-conclusions.html" data-slug="data/honest-conclusions">Links, Causes and Honest Conclusions</a></li><li><a href="project-shop-report.html" data-slug="data/project-shop-report">Project: Shop Sales Report</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="data/honest-conclusions"><p class="crumb"><a href="index.html">Data Analysis</a> &rsaquo; Lesson 11 of 12</p><h1>Links, Causes and Honest Conclusions</h1><p class="lede">Measure how strongly two numbers are linked, and avoid the traps that make true data mislead.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="charts.html">&lsaquo; Charts with Matplotlib</a><a class="btn" href="project-shop-report.html">Project: Shop Sales Report &rsaquo;</a></nav><h2>Measure a link</h2>
+<p><strong>Correlation</strong> is a number from −1 to 1 that shows how closely two columns move together in a straight line.</p>
+<table>
+<thead>
+<tr>
+<th>Correlation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>near 1</td>
+<td>when one goes up, so does the other</td>
+</tr>
+<tr>
+<td>near 0</td>
+<td>no straight-line link</td>
+</tr>
+<tr>
+<td>near −1</td>
+<td>when one goes up, the other goes down</td>
+</tr>
+</tbody>
+</table>
+<figure class="example" id="ex1" data-lang="py" data-code="&quot;import pandas as pd\n\nstudy = pd.read_csv(\&quot;study.csv\&quot;)\nprint(study[[\&quot;hours\&quot;, \&quot;absences\&quot;, \&quot;score\&quot;]].corr().round(2))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">study</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;study.csv&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">study</span><span class="p">[[</span><span class="s2">&quot;hours&quot;</span><span class="p">,</span> <span class="s2">&quot;absences&quot;</span><span class="p">,</span> <span class="s2">&quot;score&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">corr</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>          hours  absences  score
+hours      1.00     -0.95   0.99
+absences  -0.95      1.00  -0.96
+score      0.99     -0.96   1.00</pre></div></figure>
+<p>Hours and score are strongly linked. Absences and score are strongly linked the other way. (These 12 students are invented, and real data is rarely this neat.)</p>
+<h2>A link is not a cause</h2>
+<p>It is tempting to say "studying one more hour <strong>causes</strong> a higher score". This data cannot prove that. Other explanations are possible:</p>
+<ul>
+<li>students who enjoy the subject may both study more <strong>and</strong> score higher</li>
+<li>students who are ill may miss class, study less <strong>and</strong> score lower</li>
+<li>it may be luck, because 12 students is a very small group</li>
+</ul>
+<p>To show a cause you usually need a fair experiment, or a lot more evidence.</p>
+<p class="callout remember"><strong>Remember:</strong> Write "students who studied more <strong>also</strong> scored higher", not "studying more <strong>made</strong> them score higher".</p>
+<h2>When the whole picture hides the parts</h2>
+<p>Which hospital is better? Here is some invented data:</p>
+<figure class="example" id="ex2" data-lang="py" data-code="&quot;import pandas as pd\n\ndf = pd.DataFrame({\n    \&quot;hospital\&quot;: [\&quot;North\&quot;, \&quot;North\&quot;, \&quot;South\&quot;, \&quot;South\&quot;],\n    \&quot;case\&quot;: [\&quot;easy\&quot;, \&quot;serious\&quot;, \&quot;easy\&quot;, \&quot;serious\&quot;],\n    \&quot;patients\&quot;: [100, 900, 900, 100],\n    \&quot;recovered\&quot;: [98, 630, 855, 60],\n})\noverall = df.groupby(\&quot;hospital\&quot;)[[\&quot;patients\&quot;, \&quot;recovered\&quot;]].sum()\nprint((overall[\&quot;recovered\&quot;] / overall[\&quot;patients\&quot;] * 100).round(1))\nprint()\ndf[\&quot;rate\&quot;] = (df[\&quot;recovered\&quot;] / df[\&quot;patients\&quot;] * 100).round(1)\nprint(df.pivot(index=\&quot;case\&quot;, columns=\&quot;hospital\&quot;, values=\&quot;rate\&quot;))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">&quot;hospital&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;North&quot;</span><span class="p">,</span> <span class="s2">&quot;North&quot;</span><span class="p">,</span> <span class="s2">&quot;South&quot;</span><span class="p">,</span> <span class="s2">&quot;South&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;case&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;easy&quot;</span><span class="p">,</span> <span class="s2">&quot;serious&quot;</span><span class="p">,</span> <span class="s2">&quot;easy&quot;</span><span class="p">,</span> <span class="s2">&quot;serious&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;patients&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">900</span><span class="p">,</span> <span class="mi">900</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span>
+    <span class="s2">&quot;recovered&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">98</span><span class="p">,</span> <span class="mi">630</span><span class="p">,</span> <span class="mi">855</span><span class="p">,</span> <span class="mi">60</span><span class="p">],</span>
+<span class="p">})</span>
+<span class="n">overall</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;hospital&quot;</span><span class="p">)[[</span><span class="s2">&quot;patients&quot;</span><span class="p">,</span> <span class="s2">&quot;recovered&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">((</span><span class="n">overall</span><span class="p">[</span><span class="s2">&quot;recovered&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">overall</span><span class="p">[</span><span class="s2">&quot;patients&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">&quot;rate&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;recovered&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;patients&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">&quot;case&quot;</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">&quot;hospital&quot;</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">&quot;rate&quot;</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>hospital
+North    72.8
+South    91.5
+dtype: float64
+
+hospital  North  South
+case                  
+easy       98.0   95.0
+serious    70.0   60.0</pre></div></figure>
+<p>Overall, South looks much better. But look inside the groups: North does better with easy cases <strong>and</strong> with serious ones. North only looks worse because it treats far more serious cases.</p>
+<p>This is called <strong>Simpson's paradox</strong>. Before you share a comparison, ask whether the groups are really alike.</p>
+<h2>The same numbers, two charts</h2>
+<figure class="example" id="ex3" data-lang="py" data-code="&quot;import matplotlib.pyplot as plt\n\nfig, (a, b) = plt.subplots(1, 2, figsize=(8, 3.6))\nfor ax in (a, b):\n    ax.bar([\&quot;Class A\&quot;, \&quot;Class B\&quot;], [92, 95], color=\&quot;#0f7f82\&quot;)\n    ax.set_ylabel(\&quot;Average score\&quot;)\na.set_ylim(90, 96)\na.set_title(\&quot;Misleading: starts at 90\&quot;)\nb.set_ylim(0, 100)\nb.set_title(\&quot;Honest: starts at 0\&quot;)\nfig.tight_layout()\nplt.show()&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">([</span><span class="s2">&quot;Class A&quot;</span><span class="p">,</span> <span class="s2">&quot;Class B&quot;</span><span class="p">],</span> <span class="p">[</span><span class="mi">92</span><span class="p">,</span> <span class="mi">95</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#0f7f82&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Average score&quot;</span><span class="p">)</span>
+<span class="n">a</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">96</span><span class="p">)</span>
+<span class="n">a</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Misleading: starts at 90&quot;</span><span class="p">)</span>
+<span class="n">b</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">b</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Honest: starts at 0&quot;</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre><div class="output"><div class="out-label">Output</div><img class="chart" loading="lazy" src="../charts/cb8e73d41a9a-1.png" alt="Chart: Misleading: starts at 90 / Honest: starts at 0"></div></figure>
+<p>Both charts use the same two numbers. On the left, Class B looks more than twice as good. On the right, you can see that the classes are nearly equal.</p>
+<h2>Before you share</h2>
+<p>Ask yourself:</p>
+<ol>
+<li>How many rows is this based on?</li>
+<li>What did I leave out, and did I say so?</li>
+<li>Could something else explain it?</li>
+<li>Am I claiming a cause when I only have a link?</li>
+<li>Would I say the same if the answer were one I did not like?</li>
+</ol>
+<h2>Practice</h2>
+<p>Find a chart in the news or on social media. Where does its axis start? Does it say how many people were counted?</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="A third thing (the weather) drives both. A link does not prove a cause."><p class="q-text"><b>1.</b> Ice cream sales and drowning accidents rise together. What is the best explanation?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Ice cream causes drowning</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Hot weather increases both</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Drowning causes ice cream sales</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Values near 1 or -1 are strong links. Values near 0 show little or no straight-line link."><p class="q-text"><b>2.</b> What does a correlation close to 0 mean?</p><label class="opt"><input type="radio" name="q1" value="0"><span>There is no straight-line link between the two numbers</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>The data is wrong</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>The link is very strong</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="People compare the length of the bars, so the bars must start at zero."><p class="q-text"><b>3.</b> Why can a bar chart that starts at 90 mislead people?</p><label class="opt"><input type="radio" name="q2" value="0"><span>It uses too much ink</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Charts must start at 100</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>A small difference looks enormous</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="charts.html">&lsaquo; Charts with Matplotlib</a><a class="btn" href="project-shop-report.html">Project: Shop Sales Report &rsaquo;</a></nav></article><section class="comments" data-page="data/honest-conclusions" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

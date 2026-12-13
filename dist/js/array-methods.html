@@ -6,7 +6,7 @@
 <title>Array Methods | JavaScript Tutorial | CodeClass</title>
 <meta name="description" content="Transform and search lists with map, filter, find, reduce, some and every.">
 <meta name="author" content="Seyi Musibau">
-<link rel="canonical" href="https://codeclass.vercel.app/js/array-methods.html">
+<link rel="canonical" href="https://codeclass-five.vercel.app/js/array-methods.html">
 <meta property="og:title" content="Array Methods | JavaScript Tutorial | CodeClass">
 <meta property="og:description" content="Transform and search lists with map, filter, find, reduce, some and every.">
 <meta property="og:type" content="article">
@@ -17,7 +17,7 @@
 <body>
 <header class="top">
   <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
-  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
   <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
 </header>
 <div class="layout with-nav">
@@ -123,10 +123,21 @@ Average: 71.25</pre></div></figure>
 </code></pre><div class="output"><div class="out-label">Output</div><pre>Honour roll: ADA and CHIKA</pre></div></figure>
 <p class="callout tip"><strong>Tip:</strong> Read a chain from top to bottom like a recipe: <em>take the students, keep the ones with 80 or more, turn each into an uppercase name, join them into one string.</em></p>
 <h2>Practice</h2>
-<p>Using the <code>students</code> array above, print: the names of SS1 students only, the highest score (try <code>reduce</code> or <code>Math.max(...scores)</code>), and whether every student passed.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="filter keeps items whose test returns true."><p class="q-text"><b>1.</b> Which method creates a new array containing only the items that pass a test?</p><label class="opt"><input type="radio" name="q0" value="0"><span>map</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>filter</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>reduce</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="map runs the function on every item and collects the results in a new array."><p class="q-text"><b>2.</b> What does <code>[1, 2, 3].map(n =&gt; n * 10)</code> give?</p><label class="opt"><input type="radio" name="q1" value="0"><span>[10, 20, 30]</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>60</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>[1, 2, 3]</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="find stops at the first match and returns that item (or undefined)."><p class="q-text"><b>3.</b> Which method returns only the FIRST item that matches?</p><label class="opt"><input type="radio" name="q2" value="0"><span>filter</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>find</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>every</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="objects.html">&lsaquo; Objects</a><a class="btn" href="dom-and-events.html">The DOM and Events &rsaquo;</a></nav></article></main>
+<p>Using the <code>students</code> array above, print: the names of SS1 students only, the highest score (try <code>reduce</code> or <code>Math.max(...scores)</code>), and whether every student passed.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="filter keeps items whose test returns true."><p class="q-text"><b>1.</b> Which method creates a new array containing only the items that pass a test?</p><label class="opt"><input type="radio" name="q0" value="0"><span>map</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>filter</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>reduce</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="map runs the function on every item and collects the results in a new array."><p class="q-text"><b>2.</b> What does <code>[1, 2, 3].map(n =&gt; n * 10)</code> give?</p><label class="opt"><input type="radio" name="q1" value="0"><span>[10, 20, 30]</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>60</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>[1, 2, 3]</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="find stops at the first match and returns that item (or undefined)."><p class="q-text"><b>3.</b> Which method returns only the FIRST item that matches?</p><label class="opt"><input type="radio" name="q2" value="0"><span>filter</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>find</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>every</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="objects.html">&lsaquo; Objects</a><a class="btn" href="dom-and-events.html">The DOM and Events &rsaquo;</a></nav></article><section class="comments" data-page="js/array-methods" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
 </div>
 <footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
-<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
 <script src="../app.js"></script>
+<script src="../comments.js"></script>
 </body>
 </html>

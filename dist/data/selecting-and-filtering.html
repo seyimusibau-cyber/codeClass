@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selecting and Filtering | Data Analysis Tutorial | CodeClass</title>
+<meta name="description" content="Pick the columns you need and keep only the rows that answer your question.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/data/selecting-and-filtering.html">
+<meta property="og:title" content="Selecting and Filtering | Data Analysis Tutorial | CodeClass">
+<meta property="og:description" content="Pick the columns you need and keep only the rows that answer your question.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Data Analysis lessons"><p class="side-h">Data Analysis Tutorial</p><ol><li><a href="introduction.html" data-slug="data/introduction">Introduction to Data Analysis</a></li><li><a href="tables-with-pandas.html" data-slug="data/tables-with-pandas">Tables with pandas</a></li><li><a href="selecting-and-filtering.html" data-slug="data/selecting-and-filtering">Selecting and Filtering</a></li><li><a href="sorting-and-new-columns.html" data-slug="data/sorting-and-new-columns">Sorting and New Columns</a></li><li><a href="cleaning-messy-data.html" data-slug="data/cleaning-messy-data">Cleaning Messy Data</a></li><li><a href="averages-and-spread.html" data-slug="data/averages-and-spread">Averages and Spread</a></li><li><a href="grouping.html" data-slug="data/grouping">Grouping Data</a></li><li><a href="dates-and-trends.html" data-slug="data/dates-and-trends">Dates and Trends</a></li><li><a href="joining-tables.html" data-slug="data/joining-tables">Joining Tables</a></li><li><a href="charts.html" data-slug="data/charts">Charts with Matplotlib</a></li><li><a href="honest-conclusions.html" data-slug="data/honest-conclusions">Links, Causes and Honest Conclusions</a></li><li><a href="project-shop-report.html" data-slug="data/project-shop-report">Project: Shop Sales Report</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="data/selecting-and-filtering"><p class="crumb"><a href="index.html">Data Analysis</a> &rsaquo; Lesson 3 of 12</p><h1>Selecting and Filtering</h1><p class="lede">Pick the columns you need and keep only the rows that answer your question.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="tables-with-pandas.html">&lsaquo; Tables with pandas</a><a class="btn" href="sorting-and-new-columns.html">Sorting and New Columns &rsaquo;</a></nav><h2>Choose columns</h2>
+<p>Use one name for one column, or a <strong>list</strong> of names for several. Notice the double square brackets.</p>
+<figure class="example" id="ex1" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nsmall = sales[[\&quot;city\&quot;, \&quot;product\&quot;, \&quot;quantity\&quot;]]\nprint(small.head(3))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="n">small</span> <span class="o">=</span> <span class="n">sales</span><span class="p">[[</span><span class="s2">&quot;city&quot;</span><span class="p">,</span> <span class="s2">&quot;product&quot;</span><span class="p">,</span> <span class="s2">&quot;quantity&quot;</span><span class="p">]]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">small</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>     city        product  quantity
+0   Lagos     Calculator         2
+1   Abuja      Lunch box         1
+2  Ibadan  Exercise book        22</pre></div></figure>
+<h2>Keep some rows</h2>
+<p>To filter, write a condition inside the brackets:</p>
+<figure class="example" id="ex2" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nlagos = sales[sales[\&quot;city\&quot;] == \&quot;Lagos\&quot;]\nprint(\&quot;Orders from Lagos:\&quot;, len(lagos))\nprint(lagos[[\&quot;order_id\&quot;, \&quot;city\&quot;, \&quot;product\&quot;]].head(3))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="n">lagos</span> <span class="o">=</span> <span class="n">sales</span><span class="p">[</span><span class="n">sales</span><span class="p">[</span><span class="s2">&quot;city&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Lagos&quot;</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Orders from Lagos:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">lagos</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lagos</span><span class="p">[[</span><span class="s2">&quot;order_id&quot;</span><span class="p">,</span> <span class="s2">&quot;city&quot;</span><span class="p">,</span> <span class="s2">&quot;product&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Orders from Lagos: 119
+    order_id   city       product
+0       1001  Lagos    Calculator
+3       1004  Lagos      Pen pack
+10      1011  Lagos  Water bottle</pre></div></figure>
+<p>How does that work? The condition makes a True or False answer for every row, and pandas keeps the True ones:</p>
+<figure class="example" id="ex3" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nprint((sales[\&quot;city\&quot;] == \&quot;Lagos\&quot;).head())&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">((</span><span class="n">sales</span><span class="p">[</span><span class="s2">&quot;city&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Lagos&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>0     True
+1    False
+2    False
+3     True
+4    False
+Name: city, dtype: bool</pre></div></figure>
+<h2>More than one condition</h2>
+<p>Use <code>&amp;</code> for <strong>and</strong>, and <code>|</code> for <strong>or</strong>. Put each condition in its own brackets.</p>
+<figure class="example" id="ex4" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nbig_bags = sales[(sales[\&quot;product\&quot;] == \&quot;Backpack\&quot;) &amp; (sales[\&quot;quantity\&quot;] &gt;= 2)]\nprint(\&quot;Orders of 2 or more backpacks:\&quot;, len(big_bags))\n\ncash_or_card = sales[(sales[\&quot;payment\&quot;] == \&quot;Cash\&quot;) | (sales[\&quot;payment\&quot;] == \&quot;Card\&quot;)]\nprint(\&quot;Paid by cash or card:\&quot;, len(cash_or_card))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="n">big_bags</span> <span class="o">=</span> <span class="n">sales</span><span class="p">[(</span><span class="n">sales</span><span class="p">[</span><span class="s2">&quot;product&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Backpack&quot;</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">sales</span><span class="p">[</span><span class="s2">&quot;quantity&quot;</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Orders of 2 or more backpacks:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">big_bags</span><span class="p">))</span>
+
+<span class="n">cash_or_card</span> <span class="o">=</span> <span class="n">sales</span><span class="p">[(</span><span class="n">sales</span><span class="p">[</span><span class="s2">&quot;payment&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Cash&quot;</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">sales</span><span class="p">[</span><span class="s2">&quot;payment&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Card&quot;</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Paid by cash or card:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">cash_or_card</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Orders of 2 or more backpacks: 14
+Paid by cash or card: 143</pre></div></figure>
+<p class="callout watch"><strong>Watch out:</strong> Python's own words <code>and</code> and <code>or</code> do not work here. pandas needs <code>&amp;</code> and <code>|</code>, with brackets around each condition.</p>
+<h2>Match a list, or a range</h2>
+<figure class="example" id="ex5" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\ntwo_cities = sales[sales[\&quot;city\&quot;].isin([\&quot;Abuja\&quot;, \&quot;Enugu\&quot;])]\nprint(\&quot;Abuja and Enugu:\&quot;, len(two_cities))\n\nmiddle = sales[sales[\&quot;unit_price\&quot;].between(3000, 9000)]\nprint(list(middle[\&quot;product\&quot;].unique()))\n\nnot_lagos = sales[~(sales[\&quot;city\&quot;] == \&quot;Lagos\&quot;)]\nprint(\&quot;Not Lagos:\&quot;, len(not_lagos))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="n">two_cities</span> <span class="o">=</span> <span class="n">sales</span><span class="p">[</span><span class="n">sales</span><span class="p">[</span><span class="s2">&quot;city&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">&quot;Abuja&quot;</span><span class="p">,</span> <span class="s2">&quot;Enugu&quot;</span><span class="p">])]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Abuja and Enugu:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">two_cities</span><span class="p">))</span>
+
+<span class="n">middle</span> <span class="o">=</span> <span class="n">sales</span><span class="p">[</span><span class="n">sales</span><span class="p">[</span><span class="s2">&quot;unit_price&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">3000</span><span class="p">,</span> <span class="mi">9000</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">middle</span><span class="p">[</span><span class="s2">&quot;product&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()))</span>
+
+<span class="n">not_lagos</span> <span class="o">=</span> <span class="n">sales</span><span class="p">[</span><span class="o">~</span><span class="p">(</span><span class="n">sales</span><span class="p">[</span><span class="s2">&quot;city&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Lagos&quot;</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Not Lagos:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">not_lagos</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Abuja and Enugu: 112
+[&#x27;Calculator&#x27;, &#x27;Lunch box&#x27;, &#x27;Water bottle&#x27;]
+Not Lagos: 181</pre></div></figure>
+<p><code>~</code> means <strong>not</strong>: it turns True into False and False into True.</p>
+<h2>Rows and columns together</h2>
+<p><code>loc</code> takes the rows first, then the columns:</p>
+<figure class="example" id="ex6" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nanswer = sales.loc[sales[\&quot;quantity\&quot;] &gt; 22, [\&quot;order_id\&quot;, \&quot;product\&quot;, \&quot;quantity\&quot;]]\nprint(answer)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="n">answer</span> <span class="o">=</span> <span class="n">sales</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">sales</span><span class="p">[</span><span class="s2">&quot;quantity&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">22</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;order_id&quot;</span><span class="p">,</span> <span class="s2">&quot;product&quot;</span><span class="p">,</span> <span class="s2">&quot;quantity&quot;</span><span class="p">]]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">answer</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>     order_id        product  quantity
+18       1019  Exercise book        23
+22       1023  Exercise book        23
+50       1051  Exercise book        24
+103      1104  Exercise book        23
+264      1265  Exercise book        23</pre></div></figure>
+<h2>Practice</h2>
+<p>Find the orders from Ibadan that were paid by transfer. How many are there?</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="The condition is True or False for each row, and only the True rows are kept."><p class="q-text"><b>1.</b> What does <code>sales[sales["city"] == "Lagos"]</code> do?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Changes every city to Lagos</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Keeps only the rows where the city is Lagos</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Deletes the Lagos rows</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="pandas uses &amp; for &quot;and&quot;, and each condition needs its own brackets."><p class="q-text"><b>2.</b> How do you join two conditions that must both be true?</p><label class="opt"><input type="radio" name="q1" value="0"><span><code>(a) &amp; (b)</code></span></label><label class="opt"><input type="radio" name="q1" value="1"><span><code>a and b</code></span></label><label class="opt"><input type="radio" name="q1" value="2"><span><code>a + b</code></span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="isin checks each value against a list."><p class="q-text"><b>3.</b> Which is the neatest way to keep rows from Lagos or Abuja?</p><label class="opt"><input type="radio" name="q2" value="0"><span><code>sales["city"] == "Lagos", "Abuja"</code></span></label><label class="opt"><input type="radio" name="q2" value="1"><span><code>sales["city"] = ["Lagos", "Abuja"]</code></span></label><label class="opt"><input type="radio" name="q2" value="2"><span><code>sales["city"].isin(["Lagos", "Abuja"])</code></span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="tables-with-pandas.html">&lsaquo; Tables with pandas</a><a class="btn" href="sorting-and-new-columns.html">Sorting and New Columns &rsaquo;</a></nav></article><section class="comments" data-page="data/selecting-and-filtering" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

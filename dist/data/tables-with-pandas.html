@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tables with pandas | Data Analysis Tutorial | CodeClass</title>
+<meta name="description" content="Build a table, load one from a CSV file, and get to know it before you trust it.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/data/tables-with-pandas.html">
+<meta property="og:title" content="Tables with pandas | Data Analysis Tutorial | CodeClass">
+<meta property="og:description" content="Build a table, load one from a CSV file, and get to know it before you trust it.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Data Analysis lessons"><p class="side-h">Data Analysis Tutorial</p><ol><li><a href="introduction.html" data-slug="data/introduction">Introduction to Data Analysis</a></li><li><a href="tables-with-pandas.html" data-slug="data/tables-with-pandas">Tables with pandas</a></li><li><a href="selecting-and-filtering.html" data-slug="data/selecting-and-filtering">Selecting and Filtering</a></li><li><a href="sorting-and-new-columns.html" data-slug="data/sorting-and-new-columns">Sorting and New Columns</a></li><li><a href="cleaning-messy-data.html" data-slug="data/cleaning-messy-data">Cleaning Messy Data</a></li><li><a href="averages-and-spread.html" data-slug="data/averages-and-spread">Averages and Spread</a></li><li><a href="grouping.html" data-slug="data/grouping">Grouping Data</a></li><li><a href="dates-and-trends.html" data-slug="data/dates-and-trends">Dates and Trends</a></li><li><a href="joining-tables.html" data-slug="data/joining-tables">Joining Tables</a></li><li><a href="charts.html" data-slug="data/charts">Charts with Matplotlib</a></li><li><a href="honest-conclusions.html" data-slug="data/honest-conclusions">Links, Causes and Honest Conclusions</a></li><li><a href="project-shop-report.html" data-slug="data/project-shop-report">Project: Shop Sales Report</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="data/tables-with-pandas"><p class="crumb"><a href="index.html">Data Analysis</a> &rsaquo; Lesson 2 of 12</p><h1>Tables with pandas</h1><p class="lede">Build a table, load one from a CSV file, and get to know it before you trust it.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="introduction.html">&lsaquo; Introduction to Data Analysis</a><a class="btn" href="selecting-and-filtering.html">Selecting and Filtering &rsaquo;</a></nav><h2>Build a small table</h2>
+<p>A table in pandas is called a <strong>DataFrame</strong>. You can make one from a dictionary: each key becomes a column.</p>
+<figure class="example" id="ex1" data-lang="py" data-code="&quot;import pandas as pd\n\nstudents = pd.DataFrame({\n    \&quot;name\&quot;: [\&quot;Ada\&quot;, \&quot;Bayo\&quot;, \&quot;Chika\&quot;],\n    \&quot;score\&quot;: [82, 47, 91],\n})\nprint(students)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">students</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;Ada&quot;</span><span class="p">,</span> <span class="s2">&quot;Bayo&quot;</span><span class="p">,</span> <span class="s2">&quot;Chika&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;score&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">82</span><span class="p">,</span> <span class="mi">47</span><span class="p">,</span> <span class="mi">91</span><span class="p">],</span>
+<span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>    name  score
+0    Ada     82
+1   Bayo     47
+2  Chika     91</pre></div></figure>
+<p>The numbers 0, 1 and 2 on the left are the <strong>index</strong>: pandas gives every row a label.</p>
+<p>By custom, everyone writes <code>import pandas as pd</code>, so you only have to type <code>pd</code>.</p>
+<h2>One column is a Series</h2>
+<figure class="example" id="ex2" data-lang="py" data-code="&quot;import pandas as pd\n\nstudents = pd.DataFrame({\&quot;name\&quot;: [\&quot;Ada\&quot;, \&quot;Bayo\&quot;, \&quot;Chika\&quot;], \&quot;score\&quot;: [82, 47, 91]})\nscores = students[\&quot;score\&quot;]\nprint(scores)\nprint(\&quot;Highest:\&quot;, scores.max())\nprint(\&quot;Average:\&quot;, round(scores.mean(), 1))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">students</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;Ada&quot;</span><span class="p">,</span> <span class="s2">&quot;Bayo&quot;</span><span class="p">,</span> <span class="s2">&quot;Chika&quot;</span><span class="p">],</span> <span class="s2">&quot;score&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">82</span><span class="p">,</span> <span class="mi">47</span><span class="p">,</span> <span class="mi">91</span><span class="p">]})</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="n">students</span><span class="p">[</span><span class="s2">&quot;score&quot;</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Highest:&quot;</span><span class="p">,</span> <span class="n">scores</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Average:&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">scores</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>0    82
+1    47
+2    91
+Name: score, dtype: int64
+Highest: 91
+Average: 73.3</pre></div></figure>
+<p>A single column is called a <strong>Series</strong>. It comes with ready-made tools such as <code>max()</code>, <code>min()</code>, <code>sum()</code> and <code>mean()</code>.</p>
+<h2>Load a CSV file</h2>
+<p>Real data usually comes from a file. <code>read_csv</code> loads it in one line.</p>
+<figure class="example" id="ex3" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nprint(sales.shape)\nprint(list(sales.columns))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">sales</span><span class="o">.</span><span class="n">columns</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>(300, 8)
+[&#x27;order_id&#x27;, &#x27;date&#x27;, &#x27;city&#x27;, &#x27;product&#x27;, &#x27;category&#x27;, &#x27;quantity&#x27;, &#x27;unit_price&#x27;, &#x27;payment&#x27;]</pre></div></figure>
+<p><code>shape</code> tells you the number of rows, then the number of columns.</p>
+<h2>Look before you calculate</h2>
+<p>These three checks take seconds and save hours:</p>
+<figure class="example" id="ex4" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nprint(sales[[\&quot;date\&quot;, \&quot;product\&quot;, \&quot;quantity\&quot;, \&quot;unit_price\&quot;]].tail(3))   # the last rows\nprint()\nprint(sales.dtypes)                                                   # the type of each column\nprint()\nprint(sales.isna().sum())                                             # empty cells in each column&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="p">[[</span><span class="s2">&quot;date&quot;</span><span class="p">,</span> <span class="s2">&quot;product&quot;</span><span class="p">,</span> <span class="s2">&quot;quantity&quot;</span><span class="p">,</span> <span class="s2">&quot;unit_price&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>   <span class="c1"># the last rows</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="o">.</span><span class="n">dtypes</span><span class="p">)</span>                                                   <span class="c1"># the type of each column</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>                                             <span class="c1"># empty cells in each column</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>           date    product  quantity  unit_price
+297  2026-06-25   Pen pack         3        1200
+298  2026-06-27  Lunch box         1        4200
+299  2026-06-30   Backpack         1       14500
+
+order_id      int64
+date            str
+city            str
+product         str
+category        str
+quantity      int64
+unit_price    int64
+payment         str
+dtype: object
+
+order_id      0
+date          0
+city          0
+product       0
+category      0
+quantity      0
+unit_price    0
+payment       0
+dtype: int64</pre></div></figure>
+<p>Read the types carefully: <code>int64</code> means whole numbers and <code>str</code> means text. Here <code>date</code> was loaded as text. We will fix that in the lesson on dates.</p>
+<p class="callout note"><strong>Note:</strong> Older versions of pandas show text columns as <code>object</code> instead of <code>str</code>. They mean the same thing here.</p>
+<h2>A quick summary</h2>
+<p><code>describe()</code> gives the main facts about number columns:</p>
+<figure class="example" id="ex5" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nprint(sales[[\&quot;quantity\&quot;, \&quot;unit_price\&quot;]].describe().round(1))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="p">[[</span><span class="s2">&quot;quantity&quot;</span><span class="p">,</span> <span class="s2">&quot;unit_price&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>       quantity  unit_price
+count     300.0       300.0
+mean        6.6      3764.0
+std         6.8      4303.5
+min         1.0       400.0
+25%         2.0       400.0
+50%         3.0      1200.0
+75%         8.2      4200.0
+max        24.0     14500.0</pre></div></figure>
+<p><code>count</code> is how many values there are, <code>mean</code> is the average, and <code>min</code> and <code>max</code> are the smallest and largest. If you see a price of 0 or a quantity of 9,000, you have found a problem early.</p>
+<h2>Practice</h2>
+<p>Make a DataFrame of five foods and their prices. Print its shape, then the highest price and the average price.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="0" data-why="A DataFrame is the pandas name for a table."><p class="q-text"><b>1.</b> What is a DataFrame?</p><label class="opt"><input type="radio" name="q0" value="0"><span>A table with rows and columns</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>A single number</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>A chart</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="shape is always rows first, then columns."><p class="q-text"><b>2.</b> What does <code>sales.shape</code> give you for a table with 300 rows and 8 columns?</p><label class="opt"><input type="radio" name="q1" value="0"><span>(8, 300)</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>(300, 8)</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>308</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="You cannot add up numbers that were loaded as text, so check before doing sums."><p class="q-text"><b>3.</b> Why look at <code>dtypes</code> early?</p><label class="opt"><input type="radio" name="q2" value="0"><span>It makes the code faster</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>It sorts the table</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>It shows whether numbers and dates were loaded as text</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="introduction.html">&lsaquo; Introduction to Data Analysis</a><a class="btn" href="selecting-and-filtering.html">Selecting and Filtering &rsaquo;</a></nav></article><section class="comments" data-page="data/tables-with-pandas" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

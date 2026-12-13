@@ -6,7 +6,7 @@
 <title>The DOM and Events | JavaScript Tutorial | CodeClass</title>
 <meta name="description" content="Use JavaScript to change a web page, respond to clicks and read what users type.">
 <meta name="author" content="Seyi Musibau">
-<link rel="canonical" href="https://codeclass.vercel.app/js/dom-and-events.html">
+<link rel="canonical" href="https://codeclass-five.vercel.app/js/dom-and-events.html">
 <meta property="og:title" content="The DOM and Events | JavaScript Tutorial | CodeClass">
 <meta property="og:description" content="Use JavaScript to change a web page, respond to clicks and read what users type.">
 <meta property="og:type" content="article">
@@ -17,7 +17,7 @@
 <body>
 <header class="top">
   <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
-  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
   <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
 </header>
 <div class="layout with-nav">
@@ -113,10 +113,21 @@
 </code></pre></figure>
 <p class="callout note"><strong>Note:</strong> Input values are always <strong>strings</strong>, even when the input type is number. That is why we wrap the value in <code>Number()</code> before comparing it.</p>
 <h2>Practice</h2>
-<p>Build a tip calculator: an input for the bill amount, a button, and a paragraph that shows a 10% tip and the total.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="0" data-why="querySelector takes a CSS selector such as &quot;#title&quot; or &quot;.btn&quot;."><p class="q-text"><b>1.</b> Which method finds the first element that matches a CSS selector?</p><label class="opt"><input type="radio" name="q0" value="0"><span>document.querySelector()</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>document.find()</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>console.select()</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="textContent sets or reads the text inside an element."><p class="q-text"><b>2.</b> Which property changes the text inside an element?</p><label class="opt"><input type="radio" name="q1" value="0"><span>textContent</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>value</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>length</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="addEventListener runs your function every time the event happens."><p class="q-text"><b>3.</b> How do you run code when a button is clicked?</p><label class="opt"><input type="radio" name="q2" value="0"><span>button.onClick = true</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>button.addEventListener("click", fn)</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>button.click(fn)</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="array-methods.html">&lsaquo; Array Methods</a><a class="btn" href="async-javascript.html">Asynchronous JavaScript &rsaquo;</a></nav></article></main>
+<p>Build a tip calculator: an input for the bill amount, a button, and a paragraph that shows a 10% tip and the total.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="0" data-why="querySelector takes a CSS selector such as &quot;#title&quot; or &quot;.btn&quot;."><p class="q-text"><b>1.</b> Which method finds the first element that matches a CSS selector?</p><label class="opt"><input type="radio" name="q0" value="0"><span>document.querySelector()</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>document.find()</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>console.select()</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="textContent sets or reads the text inside an element."><p class="q-text"><b>2.</b> Which property changes the text inside an element?</p><label class="opt"><input type="radio" name="q1" value="0"><span>textContent</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>value</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>length</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="addEventListener runs your function every time the event happens."><p class="q-text"><b>3.</b> How do you run code when a button is clicked?</p><label class="opt"><input type="radio" name="q2" value="0"><span>button.onClick = true</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>button.addEventListener("click", fn)</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>button.click(fn)</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="array-methods.html">&lsaquo; Array Methods</a><a class="btn" href="async-javascript.html">Asynchronous JavaScript &rsaquo;</a></nav></article><section class="comments" data-page="js/dom-and-events" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
 </div>
 <footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
-<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
 <script src="../app.js"></script>
+<script src="../comments.js"></script>
 </body>
 </html>

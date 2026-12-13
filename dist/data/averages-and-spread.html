@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Averages and Spread | Data Analysis Tutorial | CodeClass</title>
+<meta name="description" content="Choose between the mean and the median, and describe how spread out your numbers are.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/data/averages-and-spread.html">
+<meta property="og:title" content="Averages and Spread | Data Analysis Tutorial | CodeClass">
+<meta property="og:description" content="Choose between the mean and the median, and describe how spread out your numbers are.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Data Analysis lessons"><p class="side-h">Data Analysis Tutorial</p><ol><li><a href="introduction.html" data-slug="data/introduction">Introduction to Data Analysis</a></li><li><a href="tables-with-pandas.html" data-slug="data/tables-with-pandas">Tables with pandas</a></li><li><a href="selecting-and-filtering.html" data-slug="data/selecting-and-filtering">Selecting and Filtering</a></li><li><a href="sorting-and-new-columns.html" data-slug="data/sorting-and-new-columns">Sorting and New Columns</a></li><li><a href="cleaning-messy-data.html" data-slug="data/cleaning-messy-data">Cleaning Messy Data</a></li><li><a href="averages-and-spread.html" data-slug="data/averages-and-spread">Averages and Spread</a></li><li><a href="grouping.html" data-slug="data/grouping">Grouping Data</a></li><li><a href="dates-and-trends.html" data-slug="data/dates-and-trends">Dates and Trends</a></li><li><a href="joining-tables.html" data-slug="data/joining-tables">Joining Tables</a></li><li><a href="charts.html" data-slug="data/charts">Charts with Matplotlib</a></li><li><a href="honest-conclusions.html" data-slug="data/honest-conclusions">Links, Causes and Honest Conclusions</a></li><li><a href="project-shop-report.html" data-slug="data/project-shop-report">Project: Shop Sales Report</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="data/averages-and-spread"><p class="crumb"><a href="index.html">Data Analysis</a> &rsaquo; Lesson 6 of 12</p><h1>Averages and Spread</h1><p class="lede">Choose between the mean and the median, and describe how spread out your numbers are.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="cleaning-messy-data.html">&lsaquo; Cleaning Messy Data</a><a class="btn" href="grouping.html">Grouping Data &rsaquo;</a></nav><h2>Mean and median</h2>
+<p>The <strong>mean</strong> is what most people call the average: add everything up and divide by how many there are. The <strong>median</strong> is the middle value once the numbers are in order.</p>
+<figure class="example" id="ex1" data-lang="py" data-code="&quot;import pandas as pd\n\npay = pd.Series([50, 55, 60, 65, 1000])\nprint(\&quot;Mean:  \&quot;, pay.mean())\nprint(\&quot;Median:\&quot;, pay.median())&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">pay</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">50</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">65</span><span class="p">,</span> <span class="mi">1000</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Mean:  &quot;</span><span class="p">,</span> <span class="n">pay</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Median:&quot;</span><span class="p">,</span> <span class="n">pay</span><span class="o">.</span><span class="n">median</span><span class="p">())</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Mean:   246.0
+Median: 60.0</pre></div></figure>
+<p>Nobody in that list earns anything close to 246. One huge value pulled the mean up. The median, 60, describes a typical person much better.</p>
+<p class="callout tip"><strong>Tip:</strong> Work out both. If they are far apart, a few very large or very small values are pulling the mean. Say so when you share your answer.</p>
+<h2>Our shop's orders</h2>
+<figure class="example" id="ex2" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\ntotal = sales[\&quot;quantity\&quot;] * sales[\&quot;unit_price\&quot;]\nprint(f\&quot;Mean order:   \u20a6{total.mean():,.0f}\&quot;)\nprint(f\&quot;Median order: \u20a6{total.median():,.0f}\&quot;)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="n">total</span> <span class="o">=</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;quantity&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;unit_price&quot;</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Mean order:   ₦</span><span class="si">{</span><span class="n">total</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Median order: ₦</span><span class="si">{</span><span class="n">total</span><span class="o">.</span><span class="n">median</span><span class="p">()</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Mean order:   ₦8,979
+Median order: ₦8,400</pre></div></figure>
+<p>The mean is a little higher than the median, because a small number of big orders pull it up.</p>
+<h2>The most common value</h2>
+<p>For words, you cannot work out a mean. Use the <strong>mode</strong>, the value that appears most often:</p>
+<figure class="example" id="ex3" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nprint(sales[\&quot;product\&quot;].mode()[0])&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="p">[</span><span class="s2">&quot;product&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">mode</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Exercise book</pre></div></figure>
+<h2>How spread out are the numbers?</h2>
+<p>Two classes can have the same average and be very different:</p>
+<figure class="example" id="ex4" data-lang="py" data-code="&quot;import pandas as pd\n\nclass_a = pd.Series([58, 60, 62, 60, 60])\nclass_b = pd.Series([20, 95, 60, 30, 95])\nfor name, marks in [(\&quot;A\&quot;, class_a), (\&quot;B\&quot;, class_b)]:\n    print(name, \&quot;mean:\&quot;, marks.mean(), \&quot;range:\&quot;, marks.max() - marks.min(),\n          \&quot;std:\&quot;, round(marks.std(), 1))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">class_a</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">58</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">])</span>
+<span class="n">class_b</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">20</span><span class="p">,</span> <span class="mi">95</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">95</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">marks</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="n">class_a</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;B&quot;</span><span class="p">,</span> <span class="n">class_b</span><span class="p">)]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;mean:&quot;</span><span class="p">,</span> <span class="n">marks</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="s2">&quot;range:&quot;</span><span class="p">,</span> <span class="n">marks</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">-</span> <span class="n">marks</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span>
+          <span class="s2">&quot;std:&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">marks</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span> <span class="mi">1</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>A mean: 60.0 range: 4 std: 1.4
+B mean: 60.0 range: 75 std: 35.2</pre></div></figure>
+<ul>
+<li>The <strong>range</strong> is the largest value minus the smallest.</li>
+<li>The <strong>standard deviation</strong> (<code>std</code>) shows how far values usually are from the mean.</li>
+</ul>
+<p>In class A everyone is doing about the same. In class B some students need help now, and the average hides it.</p>
+<h2>Quartiles</h2>
+<p>Quartiles cut the sorted data into four equal parts:</p>
+<figure class="example" id="ex5" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\ntotal = sales[\&quot;quantity\&quot;] * sales[\&quot;unit_price\&quot;]\nprint(total.quantile([0.25, 0.5, 0.75]))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="n">total</span> <span class="o">=</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;quantity&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;unit_price&quot;</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="o">.</span><span class="n">quantile</span><span class="p">([</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">]))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>0.25     4400.0
+0.50     8400.0
+0.75    10500.0
+dtype: float64</pre></div></figure>
+<p>Half of all orders are between the first number and the last one. That is a clear, honest way to describe a "normal" order.</p>
+<h2>Find unusual values</h2>
+<p>A common rule calls a value unusual (an <strong>outlier</strong>) when it is more than 1.5 times the middle half's width away from that middle half:</p>
+<figure class="example" id="ex6" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nsales[\&quot;total\&quot;] = sales[\&quot;quantity\&quot;] * sales[\&quot;unit_price\&quot;]\nq1, q3 = sales[\&quot;total\&quot;].quantile([0.25, 0.75])\nlimit = q3 + 1.5 * (q3 - q1)\nunusual = sales[sales[\&quot;total\&quot;] &gt; limit]\nprint(\&quot;Limit:\&quot;, limit)\nprint(unusual[\&quot;product\&quot;].value_counts())&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="n">sales</span><span class="p">[</span><span class="s2">&quot;total&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;quantity&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;unit_price&quot;</span><span class="p">]</span>
+<span class="n">q1</span><span class="p">,</span> <span class="n">q3</span> <span class="o">=</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;total&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">quantile</span><span class="p">([</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">])</span>
+<span class="n">limit</span> <span class="o">=</span> <span class="n">q3</span> <span class="o">+</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">q3</span> <span class="o">-</span> <span class="n">q1</span><span class="p">)</span>
+<span class="n">unusual</span> <span class="o">=</span> <span class="n">sales</span><span class="p">[</span><span class="n">sales</span><span class="p">[</span><span class="s2">&quot;total&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">limit</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Limit:&quot;</span><span class="p">,</span> <span class="n">limit</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">unusual</span><span class="p">[</span><span class="s2">&quot;product&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Limit: 19650.0
+product
+Backpack    14
+Name: count, dtype: int64</pre></div></figure>
+<p>Every unusual order is for the same product, the most expensive one, bought two at a time. They are not mistakes. That is why you should look at outliers before you think about removing them.</p>
+<h2>Practice</h2>
+<p>Find the mean and median of <code>quantity</code> for exercise books only. Are they close together?</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="One very large value pulls the mean far away from everybody else. The median is the middle value."><p class="q-text"><b>1.</b> Five friends earn 50, 55, 60, 65 and 1,000. Which number best describes a typical friend?</p><label class="opt"><input type="radio" name="q0" value="0"><span>The mean (246)</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>The median (60)</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>The maximum (1,000)</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Standard deviation measures how far values usually are from the mean."><p class="q-text"><b>2.</b> What does a large standard deviation tell you?</p><label class="opt"><input type="radio" name="q1" value="0"><span>The values are spread far from the mean</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>The data has mistakes</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>The mean is large</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="It is the 75th percentile, also called the third quartile."><p class="q-text"><b>3.</b> What does the 75% row in <code>describe()</code> mean?</p><label class="opt"><input type="radio" name="q2" value="0"><span>75 values were counted</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>The answer is 75% correct</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Three quarters of the values are at or below this number</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="cleaning-messy-data.html">&lsaquo; Cleaning Messy Data</a><a class="btn" href="grouping.html">Grouping Data &rsaquo;</a></nav></article><section class="comments" data-page="data/averages-and-spread" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

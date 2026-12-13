@@ -6,7 +6,7 @@
 <title>Utility Types and Enums | TypeScript Tutorial | CodeClass</title>
 <meta name="description" content="Build new types from existing ones with Partial, Pick, Omit and Record, and group constants with enums.">
 <meta name="author" content="Seyi Musibau">
-<link rel="canonical" href="https://codeclass.vercel.app/ts/utility-types-and-enums.html">
+<link rel="canonical" href="https://codeclass-five.vercel.app/ts/utility-types-and-enums.html">
 <meta property="og:title" content="Utility Types and Enums | TypeScript Tutorial | CodeClass">
 <meta property="og:description" content="Build new types from existing ones with Partial, Pick, Omit and Record, and group constants with enums.">
 <meta property="og:type" content="article">
@@ -17,7 +17,7 @@
 <body>
 <header class="top">
   <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
-  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
   <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
 </header>
 <div class="layout with-nav">
@@ -110,10 +110,21 @@
 true</pre></div></figure>
 <p class="callout note"><strong>Note:</strong> Many TypeScript developers prefer a literal union (<code>type Role = "STUDENT" | "TEACHER" | "ADMIN"</code>) instead of an enum, because unions are plain strings at runtime and need no extra code. Both are fine. You will see enums in many real codebases, so it is good to recognise them.</p>
 <h2>Practice</h2>
-<p>Using the <code>Student</code> interface, create a type <code>StudentSummary</code> with only <code>name</code> and <code>score</code> using <code>Pick</code>, and write a function that turns a <code>Student[]</code> into a <code>StudentSummary[]</code>.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Partial turns all properties into optional ones, handy for updates."><p class="q-text"><b>1.</b> What does <code>Partial&lt;Student&gt;</code> do?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Deletes the Student type</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Makes every property of Student optional</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Makes every property read-only</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Pick&lt;Type, &quot;a&quot; | &quot;b&quot;&gt; keeps only the listed properties."><p class="q-text"><b>2.</b> Which utility type creates a type with only some chosen properties?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Pick</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Record</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Readonly</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="Record&lt;Keys, Value&gt; describes an object map."><p class="q-text"><b>3.</b> What does <code>Record&lt;string, number&gt;</code> describe?</p><label class="opt"><input type="radio" name="q2" value="0"><span>An array of numbers</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>An object whose keys are strings and values are numbers</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>A tuple</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="generics.html">&lsaquo; Generics</a><a class="btn" href="project-typed-quiz.html">Project: A Type-Safe Exam Quiz &rsaquo;</a></nav></article></main>
+<p>Using the <code>Student</code> interface, create a type <code>StudentSummary</code> with only <code>name</code> and <code>score</code> using <code>Pick</code>, and write a function that turns a <code>Student[]</code> into a <code>StudentSummary[]</code>.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Partial turns all properties into optional ones, handy for updates."><p class="q-text"><b>1.</b> What does <code>Partial&lt;Student&gt;</code> do?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Deletes the Student type</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Makes every property of Student optional</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Makes every property read-only</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Pick&lt;Type, &quot;a&quot; | &quot;b&quot;&gt; keeps only the listed properties."><p class="q-text"><b>2.</b> Which utility type creates a type with only some chosen properties?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Pick</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Record</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Readonly</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="Record&lt;Keys, Value&gt; describes an object map."><p class="q-text"><b>3.</b> What does <code>Record&lt;string, number&gt;</code> describe?</p><label class="opt"><input type="radio" name="q2" value="0"><span>An array of numbers</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>An object whose keys are strings and values are numbers</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>A tuple</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="generics.html">&lsaquo; Generics</a><a class="btn" href="project-typed-quiz.html">Project: A Type-Safe Exam Quiz &rsaquo;</a></nav></article><section class="comments" data-page="ts/utility-types-and-enums" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
 </div>
 <footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
-<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
 <script src="../app.js"></script>
+<script src="../comments.js"></script>
 </body>
 </html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleaning Messy Data | Data Analysis Tutorial | CodeClass</title>
+<meta name="description" content="Find and fix duplicates, gaps, untidy text and numbers that are really text.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/data/cleaning-messy-data.html">
+<meta property="og:title" content="Cleaning Messy Data | Data Analysis Tutorial | CodeClass">
+<meta property="og:description" content="Find and fix duplicates, gaps, untidy text and numbers that are really text.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Data Analysis lessons"><p class="side-h">Data Analysis Tutorial</p><ol><li><a href="introduction.html" data-slug="data/introduction">Introduction to Data Analysis</a></li><li><a href="tables-with-pandas.html" data-slug="data/tables-with-pandas">Tables with pandas</a></li><li><a href="selecting-and-filtering.html" data-slug="data/selecting-and-filtering">Selecting and Filtering</a></li><li><a href="sorting-and-new-columns.html" data-slug="data/sorting-and-new-columns">Sorting and New Columns</a></li><li><a href="cleaning-messy-data.html" data-slug="data/cleaning-messy-data">Cleaning Messy Data</a></li><li><a href="averages-and-spread.html" data-slug="data/averages-and-spread">Averages and Spread</a></li><li><a href="grouping.html" data-slug="data/grouping">Grouping Data</a></li><li><a href="dates-and-trends.html" data-slug="data/dates-and-trends">Dates and Trends</a></li><li><a href="joining-tables.html" data-slug="data/joining-tables">Joining Tables</a></li><li><a href="charts.html" data-slug="data/charts">Charts with Matplotlib</a></li><li><a href="honest-conclusions.html" data-slug="data/honest-conclusions">Links, Causes and Honest Conclusions</a></li><li><a href="project-shop-report.html" data-slug="data/project-shop-report">Project: Shop Sales Report</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="data/cleaning-messy-data"><p class="crumb"><a href="index.html">Data Analysis</a> &rsaquo; Lesson 5 of 12</p><h1>Cleaning Messy Data</h1><p class="lede">Find and fix duplicates, gaps, untidy text and numbers that are really text.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="sorting-and-new-columns.html">&lsaquo; Sorting and New Columns</a><a class="btn" href="averages-and-spread.html">Averages and Spread &rsaquo;</a></nav><p>Real data is untidy. People make typing mistakes, forget boxes and press the button twice. If you skip cleaning, your answers will be wrong, and they will still <em>look</em> right.</p>
+<h2>Find the problems</h2>
+<p><code>messy_orders.csv</code> has only ten rows, so we can see everything that is wrong:</p>
+<figure class="example" id="ex1" data-lang="py" data-code="&quot;import pandas as pd\n\norders = pd.read_csv(\&quot;messy_orders.csv\&quot;)\nprint(orders)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">orders</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;messy_orders.csv&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">orders</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>   order_id        date    city        product  quantity unit_price
+0         1  2026-03-02   Lagos       Backpack       1.0      14500
+1         2  2026-03-02  lagos        Pen pack       3.0       1200
+2         3  2026-03-03   ABUJA     Calculator       NaN       8500
+3         4  2026-03-04   Abuja      Lunch box       2.0      4,200
+4         4  2026-03-04   Abuja      Lunch box       2.0      4,200
+5         5   not known  Ibadan       Pen pack       2.0       1200
+6         6  2026-03-06     NaN   Water bottle       1.0       3500
+7         7  2026-03-07   Enugu  Exercise book     200.0        400
+8         8  2026-03-07  Ibadan  Exercise book      12.0        400
+9         9  2026-03-08   Lagos       Backpack       1.0      14500</pre></div></figure>
+<p>Take a minute to look before you read on. There are at least six problems:</p>
+<ul>
+<li>order 4 appears twice</li>
+<li>the cities are written in different ways (<code>Lagos</code>, <code>lagos</code>, <code>ABUJA</code>)</li>
+<li>one quantity and one city are missing (<code>NaN</code> means "empty")</li>
+<li>one date says "not known"</li>
+<li>one price has a comma, <code>4,200</code>, so pandas treats the whole column as text</li>
+<li>one order is for 200 exercise books, which may be a mistake</li>
+</ul>
+<h2>Remove duplicates</h2>
+<figure class="example" id="ex2" data-lang="py" data-code="&quot;import pandas as pd\n\norders = pd.read_csv(\&quot;messy_orders.csv\&quot;)\nprint(\&quot;Before:\&quot;, len(orders))\norders = orders.drop_duplicates()\nprint(\&quot;After:\&quot;, len(orders))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">orders</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;messy_orders.csv&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Before:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">orders</span><span class="p">))</span>
+<span class="n">orders</span> <span class="o">=</span> <span class="n">orders</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;After:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">orders</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Before: 10
+After: 9</pre></div></figure>
+<h2>Tidy the text</h2>
+<p><code>.str</code> lets you use text tools on a whole column. <code>strip</code> removes spaces at the ends, and <code>title</code> makes the first letter a capital.</p>
+<figure class="example" id="ex3" data-lang="py" data-code="&quot;import pandas as pd\n\norders = pd.read_csv(\&quot;messy_orders.csv\&quot;).drop_duplicates()\nprint(list(orders[\&quot;city\&quot;].unique()))\norders[\&quot;city\&quot;] = orders[\&quot;city\&quot;].str.strip().str.title()\nprint(list(orders[\&quot;city\&quot;].unique()))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">orders</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;messy_orders.csv&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">orders</span><span class="p">[</span><span class="s2">&quot;city&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()))</span>
+<span class="n">orders</span><span class="p">[</span><span class="s2">&quot;city&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">orders</span><span class="p">[</span><span class="s2">&quot;city&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">title</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">orders</span><span class="p">[</span><span class="s2">&quot;city&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>[&#x27;Lagos&#x27;, &#x27;lagos &#x27;, &#x27;ABUJA&#x27;, &#x27;Abuja&#x27;, &#x27;Ibadan&#x27;, nan, &#x27; Enugu&#x27;]
+[&#x27;Lagos&#x27;, &#x27;Abuja&#x27;, &#x27;Ibadan&#x27;, nan, &#x27;Enugu&#x27;]</pre></div></figure>
+<h2>Fix numbers and dates</h2>
+<figure class="example" id="ex4" data-lang="py" data-code="&quot;import pandas as pd\n\norders = pd.read_csv(\&quot;messy_orders.csv\&quot;).drop_duplicates()\norders[\&quot;unit_price\&quot;] = pd.to_numeric(orders[\&quot;unit_price\&quot;].str.replace(\&quot;,\&quot;, \&quot;\&quot;))\norders[\&quot;date\&quot;] = pd.to_datetime(orders[\&quot;date\&quot;], errors=\&quot;coerce\&quot;)\nprint(orders[[\&quot;order_id\&quot;, \&quot;date\&quot;, \&quot;unit_price\&quot;]])&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">orders</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;messy_orders.csv&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span>
+<span class="n">orders</span><span class="p">[</span><span class="s2">&quot;unit_price&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">orders</span><span class="p">[</span><span class="s2">&quot;unit_price&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">))</span>
+<span class="n">orders</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">orders</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;coerce&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">orders</span><span class="p">[[</span><span class="s2">&quot;order_id&quot;</span><span class="p">,</span> <span class="s2">&quot;date&quot;</span><span class="p">,</span> <span class="s2">&quot;unit_price&quot;</span><span class="p">]])</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>   order_id       date  unit_price
+0         1 2026-03-02       14500
+1         2 2026-03-02        1200
+2         3 2026-03-03        8500
+3         4 2026-03-04        4200
+5         5        NaT        1200
+6         6 2026-03-06        3500
+7         7 2026-03-07         400
+8         8 2026-03-07         400
+9         9 2026-03-08       14500</pre></div></figure>
+<p>The unreadable date became <code>NaT</code>, which means "not a time". It is still missing, but now pandas knows it is missing.</p>
+<h2>Decide what to do about gaps</h2>
+<figure class="example" id="ex5" data-lang="py" data-code="&quot;import pandas as pd\n\norders = pd.read_csv(\&quot;messy_orders.csv\&quot;).drop_duplicates()\nprint(orders.isna().sum())\n\norders[\&quot;city\&quot;] = orders[\&quot;city\&quot;].fillna(\&quot;Unknown\&quot;)     # keep the row, label the gap\norders = orders.dropna(subset=[\&quot;quantity\&quot;])           # no quantity, so no total: leave it out\nprint(\&quot;Rows left:\&quot;, len(orders))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">orders</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;messy_orders.csv&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">orders</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+
+<span class="n">orders</span><span class="p">[</span><span class="s2">&quot;city&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">orders</span><span class="p">[</span><span class="s2">&quot;city&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s2">&quot;Unknown&quot;</span><span class="p">)</span>     <span class="c1"># keep the row, label the gap</span>
+<span class="n">orders</span> <span class="o">=</span> <span class="n">orders</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;quantity&quot;</span><span class="p">])</span>           <span class="c1"># no quantity, so no total: leave it out</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Rows left:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">orders</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>order_id      0
+date          0
+city          1
+product       0
+quantity      1
+unit_price    0
+dtype: int64
+Rows left: 8</pre></div></figure>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Good when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ask the person who made the data</td>
+<td>You can. This is the best choice</td>
+</tr>
+<tr>
+<td>Leave the row out</td>
+<td>The missing value is essential and only a few rows have the gap</td>
+</tr>
+<tr>
+<td>Label it "Unknown"</td>
+<td>The rest of the row is still useful</td>
+</tr>
+<tr>
+<td>Fill it with a typical value</td>
+<td>You have a good reason, and you tell people you did it</td>
+</tr>
+</tbody>
+</table>
+<p class="callout watch"><strong>Watch out:</strong> Never fill a gap with <code>0</code> just to make the error go away. Zero means "none". Empty means "we do not know".</p>
+<h2>Check strange values</h2>
+<p>An order of 200 exercise books might be a typing mistake, or a school buying for a whole class. <strong>Do not delete a value just because it is unusual.</strong> Find it, ask about it, and write down your decision.</p>
+<figure class="example" id="ex6" data-lang="py" data-code="&quot;import pandas as pd\n\norders = pd.read_csv(\&quot;messy_orders.csv\&quot;).drop_duplicates()\nprint(orders[orders[\&quot;quantity\&quot;] &gt; 50])&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">orders</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;messy_orders.csv&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">orders</span><span class="p">[</span><span class="n">orders</span><span class="p">[</span><span class="s2">&quot;quantity&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">50</span><span class="p">])</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>   order_id        date    city        product  quantity unit_price
+7         7  2026-03-07   Enugu  Exercise book     200.0        400</pre></div></figure>
+<h2>Keep it in one function</h2>
+<p>Put your cleaning steps in a function. Then anyone can see exactly what you changed, and you can run it again next month.</p>
+<figure class="example" id="ex7" data-lang="py" data-code="&quot;import pandas as pd\n\ndef clean(path):\n    df = pd.read_csv(path).drop_duplicates()\n    df[\&quot;city\&quot;] = df[\&quot;city\&quot;].str.strip().str.title().fillna(\&quot;Unknown\&quot;)\n    df[\&quot;unit_price\&quot;] = pd.to_numeric(df[\&quot;unit_price\&quot;].str.replace(\&quot;,\&quot;, \&quot;\&quot;))\n    df[\&quot;date\&quot;] = pd.to_datetime(df[\&quot;date\&quot;], errors=\&quot;coerce\&quot;)\n    df = df.dropna(subset=[\&quot;quantity\&quot;])\n    df[\&quot;total\&quot;] = df[\&quot;quantity\&quot;] * df[\&quot;unit_price\&quot;]\n    return df\n\norders = clean(\&quot;messy_orders.csv\&quot;)\nprint(orders[[\&quot;order_id\&quot;, \&quot;city\&quot;, \&quot;product\&quot;, \&quot;total\&quot;]])&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex7" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">clean</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">&quot;city&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;city&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">title</span><span class="p">()</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s2">&quot;Unknown&quot;</span><span class="p">)</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">&quot;unit_price&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;unit_price&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">))</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;coerce&quot;</span><span class="p">)</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;quantity&quot;</span><span class="p">])</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">&quot;total&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;quantity&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;unit_price&quot;</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">df</span>
+
+<span class="n">orders</span> <span class="o">=</span> <span class="n">clean</span><span class="p">(</span><span class="s2">&quot;messy_orders.csv&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">orders</span><span class="p">[[</span><span class="s2">&quot;order_id&quot;</span><span class="p">,</span> <span class="s2">&quot;city&quot;</span><span class="p">,</span> <span class="s2">&quot;product&quot;</span><span class="p">,</span> <span class="s2">&quot;total&quot;</span><span class="p">]])</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>   order_id     city        product    total
+0         1    Lagos       Backpack  14500.0
+1         2    Lagos       Pen pack   3600.0
+3         4    Abuja      Lunch box   8400.0
+5         5   Ibadan       Pen pack   2400.0
+6         6  Unknown   Water bottle   3500.0
+7         7    Enugu  Exercise book  80000.0
+8         8   Ibadan  Exercise book   4800.0
+9         9    Lagos       Backpack  14500.0</pre></div></figure>
+<h2>Practice</h2>
+<p>Change the <code>clean</code> function so that it also leaves out orders without a date. How many rows are left?</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Computers compare text exactly, so spaces and capital letters matter."><p class="q-text"><b>1.</b> Why do "Lagos" and "lagos " count as two different cities?</p><label class="opt"><input type="radio" name="q0" value="0"><span>pandas has a bug</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>The small letter and the extra space make them different text</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>One of them is a number</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="The bad values become NaT (an empty date), so you can find them and decide what to do."><p class="q-text"><b>2.</b> What does <code>errors="coerce"</code> do in <code>pd.to_datetime</code>?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Turns values it cannot read into empty ones</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Stops the program</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Guesses the date</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="There is no single right answer. Filling with 0 can be wrong, and so can deleting."><p class="q-text"><b>3.</b> A quantity is missing. What should you do first?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Always put 0</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Always delete the row</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Find out why it is missing, then choose and write down what you did</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="sorting-and-new-columns.html">&lsaquo; Sorting and New Columns</a><a class="btn" href="averages-and-spread.html">Averages and Spread &rsaquo;</a></nav></article><section class="comments" data-page="data/cleaning-messy-data" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

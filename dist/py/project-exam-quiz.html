@@ -6,7 +6,7 @@
 <title>Project: Exam Practice Quiz | Python Tutorial | CodeClass</title>
 <meta name="description" content="Use everything from the course to build a quiz that marks answers, shows corrections and scores each subject.">
 <meta name="author" content="Seyi Musibau">
-<link rel="canonical" href="https://codeclass.vercel.app/py/project-exam-quiz.html">
+<link rel="canonical" href="https://codeclass-five.vercel.app/py/project-exam-quiz.html">
 <meta property="og:title" content="Project: Exam Practice Quiz | Python Tutorial | CodeClass">
 <meta property="og:description" content="Use everything from the course to build a quiz that marks answers, shows corrections and scores each subject.">
 <meta property="og:type" content="article">
@@ -17,7 +17,7 @@
 <body>
 <header class="top">
   <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
-  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
   <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
 </header>
 <div class="layout with-nav">
@@ -107,10 +107,21 @@ By subject:
 </ol>
 <h2>You finished the Python course!</h2>
 <p>You can now write real Python programs with variables, conditions, loops, lists, dictionaries, functions, error handling, modules and files. That is the foundation for automation, data analysis and AI.</p>
-<p><strong>Where next?</strong> Try the <strong>pandas</strong> library for working with spreadsheets, or read about <strong>FastAPI</strong> to build your own web API.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="0" data-why="Storing the position lets us compare it directly with the option the student chose."><p class="q-text"><b>1.</b> Why does each question store <code>answer</code> as a number?</p><label class="opt"><input type="radio" name="q0" value="0"><span>It is the index of the correct option</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Numbers are faster than text</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Python cannot compare text</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="A dictionary maps each subject to its counts."><p class="q-text"><b>2.</b> Which structure did we use to count right answers per subject?</p><label class="opt"><input type="radio" name="q1" value="0"><span>A list</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>A dictionary</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>A tuple</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="modules-and-files.html">&lsaquo; Modules and Files</a><a class="btn" href="../index.html">All courses &rsaquo;</a></nav></article></main>
+<p><strong>Where next?</strong> Try the <strong>pandas</strong> library for working with spreadsheets, or read about <strong>FastAPI</strong> to build your own web API.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="0" data-why="Storing the position lets us compare it directly with the option the student chose."><p class="q-text"><b>1.</b> Why does each question store <code>answer</code> as a number?</p><label class="opt"><input type="radio" name="q0" value="0"><span>It is the index of the correct option</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Numbers are faster than text</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Python cannot compare text</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="A dictionary maps each subject to its counts."><p class="q-text"><b>2.</b> Which structure did we use to count right answers per subject?</p><label class="opt"><input type="radio" name="q1" value="0"><span>A list</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>A dictionary</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>A tuple</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="modules-and-files.html">&lsaquo; Modules and Files</a><a class="btn" href="../index.html">All courses &rsaquo;</a></nav></article><section class="comments" data-page="py/project-exam-quiz" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
 </div>
 <footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
-<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
 <script src="../app.js"></script>
+<script src="../comments.js"></script>
 </body>
 </html>

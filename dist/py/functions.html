@@ -6,7 +6,7 @@
 <title>Functions | Python Tutorial | CodeClass</title>
 <meta name="description" content="Write reusable functions with parameters, default values and return values, and add type hints.">
 <meta name="author" content="Seyi Musibau">
-<link rel="canonical" href="https://codeclass.vercel.app/py/functions.html">
+<link rel="canonical" href="https://codeclass-five.vercel.app/py/functions.html">
 <meta property="og:title" content="Functions | Python Tutorial | CodeClass">
 <meta property="og:description" content="Write reusable functions with parameters, default values and return values, and add type hints.">
 <meta property="og:type" content="article">
@@ -17,7 +17,7 @@
 <body>
 <header class="top">
   <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
-  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
   <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
 </header>
 <div class="layout with-nav">
@@ -94,10 +94,21 @@ Welcome to CodeClass, Zainab!</pre></div></figure>
 <span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
 </code></pre><div class="output error"><div class="out-label">Python says</div><pre>Line 6: NameError: name &#x27;message&#x27; is not defined</pre></div></figure>
 <h2>Practice</h2>
-<p>Write <code>is_even(n)</code> that returns True for even numbers, and <code>describe(name, score)</code> that returns a sentence with the student's grade, using <code>get_grade</code> from above.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Functions start with def, then the name and brackets."><p class="q-text"><b>1.</b> Which keyword defines a function in Python?</p><label class="opt"><input type="radio" name="q0" value="0"><span>function</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>def</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>func</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="Without return, a function gives back None."><p class="q-text"><b>2.</b> What does a function return if it has no return statement?</p><label class="opt"><input type="radio" name="q1" value="0"><span>0</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>None</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>An empty string</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Parameters with = have a default value and become optional."><p class="q-text"><b>3.</b> In <code>def greet(name, title="Mr")</code>, what is <code>title="Mr"</code>?</p><label class="opt"><input type="radio" name="q2" value="0"><span>A default value used when no title is passed</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>A required argument</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>A type hint</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="dictionaries.html">&lsaquo; Dictionaries and Sets</a><a class="btn" href="errors-and-exceptions.html">Errors and Exceptions &rsaquo;</a></nav></article></main>
+<p>Write <code>is_even(n)</code> that returns True for even numbers, and <code>describe(name, score)</code> that returns a sentence with the student's grade, using <code>get_grade</code> from above.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Functions start with def, then the name and brackets."><p class="q-text"><b>1.</b> Which keyword defines a function in Python?</p><label class="opt"><input type="radio" name="q0" value="0"><span>function</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>def</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>func</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="Without return, a function gives back None."><p class="q-text"><b>2.</b> What does a function return if it has no return statement?</p><label class="opt"><input type="radio" name="q1" value="0"><span>0</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>None</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>An empty string</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Parameters with = have a default value and become optional."><p class="q-text"><b>3.</b> In <code>def greet(name, title="Mr")</code>, what is <code>title="Mr"</code>?</p><label class="opt"><input type="radio" name="q2" value="0"><span>A default value used when no title is passed</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>A required argument</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>A type hint</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="dictionaries.html">&lsaquo; Dictionaries and Sets</a><a class="btn" href="errors-and-exceptions.html">Errors and Exceptions &rsaquo;</a></nav></article><section class="comments" data-page="py/functions" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
 </div>
 <footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
-<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
 <script src="../app.js"></script>
+<script src="../comments.js"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
 <title>Loops | Python Tutorial | CodeClass</title>
 <meta name="description" content="Repeat code with for and while loops, use range(), and control loops with break and continue.">
 <meta name="author" content="Seyi Musibau">
-<link rel="canonical" href="https://codeclass.vercel.app/py/loops.html">
+<link rel="canonical" href="https://codeclass-five.vercel.app/py/loops.html">
 <meta property="og:title" content="Loops | Python Tutorial | CodeClass">
 <meta property="og:description" content="Repeat code with for and while loops, use range(), and control loops with break and continue.">
 <meta property="og:type" content="article">
@@ -17,7 +17,7 @@
 <body>
 <header class="top">
   <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
-  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
   <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
 </header>
 <div class="layout with-nav">
@@ -114,10 +114,21 @@ Question 5
 2 4 6 8 10</pre></div></figure>
 <p><code>end=" "</code> tells <code>print()</code> to finish with a space instead of a new line.</p>
 <h2>Practice</h2>
-<p>Print the numbers 1 to 20, but print "Fizz" for multiples of 3, "Buzz" for multiples of 5, and "FizzBuzz" for multiples of both.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="range stops before the second number."><p class="q-text"><b>1.</b> What numbers does <code>range(1, 4)</code> produce?</p><label class="opt"><input type="radio" name="q0" value="0"><span>1, 2, 3, 4</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>1, 2, 3</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>0, 1, 2, 3</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="A for loop hands you each item in turn."><p class="q-text"><b>2.</b> Which loop is best for going through every item in a list?</p><label class="opt"><input type="radio" name="q1" value="0"><span>for</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>while</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>match</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="break exits the loop immediately."><p class="q-text"><b>3.</b> What does <code>break</code> do?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Skips one round</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Stops the loop completely</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Restarts the loop</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="conditions.html">&lsaquo; If, Elif and Else</a><a class="btn" href="lists-and-tuples.html">Lists and Tuples &rsaquo;</a></nav></article></main>
+<p>Print the numbers 1 to 20, but print "Fizz" for multiples of 3, "Buzz" for multiples of 5, and "FizzBuzz" for multiples of both.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="range stops before the second number."><p class="q-text"><b>1.</b> What numbers does <code>range(1, 4)</code> produce?</p><label class="opt"><input type="radio" name="q0" value="0"><span>1, 2, 3, 4</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>1, 2, 3</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>0, 1, 2, 3</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="A for loop hands you each item in turn."><p class="q-text"><b>2.</b> Which loop is best for going through every item in a list?</p><label class="opt"><input type="radio" name="q1" value="0"><span>for</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>while</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>match</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="break exits the loop immediately."><p class="q-text"><b>3.</b> What does <code>break</code> do?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Skips one round</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Stops the loop completely</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Restarts the loop</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="conditions.html">&lsaquo; If, Elif and Else</a><a class="btn" href="lists-and-tuples.html">Lists and Tuples &rsaquo;</a></nav></article><section class="comments" data-page="py/loops" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
 </div>
 <footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
-<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
 <script src="../app.js"></script>
+<script src="../comments.js"></script>
 </body>
 </html>

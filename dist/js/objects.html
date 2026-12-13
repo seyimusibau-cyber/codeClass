@@ -6,7 +6,7 @@
 <title>Objects | JavaScript Tutorial | CodeClass</title>
 <meta name="description" content="Group related values into objects, read and update properties, add methods, and loop over keys.">
 <meta name="author" content="Seyi Musibau">
-<link rel="canonical" href="https://codeclass.vercel.app/js/objects.html">
+<link rel="canonical" href="https://codeclass-five.vercel.app/js/objects.html">
 <meta property="og:title" content="Objects | JavaScript Tutorial | CodeClass">
 <meta property="og:description" content="Group related values into objects, read and update properties, add methods, and loop over keys.">
 <meta property="og:type" content="article">
@@ -17,7 +17,7 @@
 <body>
 <header class="top">
   <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
-  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
   <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
 </header>
 <div class="layout with-nav">
@@ -116,10 +116,21 @@ Bayo: 57
 Chika: 91</pre></div></figure>
 <p>In the next lesson you will learn powerful array methods that make working with lists like this much easier.</p>
 <h2>Practice</h2>
-<p>Create an object for your favourite phone with properties for brand, model, price and storage. Add a method <code>describe()</code> that returns a sentence about the phone, then print it.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Dot notation reads a property by its name."><p class="q-text"><b>1.</b> Given <code>const s = { name: "Ife", age: 15 }</code>, how do you read the name?</p><label class="opt"><input type="radio" name="q0" value="0"><span><code>s(name)</code></span></label><label class="opt"><input type="radio" name="q0" value="1"><span><code>s.name</code></span></label><label class="opt"><input type="radio" name="q0" value="2"><span><code>s[0]</code></span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="When a property&#x27;s value is a function, we call it a method."><p class="q-text"><b>2.</b> What is a method?</p><label class="opt"><input type="radio" name="q1" value="0"><span>A function stored as a property of an object</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>A type of loop</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>A variable that cannot change</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="Object.keys gives you an array of the property names."><p class="q-text"><b>3.</b> What does <code>Object.keys({ a: 1, b: 2 })</code> return?</p><label class="opt"><input type="radio" name="q2" value="0"><span>[1, 2]</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>["a", "b"]</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>2</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="arrays.html">&lsaquo; Arrays</a><a class="btn" href="array-methods.html">Array Methods &rsaquo;</a></nav></article></main>
+<p>Create an object for your favourite phone with properties for brand, model, price and storage. Add a method <code>describe()</code> that returns a sentence about the phone, then print it.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="Dot notation reads a property by its name."><p class="q-text"><b>1.</b> Given <code>const s = { name: "Ife", age: 15 }</code>, how do you read the name?</p><label class="opt"><input type="radio" name="q0" value="0"><span><code>s(name)</code></span></label><label class="opt"><input type="radio" name="q0" value="1"><span><code>s.name</code></span></label><label class="opt"><input type="radio" name="q0" value="2"><span><code>s[0]</code></span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="When a property&#x27;s value is a function, we call it a method."><p class="q-text"><b>2.</b> What is a method?</p><label class="opt"><input type="radio" name="q1" value="0"><span>A function stored as a property of an object</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>A type of loop</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>A variable that cannot change</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="Object.keys gives you an array of the property names."><p class="q-text"><b>3.</b> What does <code>Object.keys({ a: 1, b: 2 })</code> return?</p><label class="opt"><input type="radio" name="q2" value="0"><span>[1, 2]</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>["a", "b"]</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>2</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="arrays.html">&lsaquo; Arrays</a><a class="btn" href="array-methods.html">Array Methods &rsaquo;</a></nav></article><section class="comments" data-page="js/objects" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
 </div>
 <footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
-<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
 <script src="../app.js"></script>
+<script src="../comments.js"></script>
 </body>
 </html>

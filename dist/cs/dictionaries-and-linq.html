@@ -6,7 +6,7 @@
 <title>Dictionaries and LINQ | C# and .NET Tutorial | CodeClass</title>
 <meta name="description" content="Look things up with Dictionary&lt;TKey, TValue&gt;, and filter, sort and summarise data with LINQ.">
 <meta name="author" content="Seyi Musibau">
-<link rel="canonical" href="https://codeclass.vercel.app/cs/dictionaries-and-linq.html">
+<link rel="canonical" href="https://codeclass-five.vercel.app/cs/dictionaries-and-linq.html">
 <meta property="og:title" content="Dictionaries and LINQ | C# and .NET Tutorial | CodeClass">
 <meta property="og:description" content="Look things up with Dictionary&lt;TKey, TValue&gt;, and filter, sort and summarise data with LINQ.">
 <meta property="og:type" content="article">
@@ -17,7 +17,7 @@
 <body>
 <header class="top">
   <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
-  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
   <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
 </header>
 <div class="layout with-nav">
@@ -104,10 +104,21 @@ True</pre></div></figure>
 SS2: average 86.5, best Chika
 SS1: average 56.5, best Dapo</pre></div></figure>
 <h2>Practice</h2>
-<p>Given a list of students with scores, use LINQ to print the names of everyone who passed (50 or more), sorted alphabetically, and the class average.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="TryGetValue is the safe way to look up a key that might not exist."><p class="q-text"><b>1.</b> What does <code>TryGetValue</code> do?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Crashes if the key is missing</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Returns false instead of crashing when the key is missing</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Adds a key</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Where keeps the items that match the condition."><p class="q-text"><b>2.</b> What does <code>scores.Where(s =&gt; s &gt;= 50)</code> produce?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Only the scores that are 50 or more</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>true or false</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>The number of scores</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="Select maps each item to a new value."><p class="q-text"><b>3.</b> Which LINQ method transforms every item?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Where</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Select</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Count</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="classes-and-objects.html">&lsaquo; Classes and Objects</a><a class="btn" href="exceptions-and-null.html">Exceptions and Null Safety &rsaquo;</a></nav></article></main>
+<p>Given a list of students with scores, use LINQ to print the names of everyone who passed (50 or more), sorted alphabetically, and the class average.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="TryGetValue is the safe way to look up a key that might not exist."><p class="q-text"><b>1.</b> What does <code>TryGetValue</code> do?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Crashes if the key is missing</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Returns false instead of crashing when the key is missing</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Adds a key</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Where keeps the items that match the condition."><p class="q-text"><b>2.</b> What does <code>scores.Where(s =&gt; s &gt;= 50)</code> produce?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Only the scores that are 50 or more</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>true or false</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>The number of scores</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="Select maps each item to a new value."><p class="q-text"><b>3.</b> Which LINQ method transforms every item?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Where</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Select</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Count</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="classes-and-objects.html">&lsaquo; Classes and Objects</a><a class="btn" href="exceptions-and-null.html">Exceptions and Null Safety &rsaquo;</a></nav></article><section class="comments" data-page="cs/dictionaries-and-linq" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
 </div>
 <footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
-<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
 <script src="../app.js"></script>
+<script src="../comments.js"></script>
 </body>
 </html>

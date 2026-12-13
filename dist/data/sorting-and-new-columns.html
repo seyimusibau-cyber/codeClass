@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorting and New Columns | Data Analysis Tutorial | CodeClass</title>
+<meta name="description" content="Work out new facts from the columns you have, then sort to find the top and the bottom.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/data/sorting-and-new-columns.html">
+<meta property="og:title" content="Sorting and New Columns | Data Analysis Tutorial | CodeClass">
+<meta property="og:description" content="Work out new facts from the columns you have, then sort to find the top and the bottom.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Data Analysis lessons"><p class="side-h">Data Analysis Tutorial</p><ol><li><a href="introduction.html" data-slug="data/introduction">Introduction to Data Analysis</a></li><li><a href="tables-with-pandas.html" data-slug="data/tables-with-pandas">Tables with pandas</a></li><li><a href="selecting-and-filtering.html" data-slug="data/selecting-and-filtering">Selecting and Filtering</a></li><li><a href="sorting-and-new-columns.html" data-slug="data/sorting-and-new-columns">Sorting and New Columns</a></li><li><a href="cleaning-messy-data.html" data-slug="data/cleaning-messy-data">Cleaning Messy Data</a></li><li><a href="averages-and-spread.html" data-slug="data/averages-and-spread">Averages and Spread</a></li><li><a href="grouping.html" data-slug="data/grouping">Grouping Data</a></li><li><a href="dates-and-trends.html" data-slug="data/dates-and-trends">Dates and Trends</a></li><li><a href="joining-tables.html" data-slug="data/joining-tables">Joining Tables</a></li><li><a href="charts.html" data-slug="data/charts">Charts with Matplotlib</a></li><li><a href="honest-conclusions.html" data-slug="data/honest-conclusions">Links, Causes and Honest Conclusions</a></li><li><a href="project-shop-report.html" data-slug="data/project-shop-report">Project: Shop Sales Report</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="data/sorting-and-new-columns"><p class="crumb"><a href="index.html">Data Analysis</a> &rsaquo; Lesson 4 of 12</p><h1>Sorting and New Columns</h1><p class="lede">Work out new facts from the columns you have, then sort to find the top and the bottom.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="selecting-and-filtering.html">&lsaquo; Selecting and Filtering</a><a class="btn" href="cleaning-messy-data.html">Cleaning Messy Data &rsaquo;</a></nav><h2>Make a new column</h2>
+<p>Our data has a quantity and a unit price, but not the money each order brought in. We can work it out:</p>
+<figure class="example" id="ex1" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nsales[\&quot;total\&quot;] = sales[\&quot;quantity\&quot;] * sales[\&quot;unit_price\&quot;]\nprint(sales[[\&quot;product\&quot;, \&quot;quantity\&quot;, \&quot;unit_price\&quot;, \&quot;total\&quot;]].head(3))\nprint(f\&quot;All sales: \u20a6{sales[&#x27;total&#x27;].sum():,}\&quot;)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="n">sales</span><span class="p">[</span><span class="s2">&quot;total&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;quantity&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;unit_price&quot;</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="p">[[</span><span class="s2">&quot;product&quot;</span><span class="p">,</span> <span class="s2">&quot;quantity&quot;</span><span class="p">,</span> <span class="s2">&quot;unit_price&quot;</span><span class="p">,</span> <span class="s2">&quot;total&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;All sales: ₦</span><span class="si">{</span><span class="n">sales</span><span class="p">[</span><span class="s1">&#39;total&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>         product  quantity  unit_price  total
+0     Calculator         2        8500  17000
+1      Lunch box         1        4200   4200
+2  Exercise book        22         400   8800
+All sales: ₦2,693,600</pre></div></figure>
+<p>There is no loop. pandas does the sum for <strong>every row</strong> at once. The <code>:,</code> in the f-string adds the commas that make big numbers readable.</p>
+<h2>Sort</h2>
+<figure class="example" id="ex2" data-lang="py" data-code="&quot;import pandas as pd\n\nproducts = pd.read_csv(\&quot;products.csv\&quot;)\nranked = products.sort_values(\&quot;cost_price\&quot;, ascending=False)\nprint(ranked)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">products</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;products.csv&quot;</span><span class="p">)</span>
+<span class="n">ranked</span> <span class="o">=</span> <span class="n">products</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;cost_price&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ranked</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>         product    supplier  cost_price
+3       Backpack     CarryCo        9800
+2     Calculator  TechSource        6100
+5      Desk lamp  TechSource        5200
+4      Lunch box     CarryCo        2900
+1       Pen pack  PaperWorks         750
+0  Exercise book  PaperWorks         260</pre></div></figure>
+<p>Look at the index on the left. Each row keeps its old label when it moves.</p>
+<p>You can sort by two columns: first by city, then by the largest total inside each city.</p>
+<figure class="example" id="ex3" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nsales[\&quot;total\&quot;] = sales[\&quot;quantity\&quot;] * sales[\&quot;unit_price\&quot;]\nranked = sales.sort_values([\&quot;city\&quot;, \&quot;total\&quot;], ascending=[True, False])\nprint(ranked[[\&quot;city\&quot;, \&quot;product\&quot;, \&quot;total\&quot;]].head(4))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="n">sales</span><span class="p">[</span><span class="s2">&quot;total&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;quantity&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;unit_price&quot;</span><span class="p">]</span>
+<span class="n">ranked</span> <span class="o">=</span> <span class="n">sales</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">&quot;city&quot;</span><span class="p">,</span> <span class="s2">&quot;total&quot;</span><span class="p">],</span> <span class="n">ascending</span><span class="o">=</span><span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ranked</span><span class="p">[[</span><span class="s2">&quot;city&quot;</span><span class="p">,</span> <span class="s2">&quot;product&quot;</span><span class="p">,</span> <span class="s2">&quot;total&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>      city     product  total
+88   Abuja    Backpack  29000
+140  Abuja    Backpack  29000
+188  Abuja    Backpack  29000
+6    Abuja  Calculator  17000</pre></div></figure>
+<p class="callout remember"><strong>Remember:</strong> <code>sort_values</code> gives you a <strong>new</strong> table. The original stays in its old order unless you save the result in a variable.</p>
+<h2>Top and bottom, the short way</h2>
+<figure class="example" id="ex4" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nprint(sales.nlargest(3, \&quot;quantity\&quot;)[[\&quot;product\&quot;, \&quot;quantity\&quot;]])&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="s2">&quot;quantity&quot;</span><span class="p">)[[</span><span class="s2">&quot;product&quot;</span><span class="p">,</span> <span class="s2">&quot;quantity&quot;</span><span class="p">]])</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>          product  quantity
+50  Exercise book        24
+18  Exercise book        23
+22  Exercise book        23</pre></div></figure>
+<h2>Put rows into groups with a rule</h2>
+<p><code>cut</code> turns numbers into labels, such as small, medium and large orders:</p>
+<figure class="example" id="ex5" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nsales[\&quot;total\&quot;] = sales[\&quot;quantity\&quot;] * sales[\&quot;unit_price\&quot;]\nsales[\&quot;size\&quot;] = pd.cut(sales[\&quot;total\&quot;], bins=[0, 5000, 15000, 100000],\n                       labels=[\&quot;small\&quot;, \&quot;medium\&quot;, \&quot;large\&quot;])\nprint(sales[\&quot;size\&quot;].value_counts())&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex5" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="n">sales</span><span class="p">[</span><span class="s2">&quot;total&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;quantity&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;unit_price&quot;</span><span class="p">]</span>
+<span class="n">sales</span><span class="p">[</span><span class="s2">&quot;size&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">cut</span><span class="p">(</span><span class="n">sales</span><span class="p">[</span><span class="s2">&quot;total&quot;</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5000</span><span class="p">,</span> <span class="mi">15000</span><span class="p">,</span> <span class="mi">100000</span><span class="p">],</span>
+                       <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;small&quot;</span><span class="p">,</span> <span class="s2">&quot;medium&quot;</span><span class="p">,</span> <span class="s2">&quot;large&quot;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="p">[</span><span class="s2">&quot;size&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>size
+medium    173
+small      92
+large      35
+Name: count, dtype: int64</pre></div></figure>
+<p>Here "small" means up to ₦5,000, "medium" means above that and up to ₦15,000, and "large" is anything more. Always write down rules like these, because someone else might draw the lines in different places.</p>
+<h2>Tidy the names</h2>
+<figure class="example" id="ex6" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nsales = sales.rename(columns={\&quot;unit_price\&quot;: \&quot;price\&quot;})\nsales = sales.drop(columns=[\&quot;order_id\&quot;, \&quot;category\&quot;])\nprint(list(sales.columns))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex6" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="n">sales</span> <span class="o">=</span> <span class="n">sales</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;unit_price&quot;</span><span class="p">:</span> <span class="s2">&quot;price&quot;</span><span class="p">})</span>
+<span class="n">sales</span> <span class="o">=</span> <span class="n">sales</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;order_id&quot;</span><span class="p">,</span> <span class="s2">&quot;category&quot;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">sales</span><span class="o">.</span><span class="n">columns</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>[&#x27;date&#x27;, &#x27;city&#x27;, &#x27;product&#x27;, &#x27;quantity&#x27;, &#x27;price&#x27;, &#x27;payment&#x27;]</pre></div></figure>
+<h2>Practice</h2>
+<p>Add a column called <code>discounted</code> that is 10% less than <code>total</code>. How much money would the shop lose if it gave everyone that discount?</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="0" data-why="pandas multiplies the two columns row by row."><p class="q-text"><b>1.</b> What does <code>sales["total"] = sales["quantity"] * sales["unit_price"]</code> do?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Works out a total for every row and stores it in a new column</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Adds up the whole table to one number</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Changes the quantity column</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="Sorting goes from smallest to largest unless you say ascending=False."><p class="q-text"><b>2.</b> How do you sort from largest to smallest?</p><label class="opt"><input type="radio" name="q1" value="0"><span><code>sort_values("total")</code></span></label><label class="opt"><input type="radio" name="q1" value="1"><span><code>sort_values("total", ascending=False)</code></span></label><label class="opt"><input type="radio" name="q1" value="2"><span><code>max("total")</code></span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="nlargest is a short way to sort and take the top rows."><p class="q-text"><b>3.</b> What does <code>sales.nlargest(3, "total")</code> return?</p><label class="opt"><input type="radio" name="q2" value="0"><span>The number 3</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>The 3 smallest rows</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>The 3 rows with the largest totals</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="selecting-and-filtering.html">&lsaquo; Selecting and Filtering</a><a class="btn" href="cleaning-messy-data.html">Cleaning Messy Data &rsaquo;</a></nav></article><section class="comments" data-page="data/sorting-and-new-columns" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

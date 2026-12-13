@@ -6,7 +6,7 @@
 <title>Basic Types | TypeScript Tutorial | CodeClass</title>
 <meta name="description" content="Annotate variables with string, number and boolean, let TypeScript infer types, and know when to use any and unknown.">
 <meta name="author" content="Seyi Musibau">
-<link rel="canonical" href="https://codeclass.vercel.app/ts/basic-types.html">
+<link rel="canonical" href="https://codeclass-five.vercel.app/ts/basic-types.html">
 <meta property="og:title" content="Basic Types | TypeScript Tutorial | CodeClass">
 <meta property="og:description" content="Annotate variables with string, number and boolean, let TypeScript infer types, and know when to use any and unknown.">
 <meta property="og:type" content="article">
@@ -17,7 +17,7 @@
 <body>
 <header class="top">
   <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
-  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
   <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
 </header>
 <div class="layout with-nav">
@@ -85,10 +85,21 @@ Line 5: error TS2322: Type &#x27;string&#x27; is not assignable to type &#x27;nu
 <span class="p">}</span>
 </code></pre><div class="output"><div class="out-label">Output</div><pre>42</pre></div></figure>
 <h2>Practice</h2>
-<p>Declare typed variables for a phone: brand (string), price in naira (number) and whether it is in stock (boolean). Then try assigning a wrong type to each and read the error messages.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="A let variable assigned a string is inferred as string."><p class="q-text"><b>1.</b> What type does TypeScript infer for <code>let city = "Abuja"</code>?</p><label class="opt"><input type="radio" name="q0" value="0"><span>any</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>string</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>"Abuja"</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="any lets you do anything with a value, so TypeScript stops protecting you."><p class="q-text"><b>2.</b> Which type switches type checking OFF for a value?</p><label class="opt"><input type="radio" name="q1" value="0"><span>unknown</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>any</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>never</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="The annotation says number, so a string is rejected."><p class="q-text"><b>3.</b> Is <code>let count: number = "ten";</code> allowed?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Yes</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>No, a string is not assignable to number</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="introduction.html">&lsaquo; TypeScript Introduction</a><a class="btn" href="arrays-and-tuples.html">Arrays and Tuples &rsaquo;</a></nav></article></main>
+<p>Declare typed variables for a phone: brand (string), price in naira (number) and whether it is in stock (boolean). Then try assigning a wrong type to each and read the error messages.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="A let variable assigned a string is inferred as string."><p class="q-text"><b>1.</b> What type does TypeScript infer for <code>let city = "Abuja"</code>?</p><label class="opt"><input type="radio" name="q0" value="0"><span>any</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>string</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>"Abuja"</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="any lets you do anything with a value, so TypeScript stops protecting you."><p class="q-text"><b>2.</b> Which type switches type checking OFF for a value?</p><label class="opt"><input type="radio" name="q1" value="0"><span>unknown</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>any</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>never</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="The annotation says number, so a string is rejected."><p class="q-text"><b>3.</b> Is <code>let count: number = "ten";</code> allowed?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Yes</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>No, a string is not assignable to number</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="introduction.html">&lsaquo; TypeScript Introduction</a><a class="btn" href="arrays-and-tuples.html">Arrays and Tuples &rsaquo;</a></nav></article><section class="comments" data-page="ts/basic-types" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
 </div>
 <footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
-<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
 <script src="../app.js"></script>
+<script src="../comments.js"></script>
 </body>
 </html>

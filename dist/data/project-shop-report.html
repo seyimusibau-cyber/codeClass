@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project: Shop Sales Report | Data Analysis Tutorial | CodeClass</title>
+<meta name="description" content="Put every step together and answer a shop owner&#x27;s questions with numbers, a chart and a plain-English summary.">
+<meta name="author" content="Seyi Musibau">
+<link rel="canonical" href="https://codeclass-five.vercel.app/data/project-shop-report.html">
+<meta property="og:title" content="Project: Shop Sales Report | Data Analysis Tutorial | CodeClass">
+<meta property="og:description" content="Put every step together and answer a shop owner&#x27;s questions with numbers, a chart and a plain-English summary.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
+  <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
+</header>
+<div class="layout with-nav">
+<aside class="side" aria-label="Data Analysis lessons"><p class="side-h">Data Analysis Tutorial</p><ol><li><a href="introduction.html" data-slug="data/introduction">Introduction to Data Analysis</a></li><li><a href="tables-with-pandas.html" data-slug="data/tables-with-pandas">Tables with pandas</a></li><li><a href="selecting-and-filtering.html" data-slug="data/selecting-and-filtering">Selecting and Filtering</a></li><li><a href="sorting-and-new-columns.html" data-slug="data/sorting-and-new-columns">Sorting and New Columns</a></li><li><a href="cleaning-messy-data.html" data-slug="data/cleaning-messy-data">Cleaning Messy Data</a></li><li><a href="averages-and-spread.html" data-slug="data/averages-and-spread">Averages and Spread</a></li><li><a href="grouping.html" data-slug="data/grouping">Grouping Data</a></li><li><a href="dates-and-trends.html" data-slug="data/dates-and-trends">Dates and Trends</a></li><li><a href="joining-tables.html" data-slug="data/joining-tables">Joining Tables</a></li><li><a href="charts.html" data-slug="data/charts">Charts with Matplotlib</a></li><li><a href="honest-conclusions.html" data-slug="data/honest-conclusions">Links, Causes and Honest Conclusions</a></li><li><a href="project-shop-report.html" data-slug="data/project-shop-report">Project: Shop Sales Report</a></li></ol></aside>
+<main id="main"><article class="lesson" data-slug="data/project-shop-report"><p class="crumb"><a href="index.html">Data Analysis</a> &rsaquo; Lesson 12 of 12</p><h1>Project: Shop Sales Report</h1><p class="lede">Put every step together and answer a shop owner&#x27;s questions with numbers, a chart and a plain-English summary.</p><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="honest-conclusions.html">&lsaquo; Links, Causes and Honest Conclusions</a><a class="btn" href="../index.html">All courses &rsaquo;</a></nav><p>The shop owner has asked you three questions:</p>
+<ol>
+<li>How much did we sell, and is it going up or down?</li>
+<li>Which products should we make sure never run out?</li>
+<li>When do we need the most staff?</li>
+</ol>
+<p>Let's answer them, step by step.</p>
+<h2>Step 1: Load and check</h2>
+<figure class="example" id="ex1" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;, parse_dates=[\&quot;date\&quot;])\nprint(\&quot;Rows:\&quot;, len(sales))\nprint(\&quot;Repeated orders:\&quot;, sales[\&quot;order_id\&quot;].duplicated().sum())\nprint(\&quot;Empty cells:\&quot;, sales.isna().sum().sum())\nprint(\&quot;Quantities from\&quot;, sales[\&quot;quantity\&quot;].min(), \&quot;to\&quot;, sales[\&quot;quantity\&quot;].max())\nprint(\&quot;Dates from\&quot;, sales[\&quot;date\&quot;].min().date(), \&quot;to\&quot;, sales[\&quot;date\&quot;].max().date())&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex1" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">,</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Rows:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sales</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Repeated orders:&quot;</span><span class="p">,</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;order_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Empty cells:&quot;</span><span class="p">,</span> <span class="n">sales</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Quantities from&quot;</span><span class="p">,</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;quantity&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="s2">&quot;to&quot;</span><span class="p">,</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;quantity&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Dates from&quot;</span><span class="p">,</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="s2">&quot;to&quot;</span><span class="p">,</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">())</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Rows: 300
+Repeated orders: 0
+Empty cells: 0
+Quantities from 1 to 24
+Dates from 2026-01-01 to 2026-06-30</pre></div></figure>
+<p>No repeats, no gaps, and nothing strange. We can go on.</p>
+<h2>Step 2: How much, and which way?</h2>
+<figure class="example" id="ex2" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;, parse_dates=[\&quot;date\&quot;])\nsales[\&quot;total\&quot;] = sales[\&quot;quantity\&quot;] * sales[\&quot;unit_price\&quot;]\n\nmonthly = sales.groupby(sales[\&quot;date\&quot;].dt.to_period(\&quot;M\&quot;)).agg(\n    orders=(\&quot;order_id\&quot;, \&quot;count\&quot;), revenue=(\&quot;total\&quot;, \&quot;sum\&quot;))\nprint(f\&quot;Total: \u20a6{sales[&#x27;total&#x27;].sum():,}\&quot;)\nprint(monthly)&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex2" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">,</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">])</span>
+<span class="n">sales</span><span class="p">[</span><span class="s2">&quot;total&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;quantity&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;unit_price&quot;</span><span class="p">]</span>
+
+<span class="n">monthly</span> <span class="o">=</span> <span class="n">sales</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">sales</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">&quot;M&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+    <span class="n">orders</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;order_id&quot;</span><span class="p">,</span> <span class="s2">&quot;count&quot;</span><span class="p">),</span> <span class="n">revenue</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;total&quot;</span><span class="p">,</span> <span class="s2">&quot;sum&quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total: ₦</span><span class="si">{</span><span class="n">sales</span><span class="p">[</span><span class="s1">&#39;total&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">monthly</span><span class="p">)</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>Total: ₦2,693,600
+         orders  revenue
+date                    
+2026-01      72   685100
+2026-02      41   372500
+2026-03      52   507400
+2026-04      55   440500
+2026-05      49   454900
+2026-06      31   233200</pre></div></figure>
+<h2>Step 3: Which products matter most?</h2>
+<figure class="example" id="ex3" data-lang="py" data-code="&quot;import pandas as pd\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;)\nsales[\&quot;total\&quot;] = sales[\&quot;quantity\&quot;] * sales[\&quot;unit_price\&quot;]\n\nproducts = sales.groupby(\&quot;product\&quot;).agg(\n    orders=(\&quot;order_id\&quot;, \&quot;count\&quot;), revenue=(\&quot;total\&quot;, \&quot;sum\&quot;))\nproducts[\&quot;share\&quot;] = (products[\&quot;revenue\&quot;] / products[\&quot;revenue\&quot;].sum() * 100).round(1)\nprint(products.sort_values(\&quot;revenue\&quot;, ascending=False))&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex3" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">)</span>
+<span class="n">sales</span><span class="p">[</span><span class="s2">&quot;total&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;quantity&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;unit_price&quot;</span><span class="p">]</span>
+
+<span class="n">products</span> <span class="o">=</span> <span class="n">sales</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;product&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+    <span class="n">orders</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;order_id&quot;</span><span class="p">,</span> <span class="s2">&quot;count&quot;</span><span class="p">),</span> <span class="n">revenue</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;total&quot;</span><span class="p">,</span> <span class="s2">&quot;sum&quot;</span><span class="p">))</span>
+<span class="n">products</span><span class="p">[</span><span class="s2">&quot;share&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">products</span><span class="p">[</span><span class="s2">&quot;revenue&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">products</span><span class="p">[</span><span class="s2">&quot;revenue&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">products</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;revenue&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</code></pre><div class="output"><div class="out-label">Output</div><pre>               orders  revenue  share
+product                              
+Backpack           29   623500   23.1
+Exercise book      87   545600   20.3
+Calculator         33   459000   17.0
+Pen pack           70   390000   14.5
+Water bottle       44   381500   14.2
+Lunch box          37   294000   10.9</pre></div></figure>
+<p>Two different products matter for two different reasons. Backpacks bring in the most money from only a few orders. Exercise books are in the most orders, so customers would notice quickly if they ran out.</p>
+<h2>Step 4: When is the shop busy?</h2>
+<figure class="example" id="ex4" data-lang="py" data-code="&quot;import pandas as pd\nimport matplotlib.pyplot as plt\n\nsales = pd.read_csv(\&quot;shop_sales.csv\&quot;, parse_dates=[\&quot;date\&quot;])\ndays = [\&quot;Mon\&quot;, \&quot;Tue\&quot;, \&quot;Wed\&quot;, \&quot;Thu\&quot;, \&quot;Fri\&quot;, \&quot;Sat\&quot;, \&quot;Sun\&quot;]\nby_day = sales[\&quot;date\&quot;].dt.day_name().str[:3].value_counts().reindex(days)\n\nfig, ax = plt.subplots(figsize=(7, 4))\ncolours = [\&quot;#0f7f82\&quot; if day == \&quot;Sat\&quot; else \&quot;#b9c9cf\&quot; for day in days]\nbars = ax.bar(days, by_day, color=colours)\nax.bar_label(bars)\nax.set_title(\&quot;Saturday is the busiest day\&quot;)\nax.set_ylabel(\&quot;Orders, January to June 2026\&quot;)\nplt.show()&quot;"><div class="code-head"><span>Python</span><button class="try" data-target="ex4" type="button">Try it yourself &rsaquo;</button></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;shop_sales.csv&quot;</span><span class="p">,</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">])</span>
+<span class="n">days</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Mon&quot;</span><span class="p">,</span> <span class="s2">&quot;Tue&quot;</span><span class="p">,</span> <span class="s2">&quot;Wed&quot;</span><span class="p">,</span> <span class="s2">&quot;Thu&quot;</span><span class="p">,</span> <span class="s2">&quot;Fri&quot;</span><span class="p">,</span> <span class="s2">&quot;Sat&quot;</span><span class="p">,</span> <span class="s2">&quot;Sun&quot;</span><span class="p">]</span>
+<span class="n">by_day</span> <span class="o">=</span> <span class="n">sales</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">day_name</span><span class="p">()</span><span class="o">.</span><span class="n">str</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">days</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">colours</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;#0f7f82&quot;</span> <span class="k">if</span> <span class="n">day</span> <span class="o">==</span> <span class="s2">&quot;Sat&quot;</span> <span class="k">else</span> <span class="s2">&quot;#b9c9cf&quot;</span> <span class="k">for</span> <span class="n">day</span> <span class="ow">in</span> <span class="n">days</span><span class="p">]</span>
+<span class="n">bars</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">days</span><span class="p">,</span> <span class="n">by_day</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colours</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">bar_label</span><span class="p">(</span><span class="n">bars</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Saturday is the busiest day&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Orders, January to June 2026&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre><div class="output"><div class="out-label">Output</div><img class="chart" loading="lazy" src="../charts/bbaf3e89d448-1.png" alt="Chart: Saturday is the busiest day"></div></figure>
+<p>Here the colour means something: it points at the answer.</p>
+<h2>Step 5: Write it for a person</h2>
+<p>This is the part people read. Lead with the answers:</p>
+<blockquote>
+<p><strong>Sales report, January to June 2026</strong></p>
+<ul>
+<li>We sold <strong>₦2.69 million</strong> of goods in 300 orders. January was the best month (₦685,100) and June the slowest (₦233,200).</li>
+<li><strong>Never run out of backpacks or exercise books.</strong> Backpacks bring in the most money (23%). Exercise books are in the most orders (87 of 300).</li>
+<li><strong>Plan the most staff for Saturdays.</strong> They had 70 orders, against 20 on Sundays.</li>
+</ul>
+<p><em>What we do not know yet:</em> whether a quiet June is normal. We need last year's sales to compare.</p>
+</blockquote>
+<p>Notice what is in that summary: short sentences, only the numbers that matter, a clear suggestion, and an honest note about the limits.</p>
+<h2>Make it your own</h2>
+<ul>
+<li>Add profit, using <code>products.csv</code>. Remember that one product has no cost.</li>
+<li>Compare the cities. Does each one buy the same products?</li>
+<li>Use your own data: your spending for a month, your football team's results, or your class's attendance. Remove people's names before you share it.</li>
+</ul>
+<h2>Where to go next</h2>
+<p>You can now load, clean, group, join and chart data, and explain what you found. Good next steps are <strong>SQL</strong>, for data kept in databases, and <strong>statistics</strong>, for knowing how sure you can be.</p>
+<p>Well done for finishing the course!</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="The checks tell you whether the rest of the report can be trusted."><p class="q-text"><b>1.</b> Why check the data before starting the report?</p><label class="opt"><input type="radio" name="q0" value="0"><span>To make the code longer</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Because wrong data gives wrong answers that still look right</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>pandas will not work without it</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="0" data-why="Lead with the answer. Put the details after it for those who want them."><p class="q-text"><b>2.</b> What should come first in a report to a busy shop owner?</p><label class="opt"><input type="radio" name="q1" value="0"><span>The main answer</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>All of your code</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>A list of the libraries you used</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="2" data-why="One year cannot show whether a pattern repeats. Say what you know and what you would still need."><p class="q-text"><b>3.</b> The report shows sales fell after January. What is the honest conclusion?</p><label class="opt"><input type="radio" name="q2" value="0"><span>The shop is failing</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>February is always a bad month</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Sales fell, and we need last year's data to know if that is normal</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="honest-conclusions.html">&lsaquo; Links, Causes and Honest Conclusions</a><a class="btn" href="../index.html">All courses &rsaquo;</a></nav></article><section class="comments" data-page="data/project-shop-report" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
+</div>
+<footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
+<script src="../app.js"></script>
+<script src="../comments.js"></script>
+</body>
+</html>

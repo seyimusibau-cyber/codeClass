@@ -6,7 +6,7 @@
 <title>Functions | TypeScript Tutorial | CodeClass</title>
 <meta name="description" content="Type function parameters and return values, use optional and default parameters, and type arrow functions.">
 <meta name="author" content="Seyi Musibau">
-<link rel="canonical" href="https://codeclass.vercel.app/ts/functions.html">
+<link rel="canonical" href="https://codeclass-five.vercel.app/ts/functions.html">
 <meta property="og:title" content="Functions | TypeScript Tutorial | CodeClass">
 <meta property="og:description" content="Type function parameters and return values, use optional and default parameters, and type arrow functions.">
 <meta property="og:type" content="article">
@@ -17,7 +17,7 @@
 <body>
 <header class="top">
   <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
-  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
   <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
 </header>
 <div class="layout with-nav">
@@ -94,10 +94,21 @@ false</pre></div></figure>
 <p><code>(score: number) =&gt; number</code> reads as: <em>a function that takes a number and returns a number</em>.</p>
 <p class="callout tip"><strong>Tip:</strong> Notice we did not have to write a type for <code>s</code> in the arrow function on the last line. TypeScript knows from <code>change</code>'s type that <code>s</code> is a number. This is called <strong>contextual typing</strong>.</p>
 <h2>Practice</h2>
-<p>Write a typed function <code>getGrade(score: number): string</code> that returns A, B, C or F. Then write <code>formatResult(name: string, score: number, showGrade = true): string</code>.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="A ? after a parameter name makes it optional."><p class="q-text"><b>1.</b> In <code>function f(name?: string)</code>, what does the <code>?</code> mean?</p><label class="opt"><input type="radio" name="q0" value="0"><span>name must be a string</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>name is optional and may be undefined</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>name can be any type</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="void means the function does not return a useful value."><p class="q-text"><b>2.</b> What return type does a function that only logs and returns nothing have?</p><label class="opt"><input type="radio" name="q1" value="0"><span>null</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>void</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>undefined[]</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="The annotation is a promise, and TypeScript checks you keep it."><p class="q-text"><b>3.</b> Why annotate a function's return type?</p><label class="opt"><input type="radio" name="q2" value="0"><span>It is required for code to run</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>TypeScript then checks that every return gives the promised type</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>It makes the function faster</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="arrays-and-tuples.html">&lsaquo; Arrays and Tuples</a><a class="btn" href="objects-and-interfaces.html">Objects and Interfaces &rsaquo;</a></nav></article></main>
+<p>Write a typed function <code>getGrade(score: number): string</code> that returns A, B, C or F. Then write <code>formatResult(name: string, score: number, showGrade = true): string</code>.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="A ? after a parameter name makes it optional."><p class="q-text"><b>1.</b> In <code>function f(name?: string)</code>, what does the <code>?</code> mean?</p><label class="opt"><input type="radio" name="q0" value="0"><span>name must be a string</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>name is optional and may be undefined</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>name can be any type</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="void means the function does not return a useful value."><p class="q-text"><b>2.</b> What return type does a function that only logs and returns nothing have?</p><label class="opt"><input type="radio" name="q1" value="0"><span>null</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>void</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>undefined[]</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="The annotation is a promise, and TypeScript checks you keep it."><p class="q-text"><b>3.</b> Why annotate a function's return type?</p><label class="opt"><input type="radio" name="q2" value="0"><span>It is required for code to run</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>TypeScript then checks that every return gives the promised type</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>It makes the function faster</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="arrays-and-tuples.html">&lsaquo; Arrays and Tuples</a><a class="btn" href="objects-and-interfaces.html">Objects and Interfaces &rsaquo;</a></nav></article><section class="comments" data-page="ts/functions" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
 </div>
 <footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
-<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
 <script src="../app.js"></script>
+<script src="../comments.js"></script>
 </body>
 </html>

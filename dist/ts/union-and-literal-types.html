@@ -6,7 +6,7 @@
 <title>Union and Literal Types | TypeScript Tutorial | CodeClass</title>
 <meta name="description" content="Allow more than one type with unions, restrict values with literal types, and narrow types safely.">
 <meta name="author" content="Seyi Musibau">
-<link rel="canonical" href="https://codeclass.vercel.app/ts/union-and-literal-types.html">
+<link rel="canonical" href="https://codeclass-five.vercel.app/ts/union-and-literal-types.html">
 <meta property="og:title" content="Union and Literal Types | TypeScript Tutorial | CodeClass">
 <meta property="og:description" content="Allow more than one type with unions, restrict values with literal types, and narrow types safely.">
 <meta property="og:type" content="article">
@@ -17,7 +17,7 @@
 <body>
 <header class="top">
   <a class="brand" href="../index.html"><span class="logo">{ }</span> CodeClass</a>
-  <nav class="tracks-nav"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a></nav>
+  <details class="courses"><summary>Courses</summary><nav aria-label="Courses"><a href="../js/index.html">JavaScript</a><a href="../ts/index.html">TypeScript</a><a href="../py/index.html">Python</a><a href="../cs/index.html">C# and .NET</a><a href="../php/index.html">PHP</a><a href="../data/index.html">Data Analysis</a></nav></details>
   <button class="menu" type="button" aria-label="Open lesson menu" aria-expanded="false">&#9776;</button>
 </header>
 <div class="layout with-nav">
@@ -111,10 +111,21 @@ Bank transfer from GTBank
 Cash payment</pre></div></figure>
 <p>Inside <code>case "card"</code>, TypeScript knows <code>p</code> has <code>cardLast4</code>. Trying to read <code>p.bankName</code> there would be an error. If you later add a new payment method and forget to handle it, TypeScript can tell you.</p>
 <h2>Practice</h2>
-<p>Create a type <code>TrafficLight = "red" | "amber" | "green"</code> and a function that returns what a driver should do for each colour. Then try calling it with <code>"blue"</code> and read the error.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="A union of literal types allows exactly those values and nothing else."><p class="q-text"><b>1.</b> What values can a variable of type <code>"A" | "B" | "C"</code> hold?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Any string</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Only "A", "B" or "C"</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Any letter</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="TypeScript only allows what is safe for EVERY type in the union, until you narrow it."><p class="q-text"><b>2.</b> With <code>id: string | number</code>, why does <code>id.toUpperCase()</code> fail?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Strings have no toUpperCase</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>id might be a number, and numbers have no toUpperCase</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Unions cannot have methods</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="After a check like typeof x === &quot;string&quot;, TypeScript treats x as a string inside that block."><p class="q-text"><b>3.</b> What is narrowing?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Making a variable name shorter</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Checking a value so TypeScript knows its more specific type in that block</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Deleting a type</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="objects-and-interfaces.html">&lsaquo; Objects and Interfaces</a><a class="btn" href="generics.html">Generics &rsaquo;</a></nav></article></main>
+<p>Create a type <code>TrafficLight = "red" | "amber" | "green"</code> and a function that returns what a driver should do for each colour. Then try calling it with <code>"blue"</code> and read the error.</p><section class="quiz" aria-labelledby="quiz-h"><h2 id="quiz-h">Test yourself</h2><div class="q" data-answer="1" data-why="A union of literal types allows exactly those values and nothing else."><p class="q-text"><b>1.</b> What values can a variable of type <code>"A" | "B" | "C"</code> hold?</p><label class="opt"><input type="radio" name="q0" value="0"><span>Any string</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Only "A", "B" or "C"</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Any letter</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="TypeScript only allows what is safe for EVERY type in the union, until you narrow it."><p class="q-text"><b>2.</b> With <code>id: string | number</code>, why does <code>id.toUpperCase()</code> fail?</p><label class="opt"><input type="radio" name="q1" value="0"><span>Strings have no toUpperCase</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>id might be a number, and numbers have no toUpperCase</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Unions cannot have methods</span></label><p class="q-result" aria-live="polite"></p></div><div class="q" data-answer="1" data-why="After a check like typeof x === &quot;string&quot;, TypeScript treats x as a string inside that block."><p class="q-text"><b>3.</b> What is narrowing?</p><label class="opt"><input type="radio" name="q2" value="0"><span>Making a variable name shorter</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Checking a value so TypeScript knows its more specific type in that block</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Deleting a type</span></label><p class="q-result" aria-live="polite"></p></div><button type="button" class="btn check-quiz">Check my answers</button><p class="quiz-score" aria-live="polite"></p></section><label class="done-box"><input type="checkbox" class="mark-done"> I have finished this lesson</label><nav class="pager" aria-label="Lesson navigation"><a class="btn ghost" href="objects-and-interfaces.html">&lsaquo; Objects and Interfaces</a><a class="btn" href="generics.html">Generics &rsaquo;</a></nav></article><section class="comments" data-page="ts/union-and-literal-types" data-author="Seyi Musibau" aria-labelledby="c-h">
+<h2 id="c-h">Questions and comments</h2>
+<div class="c-list"><p class="c-empty">Loading comments…</p></div>
+<form class="c-form">
+<label>Your name<input name="name" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+<label>Your question or comment<textarea name="body" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<label class="c-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="c-note">A first name is enough. Please do not share phone numbers, emails or passwords. Comments are checked before they appear.</p>
+<button class="btn">Send comment</button>
+<p class="c-msg" aria-live="polite"></p>
+</form></section></main>
 </div>
 <footer class="foot">Written by <b>Seyi Musibau</b>, for students learning to code. Free to use for learning.
-<span class="sep">&middot;</span> Last updated 04 December 2026</footer>
+<span class="sep">&middot;</span> Last updated 13 December 2026</footer>
 <script src="../app.js"></script>
+<script src="../comments.js"></script>
 </body>
 </html>
